@@ -378,41 +378,6 @@ export default function ModuleNav({
   };
   const resolvedCourseId = courseIdMap[track] || track;
 
-  const conceptCategoryMap = {
-    os: "os",
-    networks: "networks",
-    cybersecurity: "cybersecurity",
-    "system-design": "system-design",
-    cloud: "cloud",
-    devops: "devops",
-    ai: "ai",
-    "ai-engineering": "ai",
-    blockchain: "blockchain",
-    "data-engineering": "data-engineering",
-    "machine-learning": "machine-learning",
-    ml: "machine-learning",
-    "backend-engineering": "backend",
-    backend: "backend",
-    "frontend-engineering": "frontend",
-    frontend: "frontend",
-  };
-  const conceptCategoryId = conceptCategoryMap[track];
-
-  const relatedConceptLinks = useMemo(() => {
-    if (!conceptCategoryId) return [];
-    const currentPath = (location?.pathname || "").replace(/\/+$/, "").toLowerCase();
-    const directMatches = ALL_CONCEPTS.filter((c) =>
-      (c.relatedModules || []).some((m) => {
-        const modRoute = (m.route || "").replace(/\/+$/, "").toLowerCase();
-        return modRoute && currentPath && (currentPath === modRoute || currentPath.endsWith(`/${currentModuleId}`.toLowerCase()) && modRoute.endsWith(`/${currentModuleId}`.toLowerCase()));
-      })
-    );
-    if (directMatches.length > 0) {
-      return directMatches.slice(0, 4);
-    }
-    return ALL_CONCEPTS.filter((c) => c.category === conceptCategoryId).slice(0, 4);
-  }, [conceptCategoryId, location?.pathname, currentModuleId]);
-
   const getModulesForTrack = useCallback((t) => {
     switch (t) {
       case "devops":
@@ -473,6 +438,47 @@ export default function ModuleNav({
     });
     return found ? found.id : (modules[0]?.id || "intro");
   }, [explicitModuleId, location?.pathname, modules]);
+
+  const conceptCategoryMap = {
+    os: "os",
+    networks: "networks",
+    cybersecurity: "cybersecurity",
+    "system-design": "system-design",
+    cloud: "cloud",
+    devops: "devops",
+    ai: "ai",
+    "ai-engineering": "ai",
+    blockchain: "blockchain",
+    "data-engineering": "data-engineering",
+    "machine-learning": "machine-learning",
+    ml: "machine-learning",
+    "backend-engineering": "backend",
+    backend: "backend",
+    "frontend-engineering": "frontend",
+    frontend: "frontend",
+  };
+  const conceptCategoryId = conceptCategoryMap[track];
+
+  const relatedConceptLinks = useMemo(() => {
+    if (!conceptCategoryId) return [];
+    const currentPath = (location?.pathname || "").replace(/\/+$/, "").toLowerCase();
+    const directMatches = ALL_CONCEPTS.filter((c) =>
+      (c.relatedModules || []).some((m) => {
+        const modRoute = (m.route || "").replace(/\/+$/, "").toLowerCase();
+        return (
+          modRoute &&
+          currentPath &&
+          (currentPath === modRoute ||
+            (currentPath.endsWith(`/${currentModuleId}`.toLowerCase()) &&
+              modRoute.endsWith(`/${currentModuleId}`.toLowerCase())))
+        );
+      })
+    );
+    if (directMatches.length > 0) {
+      return directMatches.slice(0, 4);
+    }
+    return ALL_CONCEPTS.filter((c) => c.category === conceptCategoryId).slice(0, 4);
+  }, [conceptCategoryId, location?.pathname, currentModuleId]);
 
   const [accessState, setAccessState] = useState(() => getCachedCourseAccess(resolvedCourseId));
   const [completedModuleIds, setCompletedModuleIds] = useState(() => {
