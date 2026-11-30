@@ -2217,3 +2217,131 @@ Topics Covered:
   - 25. 35 Capstone Engineering Milestones Across 4 Tiers: Planning & Architecture, Core Data Structures & Algorithms, Custom Structures & Engine UX, Testing, Benchmarking & Defense
   - 26. 15 Comprehensive Assessment MCQs with Scenario Explanations and Instant Diagnostic Scoring
   - 27. 8 Interactive Workbenches: Capstone Project Selector & Blueprint Generator, Sorting & Searching Animation Studio, Tree & Graph Exploration Engine, DP Table State Visualizer, Isolated Judge Engine Simulator, Custom Data Structure Memory Studio, Benchmark & Profiling Comparison Matrix, and Capstone Evaluation Rubric & 21-Step Readiness Checklist
+
+## Data Analytics & Business Intelligence (28 Modules)
+> End-to-end Data Analytics & Business Intelligence track: Excel, Power Query, SQL, Python (Pandas, NumPy, Matplotlib/Seaborn), Statistics, EDA, Forecasting, Dimensional Modeling, Power BI & DAX, Power BI Service (RLS, OLS, Gateways, Deployment Pipelines), Tableau Desktop & Cloud, Looker Studio, Industry Analytics, Decision Intelligence, Responsible AI, PL-300 Prep, and 3 Capstones.
+- Track Hub: https://prepspaces.com/learning/data-analytics
+
+### DA M1. Introduction to Data Analytics & Business Intelligence
+- URL: https://prepspaces.com/learning/data-analytics
+
+### DA M2. Business Problem Solving, Metrics & KPI Frameworks
+- URL: https://prepspaces.com/learning/data-analytics/business-problem-solving-kpi-frameworks
+
+### DA M3. Data Fundamentals, Sources & Collection
+- URL: https://prepspaces.com/learning/data-analytics/data-fundamentals-sources-collection
+
+### DA M4. Data Quality, Governance, Privacy & Ethics
+- URL: https://prepspaces.com/learning/data-analytics/data-quality-governance-privacy-ethics
+
+### DA M5. Excel for Data Analysis
+- URL: https://prepspaces.com/learning/data-analytics/excel-for-data-analysis
+
+### DA M6. Advanced Excel, Pivot Tables & Spreadsheet Dashboards
+- URL: https://prepspaces.com/learning/data-analytics/advanced-excel-pivot-tables-dashboards
+
+### DA M7. Statistics & Probability for Data Analysts
+- URL: https://prepspaces.com/learning/data-analytics/statistics-probability-for-data-analysts
+
+### DA M8. Statistical Inference, Hypothesis Testing & Experimentation
+- URL: https://prepspaces.com/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation
+
+### DA M9. SQL Fundamentals for Data Analysts
+- URL: https://prepspaces.com/learning/data-analytics/sql-fundamentals-for-data-analysts
+
+### DA M10. SQL Joins, Subqueries & Business Data Analysis
+- URL: https://prepspaces.com/learning/data-analytics/sql-joins-subqueries-business-data-analysis
+- Summary: Develop the ability to combine information from multiple relational database tables, perform complex analytical queries, use subqueries and CTEs, calculate business metrics, analyze dates and text, detect data-quality problems, and validate business datasets using PostgreSQL.
+- Key Topics: Relational Table Relationships & Cardinality; Core & Advanced SQL JOIN Types; Multi-Table Joins & Preventing Duplicate Row Multiplication (Fanout); Subqueries: Scalar, Multi-Row, Correlated & Derived Tables; Common Table Expressions (CTEs) & Recursive CTE Intro; Conditional Aggregation with CASE & PostgreSQL FILTER; Date, Time & Cohort Analysis in PostgreSQL; String Cleaning, Numeric Safety, COALESCE & NULLIF; Set Operations: UNION, UNION ALL, INTERSECT & EXCEPT; Detecting Missing Relationships & Duplicate Records; SQL Data Validation & Order-to-Payment Reconciliation; PostgreSQL Lab: retail_business_db (5-Table Schema & Seed Data); Guided Lab Tasks (Tasks 1â€“13) & Complete Executive Query; Query Performance, Grain Verification, Indexes & EXPLAIN ANALYZE; Practical Assignments (6 Business Scenarios); Official PostgreSQL Resources & Module Summary
+
+### DA M11. Advanced SQL & Analytical Querying
+- URL: https://prepspaces.com/learning/data-analytics/advanced-sql-analytical-querying
+- Summary: Develop the ability to write advanced SQL queries that analyze business performance across time, rank customers and products, measure customer retention, identify churn, evaluate conversion funnels, perform RFM segmentation, and create reusable analytical datasets.
+- Key Topics: Advanced SQL & Window Functions (OVER, PARTITION BY); Ranking Functions (ROW_NUMBER, RANK, DENSE_RANK) & NTILE; LAG, LEAD, Running Totals, Window Frames (ROWS vs RANGE) & Moving Averages; Time-Based Analysis: Month-over-Month (MoM) & Year-over-Year (YoY); Acquisition Cohort Analysis & Monthly Retention in SQL; Customer Retention & Operational Churn (90-Day Inactivity); Sequential Conversion Funnel Analysis; Recency, Frequency & Monetary (RFM) Segmentation; Query Optimization (EXPLAIN ANALYZE) & Reusable Views / Materialized Views; Practical Lab: da11 Schema (Customers, Orders & Funnel Events); Lab Tasks 1â€“10 & Funnel Progression Verification; Practice Assignments (1â€“7), Official Resources & Summary
+
+### DA M12. Python Programming Essentials for Analysts
+- URL: https://prepspaces.com/learning/data-analytics/python-programming-essentials-for-analysts
+- Summary: Develop the programming foundations needed to collect, read, organize, transform, validate, and analyze business data using Python. Learn to write reusable programs, work with different file formats, handle errors, and automate common analytical tasks.
+- Key Topics: Python Setup, Jupyter Notebook & Execution Workflows; Variables, Data Types (int, float, Decimal, str, bool, None) & Operators; Strings & Core Collections (List, Tuple, Set, Dictionary); Conditional Logic (if/elif/else) & Loops (for, while, break, continue); Reusable Functions, Variable Scope & Comprehensions; Exception Handling (try, except, else, finally); File Handling: Text, CSV, JSON & Excel (openpyxl); Modules, Standard Library, Analytical Packages & Virtual Environments; Practical Lab: Modular Transaction Analysis Project; Official Resources, Module Summary & Next Steps
+
+### DA M13. NumPy, Pandas & Data Manipulation
+- URL: https://prepspaces.com/learning/data-analytics/numpy-pandas-data-manipulation
+- Summary: Develop the ability to manipulate, clean, combine, transform, validate, summarize, and export structured datasets using NumPy and pandas. Learn to work with real-world business data containing missing values, duplicate records, inconsistent formats, incorrect data types, and multiple information sources.
+- Key Topics: NumPy: ndarrays, Dimensions, Indexing, Vectorization & Broadcasting; pandas Series, DataFrames & Multi-Format Data Ingestion; Dataset Inspection, Selection (loc/iloc), Filtering & Sorting; Missing Values, Deduplication, Type Conversion, Strings & Dates; GroupBy Aggregations, Merge/Join/Concat & Reshaping (Pivot/Melt); Practical Lab: 5-File Retail Integration & Verified Results; Common pandas Mistakes, Assignments & Official References
+
+### DA M14. Exploratory Data Analysis & Data Visualization with Python
+- URL: https://prepspaces.com/learning/data-analytics/exploratory-data-analysis-data-visualization-python
+- Summary: Learn to systematically explore, summarize, and visualize business datasets in Python using Matplotlib, Seaborn, and Plotlyâ€”uncovering distributions, correlations, subgroup paradoxes, temporal trends, and anomalies while avoiding misleading charts.
+- Key Topics: The 8-Step EDA Workflow & Data Preparation; Univariate Analysis, Distributions & Dispersion; Bivariate Analysis, Correlation (Pearson, Spearman, Kendall) & Simpson's Paradox; Multivariate EDA & Python Visualization Stack (Matplotlib, Seaborn, Plotly); Time-Series Exploration, Avoiding Misleading Charts & Evidence Framework; Retail Sales EDA Lab (Parts 1â€“7), Report Structure & Assignments
+
+### DA M15. Business Analytics Techniques & Forecasting
+- URL: https://prepspaces.com/learning/data-analytics/business-analytics-techniques-forecasting
+- Summary: Statistical modelling, business forecasting, customer analytics, and data-driven decision-making. Learn to distinguish forecasts from goals, smooth and forecast time series, build and diagnose OLS and logistic regression models, calculate CLV, evaluate forecast errors chronologically, and run scenario/sensitivity analyses.
+- Key Topics: Trend, Seasonality, Moving Averages & Exponential Smoothing; Simple & Multiple Linear Regression (OLS), LINE Assumptions & Diagnostics; Logistic Regression Interpretation, RFM Segmentation & Customer Lifetime Value; Demand vs. Sales, Chronological Splits & Forecast Error Metrics; Scenario Analysis, Profit Sensitivity & Executive Recommendations; Retail Sales Forecasting Lab & Report Deliverables; University & Official Technical Resources
+
+### DA M16. Business Intelligence Architecture & Analytics Systems
+- URL: https://prepspaces.com/learning/data-analytics/business-intelligence-architecture-analytics-systems
+- Summary: Understanding how organizations collect, integrate, store, govern, model, and deliver business information through Business Intelligence systemsâ€”from operational databases and ETL/ELT pipelines to data warehouses, semantic layers, dashboards, and enterprise governance.
+- Key Topics: Operational (OLTP) vs. Analytical (OLAP) Systems, Warehouses, Marts & Lakes; Managed Self-Service BI, ETL vs. ELT, Connectivity & Batch vs. Streaming; Semantic Layers, Reusable Measures & BI Reporting Layers; Metadata, Data Lineage, Governance, Security & Team Roles; Enterprise Retail BI Architecture Lab & Star Schema Design; Official Architecture & Governance References
+
+### DA M17. Dimensional Modeling & Analytical Data Design
+- URL: https://prepspaces.com/learning/data-analytics/dimensional-modeling-analytical-data-design
+- Summary: Master dimensional modeling for analytical warehouses and BI tools: defining fact table grain, designing star schemas, choosing transactional/snapshot fact types, managing surrogate keys and Slowly Changing Dimensions (SCD), configuring filter direction, and building reusable DAX measures.
+- Key Topics: Defining Grain & Star vs. Snowflake Schemas; Fact Table Types & Natural vs. Surrogate Keys; Cardinality, Filter Direction, Date/Role-Playing Dimensions & SCDs; Measures vs. Calculated Columns, Semantic Models & Performance; Retail Sales Star Schema Lab (SQL DDL, DAX & Verified Totals)
+
+### DA M18. Data Preparation & Transformation with Power Query
+- URL: https://prepspaces.com/learning/data-analytics/data-preparation-transformation-power-query
+- Summary: Master Power Query and the M transformation language in Excel and Power BI: connecting to files, folders, and databases, profiling data quality, handling nulls/errors/duplicates, reshaping with Pivot/Unpivot, combining queries with Append/Merge, optimizing with Query Folding, and building a repeatable 4-month RetailPro consolidation pipeline.
+- Key Topics: Power Query Editor, Applied Steps & Data Connectivity; Data Profiling, Data Types (Locale), Nulls, Errors & Duplicates; Append vs. Merge, Pivot/Unpivot, Custom Columns & Group By; Parameters, Reusable Functions & M Language (`let ... in`, `each`); Query Dependencies, Reference vs. Duplicate, Query Folding & Refresh; Practical Lab: RetailPro 4-Month Folder Consolidation & Verified Totals
+
+### DA M19. Power BI Fundamentals & Data Connectivity
+- URL: https://prepspaces.com/learning/data-analytics/power-bi-fundamentals-data-connectivity
+- Summary: Master Power BI as a complete data connectivity and preparation environment: Desktop (.pbix), Service, Mobile, and On-Premises Data Gateways; connecting Excel, CSV, SQL, and web sources; choosing Import, DirectQuery, Dual, Composite, and Live modes; managing refresh, credentials, and privacy levels; and troubleshooting connection errors.
+- Key Topics: Power BI Desktop Views & Connecting Business Data Sources; Import, DirectQuery, Dual, Composite, Live Connection & Direct Lake; Power Query Integration, Close & Apply, and Data Refresh; Credentials, Privacy Levels & Connection Troubleshooting; Reports, Semantic Models, Workspaces & Dashboards; Practical Lab: Retail_Sales_Analytics.pbix (4-Source Model)
+
+### DA M20. Power BI Data Modeling & Relationships
+- URL: https://prepspaces.com/learning/data-analytics/power-bi-data-modeling-relationships
+- Summary: Transform connected tables into a high-performance, accurate Power BI semantic model. Master fact and dimension tables, grain, star schemas, relationship cardinality, single vs. bidirectional cross-filtering, active/inactive relationships, DAX DimDate tables, hierarchies, measures vs. calculated columns, high-cardinality management, and VertiPaq optimization.
+- Key Topics: Fact & Dimension Tables, Star Schema & Surrogate Keys; Cardinality, Cross-Filter Direction & Active/Inactive Relationships; DAX Date Tables, Sorting, Fiscal Years & Hierarchies; Measures vs. Calculated Columns, Row/Filter Context & Model Organization; Model Validation, High Cardinality & VertiPaq Performance; 10-Step Retail Star Schema Lab & Official Resources
+
+### DA M21. DAX Fundamentals & Business Calculations
+- URL: https://prepspaces.com/learning/data-analytics/dax-fundamentals-business-calculations
+- Summary: Master Data Analysis Expressions (DAX) in Power BI: syntax, calculated columns vs. measures, row context vs. filter context, CALCULATE and FILTER, iterator functions (SUMX, AVERAGEX, CONCATENATEX), DISTINCTCOUNT vs. COUNTROWS, RELATED/RELATEDTABLE, IF/SWITCH, VAR/RETURN, context transition, dynamic KPI selectors, debugging, and building a verified retail metrics library.
+- Key Topics: Calculated Columns vs. Measures, Row/Filter Context & Aggregations; CALCULATE, FILTER, KEEPFILTERS & Iterator Functions (SUMX, AVERAGEX); RELATED, RELATEDTABLE, SWITCH, VAR/RETURN & Context Transition; Dynamic Measures (SELECTEDVALUE) & Systematic DAX Debugging; Practical Lab: Retail_Sales_Analytics_DAX.pbix Business Metrics Library
+
+### DA M22. Advanced DAX, Time Intelligence & Analytical Calculations
+- URL: https://prepspaces.com/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations
+- Summary: Master advanced Power BI DAX: filter modifiers (ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS), Time Intelligence (MTD, QTD, YTD, Indian FY 3/31, MoM, YoY), rolling averages and cumulative totals, dynamic RANKX and segmentation, threshold KPIs, multi-fact Budget vs. Actual variance, semi-additive closing inventory, and DAX Studio / VertiPaq optimization.
+- Key Topics: Time Intelligence: MTD, QTD, YTD, Indian FY & MoM/YoY Comparisons; Rolling Averages (DATESINPERIOD) & Cumulative Running Totals; Dynamic Ranking (RANKX), Customer Segmentation & Threshold KPIs; Multi-Fact Budget vs. Actual & Semi-Additive Inventory Measures; DAX Optimization, Performance Analyzer, DAX Studio & VertiPaq Analyzer; Practical Lab: 3-Page Financial & Sales Analytics Solution
+
+### DA M23. Power BI Data Visualization, Reports & Dashboard Design
+- URL: https://prepspaces.com/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design
+- Summary: Transform complex DAX measures and semantic models into clear, interactive, accessible, and executive-ready Power BI reports and dashboards.
+- Key Topics: Visual Analytics & the Four Core Design Principles; Choosing the Right Visual for Every Business Question; Tables, Matrices & Conditional Formatting; Slicers, Sync Slicers & Visual Interactions; Drill-Down, Expand, Drill-Through & Report Page Tooltips; Bookmarks, Buttons, Dynamic Titles & Field Parameters; Decomposition Tree, Key Influencers & Small Multiples; Mobile Layouts, Accessibility & Visual Performance; 4-Page Retail Executive Lab & 18-Item QA Checklist
+
+### DA M24. Power BI Service, Deployment, Security & Administration
+- URL: https://prepspaces.com/learning/data-analytics/power-bi-service-deployment-security-administration
+- Summary: Publish, secure, refresh, distribute, monitor, and govern enterprise Power BI solutions across Development, Test, and Production environments.
+- Key Topics: Power BI Service vs. Desktop & Core Components; Workspace Roles, Entra Groups & Licensing; Power BI Apps, Audiences & Hidden Content Warning; Scheduled Refresh, Storage Modes & Data Gateways; Static & Dynamic Row-Level Security (RLS); Object-Level Security (OLS), Sensitivity Labels & Secure Sharing; Deployment Pipelines, Version Control & Performance Monitoring; PL-300 Exam Blueprint & 10-Step Enterprise Deployment Lab
+
+### DA M25. Tableau & Modern BI Ecosystem
+- URL: https://prepspaces.com/learning/data-analytics/tableau-modern-bi-ecosystem
+- Summary: Master Tableau Desktop, Tableau's calculation and LOD engine, interactive dashboard actions, data storytelling, Looker Studio, and enterprise BI platform selection across Tableau, Power BI, and Looker Studio.
+- Key Topics: Tableau Ecosystem & Desktop Workspace; Relationships vs. Joins vs. Unions & Live vs. Extract; Dimensions, Measures & Discrete (Blue) vs. Continuous (Green); Calculated Fields & Table Calculations; Filters, Order of Operations, Parameters & Sets; Level of Detail (FIXED, INCLUDE, EXCLUDE); Interactive Dashboard Actions, Publishing & Storytelling; Tableau vs. Power BI vs. Looker Studio & Dual-Platform Lab
+
+### DA M26. Industry-Specific Business & Functional Analytics
+- URL: https://prepspaces.com/learning/data-analytics/industry-specific-business-functional-analytics
+- Summary: Translate analytical, SQL, Python, Power BI, and Tableau skills into domain-specific KPIs, diagnostic frameworks, and evidence-based business recommendations across ten core industries.
+- Key Topics: Metrics vs. KPIs, Leading/Lagging Indicators & Granularity; Marketing Campaigns, CAC/ROAS/ROI & Sales Pipeline KPIs; RFM Segmentation, Churn, CLV, Funnels & Cohort Retention; P&L Margins, Budget Variance, Cash Flow, TAT & SLAs; Inventory Turnover, People Analytics & Hospital Operations; E-Commerce Funnels, AOV, Market Basket & Order Contribution; SQL/Python KPI Pipelines, Simpson's Paradox & KPI Governance; Lab A (E-Commerce) & Lab B (HR) Dashboards + Assessment
+
+### DA M27. Data Storytelling, Decision Intelligence & AI-Assisted Analytics
+- URL: https://prepspaces.com/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics
+- Summary: Bridge the gap between technical analysis and executive action using storytelling frameworks, financial evaluation (ROI, Payback, NPV), decision trees, optimization, automation, and responsible AI.
+- Key Topics: Data -> Information -> Insight -> Decision & Stakeholder Communication; Storytelling Frameworks & Insight Prioritization; Communicating Uncertainty, Limitations & Measurable Recommendations; Cost-Benefit Analysis, ROI, Payback Period & NPV; Scenario Analysis, Sensitivity Testing & Monte Carlo Simulation; Decision Trees (EMV) & Linear Programming Optimization; Analytical Automation & AI-Assisted SQL, Python & DAX; Confidential Data Protection & NovaRetail Board Capstone
+
+### DA M28. Capstone Projects, Portfolio & Professional Readiness
+- URL: https://prepspaces.com/learning/data-analytics/capstone-projects-portfolio-professional-readiness
+- Summary: Integrate Excel, Power Query, SQL, Python, Statistics, Power BI, DAX, and Decision Intelligence across three substantial capstone projects, a GitHub portfolio, case studies, and interview/PL-300 preparation.
+- Key Topics: Enterprise Sales & Business Performance Intelligence; E-Commerce Customer & Product Analytics; Enterprise Executive Decision Intelligence System; GitHub Portfolio Architecture, READMEs & Case Studies; SQL, Excel, Python, DAX, Statistics & Business Case Interviews; Analyst Career Levels, PL-300 Exam & 14-Week Roadmap
+
+

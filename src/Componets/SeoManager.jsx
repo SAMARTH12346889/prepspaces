@@ -2339,6 +2339,18 @@ function updateCourseSchema(pathname, meta) {
     },
   };
 
+  if (pathname.includes("data-analytics")) {
+    courseData.teaches = [
+      "Excel, spreadsheet analytics, PivotTables, and Power Query (M)",
+      "Relational databases, SQL querying, joins, CTEs, window functions, and data validation",
+      "Python, NumPy, Pandas data cleaning, EDA, and statistical modeling",
+      "Dimensional modeling, star schemas, and analytical data design",
+      "Power BI Desktop, DAX fundamentals, Time Intelligence, visual design, and Power BI Service (RLS, OLS, Gateways, Deployment Pipelines)",
+      "Tableau Desktop, LOD expressions (FIXED/INCLUDE/EXCLUDE), Dashboard Actions, and Looker Studio",
+      "Industry analytics across Marketing, Sales, Customer (RFM/CLV), Product, Finance, Operations, Supply Chain, HR, Healthcare, and E-Commerce",
+      "Data Storytelling, Decision Intelligence (ROI, NPV, EMV, Linear Optimization), Responsible AI, Capstones, and PL-300 readiness"
+    ];
+  }
   if (pathname.includes("data-engineering")) {
     courseData.teaches = [
       "Data engineering lifecycle and architecture principles",
@@ -2637,6 +2649,60 @@ function updatePageSchemas(pathname, meta, conceptsMod = null) {
       "description": meta.description,
       "url": meta.canonical,
       "isPartOf": { "@id": `${BASE_URL}/#website` },
+    });
+  }
+
+  if (pathname.startsWith("/learning/data-analytics") || pathname.startsWith("/courses/data-analytics")) {
+    setJsonLd("jsonld-webpage", {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": meta.title,
+      "description": meta.description,
+      "url": meta.canonical,
+      "isPartOf": { "@id": `${BASE_URL}/#website` },
+      "about": {
+        "@type": "Thing",
+        "name": "Data Analytics & Business Intelligence",
+      },
+      "publisher": orgRef,
+    });
+    setJsonLd("jsonld-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the PrepSpaces Data Analytics & Business Intelligence course cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 28-module curriculum covers Excel and Power Query, SQL (joins, CTEs, window functions), Python (NumPy, Pandas, EDA), Statistics & Forecasting, Dimensional Modeling, Power BI & Advanced DAX, Power BI Service (RLS, OLS, Gateways, Deployment Pipelines), Tableau & Looker Studio, 10-domain Industry Analytics, Decision Intelligence (ROI, NPV, EMV, Optimization), Responsible AI, and three end-to-end Capstone Projects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the course prepare students for the Microsoft PL-300 Power BI Data Analyst exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Modules DA M18 through DA M24 and DA M28 cover all four PL-300 exam domains: Prepare the Data (25-30%), Model the Data (25-30%), Visualize and Analyze the Data (25-30%), and Manage and Secure Power BI (15-20%), including hands-on DAX, Star Schema, RLS/OLS, Gateways, and Deployment Pipelines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What tools and languages are taught in the Data Analytics track?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Students build production workflows across Microsoft Excel, Power Query, SQL (PostgreSQL/MySQL), Python (Pandas, NumPy, Matplotlib/Seaborn), Microsoft Power BI & DAX, Tableau Desktop & Cloud, Looker Studio, and GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the Data Analytics & BI modules and interactive workbenches free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All 28 modules, interactive workbenches, formula/code references, and module assessments in the PrepSpaces Data Analytics & BI curriculum are freely accessible online."
+          }
+        }
+      ],
     });
   }
 }
