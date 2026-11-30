@@ -391,6 +391,12 @@ const routeMeta = {
     keywords: "Multivariate Statistics, Categorical Data Analysis, Chi-Square, Fisher Exact, Odds Ratio, ANOVA, ANCOVA, MANOVA, PCA, Factor Analysis, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/multivariate-categorical-data-analysis`,
   },
+  "/learning/data-science/time-series-analysis-statistical-forecasting": {
+    title: "DS14: Time Series Analysis & Statistical Forecasting | PrepSpaces",
+    description: "Master Time Series Analysis and Statistical Forecasting: Trend & seasonality decomposition, STL, ADF & KPSS stationarity, ACF/PACF, exponential smoothing, ARIMA & SARIMA, prediction intervals, and leakage-free backtesting.",
+    keywords: "Time Series Analysis, Statistical Forecasting, ARIMA, SARIMA, Exponential Smoothing, Holt-Winters, STL Decomposition, Stationarity, ADF KPSS, Backtesting, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/time-series-analysis-statistical-forecasting`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

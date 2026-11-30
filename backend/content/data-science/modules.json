@@ -144,5 +144,19 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "time-series-analysis-statistical-forecasting",
+    "moduleIndex": 14,
+    "title": "Time Series Analysis & Statistical Forecasting",
+    "subtitle": "Decomposition, Stationarity, ACF/PACF, Smoothing, ARIMA/SARIMA & Backtesting",
+    "description": "Master time series components, additive/multiplicative & STL decomposition, ADF/KPSS stationarity, ACF/PACF, exponential smoothing, ARIMA & SARIMA, prediction intervals, and leakage-free backtesting.",
+    "duration": "7 hours",
+    "level": "Intermediate to Advanced",
+    "route": "/learning/data-science/time-series-analysis-statistical-forecasting",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

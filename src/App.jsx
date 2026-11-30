@@ -229,6 +229,7 @@ const DataScienceCausalInference = React.lazy(() => import("./Componets/DataScie
 const DataScienceRegression = React.lazy(() => import("./Componets/DataScienceRegression"));
 const DataScienceNonparametric = React.lazy(() => import("./Componets/DataScienceNonparametric"));
 const DataScienceMultivariate = React.lazy(() => import("./Componets/DataScienceMultivariate"));
+const DataScienceTimeSeries = React.lazy(() => import("./Componets/DataScienceTimeSeries"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
@@ -2226,6 +2227,10 @@ function App() {
             <Route path="/learning/data-science/module-13" element={<DataScienceMultivariate />} />
             <Route path="/learning/data-science/ds13" element={<DataScienceMultivariate />} />
             <Route path="/courses/data-science/multivariate-categorical-data-analysis" element={<DataScienceMultivariate />} />
+            <Route path="/learning/data-science/time-series-analysis-statistical-forecasting" element={<DataScienceTimeSeries />} />
+            <Route path="/learning/data-science/module-14" element={<DataScienceTimeSeries />} />
+            <Route path="/learning/data-science/ds14" element={<DataScienceTimeSeries />} />
+            <Route path="/courses/data-science/time-series-analysis-statistical-forecasting" element={<DataScienceTimeSeries />} />
             <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />

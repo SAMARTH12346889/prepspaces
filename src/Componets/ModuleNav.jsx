@@ -352,6 +352,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "regression-analysis-generalized-linear-models", name: "DS11. Regression Analysis & Generalized Linear Models", route: "/learning/data-science/regression-analysis-generalized-linear-models" },
   { id: "nonparametric-robust-statistical-methods", name: "DS12. Nonparametric & Robust Statistical Methods", route: "/learning/data-science/nonparametric-robust-statistical-methods" },
   { id: "multivariate-categorical-data-analysis", name: "DS13. Multivariate & Categorical Data Analysis", route: "/learning/data-science/multivariate-categorical-data-analysis" },
+  { id: "time-series-analysis-statistical-forecasting", name: "DS14. Time Series Analysis & Statistical Forecasting", route: "/learning/data-science/time-series-analysis-statistical-forecasting" },
 ];
 
 export default function ModuleNav({
