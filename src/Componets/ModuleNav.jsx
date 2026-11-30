@@ -343,6 +343,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "data-quality-statistical-preprocessing", name: "DS02. Data Quality & Statistical Preprocessing", route: "/learning/data-science/data-quality-statistical-preprocessing" },
   { id: "exploratory-data-analysis-descriptive-statistics", name: "DS03. Exploratory Data Analysis & Descriptive Statistics", route: "/learning/data-science/exploratory-data-analysis-descriptive-statistics" },
   { id: "statistical-visualization-analytical-interpretation", name: "DS04. Statistical Visualization & Analytical Interpretation", route: "/learning/data-science/statistical-visualization-analytical-interpretation" },
+  { id: "probability-theory-random-variables", name: "DS05. Probability Theory & Random Variables", route: "/learning/data-science/probability-theory-random-variables" },
 ];
 
 export default function ModuleNav({

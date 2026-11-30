@@ -220,6 +220,7 @@ const DataScienceIntro = React.lazy(() => import("./Componets/DataScienceIntro")
 const DataScienceDataQuality = React.lazy(() => import("./Componets/DataScienceDataQuality"));
 const DataScienceEda = React.lazy(() => import("./Componets/DataScienceEda"));
 const DataScienceVisualization = React.lazy(() => import("./Componets/DataScienceVisualization"));
+const DataScienceProbability = React.lazy(() => import("./Componets/DataScienceProbability"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
@@ -2181,6 +2182,10 @@ function App() {
             <Route path="/learning/data-science/module-4" element={<DataScienceVisualization />} />
             <Route path="/learning/data-science/ds04" element={<DataScienceVisualization />} />
             <Route path="/courses/data-science/statistical-visualization-analytical-interpretation" element={<DataScienceVisualization />} />
+            <Route path="/learning/data-science/probability-theory-random-variables" element={<DataScienceProbability />} />
+            <Route path="/learning/data-science/module-5" element={<DataScienceProbability />} />
+            <Route path="/learning/data-science/ds05" element={<DataScienceProbability />} />
+            <Route path="/courses/data-science/probability-theory-random-variables" element={<DataScienceProbability />} />
             <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />

@@ -337,6 +337,12 @@ const routeMeta = {
     keywords: "Statistical Visualization, Histograms, KDE, ECDF, Boxplots, Violin Plots, Q-Q Plots, Correlation Heatmaps, Confidence Intervals, Misleading Charts, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/statistical-visualization-analytical-interpretation`,
   },
+  "/learning/data-science/probability-theory-random-variables": {
+    title: "DS05: Probability Theory & Random Variables | PrepSpaces",
+    description: "Master Probability Theory and Random Variables: Kolmogorov axioms, permutations and combinations, conditional probability, Bayes' theorem, PMF, PDF, CDF, expectation, variance, joint distributions, and Monte Carlo simulations.",
+    keywords: "Probability Theory, Random Variables, Kolmogorov Axioms, Permutations, Combinations, Conditional Probability, Bayes Theorem, PMF PDF CDF, Joint Probability, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/probability-theory-random-variables`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

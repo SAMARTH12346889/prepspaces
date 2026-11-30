@@ -42,5 +42,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "probability-theory-random-variables",
+    "courseId": "data-science",
+    "index": 5,
+    "name": "DS05. Probability Theory & Random Variables",
+    "route": "/learning/data-science/probability-theory-random-variables",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
