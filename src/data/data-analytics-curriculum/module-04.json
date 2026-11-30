@@ -1,0 +1,543 @@
+{
+  "moduleNumber": "04",
+  "title": "DA M4 — Data Quality, Governance, Privacy & Ethics",
+  "badges": [
+    "Phase 1 — Business, Data & Analytics Foundations",
+    "Beginner to Intermediate",
+    "University-level curriculum"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "In DA M1–M3, you learned what Data Analytics and BI do, how to design KPI frameworks, and where business data comes from. Now we address one of the most important responsibilities in professional analytics: ensuring that data is trustworthy, appropriately managed, secure, ethically used and suitable for business decisions."
+    },
+    {
+      "type": "p",
+      "text": "Imagine your manager provides a 100,000-record customer database with duplicate records, missing emails, inconsistent date formats, negative ages, unrestricted employee access, and unclear marketing consent. Using this dataset without auditing it first leads to wrong KPIs as well as privacy, security, and regulatory risks."
+    },
+    {
+      "type": "h3",
+      "text": "Learning Objectives"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Explain accuracy, completeness, consistency, validity, timeliness and uniqueness.",
+        "Identify and safely resolve duplicate records and investigate missing values (MCAR, MAR, MNAR).",
+        "Detect inconsistent formats, outliers (IQR & Z-score) and design data validation rules.",
+        "Perform structural, content and relationship profiling and build a data-quality scorecard.",
+        "Understand Data Ownership, Data Stewardship, Data Custodians, Data Processors and Data Lineage.",
+        "Apply privacy principles (purpose limitation, data minimisation, consent, RBAC, least privilege) and understand India's DPDP framework.",
+        "Identify analytical bias, representation gaps, fairness concerns, and differentiate correlation from causation.",
+        "Apply the CIA security triad (Confidentiality, Integrity, Availability) and responsible reporting practices.",
+        "Conduct a practical data-quality audit on ShopSphere_Customers.csv and prepare an audit report."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Module objective: Estimated learning time is 10–12 hours, including the practical audit, assessment and reporting."
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Foundations of Data Quality",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–3. What Is Data Quality? & The Core Dimensions"
+        },
+        {
+          "type": "p",
+          "text": "Data quality describes how well data meets the requirements of its intended use (fitness for purpose). A technically readable dataset is not necessarily a reliable dataset—for example, an age of `-5` is a valid number to a computer, but invalid under business rules."
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "Main question", "Example failure"],
+          "rows": [
+            ["Accuracy", "Is it correct?", "Customer in Hyderabad recorded as Mumbai"],
+            ["Completeness", "Is anything required missing?", "Missing email address"],
+            ["Consistency", "Is it represented uniformly?", "Mumbai / Bombay / BOM"],
+            ["Validity", "Does it follow the rules?", "Negative age (-5) or age 150"],
+            ["Timeliness", "Is it current enough?", "7-day-old inventory for real-time stock"],
+            ["Uniqueness", "Are unintended duplicates present?", "Duplicate order O101"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: A value that passes a formatting/validity check (like age `25` or a 10-digit phone number) is not automatically accurate; accuracy requires verification against reality or a trusted reference source."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Common Data Quality Problems",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Duplicate Records"
+        },
+        {
+          "type": "p",
+          "text": "Duplicates occur as **exact duplicates** (identical across all relevant fields), **partial duplicates** (matching on some fields like email while differing on others), or **near duplicates** (minor spelling/formatting differences like `Rahul Sharma` vs `Rahul S.`)."
+        },
+        {
+          "type": "p",
+          "text": "**Safe deduplication process:** (1) Identify candidates, (2) Verify business identity, (3) Select the authoritative record using survivorship rules, (4) Resolve dependent relationships (orders/payments), (5) Preserve audit history, and (6) Validate uniqueness."
+        },
+        {
+          "type": "h3",
+          "text": "5. Missing Values"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**MCAR (Missing Completely at Random):** Unrelated to observed or unobserved variables (e.g., temporary system failure).",
+            "**MAR (Missing at Random):** Related to an observed variable (e.g., older app version missing location).",
+            "**MNAR (Missing Not at Random):** Related to the missing value itself (e.g., high-income respondents withholding income)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Do not confuse `NULL`, blank strings, `0` (a real measurement), `N/A`, and `Unknown`. Never replace missing values with arbitrary defaults merely to make a dataset look complete."
+        },
+        {
+          "type": "h3",
+          "text": "6. Inconsistent Formats & Standardization"
+        },
+        {
+          "type": "p",
+          "text": "Standardization converts equivalent representations (`mumbai`, `BOMBAY`, `BOM` → `Mumbai`; `active`, `ACTIVE` → `Active`) using a documented mapping. Never merge distinct meanings like `Unknown`, `No`, and `Not Applicable` into `No`."
+        },
+        {
+          "type": "h3",
+          "text": "7. Outlier Detection"
+        },
+        {
+          "type": "p",
+          "text": "An outlier may be a data-entry error, a legitimate extreme observation (e.g., expensive electronics purchase), a contextual outlier, or a collective anomaly. Never automatically delete extreme values without investigating."
+        },
+        {
+          "type": "code",
+          "text": "IQR Method: IQR = Q3 - Q1\n  Lower Fence = Q1 - 1.5 × IQR\n  Upper Fence = Q3 + 1.5 × IQR\n  Example: Q1 = ₹2,000, Q3 = ₹4,000 → IQR = ₹2,000 → Upper Fence = ₹7,000\n\nZ-score Method: Z = (x - μ) / σ  (exploratory rule: |Z| > 3, suited for approx. normal distributions)"
+        },
+        {
+          "type": "h3",
+          "text": "8. Data Validation Rules"
+        },
+        {
+          "type": "table",
+          "headers": ["Validation type", "Example rule"],
+          "rows": [
+            ["Data type", "Age must be an integer"],
+            ["Range", "Age between 0 and 120"],
+            ["Format", "Order ID follows O + 3 digits"],
+            ["Uniqueness", "order_id cannot repeat"],
+            ["Referential", "Every registered customer_id exists in Customers"],
+            ["Cross-field", "Cancelled order cannot have successful delivery status"],
+            ["Temporal", "Delivery date cannot precede order date"],
+            ["Business rule", "Approved refund must have a qualifying original order"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Data Profiling and Quality Measurement",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Data Profiling (Structural, Content & Relationship)"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Structural profiling:** Row/column counts, column names, detected vs. expected types, field lengths, nullability, schema consistency.",
+            "**Content profiling:** Missing values, distinct counts, duplicates, min/max, mean/median, frequency distributions, invalid values.",
+            "**Relationship profiling:** Primary key uniqueness, foreign key validity, orphan references (e.g., order referencing missing `C999`), entity matching."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "10. Building a Data-Quality Scorecard"
+        },
+        {
+          "type": "code",
+          "text": "Completeness (%) = (Present required values / Total required values) × 100\nUniqueness (%)   = (Distinct valid identifiers / Total records) × 100\nValidity (%)     = (Values passing a defined rule / Values tested) × 100\nTimeliness (%)   = (Updates meeting freshness requirement / Updates tested) × 100\nConsistency (%)  = (Comparisons passing consistency rules / Comparisons tested) × 100"
+        },
+        {
+          "type": "p",
+          "text": "Important: Do not hide critical failures behind an overall average score. Classify severity (**Critical**, **High**, **Medium**, **Low**) based on business, financial, legal, and privacy impact, and run a continuous quality-improvement cycle (Measure → Investigate → Assign ownership → Correct → Re-measure → Prevent recurrence)."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Data Governance",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11–14. Governance vs. Management & Key Roles"
+        },
+        {
+          "type": "p",
+          "text": "**Data Governance** establishes policies, accountability, standards, and decision rights; **Data Management** implements the systems and processes to operate and enforce them."
+        },
+        {
+          "type": "table",
+          "headers": ["Role", "Main responsibility"],
+          "rows": [
+            ["Data Owner", "Business accountability, approving definitions, quality expectations, and access policy"],
+            ["Data Steward", "Maintaining data definitions, metadata, and coordinating routine data-quality work"],
+            ["Data Custodian", "Technical storage, backups, database administration, and infrastructure security"],
+            ["Data Processor", "Processes personal data on behalf of a Data Fiduciary"],
+            ["Data Consumer", "Uses approved data responsibly"],
+            ["Privacy / Data Protection Function", "Oversees privacy-related policies and responsibilities"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "15–16. Data Lineage & Lifecycle Management"
+        },
+        {
+          "type": "p",
+          "text": "**Data Lineage** tracks origin, movement, transformations, and destination (both **technical lineage** across tables/pipelines and **business lineage** explaining metric rules). **Data Lifecycle Management** governs data from creation/collection → ingestion/validation → storage/protection → processing → access/sharing → retention/review → archiving or secure deletion."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Privacy and Responsible Data Use",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "17–19. Personal Data, Privacy Principles, Consent & Access Control"
+        },
+        {
+          "type": "p",
+          "text": "**Personal data** relates to an identifiable individual via **direct identifiers** (name, phone, email) or **indirect identifiers** (date of birth + city + occupation + device ID). Core privacy principles include **Purpose Limitation**, **Data Minimisation**, **Transparency**, **Accuracy**, **Storage Limitation**, **Security & Confidentiality**, and **Accountability**."
+        },
+        {
+          "type": "p",
+          "text": "**Consent & Access Control:** Meaningful consent is free, specific, informed, unconditional, and unambiguous (never bundled or assumed). Access control enforces **Role-Based Access Control (RBAC)** and the **Principle of Least Privilege** (giving users only the minimum permissions needed for their duties)."
+        },
+        {
+          "type": "h3",
+          "text": "20. Privacy in India — Digital Personal Data Protection (DPDP) Framework"
+        },
+        {
+          "type": "table",
+          "headers": ["Legal term", "Basic meaning"],
+          "rows": [
+            ["Data Principal", "Individual to whom the personal data relates"],
+            ["Data Fiduciary", "Entity determining the purpose and means of processing"],
+            ["Data Processor", "Entity processing data on behalf of a Data Fiduciary"],
+            ["Personal Data Breach", "Unauthorized processing or accidental disclosure/loss compromising confidentiality, integrity, or availability"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**DPDP Rules, 2025 phased commencement:** Notified 13 November 2025 (Rules 1, 2, 17–21 commenced 13 Nov 2025; Section 6(9), Section 27(1)(d), Rule 4 on 13 Nov 2026; major substantive provisions in Sections 3–17 and Rules 3, 5–16, 22, 23 scheduled for 13 May 2027). Educational note—not legal advice."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Responsible Handling of Customer & Employee Data",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "21–22. Customer vs. Employee Data Practices"
+        },
+        {
+          "type": "table",
+          "headers": ["Consideration", "Customer data", "Employee data"],
+          "rows": [
+            ["Typical purpose", "Service, sales, support", "Employment administration and workforce management"],
+            ["Common fields", "Orders, contact details", "Salary, attendance and performance"],
+            ["Main risk", "Customer exposure or misuse", "Employment discrimination and unfair treatment"],
+            ["Main users", "Business teams", "HR and authorized managers"],
+            ["Important safeguard", "Purpose and access controls; prefer de-identified/aggregated data", "Confidentiality, fairness, context-aware metrics, human review"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Analytical Bias and Fairness",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "23–26. Types of Bias, Representation & Fairness"
+        },
+        {
+          "type": "table",
+          "headers": ["Bias type", "Main issue", "Example"],
+          "rows": [
+            ["Selection", "Unrepresentative inclusion", "Only active/completed users surveyed"],
+            ["Sampling", "Biased sample construction", "Only premium users selected"],
+            ["Historical", "Past unfairness in records", "Biased historical hiring/loan approvals"],
+            ["Measurement", "Distorted measurement method", "Satisfaction inferred only from public reviews"],
+            ["Reporting", "Selective presentation", "Showing +30% revenue while hiding operating loss"],
+            ["Confirmation", "Preferred conclusion drives analysis", "Ignoring contradictory segment data"],
+            ["Proxy", "Indirect characteristic creates unfair effects", "Postal code acting as socioeconomic proxy"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Representation & Fairness:** Monitor subgroup coverage and compare outcome rates, false-positive/false-negative rates, precision, and recall across groups. High-impact automated outputs require human oversight, explanations, and appeal mechanisms."
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Correlation vs. Causation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "27–28. Pearson Correlation, Confounding & Causal Evidence"
+        },
+        {
+          "type": "p",
+          "text": "Pearson's correlation coefficient `r` ranges from `-1` (perfect negative linear association) through `0` (no linear correlation) to `+1` (perfect positive linear association). **Correlation does not imply causation** due to **confounding variables** (e.g., seasonal demand driving both ad spend and revenue), **reverse causality**, and **spurious correlation**."
+        },
+        {
+          "type": "table",
+          "headers": ["Correlation", "Causation"],
+          "rows": [
+            ["Measures statistical association", "Describes cause and effect"],
+            ["Observed in historical datasets", "Requires appropriate causal evidence (e.g., A/B testing, RCTs, quasi-experiments)"],
+            ["Does not establish direction", "Addresses direction of influence and controls confounding"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Data Security",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29–31. The CIA Triad & Essential Security Controls"
+        },
+        {
+          "type": "table",
+          "headers": ["Control / Principle", "Purpose"],
+          "rows": [
+            ["Confidentiality (CIA)", "Ensure only authorized people access data (permissions, encryption, masking)"],
+            ["Integrity (CIA)", "Protect data from unauthorized modification (constraints, checksums, audit trails)"],
+            ["Availability (CIA)", "Keep systems and data accessible when needed (backups, redundancy, DR)"],
+            ["Authentication & Authorization", "Verify identity (MFA, passkeys) and restrict permitted actions"],
+            ["Encryption", "Protect data at rest (storage) and in transit (network)"],
+            ["Data Masking & Pseudonymization", "Hide sensitive portions (******3210) or replace direct IDs (note: pseudonymized data remains personal data if re-identifiable)"],
+            ["Audit Logging & Monitoring", "Track access, exports, modifications, and suspicious activity"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Responsible Data Reporting",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "32. Privacy-Preserving & Honest Reporting"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Avoid exposing personal details:** Executive dashboards should show aggregated segments, not individual names, emails, or phone numbers.",
+            "**Small-group disclosure risk:** Suppress or group small cells where an individual could still be identified.",
+            "**Avoid misleading visualizations:** Do not truncate bar chart axes, mix units, or hide negative outcomes.",
+            "**Document limitations:** Always state population, time window, definitions, missing data, and assumptions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Practical Lab: ShopSphere_Customers.csv Audit",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "33–43. DA M4 LAB — Audit a Deliberately Flawed Customer Dataset"
+        },
+        {
+          "type": "p",
+          "text": "**Scenario:** Audit `ShopSphere_Customers.csv` (14 records, 12 fields, audit date 30 November 2026) before Analytics uses it for segmentation, retention, and CLV."
+        },
+        {
+          "type": "code",
+          "text": "customer_id,full_name,email,phone,age,city,signup_date,last_purchase_date,total_orders,lifetime_value_inr,marketing_consent,account_status\nC001,Asha Rao,asha@example.com,9876543210,28,Mumbai,2026-01-05,2026-11-20,5,12500,Yes,Active\nC002,Ravi Shah,ravi@example.com,9876543211,34,Delhi,2026-02-10,2026-11-18,3,7800,yes,Active\nC003,Meera Iyer,,9876543212,29,Bengaluru,2026-03-15,2026-10-25,4,9200,No,Active\nC004,Arjun Kumar,arjun@example.com,9876543213,17,Pune,2026-04-01,2026-11-15,2,4500,No,Active\nC005,Sana Khan,sana@example.com,98765 43214,31,BOM,2026/05/02,2026-11-10,1,1200,TRUE,active\nC006,Kabir Das,kabir@example.com,9876543215,-5,Kolkata,2026-06-12,2026-12-30,3,6800,Opted-in,Active\nC007,Asha R.,asha@example.com,9876543210,28,Mumbai,2026-01-05,2026-11-20,5,12500,Yes,ACTIVE\nC008,Nikhil Patel,nikhil@example.com,9876543217,41,Ahmedabad,2026-07-01,,0,0,No,Active\nC009,Isha Verma,isha@example,9876543218,26,Hyderabad,2026-08-14,2026-11-29,2,5200,No,Active\nC010,Dev Malhotra,dev@example.com,9876543219,45,Jaipur,2026-09-03,2026-11-22,-1,-2500,Maybe,Active\nC011,Tara Sen,tara@example.com,9876543220,150,Chennai,2026-10-01,2026-11-28,1,200000,No,Active\nC012,Omar Ali,omar@example.com,9876543221,33,Mumbai,2026-11-01,2026-10-20,1,3000,Yes,Active\nC013,Riya Bose,riya@example.com,, ,Delhi,2026-11-10,,0,0,yes,Inactive\nC014,Veer Joshi,veer@example.com,9876543223,37,Mumbai,2026-11-15,2026-11-30,2,5000,Y,Active"
+        },
+        {
+          "type": "p",
+          "text": "**Lab Tasks (1–9):** (1) Field inventory, (2) Missing-value analysis, (3) Duplicate detection (`C001` vs `C007`), (4) Validity & consistency checks, (5) Outlier investigation (`age -5`, `age 150`, `LTV -2500`, `LTV 200000`, future date `2026-12-30`), (6) 12 validation rules (`DQ001–DQ012`), (7) Data-quality scorecard, (8) Privacy & security review (including under-18 `C004`), and (9) Final executive audit report."
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Lab Solution & Audit Scorecard",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "44–47. Audit Findings, Correction Plan & Consolidated Scorecard"
+        },
+        {
+          "type": "table",
+          "headers": ["Quality check / Issue", "Finding / Score", "Assessment / Recommended action"],
+          "rows": [
+            ["Core-field completeness (5 fields × 14 = 70)", "69/70 = 98.57%", "High; C003 missing email (C008/C013 missing last_purchase_date is valid for 0 orders)"],
+            ["ID uniqueness", "14/14 = 100%", "Passes ID rule, but C001 & C007 are a potential duplicate entity (same email, phone, signup, LTV)"],
+            ["Email syntax validity", "12/14 = 85.71%", "C003 missing; C009 (isha@example) invalid syntax"],
+            ["Age-range validity (0–120)", "12/14 = 85.71%", "C006 (-5) and C011 (150) fail; C004 (17) needs under-18 privacy/eligibility review"],
+            ["Non-negative order & value check", "13/14 = 92.86%", "C010 has total_orders = -1 and lifetime_value_inr = -2500"],
+            ["Consent-category recognition", "13/14 = 92.86%", "C010 'Maybe' is unrecognized—never treat as affirmative consent"],
+            ["Temporal & Format consistency", "Multiple issues", "C006 future date (2026-12-30), C012 purchase before signup, C005 'BOM', '2026/05/02', phone spaces"],
+            ["Outlier (C011 LTV ₹2,00,000)", "Needs verification", "Do not auto-delete; verify underlying transactions"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Audit conclusion: The dataset is **not yet approved** for production customer segmentation, retention, or CLV reporting until critical defects (duplicates, negative financials, future/pre-signup dates, invalid ages, ambiguous consent) are resolved and direct identifiers are access-controlled."
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Knowledge Assessment & Assignment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "48. Multiple-Choice Knowledge Assessment (15 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 15-question multiple-choice assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "49. Short-Answer Questions"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Explain the five core dimensions of data quality.",
+            "Differentiate accuracy, validity and consistency.",
+            "What are exact duplicates, partial duplicates and near duplicates?",
+            "Explain MCAR, MAR and MNAR with examples.",
+            "Why should missing values not always be replaced with the mean?",
+            "Explain the IQR and Z-score methods of outlier detection.",
+            "What are validation rules? Describe five different types.",
+            "Explain the difference between structural, content and relationship profiling.",
+            "What is a data-quality scorecard?",
+            "Differentiate Data Owners and Data Stewards.",
+            "Explain technical and business data lineage.",
+            "What are the major privacy principles?",
+            "Differentiate authentication and authorization.",
+            "Explain selection bias, historical bias and measurement bias.",
+            "Why does correlation not automatically establish causation?",
+            "Explain the CIA triad.",
+            "How can a business report useful information without unnecessarily exposing personal data?",
+            "Why must businesses establish data retention and access policies?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "50. Independent Practical Assignment & Rubric"
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: Perform a complete Data Quality & Governance Audit for an organization covering dataset description, profiling, completeness, duplicates, validity, consistency, outliers, quality scorecard, governance roles, data lineage, privacy/security assessment, fairness review, and final corrective-action report."
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment area", "Weight"],
+          "rows": [
+            ["Data quality dimensions", "15%"],
+            ["Data profiling", "10%"],
+            ["Missing values and duplicates", "15%"],
+            ["Outlier detection and validation", "15%"],
+            ["Quality scorecard", "10%"],
+            ["Governance and lineage", "10%"],
+            ["Privacy and security", "15%"],
+            ["Bias, fairness and reporting", "5%"],
+            ["Final audit report", "5%"],
+            ["Total", "100%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-14",
+      "badge": "Part 14",
+      "title": "PART 14 — Recommended Learning Resources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "51. Further Learning and References"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**UK Government — Government Data Quality Framework:** [Read the Data Quality Framework](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)",
+            "**Statistics Canada — Data Quality Guidance:** [Read Data Quality Guidance](https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/information-management/guidance-data-quality.html)",
+            "**Government of India — DPDP Act, 2023:** [Read the DPDP Act](https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf) & [DPDP Rules notification backgrounder](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&lang=1&reg=3)",
+            "**OECD — Privacy Guidelines:** [Read OECD Privacy Guidelines](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0188)",
+            "**European Data Protection Board:** [Explore data protection principles](https://www.edpb.europa.eu/topics/key-gdpr-concepts/basic-principles_en)",
+            "**W3C — Data Documentation Standards:** [Read Data on the Web Best Practices](https://www.w3.org/TR/dwbp/)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-15",
+      "badge": "Part 15",
+      "title": "PART 15 — Module Completion",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "52–53. Learning Outcome Checklist & Final Conceptual Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "What you should remember"],
+          "rows": [
+            ["Accuracy / Completeness", "Data represents reality correctly / Required information is present"],
+            ["Consistency / Validity / Timeliness", "Uniform representation / Follows rules / Available when needed"],
+            ["Duplicates / Missing values / Outliers", "Repeated entities / Absent or inapplicable info / Unusual observations"],
+            ["Profiling & Quality scorecard", "Inspecting structure, content, relationships & measuring reliability"],
+            ["Governance / Ownership / Stewardship", "Policies & controls / Business accountability / Definitions & quality"],
+            ["Data Lineage", "Tracking data origin and transformations"],
+            ["Privacy & Consent", "Responsible processing of personal info & specific affirmative permission"],
+            ["Bias & Fairness", "Systematic distortion vs. avoiding unjustified discriminatory outcomes"],
+            ["Correlation vs. Causation", "Statistical association vs. cause-and-effect relationship"],
+            ["CIA Triad", "Confidentiality, Integrity, and Availability"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: You have completed Phase 1's data trustworthiness foundation through the ShopSphere customer-data audit. Next module: DA M5 — Introduction to Statistics for Data Analytics."
+        }
+      ]
+    }
+  ]
+}

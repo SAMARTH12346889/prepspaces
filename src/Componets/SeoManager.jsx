@@ -331,6 +331,18 @@ const routeMeta = {
     keywords: "Data Fundamentals, Structured Semi-Structured Unstructured Data, Granularity, Primary Key, Foreign Key, Nominal Ordinal Interval Ratio, OLTP OLAP, Sampling, Source Inventory, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/data-fundamentals-sources-collection`,
   },
+  "/learning/data-analytics/data-quality-governance-privacy-ethics": {
+    title: "DA M4: Data Quality, Governance, Privacy & Ethics | PrepSpaces",
+    description: "Master data quality dimensions, profiling, scorecards, governance roles, lineage, privacy & India's DPDP Act, analytical bias, fairness, correlation vs. causation, and CIA security.",
+    keywords: "Data Quality, Data Governance, Data Privacy, DPDP Act, Data Profiling, Quality Scorecard, Data Lineage, Analytical Bias, Correlation vs Causation, CIA Triad, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-quality-governance-privacy-ethics`,
+  },
+  "/courses/data-analytics/data-quality-governance-privacy-ethics": {
+    title: "DA M4: Data Quality, Governance, Privacy & Ethics | PrepSpaces",
+    description: "Master data quality dimensions, profiling, scorecards, governance roles, lineage, privacy & India's DPDP Act, analytical bias, fairness, correlation vs. causation, and CIA security.",
+    keywords: "Data Quality, Data Governance, Data Privacy, DPDP Act, Data Profiling, Quality Scorecard, Data Lineage, Analytical Bias, Correlation vs Causation, CIA Triad, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-quality-governance-privacy-ethics`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

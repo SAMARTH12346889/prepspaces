@@ -31,5 +31,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "data-quality-governance-privacy-ethics",
+    "courseId": "data-analytics",
+    "index": 4,
+    "name": "DA M4. Data Quality, Governance, Privacy & Ethics",
+    "route": "/learning/data-analytics/data-quality-governance-privacy-ethics",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
   }
 ]

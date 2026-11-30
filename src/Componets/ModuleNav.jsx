@@ -311,6 +311,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "intro-data-analytics-bi", name: "DA M1. Introduction to Data Analytics & Business Intelligence", route: "/learning/data-analytics" },
   { id: "business-problem-solving-kpi-frameworks", name: "DA M2. Business Problem Solving, Metrics & KPI Frameworks", route: "/learning/data-analytics/business-problem-solving-kpi-frameworks" },
   { id: "data-fundamentals-sources-collection", name: "DA M3. Data Fundamentals, Sources & Collection", route: "/learning/data-analytics/data-fundamentals-sources-collection" },
+  { id: "data-quality-governance-privacy-ethics", name: "DA M4. Data Quality, Governance, Privacy & Ethics", route: "/learning/data-analytics/data-quality-governance-privacy-ethics" },
 ];
 
 export default function ModuleNav({

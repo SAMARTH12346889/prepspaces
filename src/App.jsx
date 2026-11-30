@@ -218,6 +218,7 @@ const FrontendProductionCapstone = React.lazy(() => import("./Componets/Frontend
 const DataAnalyticsIntro = React.lazy(() => import("./Componets/DataAnalyticsIntro"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
+const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2145,6 +2146,10 @@ function App() {
             <Route path="/learning/data-analytics/module-3" element={<DataAnalyticsDataSources />} />
             <Route path="/learning/data-analytics/da-m3" element={<DataAnalyticsDataSources />} />
             <Route path="/courses/data-analytics/data-fundamentals-sources-collection" element={<DataAnalyticsDataSources />} />
+            <Route path="/learning/data-analytics/data-quality-governance-privacy-ethics" element={<DataAnalyticsGovernanceEthics />} />
+            <Route path="/learning/data-analytics/module-4" element={<DataAnalyticsGovernanceEthics />} />
+            <Route path="/learning/data-analytics/da-m4" element={<DataAnalyticsGovernanceEthics />} />
+            <Route path="/courses/data-analytics/data-quality-governance-privacy-ethics" element={<DataAnalyticsGovernanceEthics />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />
