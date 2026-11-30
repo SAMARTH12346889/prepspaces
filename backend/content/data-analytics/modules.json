@@ -97,5 +97,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "sql-joins-subqueries-business-data-analysis",
+    "courseId": "data-analytics",
+    "index": 10,
+    "name": "DA M10. SQL Joins, Subqueries & Business Data Analysis",
+    "route": "/learning/data-analytics/sql-joins-subqueries-business-data-analysis",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

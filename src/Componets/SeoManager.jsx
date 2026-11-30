@@ -403,6 +403,18 @@ const routeMeta = {
     keywords: "SQL Fundamentals, PostgreSQL, Relational Database, SELECT, WHERE, GROUP BY, HAVING, CASE, NULL Three-Valued Logic, Primary Key, Foreign Key, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/sql-fundamentals-for-data-analysts`,
   },
+  "/learning/data-analytics/sql-joins-subqueries-business-data-analysis": {
+    title: "DA M10: SQL Joins, Subqueries & Business Data Analysis | PrepSpaces",
+    description: "Master multi-table SQL JOINs, join fanout prevention, scalar and correlated subqueries, CTEs, conditional aggregation, date/string analysis, payment reconciliation, and PostgreSQL performance.",
+    keywords: "SQL Joins, INNER JOIN, LEFT JOIN, Join Fanout, CTE, Subqueries, EXISTS, PostgreSQL, Data Reconciliation, EXPLAIN ANALYZE, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/sql-joins-subqueries-business-data-analysis`,
+  },
+  "/courses/data-analytics/sql-joins-subqueries-business-data-analysis": {
+    title: "DA M10: SQL Joins, Subqueries & Business Data Analysis | PrepSpaces",
+    description: "Master multi-table SQL JOINs, join fanout prevention, scalar and correlated subqueries, CTEs, conditional aggregation, date/string analysis, payment reconciliation, and PostgreSQL performance.",
+    keywords: "SQL Joins, INNER JOIN, LEFT JOIN, Join Fanout, CTE, Subqueries, EXISTS, PostgreSQL, Data Reconciliation, EXPLAIN ANALYZE, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/sql-joins-subqueries-business-data-analysis`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
