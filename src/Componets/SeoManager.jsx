@@ -451,6 +451,18 @@ const routeMeta = {
     keywords: "NumPy, pandas, DataFrame, Series, Vectorization, Broadcasting, Data Cleaning, GroupBy, merge validate, pivot_table, melt, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/numpy-pandas-data-manipulation`,
   },
+  "/learning/data-analytics/exploratory-data-analysis-data-visualization-python": {
+    title: "DA M14: Exploratory Data Analysis & Data Visualization with Python | PrepSpaces",
+    description: "Master the 8-step EDA workflow, univariate & multivariate distributions, Pearson/Spearman/Kendall correlation, Simpson's paradox, Matplotlib, Seaborn, Plotly Express, time-series exploration, and evidence-supported EDA reporting.",
+    keywords: "Exploratory Data Analysis, EDA, Matplotlib, Seaborn, Plotly Express, Correlation, Simpson's Paradox, Box Plot, Histogram, Time-Series, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/exploratory-data-analysis-data-visualization-python`,
+  },
+  "/courses/data-analytics/exploratory-data-analysis-data-visualization-python": {
+    title: "DA M14: Exploratory Data Analysis & Data Visualization with Python | PrepSpaces",
+    description: "Master the 8-step EDA workflow, univariate & multivariate distributions, Pearson/Spearman/Kendall correlation, Simpson's paradox, Matplotlib, Seaborn, Plotly Express, time-series exploration, and evidence-supported EDA reporting.",
+    keywords: "Exploratory Data Analysis, EDA, Matplotlib, Seaborn, Plotly Express, Correlation, Simpson's Paradox, Box Plot, Histogram, Time-Series, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/exploratory-data-analysis-data-visualization-python`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
