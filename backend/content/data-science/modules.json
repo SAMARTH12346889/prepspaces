@@ -130,5 +130,19 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "multivariate-categorical-data-analysis",
+    "moduleIndex": 13,
+    "title": "Multivariate & Categorical Data Analysis",
+    "subtitle": "Categorical Inference, ANOVA/ANCOVA/MANOVA, Covariance, PCA & Factor Analysis",
+    "description": "Master contingency tables, Chi-square and Fisher's exact tests, Relative Risk & Odds Ratios, One/Two-Way/Repeated ANOVA, ANCOVA, MANOVA, partial correlation, standardized PCA, and EFA/CFA.",
+    "duration": "6 hours",
+    "level": "Intermediate to Advanced",
+    "route": "/learning/data-science/multivariate-categorical-data-analysis",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

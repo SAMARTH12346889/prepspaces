@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   HelpCircle,
@@ -539,6 +540,13 @@ export default function DataScienceNonparametric() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DS11 — Regression Analysis &amp; Generalized Linear Models</span>
+          </button>
+          <button
+            onClick={() => navigate("/learning/data-science/multivariate-categorical-data-analysis")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <span>Next: DS13 — Multivariate &amp; Categorical Data Analysis</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

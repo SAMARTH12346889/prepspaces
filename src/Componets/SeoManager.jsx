@@ -385,6 +385,12 @@ const routeMeta = {
     keywords: "Nonparametric Statistics, Robust Statistics, Mann-Whitney U, Wilcoxon Signed-Rank, Kruskal-Wallis, Friedman Test, Permutation Test, MAD, Theil-Sen Regression, Spearman Kendall, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/nonparametric-robust-statistical-methods`,
   },
+  "/learning/data-science/multivariate-categorical-data-analysis": {
+    title: "DS13: Multivariate & Categorical Data Analysis | PrepSpaces",
+    description: "Master Multivariate and Categorical Data Analysis: Contingency tables, Chi-square, Fisher's exact test, Cramér's V, Odds Ratios, One/Two-Way/Repeated ANOVA, ANCOVA, MANOVA, Partial Correlation, PCA, and Factor Analysis.",
+    keywords: "Multivariate Statistics, Categorical Data Analysis, Chi-Square, Fisher Exact, Odds Ratio, ANOVA, ANCOVA, MANOVA, PCA, Factor Analysis, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/multivariate-categorical-data-analysis`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

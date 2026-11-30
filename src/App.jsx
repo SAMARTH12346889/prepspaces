@@ -228,6 +228,7 @@ const DataScienceExperimentalDesign = React.lazy(() => import("./Componets/DataS
 const DataScienceCausalInference = React.lazy(() => import("./Componets/DataScienceCausalInference"));
 const DataScienceRegression = React.lazy(() => import("./Componets/DataScienceRegression"));
 const DataScienceNonparametric = React.lazy(() => import("./Componets/DataScienceNonparametric"));
+const DataScienceMultivariate = React.lazy(() => import("./Componets/DataScienceMultivariate"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
@@ -2221,6 +2222,10 @@ function App() {
             <Route path="/learning/data-science/module-12" element={<DataScienceNonparametric />} />
             <Route path="/learning/data-science/ds12" element={<DataScienceNonparametric />} />
             <Route path="/courses/data-science/nonparametric-robust-statistical-methods" element={<DataScienceNonparametric />} />
+            <Route path="/learning/data-science/multivariate-categorical-data-analysis" element={<DataScienceMultivariate />} />
+            <Route path="/learning/data-science/module-13" element={<DataScienceMultivariate />} />
+            <Route path="/learning/data-science/ds13" element={<DataScienceMultivariate />} />
+            <Route path="/courses/data-science/multivariate-categorical-data-analysis" element={<DataScienceMultivariate />} />
             <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />
