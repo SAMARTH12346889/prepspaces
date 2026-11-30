@@ -97,5 +97,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "causal-inference-observational-studies",
+    "courseId": "data-science",
+    "index": 10,
+    "name": "DS10. Causal Inference & Observational Studies",
+    "route": "/learning/data-science/causal-inference-observational-studies",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

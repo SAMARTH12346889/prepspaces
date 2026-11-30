@@ -367,6 +367,12 @@ const routeMeta = {
     keywords: "Experimental Design, AB Testing, Randomization, Factorial Design, Interaction Effects, Minimum Detectable Effect, Sample Ratio Mismatch, Intent-to-Treat, CUPED, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/experimental-design-ab-testing`,
   },
+  "/learning/data-science/causal-inference-observational-studies": {
+    title: "DS10: Causal Inference & Observational Studies | PrepSpaces",
+    description: "Master Causal Inference and Observational Studies: potential outcomes, DAGs and backdoor criterion, regression standardization, propensity score matching and IPTW, instrumental variables (2SLS/LATE), Difference-in-Differences, Regression Discontinuity, and sensitivity analysis.",
+    keywords: "Causal Inference, Observational Studies, Potential Outcomes, DAGs, Propensity Score Matching, IPTW, Instrumental Variables, Difference-in-Differences, Regression Discontinuity, Sensitivity Analysis, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/causal-inference-observational-studies`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

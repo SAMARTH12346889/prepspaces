@@ -348,6 +348,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "sampling-theory-estimation-confidence-intervals", name: "DS07. Sampling Theory, Estimation & Confidence Intervals", route: "/learning/data-science/sampling-theory-estimation-confidence-intervals" },
   { id: "hypothesis-testing-statistical-decision-making", name: "DS08. Hypothesis Testing & Statistical Decision-Making", route: "/learning/data-science/hypothesis-testing-statistical-decision-making" },
   { id: "experimental-design-ab-testing", name: "DS09. Experimental Design & A/B Testing", route: "/learning/data-science/experimental-design-ab-testing" },
+  { id: "causal-inference-observational-studies", name: "DS10. Causal Inference & Observational Studies", route: "/learning/data-science/causal-inference-observational-studies" },
 ];
 
 export default function ModuleNav({

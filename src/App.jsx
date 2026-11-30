@@ -225,6 +225,7 @@ const DataScienceDistributions = React.lazy(() => import("./Componets/DataScienc
 const DataScienceSampling = React.lazy(() => import("./Componets/DataScienceSampling"));
 const DataScienceHypothesis = React.lazy(() => import("./Componets/DataScienceHypothesis"));
 const DataScienceExperimentalDesign = React.lazy(() => import("./Componets/DataScienceExperimentalDesign"));
+const DataScienceCausalInference = React.lazy(() => import("./Componets/DataScienceCausalInference"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
@@ -2206,6 +2207,10 @@ function App() {
             <Route path="/learning/data-science/module-9" element={<DataScienceExperimentalDesign />} />
             <Route path="/learning/data-science/ds09" element={<DataScienceExperimentalDesign />} />
             <Route path="/courses/data-science/experimental-design-ab-testing" element={<DataScienceExperimentalDesign />} />
+            <Route path="/learning/data-science/causal-inference-observational-studies" element={<DataScienceCausalInference />} />
+            <Route path="/learning/data-science/module-10" element={<DataScienceCausalInference />} />
+            <Route path="/learning/data-science/ds10" element={<DataScienceCausalInference />} />
+            <Route path="/courses/data-science/causal-inference-observational-studies" element={<DataScienceCausalInference />} />
             <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />

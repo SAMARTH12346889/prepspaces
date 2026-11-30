@@ -1,0 +1,223 @@
+{
+  "moduleNumber": "10",
+  "title": "DS10 — Causal Inference & Observational Studies",
+  "badges": [
+    "Phase 3 — Statistical Inference & Experimental Methods",
+    "Intermediate to Advanced",
+    "Core Causal Module · Potential Outcomes + DAGs + Propensity + IV + DiD + RDD"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "In DS09, we established causality via randomized experiments. However, in many real-world problems (education, healthcare, remote work, public policy), randomization is impossible, unethical, or impractical. DS10 teaches how to estimate cause-and-effect relationships from observational data while guarding against confounding and selection bias."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Distinguish association P(Y | A) from intervention P(Y | do(A)), and apply Rubin's Potential Outcomes (Y(1), Y(0)) and identification assumptions (Conditional Exchangeability, Positivity, Consistency, SUTVA).",
+        "Construct Directed Acyclic Graphs (DAGs) to distinguish confounders, mediators, and colliders, and apply the backdoor criterion.",
+        "Define causal estimands: ATE, ATT, ATC, and CATE (treatment-effect heterogeneity).",
+        "Apply regression adjustment, g-computation (standardization), propensity score matching, covariate balance (SMD < 0.10), and Inverse Probability of Treatment Weighting (IPTW).",
+        "Implement quasi-experimental designs: Instrumental Variables (2SLS & LATE), Difference-in-Differences (parallel trends & staggered adoption), and Regression Discontinuity (sharp & fuzzy RDD).",
+        "Conduct sensitivity analysis, negative controls, placebo tests, and understand modern concepts (Target Trial Emulation, immortal-time bias, synthetic control, Double ML)."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "1–2. Association vs Causation & Potential Outcomes",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1. Association, Intervention & Three Causal Structures"
+        },
+        {
+          "type": "p",
+          "text": "Association P(Y | A) describes what happened together; intervention P(Y | do(A)) describes what would happen if A were deliberately set. Observed differences (e.g., AI assistant users scoring 82 vs 68) can arise from direct causation (Study → Score), confounding (Motivation → Study & Score), or reverse causation (Earlier Score → Study)."
+        },
+        {
+          "type": "h3",
+          "text": "2. Potential Outcomes & Identification Assumptions"
+        },
+        {
+          "type": "p",
+          "text": "Individual causal effect τ_i = Y_i(1) − Y_i(0); observed outcome Y_i = A_i Y_i(1) + (1 − A_i)Y_i(0). The fundamental problem of causal inference is that only one potential outcome is observed per unit; the other is the missing counterfactual."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Conditional exchangeability: (Y(1), Y(0)) ⊥ A | X (all relevant confounders X measured).",
+            "Positivity: 0 < P(A = 1 | X = x) < 1 for every relevant subgroup.",
+            "Consistency & SUTVA: Well-defined treatment with no hidden versions and no interference/spillover across units."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "3–4. Causal Diagrams (DAGs), Confounding & Selection Bias",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3. Confounders, Mediators, Colliders & Backdoor Criterion"
+        },
+        {
+          "type": "table",
+          "headers": ["Variable type", "Structure", "Adjustment rule"],
+          "rows": [
+            ["Confounder", "A ← X → Y", "Adjust for a sufficient confounder set to block non-causal backdoor paths"],
+            ["Mediator", "A → M → Y", "Do NOT adjust when estimating the total effect"],
+            ["Collider", "A → C ← Y", "Do NOT condition on a collider (conditioning induces collider bias)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "4. Confounding, Simpson's Paradox & Selection Bias"
+        },
+        {
+          "type": "p",
+          "text": "Confounding arises from common causes (positive, negative, or opposing confounding — including Simpson's paradox, where aggregate trends reverse within subgroups). Selection bias arises from self-selection, non-response, attrition, survival bias, or conditioning on a collider. Large datasets do NOT fix confounding or selection bias."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "5–7. Estimands, Regression Adjustment & Propensity Scores",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Causal Estimands"
+        },
+        {
+          "type": "table",
+          "headers": ["Estimand", "Definition", "Research question"],
+          "rows": [
+            ["ATE", "E[Y(1) − Y(0)]", "Average effect across the entire target population"],
+            ["ATT", "E[Y(1) − Y(0) | A = 1]", "Average effect among those who actually received treatment"],
+            ["ATC", "E[Y(1) − Y(0) | A = 0]", "Average effect treatment would have on the untreated"],
+            ["CATE(x)", "E[Y(1) − Y(0) | X = x]", "Subgroup-specific effect (treatment-effect heterogeneity)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "6–7. Regression Adjustment, Standardization & Propensity Scores"
+        },
+        {
+          "type": "p",
+          "text": "**Regression & g-formula:** Outcome regression adjusts for pre-treatment confounders (e.g., AI assistant estimate drops from +9.5 unadjusted to +5.8 adjusted). Standardization (parametric g-computation) averages predicted outcomes under A=1 vs A=0 over P(X=x). Logistic regression yields conditional log-odds, not marginal risk differences."
+        },
+        {
+          "type": "p",
+          "text": "**Propensity Scores e(X) = P(A = 1 | X):** Used for matching (nearest-neighbor, caliper, optimal) or Inverse Probability of Treatment Weighting (IPTW: w_i = 1/e(X_i) for A=1, 1/(1−e(X_i)) for A=0). Always verify common support/overlap and covariate balance (target |SMD| < 0.10). Propensity scores only balance observed covariates, never unmeasured confounders."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "8–10. Quasi-Experimental Methods: IV, DiD & RDD",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8. Instrumental Variables (IV), 2SLS & LATE"
+        },
+        {
+          "type": "p",
+          "text": "An instrument Z creates exogenous variation in A (Z → A → Y) under three core assumptions: Relevance (P(A=1|Z=1) ≠ P(A=1|Z=0)), Independence/Exogeneity, and Exclusion Restriction (Z affects Y only through A), plus Monotonicity for LATE (Local Average Treatment Effect among compliers). Worked Wald/2SLS example: invitation raises tutoring from 30% to 50% (+0.20) and scores from 70 to 72 (+2) → LATE = 2 / 0.20 = +10 points. Beware weak instruments."
+        },
+        {
+          "type": "h3",
+          "text": "9. Difference-in-Differences (DiD)"
+        },
+        {
+          "type": "p",
+          "text": "Compares over-time changes between treated and comparison groups: DiD = (75 − 60) − (65 − 55) = 15 − 10 = +5 points, or regression interaction β₃(Treatment × Post). Relies on Parallel Trends (untreated trends would have evolved similarly) and No Anticipation. Staggered adoption requires modern cohort-aware estimators rather than naive two-way fixed effects."
+        },
+        {
+          "type": "h3",
+          "text": "10. Regression Discontinuity Design (RDD)"
+        },
+        {
+          "type": "p",
+          "text": "Exploits an eligibility cutoff c in a running variable X (e.g., tutoring if X < 60). Sharp RDD assigns treatment deterministically; Fuzzy RDD changes treatment probability at c (estimated via IV). Relies on continuity of potential outcomes across c and no precise manipulation of X. Bandwidth selection trades bias vs variance; estimates are local to the cutoff."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "11–14. Sensitivity Analysis, Method Comparison, Case Study & Advanced Topics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11–12. Sensitivity Analysis & Method Comparison"
+        },
+        {
+          "type": "p",
+          "text": "Use quantitative sensitivity analysis (e.g., E-values, Rosenbaum bounds), negative controls (pre-treatment outcomes), placebo tests (fake dates/cutoffs), and alternative specifications to test robustness against unmeasured confounding."
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Source of Identification", "Key Assumption & Typical Estimand"],
+          "rows": [
+            ["Regression / Standardization", "Measured confounders", "Conditional exchangeability; ATE"],
+            ["Propensity Matching / IPTW", "Observed treatment probabilities", "Overlap & no unmeasured confounding; ATT / ATE"],
+            ["Instrumental Variables (2SLS)", "Exogenous variation Z → A", "Relevance, independence, exclusion, monotonicity; LATE"],
+            ["Difference-in-Differences", "Differential change over time", "Parallel trends & no anticipation; ATT"],
+            ["Regression Discontinuity", "Threshold jump at cutoff c", "Continuity & no precise sorting; Local effect at c"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "13–14. AI Assistant Case Study & Advanced Causal Topics"
+        },
+        {
+          "type": "p",
+          "text": "In the AI assistant study: unadjusted +9.5 drops to +5.8 (regression), +5.2 (PSM), and +5.5 (IPTW), supporting ~5–6 points under exchangeability assumptions. Advanced topics: Target Trial Emulation (defining time zero to prevent immortal-time bias), Mediation Analysis (direct vs indirect effects), Effect Modification (moderation vs confounding), Synthetic Control, and Causal ML (Double Machine Learning, Causal Forests)."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "15–19. Practical Labs (Labs 1–10) & DS08–DS10 Synthesis",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "15. Ten Practical Causal Inference Labs"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Lab 1: Association vs Causation — unadjusted vs confounder-adjusted regressions.",
+            "Lab 2: Potential Outcomes Simulation — true ATE vs confounded estimate & heterogeneity.",
+            "Lab 3: DAG Construction (DAGitty) — valid adjustment sets vs collider/mediator traps.",
+            "Lab 4: Regression Adjustment & Standardization (g-computation) with interactions.",
+            "Lab 5: Propensity Score Matching — logistic PS, common support, nearest-neighbor, SMD balance.",
+            "Lab 6: Instrumental Variables — first stage, 2SLS, weak-instrument check, LATE interpretation.",
+            "Lab 7: Difference-in-Differences — parallel trends plot, DiD regression, placebo date tests.",
+            "Lab 8: Regression Discontinuity — cutoff plot, local linear estimation, bandwidth & manipulation checks.",
+            "Lab 9: Sensitivity & Robustness Analysis — negative controls, E-values, cross-method comparison.",
+            "Lab 10: Complete Observational Causal Research Project (DoWhy / EconML / Statsmodels)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "19. DS08, DS09 & DS10 Synthesis"
+        },
+        {
+          "type": "p",
+          "text": "DS08 evaluates whether statistical evidence is strong (hypotheses, power, errors); DS09 designs controlled experiments to measure interventions (A/B testing, MDE); DS10 estimates causal effects from observational data when randomization is unavailable (DAGs, potential outcomes, PSM/IPTW, IV, DiD, RDD)."
+        }
+      ]
+    }
+  ]
+}
