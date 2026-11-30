@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   HelpCircle,
@@ -541,6 +542,14 @@ export default function DataScienceCausalInference() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DS09 — Experimental Design &amp; A/B Testing</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-science/regression-analysis-generalized-linear-models")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+          >
+            <span>Next: DS11 — Regression Analysis &amp; Generalized Linear Models</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

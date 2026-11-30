@@ -373,6 +373,12 @@ const routeMeta = {
     keywords: "Causal Inference, Observational Studies, Potential Outcomes, DAGs, Propensity Score Matching, IPTW, Instrumental Variables, Difference-in-Differences, Regression Discontinuity, Sensitivity Analysis, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/causal-inference-observational-studies`,
   },
+  "/learning/data-science/regression-analysis-generalized-linear-models": {
+    title: "DS11: Regression Analysis & Generalized Linear Models | PrepSpaces",
+    description: "Master Regression Analysis and Generalized Linear Models: simple and multiple linear regression, OLS and Gauss-Markov, residual diagnostics and VIF, interaction effects, logistic regression, Poisson regression, and the unified GLM framework.",
+    keywords: "Regression Analysis, Generalized Linear Models, OLS, Multiple Linear Regression, VIF Multicollinearity, Logistic Regression, Odds Ratio, Poisson Regression, Logit Link, IRLS, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/regression-analysis-generalized-linear-models`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

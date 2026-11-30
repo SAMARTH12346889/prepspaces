@@ -108,5 +108,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "regression-analysis-generalized-linear-models",
+    "courseId": "data-science",
+    "index": 11,
+    "name": "DS11. Regression Analysis & Generalized Linear Models",
+    "route": "/learning/data-science/regression-analysis-generalized-linear-models",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

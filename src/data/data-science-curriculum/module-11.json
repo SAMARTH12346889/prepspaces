@@ -1,0 +1,180 @@
+{
+  "moduleNumber": "11",
+  "title": "DS11 — Regression Analysis & Generalized Linear Models",
+  "badges": [
+    "Phase 3 — Statistical Inference & Experimental Methods",
+    "Intermediate to Advanced",
+    "Core Modeling Module · OLS + Multiple Regression + Logistic + Poisson + GLMs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Regression Analysis provides mathematical methods for modeling conditional relationships, predicting outcomes, and quantifying uncertainty. While DS10 focused on causal identification, DS11 teaches regression as a unified statistical modeling framework across continuous, binary, and count outcomes — remember that regression coefficients describe conditional associations, not automatically causal effects."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Build and interpret simple and multiple linear regression models (including k − 1 dummy encoding for categorical predictors and interaction terms).",
+        "Understand Ordinary Least Squares (OLS: matrix form β̂ = (XᵀX)⁻¹XᵀY) and the Gauss-Markov theorem (BLUE).",
+        "Evaluate regression assumptions (linearity in parameters, exogeneity E(ε|X)=0, independence, homoscedasticity, normality of errors, no perfect multicollinearity).",
+        "Perform residual diagnostics, detect multicollinearity via VIF = 1 / (1 − R_j²), and distinguish outliers, leverage, and Cook's distance.",
+        "Build Logistic Regression (logit link, log-odds, odds ratios e^β, classification thresholds, ROC-AUC, log loss, calibration) and Poisson Regression (log link, multiplicative rates e^β, exposure offsets, overdispersion & Negative Binomial).",
+        "Understand the three-part Generalized Linear Model (GLM) framework (random component, systematic linear predictor, link function), IRLS, deviance, likelihood-ratio tests, R²/Adjusted R², MAE/RMSE, and AIC/BIC."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "1–4. Linear Regression & Ordinary Least Squares (OLS)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1–3. Simple & Multiple Linear Regression"
+        },
+        {
+          "type": "p",
+          "text": "Simple linear regression models Ŷ = b₀ + b₁X (intercept b₀ at X=0, slope b₁ = expected change per 1-unit X increase; watch out for extrapolation). Multiple linear regression models Y_i = β₀ + β₁X₁ᵢ + ... + β_kX_kᵢ + εᵢ, where each β_j is a conditional change holding other included predictors constant. A k-level categorical predictor uses k − 1 dummy indicators to avoid perfect multicollinearity."
+        },
+        {
+          "type": "h3",
+          "text": "4. Least Squares Estimation & Gauss-Markov"
+        },
+        {
+          "type": "p",
+          "text": "OLS minimizes SSE = Σ(yᵢ − ŷᵢ)². For simple regression: b₁ = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)² and b₀ = ȳ − b₁x̄ (worked example: [1,3],[2,5],[3,6],[4,8] → Ŷ = 1.5 + 1.6X). In matrix form: β̂ = (XᵀX)⁻¹XᵀY. Under classical linear model assumptions, OLS is BLUE (Best Linear Unbiased Estimator)."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "5–7. Assumptions, Diagnostics, Multicollinearity & Interactions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5–6. Assumptions, Residual Diagnostics & VIF"
+        },
+        {
+          "type": "table",
+          "headers": ["Assumption / Diagnostic", "Meaning / Check", "Consequence / Remedy"],
+          "rows": [
+            ["Linearity in parameters & Exogeneity", "Correct conditional mean; E(ε | X) = 0", "Biased coefficients if violated (omitted variables, reverse causality)"],
+            ["Independence & Homoscedasticity", "Var(εᵢ | Xᵢ) = σ²; check Residuals vs Fitted & Scale-Location", "Unreliable conventional SEs; use robust/cluster SEs or WLS"],
+            ["Normality of errors", "Check Normal Q-Q plot (needed for exact small-sample t/F tests)", "Asymptotic approximations help for large n"],
+            ["Multicollinearity", "VIF_j = 1 / (1 − R_j²) (>10 strong warning)", "Unstable coefficients & wide CIs; drop/combine predictors or Ridge"],
+            ["Influence", "Outliers vs high leverage vs Cook's distance", "Investigate influential observations; never delete blindly"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "7. Interaction Effects"
+        },
+        {
+          "type": "p",
+          "text": "An interaction term (e.g., Score = 40 + 4X + 5T + 2XT) allows the slope of X to depend on T (4 when T=0 vs 6 when T=1). Main effects must be interpreted at the reference value (0) of the interacting predictor."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "8–9. Logistic Regression & Poisson Regression",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8. Logistic Regression (Binary Outcomes)"
+        },
+        {
+          "type": "p",
+          "text": "Models binary probability p = 1 / (1 + e⁻ᶻ) via the logit link log(p / (1 − p)) = β₀ + β₁X₁ + ... + β_kX_k. Worked example: Logit(p) = −3 + 0.5(4) = −1 → p ≈ 0.269 (26.9%). Exponentiated coefficients give Odds Ratios (OR = e^β; β = 0.7 → OR ≈ 2.01), NOT direct probability multipliers. Evaluate using Precision, Recall, F1, ROC-AUC, Log Loss, Brier score, and calibration; check for complete separation."
+        },
+        {
+          "type": "h3",
+          "text": "9. Poisson Regression (Count Outcomes)"
+        },
+        {
+          "type": "p",
+          "text": "Models count outcomes Y ~ Poisson(λ) with log link log(λ) = Xβ → λ = e^(Xβ). Exponentiated coefficients represent multiplicative rate ratios (e^0.2 ≈ 1.22 → +22% expected count per unit X). Use log(Exposure) as an offset (coefficient fixed at 1) for rates over varying observation windows. When variance > mean (overdispersion, e.g., mean 5 vs variance 18), use Negative Binomial or Quasi-Poisson regression."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "10–12. Generalized Linear Models, Likelihood & Model Fit",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10–11. The Three GLM Components & Likelihood Estimation"
+        },
+        {
+          "type": "table",
+          "headers": ["Model", "Random Component", "Link Function g(μ)", "Example"],
+          "rows": [
+            ["Linear Regression", "Normal (Gaussian)", "Identity: g(μ) = μ", "Examination score"],
+            ["Logistic Regression", "Binomial", "Logit: log(μ / (1 − μ))", "Purchase probability"],
+            ["Poisson Regression", "Poisson", "Log: log(μ)", "Complaint count"],
+            ["Gamma Regression", "Gamma", "Log or Inverse: 1 / μ", "Positive monetary amount"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "GLMs estimate parameters via Maximum Likelihood Estimation (MLE) using numerical optimization such as Iteratively Reweighted Least Squares (IRLS). Compare nested models via Likelihood Ratio Tests LR = 2(ℓ_full − ℓ_restricted) and Deviance."
+        },
+        {
+          "type": "h3",
+          "text": "12. Model Fit Metrics & Information Criteria"
+        },
+        {
+          "type": "p",
+          "text": "OLS R² = 1 − SSE/SST; Adjusted R² = 1 − (1 − R²)(n − 1)/(n − k − 1); MAE = (1/n)Σ|yᵢ − ŷᵢ|; RMSE = √((1/n)Σ(yᵢ − ŷᵢ)²) (penalizes large errors more heavily). Relative likelihood criteria: AIC = −2ℓ + 2k and BIC = −2ℓ + k log(n) (lower is preferred among comparable models)."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "13. Practical Python Implementation (Statsmodels Labs A–F)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13. OLS, Diagnostics, VIF, Logistic & Poisson GLMs in Statsmodels"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import math, pandas as pd, statsmodels.api as sm\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor\n\n# Lab A: Simple OLS\ndf = pd.DataFrame({\"study_hours\": [1,2,3,4,5,6,7,8], \"exam_score\": [42,48,55,59,66,70,77,82]})\nX = sm.add_constant(df[[\"study_hours\"]])\nols_model = sm.OLS(df[\"exam_score\"], X).fit()\nprint(\"OLS R2:\", round(ols_model.rsquared, 4))\n\n# Lab E: Logistic Regression\ndf_log = pd.DataFrame({\"visits\": [1,2,3,4,5,6,7,8,9,10], \"purchase\": [0,0,0,0,1,0,1,1,1,1]})\nlogit_model = sm.Logit(df_log[\"purchase\"], sm.add_constant(df_log[[\"visits\"]])).fit(disp=False)\nprint(\"Odds ratios:\", logit_model.params.apply(math.exp).to_dict())\n\n# Lab F: Poisson GLM\ndf_pois = pd.DataFrame({\"website_visits\": [10,20,30,40,50,60,70,80], \"complaints\": [1,2,2,3,5,5,7,8]})\npois_model = sm.GLM(df_pois[\"complaints\"], sm.add_constant(df_pois[[\"website_visits\"]]), family=sm.families.Poisson()).fit()\nprint(\"Poisson AIC:\", round(pois_model.aic, 2))"
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "14–21. Case Study, Extensions, Labs 1–10 & Inference Progression",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "15–16. Sales Revenue Case Study & Regularized Extensions"
+        },
+        {
+          "type": "p",
+          "text": "The e-commerce revenue case study models monthly sales from advertising, traffic, discounts, and sales staff while checking serial correlation, VIF, and out-of-sample accuracy. Extensions bridge to machine learning: Polynomial regression (Y = β₀ + β₁X + β₂X² + ε), Ridge (L2 penalty λΣβ_j²), Lasso (L1 penalty λΣ|β_j| for feature selection), Elastic Net, Quantile regression, Mixed-effects models, and Negative Binomial."
+        },
+        {
+          "type": "h3",
+          "text": "17 & 21. Ten Practical Labs & DS08–DS11 Progression"
+        },
+        {
+          "type": "p",
+          "text": "Labs 1–10 span Simple/Multiple OLS, manual OLS derivation, diagnostics & VIF, interaction effects, Logistic regression, Poisson/Negative Binomial regression, GLM comparison, model evaluation, and an end-to-end Regression Analysis Project. Together, DS08 (testing), DS09 (experiments), DS10 (causal inference), and DS11 (regression & GLMs) form the core Statistical Inference & Modeling sequence."
+        }
+      ]
+    }
+  ]
+}
