@@ -295,5 +295,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "capstone-projects-portfolio-professional-readiness",
+    "courseId": "data-analytics",
+    "index": 28,
+    "name": "DA M28. Capstone Projects, Portfolio & Professional Readiness",
+    "route": "/learning/data-analytics/capstone-projects-portfolio-professional-readiness",
+    "questionCount": 8,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

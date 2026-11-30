@@ -335,6 +335,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "tableau-modern-bi-ecosystem", name: "DA M25. Tableau & Modern BI Ecosystem", route: "/learning/data-analytics/tableau-modern-bi-ecosystem" },
   { id: "industry-specific-business-functional-analytics", name: "DA M26. Industry-Specific Business & Functional Analytics", route: "/learning/data-analytics/industry-specific-business-functional-analytics" },
   { id: "data-storytelling-decision-intelligence-ai-analytics", name: "DA M27. Data Storytelling, Decision Intelligence & AI-Assisted Analytics", route: "/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics" },
+  { id: "capstone-projects-portfolio-professional-readiness", name: "DA M28. Capstone Projects, Portfolio & Professional Readiness", route: "/learning/data-analytics/capstone-projects-portfolio-professional-readiness" },
 ];
 
 export default function ModuleNav({

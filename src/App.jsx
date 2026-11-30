@@ -242,6 +242,7 @@ const DataAnalyticsPowerBiService = React.lazy(() => import("./Componets/DataAna
 const DataAnalyticsTableauBi = React.lazy(() => import("./Componets/DataAnalyticsTableauBi"));
 const DataAnalyticsIndustryAnalytics = React.lazy(() => import("./Componets/DataAnalyticsIndustryAnalytics"));
 const DataAnalyticsDecisionIntelligence = React.lazy(() => import("./Componets/DataAnalyticsDecisionIntelligence"));
+const DataAnalyticsCapstonePortfolio = React.lazy(() => import("./Componets/DataAnalyticsCapstonePortfolio"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2265,6 +2266,10 @@ function App() {
             <Route path="/learning/data-analytics/module-27" element={<DataAnalyticsDecisionIntelligence />} />
             <Route path="/learning/data-analytics/da-m27" element={<DataAnalyticsDecisionIntelligence />} />
             <Route path="/courses/data-analytics/data-storytelling-decision-intelligence-ai-analytics" element={<DataAnalyticsDecisionIntelligence />} />
+            <Route path="/learning/data-analytics/capstone-projects-portfolio-professional-readiness" element={<DataAnalyticsCapstonePortfolio />} />
+            <Route path="/learning/data-analytics/module-28" element={<DataAnalyticsCapstonePortfolio />} />
+            <Route path="/learning/data-analytics/da-m28" element={<DataAnalyticsCapstonePortfolio />} />
+            <Route path="/courses/data-analytics/capstone-projects-portfolio-professional-readiness" element={<DataAnalyticsCapstonePortfolio />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />

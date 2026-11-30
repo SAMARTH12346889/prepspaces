@@ -619,6 +619,18 @@ const routeMeta = {
     keywords: "Data Storytelling, Decision Intelligence, ROI NPV Payback, Decision Trees, Monte Carlo, Linear Programming, AI Hallucination Validation, Responsible AI, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics`,
   },
+  "/learning/data-analytics/capstone-projects-portfolio-professional-readiness": {
+    title: "DA M28: Capstone Projects, Portfolio & Professional Readiness | PrepSpaces",
+    description: "Complete 3 end-to-end Data Analytics & BI Capstones (Enterprise Sales BI, E-Commerce Customer/Product Analytics, Executive Decision Intelligence), GitHub portfolio, case studies, SQL/Python/DAX interviews, and PL-300 prep.",
+    keywords: "Data Analytics Capstone, GitHub Portfolio, Case Studies, SQL Interview, Python Interview, Power BI DAX Interview, PL-300 Prep, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/capstone-projects-portfolio-professional-readiness`,
+  },
+  "/courses/data-analytics/capstone-projects-portfolio-professional-readiness": {
+    title: "DA M28: Capstone Projects, Portfolio & Professional Readiness | PrepSpaces",
+    description: "Complete 3 end-to-end Data Analytics & BI Capstones (Enterprise Sales BI, E-Commerce Customer/Product Analytics, Executive Decision Intelligence), GitHub portfolio, case studies, SQL/Python/DAX interviews, and PL-300 prep.",
+    keywords: "Data Analytics Capstone, GitHub Portfolio, Case Studies, SQL Interview, Python Interview, Power BI DAX Interview, PL-300 Prep, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/capstone-projects-portfolio-professional-readiness`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
