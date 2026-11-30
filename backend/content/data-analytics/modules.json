@@ -207,5 +207,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "power-bi-data-modeling-relationships",
+    "courseId": "data-analytics",
+    "index": 20,
+    "name": "DA M20. Power BI Data Modeling & Relationships",
+    "route": "/learning/data-analytics/power-bi-data-modeling-relationships",
+    "questionCount": 8,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

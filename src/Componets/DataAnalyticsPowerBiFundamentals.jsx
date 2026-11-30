@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   Code2,
@@ -542,6 +543,14 @@ export default function DataAnalyticsPowerBiFundamentals() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DA M18 — Data Preparation &amp; Transformation with Power Query</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-analytics/power-bi-data-modeling-relationships")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] text-white hover:bg-orange-600 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <span>Next: DA M20 — Power BI Data Modeling &amp; Relationships</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

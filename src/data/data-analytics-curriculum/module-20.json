@@ -1,0 +1,146 @@
+{
+  "moduleNumber": "DA M20",
+  "title": "Power BI Data Modeling & Relationships",
+  "subtitle": "Data Analytics & Business Intelligence · Power BI · Advanced Foundational Module",
+  "badges": [
+    "Power BI Semantic Models",
+    "Star Schema & VertiPaq",
+    "Active/Inactive & USERELATIONSHIP",
+    "DimDate, Hierarchies & DAX"
+  ],
+  "overview": {
+    "description": "Transform connected tables into a high-performance, accurate Power BI semantic model. Master fact and dimension tables, grain, star schemas, relationship cardinality, single vs. bidirectional cross-filtering, active/inactive relationships, DAX DimDate tables, hierarchies, measures vs. calculated columns, high-cardinality management, and VertiPaq optimization.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Raw data tells Power BI what information exists; data modeling tells Power BI how that information is connected and how it should be analyzed. A well-designed semantic model sits between Power Query and Power BI reports, providing governed table relationships, business-friendly names, hierarchies, and reusable DAX measures."
+      },
+      {
+        "type": "p",
+        "text": "Table Grain Rule: Always declare what one fact row represents before writing measures. If FactSales has one row per order-product line, COUNTROWS(FactSales) counts order lines, whereas DISTINCTCOUNT(FactSales[OrderID]) counts unique orders."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-star-schema-keys",
+      "badge": "Section 3–5",
+      "title": "Fact & Dimension Tables, Star Schema & Surrogate Keys",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Organize models as a Star Schema: a central Fact table (`FactSales`) surrounded by denormalized Dimension tables (`DimDate`, `DimProduct`, `DimCustomer`, `DimStore`). Star schemas reduce joins, simplify DAX, and compress efficiently in Power BI's VertiPaq columnar engine."
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Role in Power BI Model"],
+          "rows": [
+            ["Primary / Surrogate Key", "Uniquely identifies each row on the 1 side of a dimension (e.g., ProductKey)"],
+            ["Foreign Key", "Links each fact row back to its dimension member"],
+            ["Degenerate Dimension", "Business ID kept directly on FactSales (e.g., OrderNumber) without a separate table"],
+            ["Bridge Table", "Resolves genuine M:M relationships (e.g., Students <-> Courses) cleanly"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-cardinality-filtering",
+      "badge": "Section 6–9",
+      "title": "Cardinality, Cross-Filter Direction & Active/Inactive Relationships",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "1:* (One-to-Many): Standard star schema relationship—Dimension on the 1 side (unique keys), Fact on the * side.",
+            "Single Cross-Filter Direction: Filters flow from Dimension -> Fact. Avoid enabling Both-direction filtering everywhere, as it creates ambiguous filter paths and hurts performance.",
+            "Active vs. Inactive Relationships: Power BI allows one active relationship between the same table pair (e.g., DimDate[Date] -> FactSales[OrderDate]). Secondary roles like ShipDate stay inactive and are activated inside measures via CALCULATE([Total Sales], USERELATIONSHIP(FactSales[ShipDate], DimDate[Date]))."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3-date-tables-hierarchies",
+      "badge": "Section 10–11",
+      "title": "DAX Date Tables, Sorting, Fiscal Years & Hierarchies",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Generate a continuous `DimDate` table using `CALENDAR` + `ADDCOLUMNS`, mark it via Table Tools -> Mark as Date Table, and sort text labels (`Month` by `Month Number`, `Year Month` by `Year Month Sort`) so charts never sort alphabetically (April, August...)."
+        },
+        {
+          "type": "code",
+          "text": "DimDate =\nVAR MinimumDate = MINX(ALL(FactSales), FactSales[OrderDate])\nVAR MaximumDate = MAXX(ALL(FactSales), FactSales[OrderDate])\nRETURN\nADDCOLUMNS(\n  CALENDAR(DATE(YEAR(MinimumDate), 1, 1), DATE(YEAR(MaximumDate), 12, 31)),\n  \"Year\", YEAR([Date]),\n  \"Quarter\", \"Q\" & FORMAT(QUARTER([Date]), \"0\"),\n  \"Month Number\", MONTH([Date]),\n  \"Month\", FORMAT([Date], \"MMMM\"),\n  \"Year Month\", FORMAT([Date], \"YYYY-MM\"),\n  \"Year Month Sort\", YEAR([Date]) * 100 + MONTH([Date])\n)"
+        },
+        {
+          "type": "p",
+          "text": "Drill-down explores levels within a hierarchy (Year -> Quarter -> Month -> Day) inside one visual; Drill-through navigates to another report page filtered by the selected context."
+        }
+      ]
+    },
+    {
+      "id": "part-4-measures-columns-context",
+      "badge": "Section 12–13",
+      "title": "Measures vs. Calculated Columns, Row/Filter Context & Model Organization",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Feature", "Calculated Column", "Measure"],
+          "rows": [
+            ["Context & Timing", "Row context during refresh", "Filter context at query time"],
+            ["Storage", "Stored per row in VertiPaq memory", "Definition only (dynamic)"],
+            ["Use Case", "Row attributes & slicer categories", "Dynamic KPIs (Total Sales, Margin %, YoY)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Use `DIVIDE(numerator, denominator, 0)` to guard against division by zero, `CALCULATE()` to modify filter context, hide technical surrogate keys in Report view, and group measures inside a dedicated `_Measures` table with display folders."
+        }
+      ]
+    },
+    {
+      "id": "part-5-validation-vertipaq",
+      "badge": "Section 14–16",
+      "title": "Model Validation, High Cardinality & VertiPaq Performance",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Referential Integrity: Every fact foreign key must match a dimension key (or an intentional Unknown member).",
+            "VertiPaq Compression: Low-cardinality columns (Region, Category) compress tightly; high-cardinality columns (GUIDs, millisecond timestamps) consume memory—remove unused high-cardinality fields.",
+            "Measure Additivity: Never sum individual row profit-margin percentages; compute `DIVIDE([Total Profit], [Total Sales], 0)`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab-resources",
+      "badge": "Section 17–22",
+      "title": "10-Step Retail Star Schema Lab & Official Resources",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Import raw retail sales Excel and validate types, dates, and duplicates in Power Query.",
+            "Reference into DimProduct, DimCustomer, DimStore (unique 1-side keys) and FactSales.",
+            "Build DAX DimDate covering OrderDate and ShipDate; mark as Date Table.",
+            "Create 1:* single-direction relationships (OrderDate active, ShipDate inactive).",
+            "Add row-level NetSales/TotalCost/Profit columns and dynamic _Measures (Total Sales, Profit Margin, AOV, Sales by Shipping Date, Previous Year Sales, YoY Growth %).",
+            "Hide technical keys, sort Month by Month Number, validate totals, and test slicer/filter propagation."
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Microsoft Learn — Understand Star Schema & Importance for Power BI",
+            "Microsoft Learn — Understand Relationships & Set Date Tables in Power BI Desktop",
+            "Microsoft Learn — DAX Documentation & SQLBI Advanced Data Modeling Resources"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Next Stage: Advanced DAX calculations—deepening filter context, row context, iterators (SUMX), context transition, and time intelligence."
+        }
+      ]
+    }
+  ]
+}

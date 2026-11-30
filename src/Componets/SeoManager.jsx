@@ -523,6 +523,18 @@ const routeMeta = {
     keywords: "Power BI Desktop, Power BI Service, Import Mode, DirectQuery, Dual Mode, Data Gateway, Semantic Model, Workspaces, Refresh, Credentials, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/power-bi-fundamentals-data-connectivity`,
   },
+  "/learning/data-analytics/power-bi-data-modeling-relationships": {
+    title: "DA M20: Power BI Data Modeling & Relationships | PrepSpaces",
+    description: "Master Power BI semantic models, fact & dimension tables, grain, star schemas, 1:* cardinality, single vs. bidirectional filtering, USERELATIONSHIP(), DAX DimDate tables, hierarchies, measures vs. calculated columns, and VertiPaq optimization.",
+    keywords: "Power BI Data Modeling, Star Schema, Cardinality, Cross-Filter Direction, USERELATIONSHIP, DimDate, Measures, Calculated Columns, High Cardinality, VertiPaq, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-data-modeling-relationships`,
+  },
+  "/courses/data-analytics/power-bi-data-modeling-relationships": {
+    title: "DA M20: Power BI Data Modeling & Relationships | PrepSpaces",
+    description: "Master Power BI semantic models, fact & dimension tables, grain, star schemas, 1:* cardinality, single vs. bidirectional filtering, USERELATIONSHIP(), DAX DimDate tables, hierarchies, measures vs. calculated columns, and VertiPaq optimization.",
+    keywords: "Power BI Data Modeling, Star Schema, Cardinality, Cross-Filter Direction, USERELATIONSHIP, DimDate, Measures, Calculated Columns, High Cardinality, VertiPaq, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-data-modeling-relationships`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

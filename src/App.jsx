@@ -234,6 +234,7 @@ const DataAnalyticsBiArchitecture = React.lazy(() => import("./Componets/DataAna
 const DataAnalyticsDimensionalModeling = React.lazy(() => import("./Componets/DataAnalyticsDimensionalModeling"));
 const DataAnalyticsPowerQuery = React.lazy(() => import("./Componets/DataAnalyticsPowerQuery"));
 const DataAnalyticsPowerBiFundamentals = React.lazy(() => import("./Componets/DataAnalyticsPowerBiFundamentals"));
+const DataAnalyticsPowerBiModeling = React.lazy(() => import("./Componets/DataAnalyticsPowerBiModeling"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2225,6 +2226,10 @@ function App() {
             <Route path="/learning/data-analytics/module-19" element={<DataAnalyticsPowerBiFundamentals />} />
             <Route path="/learning/data-analytics/da-m19" element={<DataAnalyticsPowerBiFundamentals />} />
             <Route path="/courses/data-analytics/power-bi-fundamentals-data-connectivity" element={<DataAnalyticsPowerBiFundamentals />} />
+            <Route path="/learning/data-analytics/power-bi-data-modeling-relationships" element={<DataAnalyticsPowerBiModeling />} />
+            <Route path="/learning/data-analytics/module-20" element={<DataAnalyticsPowerBiModeling />} />
+            <Route path="/learning/data-analytics/da-m20" element={<DataAnalyticsPowerBiModeling />} />
+            <Route path="/courses/data-analytics/power-bi-data-modeling-relationships" element={<DataAnalyticsPowerBiModeling />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />

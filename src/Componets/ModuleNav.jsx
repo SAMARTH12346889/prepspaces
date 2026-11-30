@@ -327,6 +327,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "dimensional-modeling-analytical-data-design", name: "DA M17. Dimensional Modeling & Analytical Data Design", route: "/learning/data-analytics/dimensional-modeling-analytical-data-design" },
   { id: "data-preparation-transformation-power-query", name: "DA M18. Data Preparation & Transformation with Power Query", route: "/learning/data-analytics/data-preparation-transformation-power-query" },
   { id: "power-bi-fundamentals-data-connectivity", name: "DA M19. Power BI Fundamentals & Data Connectivity", route: "/learning/data-analytics/power-bi-fundamentals-data-connectivity" },
+  { id: "power-bi-data-modeling-relationships", name: "DA M20. Power BI Data Modeling & Relationships", route: "/learning/data-analytics/power-bi-data-modeling-relationships" },
 ];
 
 export default function ModuleNav({
