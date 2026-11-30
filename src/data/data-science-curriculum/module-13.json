@@ -1,13 +1,37 @@
 {
-  "overview": {
-    "title": "DS13 — Multivariate & Categorical Data Analysis",
-    "subtitle": "Statistical Inference & Multivariate Statistics — Categorical Association, ANOVA/ANCOVA/MANOVA, Covariance & Partial Correlation, PCA & Factor Analysis, and Multidimensional Interpretation.",
-    "meta": "Module DS13 · Intermediate to Advanced · University-Level Study"
-  },
+  "moduleNumber": "13",
+  "title": "DS13 — Multivariate & Categorical Data Analysis",
+  "badges": [
+    "Statistical Inference & Multivariate Statistics",
+    "Intermediate to Advanced",
+    "Core Multivariate Module · Categorical + ANOVA/MANOVA + PCA/FA + Python"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "In real-world data science, datasets rarely contain only a single numerical variable. Consider an HR analytics study collecting Department (Engineering, Sales, Marketing), Employment Type (Full-time, Part-time, Contract), Experience (years), Salary, Performance Score, Training Completion (Yes/No), and Satisfaction Score. Analyzing these variables in isolation misses how categories, continuous predictors, and multiple correlated outcomes interact."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Summarize categorical data with frequency distributions and contingency tables (joint, marginal, and conditional probabilities).",
+        "Apply Pearson's Chi-Square test of independence/homogeneity, Fisher's Exact Test, Cramér's V, Relative Risk (RR), and Odds Ratios (OR).",
+        "Compare group means with One-Way ANOVA (+ Tukey HSD & η²), Two-Way ANOVA (+ interaction effects), Repeated-Measures ANOVA (+ Sphericity), ANCOVA, and MANOVA (Wilks' Λ & Pillai's Trace).",
+        "Analyze covariance/correlation matrices, compute partial correlations r_{XY·Z}, and guard against Simpson's Paradox.",
+        "Perform dimensionality reduction and latent construct modeling using standardized PCA and Factor Analysis (EFA/CFA, KMO, Bartlett's test, Varimax/oblique rotation).",
+        "Implement all multivariate and categorical workflows in Python (SciPy, Statsmodels, Scikit-Learn)."
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "part1-categorical-foundations",
-      "title": "Part 1: Foundations of Multivariate & Categorical Data",
+      "badge": "Part 1",
+      "title": "1–3. Foundations of Multivariate & Categorical Data",
       "blocks": [
         {
           "type": "h3",
@@ -72,7 +96,8 @@
     },
     {
       "id": "part2-categorical-inference",
-      "title": "Part 2: Categorical Hypothesis Tests & Association Measures",
+      "badge": "Part 2",
+      "title": "4–6. Categorical Hypothesis Tests & Association Measures",
       "blocks": [
         {
           "type": "h3",
@@ -130,7 +155,8 @@
     },
     {
       "id": "part3-anova-ancova-manova",
-      "title": "Part 3: Comparing Groups Across Continuous & Multiple Outcomes",
+      "badge": "Part 3",
+      "title": "7–11. Comparing Groups: ANOVA, ANCOVA & MANOVA",
       "blocks": [
         {
           "type": "h3",
@@ -211,7 +237,8 @@
     },
     {
       "id": "part4-covariance-pca-fa",
-      "title": "Part 4: Covariance Structure, PCA, Factor Analysis & Synthesis",
+      "badge": "Part 4",
+      "title": "12–18. Covariance Structure, PCA, Factor Analysis & Synthesis",
       "blocks": [
         {
           "type": "h3",

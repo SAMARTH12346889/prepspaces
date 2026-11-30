@@ -1,13 +1,37 @@
 {
-  "overview": {
-    "title": "DS14 — Time Series Analysis & Statistical Forecasting",
-    "subtitle": "Statistical Modelling & Predictive Analytics — Components, Decomposition, Stationarity, ACF/PACF, White Noise, Smoothing, AR/MA/ARIMA/SARIMA, Prediction Intervals & Leakage-Free Backtesting.",
-    "meta": "Module DS14 · Intermediate to Advanced · Forecasting & Predictive Analytics"
-  },
+  "moduleNumber": "14",
+  "title": "DS14 — Time Series Analysis & Statistical Forecasting",
+  "badges": [
+    "Statistical Modelling · Forecasting & Predictive Analytics",
+    "Intermediate to Advanced",
+    "Core Forecasting Module · Decomposition + Stationarity + ARIMA/SARIMA + Backtesting"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Time Series Analysis studies observations collected sequentially over time: Y = {Y_1, Y_2, ..., Y_t, ..., Y_n}. Unlike cross-sectional data where observations are often treated as independent, time series observations depend on prior values (temporal dependence). Chronological ordering is fundamental—understanding how data evolves over time allows us to model historical behaviour and forecast future values with quantified uncertainty."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Distinguish time series from cross-sectional data, univariate vs multivariate series, and regular vs irregular intervals.",
+        "Identify trend, seasonality, cyclical variation, and irregular components, and perform additive, multiplicative, and STL decomposition.",
+        "Evaluate weak stationarity using visual inspection, rolling statistics, ADF, and KPSS tests, and apply log, first-order, and seasonal differencing.",
+        "Interpret ACF and PACF plots, identify white noise and random walks, and diagnose residual autocorrelation with Ljung–Box.",
+        "Apply moving averages, exponential smoothing (SES, Holt's linear trend, Holt-Winters), AR(p), MA(q), ARIMA(p,d,q), and SARIMA(p,d,q)(P,D,Q)_m.",
+        "Generate prediction intervals, evaluate accuracy (MAE, RMSE, MAPE, MASE), and design leakage-free expanding/sliding-window backtesting in Python."
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "part1-time-series-components",
-      "title": "Part 1: Introduction & Time Series Components",
+      "badge": "Part 1",
+      "title": "1–2. Introduction & Time Series Components",
       "blocks": [
         {
           "type": "h3",
@@ -56,7 +80,8 @@
     },
     {
       "id": "part2-decomposition",
-      "title": "Part 2: Time Series Decomposition (Classical & STL)",
+      "badge": "Part 2",
+      "title": "3–4. Time Series Decomposition (Classical & STL)",
       "blocks": [
         {
           "type": "h3",
@@ -91,7 +116,8 @@
     },
     {
       "id": "part3-stationarity-acf",
-      "title": "Part 3: Stationarity, Transformations, ACF/PACF & White Noise",
+      "badge": "Part 3",
+      "title": "5–6. Stationarity, Transformations, ACF/PACF & White Noise",
       "blocks": [
         {
           "type": "h3",
@@ -135,7 +161,8 @@
     },
     {
       "id": "part4-smoothing-arima",
-      "title": "Part 4: Exponential Smoothing, AR/MA, ARIMA & SARIMA",
+      "badge": "Part 4",
+      "title": "7–8. Exponential Smoothing, AR/MA, ARIMA & SARIMA",
       "blocks": [
         {
           "type": "h3",
@@ -171,7 +198,8 @@
     },
     {
       "id": "part5-evaluation-backtesting-python",
-      "title": "Part 5: Prediction Intervals, Backtesting, Python & Labs",
+      "badge": "Part 5",
+      "title": "9–12. Prediction Intervals, Backtesting, Python & Labs",
       "blocks": [
         {
           "type": "h3",
