@@ -42,5 +42,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "excel-for-data-analysis",
+    "courseId": "data-analytics",
+    "index": 5,
+    "name": "DA M5. Excel for Data Analysis",
+    "route": "/learning/data-analytics/excel-for-data-analysis",
+    "questionCount": 20,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
   }
 ]

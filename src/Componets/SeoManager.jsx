@@ -343,6 +343,18 @@ const routeMeta = {
     keywords: "Data Quality, Data Governance, Data Privacy, DPDP Act, Data Profiling, Quality Scorecard, Data Lineage, Analytical Bias, Correlation vs Causation, CIA Triad, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/data-quality-governance-privacy-ethics`,
   },
+  "/learning/data-analytics/excel-for-data-analysis": {
+    title: "DA M5: Excel for Data Analysis | PrepSpaces",
+    description: "Master Excel Tables, cell references, IF/IFS/AND/OR, text & date functions, conditional formatting, XLOOKUP/VLOOKUP/INDEX-MATCH, SUMIFS/COUNTIFS, and ShopSphere sales dashboard.",
+    keywords: "Excel for Data Analysis, Excel Tables, XLOOKUP, VLOOKUP, INDEX MATCH, SUMIFS, COUNTIFS, Data Validation, Conditional Formatting, Data Cleaning, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/excel-for-data-analysis`,
+  },
+  "/courses/data-analytics/excel-for-data-analysis": {
+    title: "DA M5: Excel for Data Analysis | PrepSpaces",
+    description: "Master Excel Tables, cell references, IF/IFS/AND/OR, text & date functions, conditional formatting, XLOOKUP/VLOOKUP/INDEX-MATCH, SUMIFS/COUNTIFS, and ShopSphere sales dashboard.",
+    keywords: "Excel for Data Analysis, Excel Tables, XLOOKUP, VLOOKUP, INDEX MATCH, SUMIFS, COUNTIFS, Data Validation, Conditional Formatting, Data Cleaning, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/excel-for-data-analysis`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

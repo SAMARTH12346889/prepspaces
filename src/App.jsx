@@ -219,6 +219,7 @@ const DataAnalyticsIntro = React.lazy(() => import("./Componets/DataAnalyticsInt
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
+const DataAnalyticsExcel = React.lazy(() => import("./Componets/DataAnalyticsExcel"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2150,6 +2151,10 @@ function App() {
             <Route path="/learning/data-analytics/module-4" element={<DataAnalyticsGovernanceEthics />} />
             <Route path="/learning/data-analytics/da-m4" element={<DataAnalyticsGovernanceEthics />} />
             <Route path="/courses/data-analytics/data-quality-governance-privacy-ethics" element={<DataAnalyticsGovernanceEthics />} />
+            <Route path="/learning/data-analytics/excel-for-data-analysis" element={<DataAnalyticsExcel />} />
+            <Route path="/learning/data-analytics/module-5" element={<DataAnalyticsExcel />} />
+            <Route path="/learning/data-analytics/da-m5" element={<DataAnalyticsExcel />} />
+            <Route path="/courses/data-analytics/excel-for-data-analysis" element={<DataAnalyticsExcel />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />
