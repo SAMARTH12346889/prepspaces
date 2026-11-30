@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   HelpCircle,
@@ -534,6 +535,14 @@ export default function DataScienceProbability() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DS04 — Statistical Visualization &amp; Analytical Interpretation</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-science/probability-distributions-statistical-simulation")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+          >
+            <span>Next: DS06 — Probability Distributions &amp; Statistical Simulation</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

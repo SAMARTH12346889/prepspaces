@@ -1,0 +1,204 @@
+{
+  "moduleNumber": "06",
+  "title": "DS06 — Probability Distributions & Statistical Simulation",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Advanced",
+    "Core Computational Module · Distributions + LLN/CLT + Monte Carlo Labs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "DS06 builds on DS05 to explain how uncertainty is mathematically represented through probability distributions and studied analytically and computationally via sampling theory and Monte Carlo simulation."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Construct and interpret PMFs, PDFs, and CDFs; compute expected value, variance, standard deviation, and higher-order moments (skewness, kurtosis).",
+        "Apply discrete distributions (Bernoulli, Binomial, Geometric, Poisson) and continuous distributions (Uniform, Normal, Exponential, Gamma).",
+        "Recognize related continuous distributions (Beta, Chi-square, Student's t, F, Weibull) and joint/marginal/conditional distributions.",
+        "Explain and distinguish the Law of Large Numbers (LLN) and Central Limit Theorem (CLT).",
+        "Implement Python simulations (NumPy, SciPy, Matplotlib) and Monte Carlo estimation, and compare simulated results with theory."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Foundations, PMF, PDF, CDF & Moments",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–7. Probability Distributions, PMF, PDF & CDF"
+        },
+        {
+          "type": "p",
+          "text": "A probability distribution specifies support, probability function, parameters, shape, and moments. Discrete distributions use a PMF p_X(x) = P(X = x) with Σ p_X(x) = 1; continuous distributions use a PDF f_X(x) ≥ 0 with ∫_{-∞}^{∞} f_X(x) dx = 1 and P(X = a) = 0 at single points. Both share the CDF F_X(x) = P(X ≤ x), which is non-decreasing on [0, 1] with P(a < X ≤ b) = F_X(b) − F_X(a)."
+        },
+        {
+          "type": "h3",
+          "text": "8–11. Expectation, Variance & Higher-Order Moments"
+        },
+        {
+          "type": "p",
+          "text": "Linearity: E[aX + b] = aE[X] + b and E[X + Y] = E[X] + E[Y] (even if dependent). Variance: Var(aX + b) = a²Var(X), and Var(X + Y) = Var(X) + Var(Y) for independent variables. Raw moments E[Xʳ]; central moments μ_r = E[(X − μ)ʳ]: μ₁ = 0, μ₂ = Var(X), skewness γ₁ = μ₃/σ³, kurtosis β₂ = μ₄/σ⁴, excess kurtosis γ₂ = β₂ − 3."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Discrete Probability Distributions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12–15. Bernoulli, Binomial, Geometric & Poisson"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution", "PMF / Parameters", "Mean & Variance", "Example / Notes"],
+          "rows": [
+            ["Bernoulli(p)", "pˣ(1−p)¹⁻ˣ, x ∈ {0,1}", "E[X]=p, Var=p(1−p)", "Single trial (e.g., p=0.20 → Var=0.16)"],
+            ["Binomial(n,p)", "C(n,k) pᵏ(1−p)ⁿ⁻ᵏ", "E[X]=np, Var=np(1−p)", "n=10, p=0.30, k=3 → P(X=3)≈26.68%"],
+            ["Geometric(p)", "(1−p)ᵏ⁻¹ p, k=1,2,...", "E[X]=1/p, Var=(1−p)/p²", "Trials until first success; memoryless"],
+            ["Poisson(λ)", "(e⁻^λ λᵏ)/k!, k=0,1,...", "E[X]=λ, Var=λ", "λ=3, k=2 → P(X=2)≈22.40%; approximates Binomial(n,p) when n large, p small (λ=np); watch for overdispersion"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Continuous & Related Distributions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "16–19. Uniform, Normal, Exponential & Gamma"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution", "PDF / Parameters", "Mean & Variance", "Notes / Example"],
+          "rows": [
+            ["Uniform(a,b)", "f(x)=1/(b−a) on [a,b]", "E=(a+b)/2, Var=(b−a)²/12", "U(2,6): P(3≤X≤5) = 0.50"],
+            ["Normal(μ,σ²)", "Bell-shaped; Z=(X−μ)/σ", "E=μ, Var=σ²", "68–95–99.7 empirical rule; Z=1 → P≤84.13%"],
+            ["Exponential(λ)", "λe⁻^(λx), x≥0; F(x)=1−e⁻^(λx)", "E=1/λ, Var=1/λ²", "Waiting time between Poisson events; memoryless (λ=0.5 → P(X>3)=e⁻¹·⁵≈22.31%)"],
+            ["Gamma(α,θ)", "x^(α−1)e⁻^(x/θ)/(Γ(α)θ^α), x>0", "E=αθ, Var=αθ²", "Waiting time until α events (α=3, θ=2 → E=6h, Var=12)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "20. Related Continuous Distributions"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution", "Support", "Main purpose"],
+          "rows": [
+            ["Beta(α, β)", "[0, 1]", "Probabilities, conversion rates, Bayesian priors"],
+            ["Chi-square (χ²_ν)", "(0, ∞)", "Special case Gamma(ν/2, 2); variance & goodness-of-fit tests"],
+            ["Student's t", "(-∞, ∞)", "Mean estimation & inference when σ is unknown; heavier tails than normal"],
+            ["F-distribution", "(0, ∞)", "Ratio of scaled independent χ² variables; ANOVA & regression F-tests"],
+            ["Weibull", "[0, ∞)", "Reliability & lifetime modelling (shape <1, =1 exponential, >1 increasing failure)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Joint Distributions, LLN, CLT & Monte Carlo Simulation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "21–25. Joint, Marginal, Conditional & Independence"
+        },
+        {
+          "type": "p",
+          "text": "Joint PMF p_(X,Y)(x,y) or PDF f_(X,Y)(x,y) marginalizes by summing/integrating over the other variable. Variables are independent iff the joint factorizes into marginals: P(X=x, Y=y) = P(X=x)P(Y=y). In the ad-click example, P(Click)=0.40, P(Purchase)=0.25, P(Click, Purchase)=0.15 ≠ 0.10, so they are dependent."
+        },
+        {
+          "type": "h3",
+          "text": "26–27. Law of Large Numbers vs Central Limit Theorem"
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Law of Large Numbers (LLN)", "Central Limit Theorem (CLT)"],
+          "rows": [
+            ["Main focus", "Convergence of sample average x̄ → μ", "Distribution of standardized sample means (x̄ − μ)/(σ/√n) → N(0,1)"],
+            ["Question answered", "Where does the sample average settle?", "What shape does the sampling distribution take?"],
+            ["Key quantity", "Sample mean x̄", "Standard error SE = σ / √n"],
+            ["Limitations", "Does not fix sampling bias or measurement error", "Requires independence & finite variance"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "28. Monte Carlo Simulation"
+        },
+        {
+          "type": "p",
+          "text": "Monte Carlo simulation approximates probabilities via P̂(A) = K / N across N independent simulated runs. Workflow: Define problem → Choose distribution & parameters → Generate random observations → Repeat → Compute estimates → Validate against theory → Interpret uncertainty and limitations."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Python Practical Labs (Labs 1–5)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29–33. Binomial, Normal/Exponential, LLN, CLT & Monte Carlo Dice"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\nfrom scipy.stats import binom, norm\n\nrng = np.random.default_rng(42)\n\n# Lab 1: Binomial simulation (n=10, p=0.30)\nsamples = rng.binomial(n=10, p=0.30, size=200_000)\nprint(\"Sim P(X=3):\", np.mean(samples == 3), \"Theory:\", binom.pmf(3, 10, 0.30))\n\n# Lab 3: Law of Large Numbers (fair coin)\ntosses = rng.binomial(n=1, p=0.5, size=100_000)\nrunning_avg = np.cumsum(tosses) / np.arange(1, len(tosses) + 1)\nprint(\"Final LLN proportion:\", running_avg[-1])\n\n# Lab 4: Central Limit Theorem (Exponential scale=2, n=40, 20k reps)\nexp_samples = rng.exponential(scale=2.0, size=(20_000, 40))\nsample_means = exp_samples.mean(axis=1)\nz_means = (sample_means - 2.0) / (2.0 / np.sqrt(40))\nprint(\"Mean of sample means:\", sample_means.mean())\n\n# Lab 5: Monte Carlo P(Die1 + Die2 >= 10)\nd1 = rng.integers(1, 7, size=1_000_000)\nd2 = rng.integers(1, 7, size=1_000_000)\nprint(\"MC P(sum>=10):\", np.mean((d1 + d2) >= 10), \"Exact:\", 1/6)"
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Assignments, Industry Project & Formula Summary",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "34–39. Assignments 1–5 & E-Commerce Demand Simulation Project"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Assignment 1: Distribution identification & Python modelling for 5 operational variables.",
+            "Assignment 2: Bernoulli/Binomial analysis (p=0.20, n=20, k=5) + 100,000-trial simulation.",
+            "Assignment 3: Poisson (λ=6/min) & Exponential waiting-time modelling + 100,000-trial simulation.",
+            "Assignment 4: Normal (μ=75, σ=8) & Gamma (α=4, θ=3h) analytical and simulation analysis.",
+            "Assignment 5: LLN & CLT across sample sizes 5, 30, 50, 100, and 500 on a right-skewed population.",
+            "Industry Project: 100,000-day E-Commerce Demand & Uncertainty Simulation (Poisson visitors, Bernoulli/Binomial conversions, Gamma/lognormal order values, delivery durations, revenue percentiles & inventory capacity risk)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "41. DS06 Formula Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution / Concept", "Mean", "Variance"],
+          "rows": [
+            ["Bernoulli(p)", "p", "p(1 − p)"],
+            ["Binomial(n, p)", "np", "np(1 − p)"],
+            ["Geometric(p) (1st success trial)", "1 / p", "(1 − p) / p²"],
+            ["Poisson(λ)", "λ", "λ"],
+            ["Uniform(a, b)", "(a + b) / 2", "(b − a)² / 12"],
+            ["Exponential(λ)", "1 / λ", "1 / λ²"],
+            ["Gamma(α, θ)", "αθ", "αθ²"],
+            ["Standard Error & Monte Carlo", "SE = σ / √n", "P̂(A) = K / N"]
+          ]
+        }
+      ]
+    }
+  ]
+}

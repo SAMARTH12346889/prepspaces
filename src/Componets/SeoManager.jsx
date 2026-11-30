@@ -343,6 +343,12 @@ const routeMeta = {
     keywords: "Probability Theory, Random Variables, Kolmogorov Axioms, Permutations, Combinations, Conditional Probability, Bayes Theorem, PMF PDF CDF, Joint Probability, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/probability-theory-random-variables`,
   },
+  "/learning/data-science/probability-distributions-statistical-simulation": {
+    title: "DS06: Probability Distributions & Statistical Simulation | PrepSpaces",
+    description: "Master Probability Distributions and Statistical Simulation: Bernoulli, Binomial, Geometric, Poisson, Uniform, Normal, Exponential, Gamma, Beta, Chi-square, Student's t, F, Law of Large Numbers, Central Limit Theorem, and Monte Carlo.",
+    keywords: "Probability Distributions, Statistical Simulation, Binomial Poisson Normal Exponential Gamma, Law of Large Numbers, Central Limit Theorem, Monte Carlo Simulation, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/probability-distributions-statistical-simulation`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

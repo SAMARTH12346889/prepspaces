@@ -53,5 +53,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "probability-distributions-statistical-simulation",
+    "courseId": "data-science",
+    "index": 6,
+    "name": "DS06. Probability Distributions & Statistical Simulation",
+    "route": "/learning/data-science/probability-distributions-statistical-simulation",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
