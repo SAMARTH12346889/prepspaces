@@ -196,5 +196,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "power-bi-fundamentals-data-connectivity",
+    "courseId": "data-analytics",
+    "index": 19,
+    "name": "DA M19. Power BI Fundamentals & Data Connectivity",
+    "route": "/learning/data-analytics/power-bi-fundamentals-data-connectivity",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

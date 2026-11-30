@@ -326,6 +326,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "business-intelligence-architecture-analytics-systems", name: "DA M16. Business Intelligence Architecture & Analytics Systems", route: "/learning/data-analytics/business-intelligence-architecture-analytics-systems" },
   { id: "dimensional-modeling-analytical-data-design", name: "DA M17. Dimensional Modeling & Analytical Data Design", route: "/learning/data-analytics/dimensional-modeling-analytical-data-design" },
   { id: "data-preparation-transformation-power-query", name: "DA M18. Data Preparation & Transformation with Power Query", route: "/learning/data-analytics/data-preparation-transformation-power-query" },
+  { id: "power-bi-fundamentals-data-connectivity", name: "DA M19. Power BI Fundamentals & Data Connectivity", route: "/learning/data-analytics/power-bi-fundamentals-data-connectivity" },
 ];
 
 export default function ModuleNav({

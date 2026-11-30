@@ -511,6 +511,18 @@ const routeMeta = {
     keywords: "Power Query, M Language, Append Queries, Merge Queries, Unpivot, Query Folding, Column Quality, Using Locale, Excel, Power BI, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/data-preparation-transformation-power-query`,
   },
+  "/learning/data-analytics/power-bi-fundamentals-data-connectivity": {
+    title: "DA M19: Power BI Fundamentals & Data Connectivity | PrepSpaces",
+    description: "Master Power BI Desktop (.pbix), Service, Mobile, On-Premises Data Gateways, Import vs. DirectQuery vs. Dual vs. Live modes, data refresh, credentials, privacy levels, workspaces, and 4-source retail connectivity.",
+    keywords: "Power BI Desktop, Power BI Service, Import Mode, DirectQuery, Dual Mode, Data Gateway, Semantic Model, Workspaces, Refresh, Credentials, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-fundamentals-data-connectivity`,
+  },
+  "/courses/data-analytics/power-bi-fundamentals-data-connectivity": {
+    title: "DA M19: Power BI Fundamentals & Data Connectivity | PrepSpaces",
+    description: "Master Power BI Desktop (.pbix), Service, Mobile, On-Premises Data Gateways, Import vs. DirectQuery vs. Dual vs. Live modes, data refresh, credentials, privacy levels, workspaces, and 4-source retail connectivity.",
+    keywords: "Power BI Desktop, Power BI Service, Import Mode, DirectQuery, Dual Mode, Data Gateway, Semantic Model, Workspaces, Refresh, Credentials, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-fundamentals-data-connectivity`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

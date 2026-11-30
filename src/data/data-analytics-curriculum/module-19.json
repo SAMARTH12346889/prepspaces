@@ -1,0 +1,159 @@
+{
+  "moduleNumber": "DA M19",
+  "title": "Power BI Fundamentals & Data Connectivity",
+  "subtitle": "Data Analytics & Business Intelligence · Module 19",
+  "badges": [
+    "Power BI Desktop & Service",
+    "Import, DirectQuery, Dual & Live",
+    "Credentials, Gateways & Privacy",
+    "Retail_Sales_Analytics.pbix Lab"
+  ],
+  "overview": {
+    "description": "Master Power BI as a complete data connectivity and preparation environment: Desktop (.pbix), Service, Mobile, and On-Premises Data Gateways; connecting Excel, CSV, SQL, and web sources; choosing Import, DirectQuery, Dual, Composite, and Live modes; managing refresh, credentials, and privacy levels; and troubleshooting connection errors.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Microsoft Power BI converts data from distributed operational sources into a unified analytical environment across six stages: Data Sources -> Data Connectivity -> Power Query Preparation -> Semantic Model -> Reports & Dashboards -> Power BI Service Sharing."
+      },
+      {
+        "type": "table",
+        "headers": ["Component", "Primary Responsibility"],
+        "rows": [
+          ["Power BI Desktop (.pbix)", "Data preparation, semantic modeling, relationships, and report authoring"],
+          ["Power BI Service", "Cloud publishing, workspaces, scheduled refresh, sharing, and permissions"],
+          ["Power BI Mobile", "Mobile consumption and KPI monitoring"],
+          ["On-Premises Data Gateway", "Secure bridge to private/internal sources (Personal vs. Standard mode)"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-desktop-interface",
+      "badge": "Section 4–6",
+      "title": "Power BI Desktop Views & Connecting Business Data Sources",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Power BI Desktop provides three core workspace views: Report view (visualizations & canvas), Table/Data view (inspecting loaded tables), and Model view (managing relationships), plus the separate Power Query Editor window."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Excel: Prefer structured Excel Tables (e.g., SalesOrders) over raw worksheet ranges.",
+            "CSV: Verify delimiter, UTF-8 encoding, headers, and regional date formats before loading.",
+            "SQL Databases: Connect via Import or DirectQuery; use governed database views when appropriate.",
+            "Online / Web: Prefer structured API/CSV endpoints over raw HTML web pages."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-storage-connectivity-modes",
+      "badge": "Section 7–8",
+      "title": "Import, DirectQuery, Dual, Composite, Live Connection & Direct Lake",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Mode", "Data Storage & Query Execution", "Best Fit"],
+          "rows": [
+            ["Import", "In-memory copy stored in semantic model; refreshed periodically", "Default starting choice for fast historical analytics"],
+            ["DirectQuery", "Data stays in source; visuals query source live", "Source-scale or governance constraints; depends on source speed"],
+            ["Dual", "Acts as Import or DirectQuery depending on query context", "Shared dimensions in Composite models"],
+            ["Composite Model", "Combines Import, DirectQuery, and Dual tables", "Balancing freshness on facts with speed on dimensions"],
+            ["Live Connection", "Connects report to existing shared semantic model", "Reusing governed enterprise KPIs across multiple reports"],
+            ["Direct Lake", "Fabric-oriented access to Delta Parquet in OneLake", "Awareness: high-scale Fabric lakehouse analytics"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: 'Large dataset = DirectQuery' is a misconception. Start with Import unless specific freshness, scale, or governance requirements justify DirectQuery."
+        }
+      ]
+    },
+    {
+      "id": "part-3-power-query-refresh",
+      "badge": "Section 9–11",
+      "title": "Power Query Integration, Close & Apply, and Data Refresh",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Power Query (M) prepares data before model loading (e.g., filtering, keeping IDs as Text so leading zeros stay intact, handling nulls/errors); DAX calculates dynamic measures after loading. Select Close & Apply to load prepared queries into the semantic model."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Desktop Refresh: Home -> Refresh re-runs queries against updated sources in Import mode.",
+            "Service Refresh: Supports On-Demand, Scheduled, and Incremental refresh (partitioned history).",
+            "Query Folding: Translates supported Power Query transforms into native source SQL to reduce data transfer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-credentials-privacy-troubleshooting",
+      "badge": "Section 12–13",
+      "title": "Credentials, Privacy Levels & Connection Troubleshooting",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Desktop credentials do not automatically transfer to Power BI Service—configure cloud credentials or an enterprise gateway after publishing. Privacy levels (Private, Organizational, Public) prevent confidential data from leaking to public sources during query folding."
+        },
+        {
+          "type": "p",
+          "text": "Systematic Troubleshooting Order: 1. Identify exact failing error/step -> 2. Check source availability -> 3. Verify path/server/URL -> 4. Check credentials -> 5. Inspect Applied Steps & types -> 6. Check gateway & privacy settings -> 7. Retest & validate."
+        }
+      ]
+    },
+    {
+      "id": "part-5-reports-models-workspaces",
+      "badge": "Section 14",
+      "title": "Reports, Semantic Models, Workspaces & Dashboards",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Asset / Role", "Purpose"],
+          "rows": [
+            ["Semantic Model (formerly Dataset)", "Analytical foundation: tables, relationships, measures, security"],
+            ["Report (.pbix)", "Multi-page interactive visual exploration built on a semantic model"],
+            ["Dashboard (Service)", "Single-page overview combining pinned tiles from one or more reports"],
+            ["Workspace Roles", "Admin (full control), Member (collaborate), Contributor (edit), Viewer (consume only)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab",
+      "badge": "Section 15–20",
+      "title": "Practical Lab: Retail_Sales_Analytics.pbix (4-Source Model)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Connect `SalesOrders.xlsx` (6 rows -> `FactSales`), `Customers.xlsx` (4 rows -> `DimCustomer`), `Products.csv` (4 rows -> `DimProduct`), and `Regions.xlsx` (3 rows -> `DimRegion`) in Import mode. Keep IDs as Text, set `OrderDate` as Date, add `SalesAmount = [Quantity] * [UnitPrice]`, Close & Apply, and build 1:M single-direction relationships."
+        },
+        {
+          "type": "table",
+          "headers": ["Validation Check", "Verified Expected Result"],
+          "rows": [
+            ["FactSales row count", "6 transaction records"],
+            ["DimCustomer / DimProduct / DimRegion", "4 customers / 4 products / 3 regions (0 duplicates)"],
+            ["Total SalesAmount", "₹1,54,000 (60,000 + 1,000 + 1,500 + 30,000 + 1,500 + 60,000)"],
+            ["Refresh Test", "Rename 'Wireless Mouse' -> 'Wireless Optical Mouse' in Products.csv and Refresh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Optional SQL Extension: Connect `RetailOperations.Inventory` via SQL Server Import mode as `FactInventory`."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Microsoft Learn — Download Power BI Desktop & Get Data",
+            "Microsoft Learn — Use DirectQuery & Understand Power BI Data Refresh",
+            "Microsoft Learn — Power Query Authentication, Privacy Levels & Workspace Roles"
+          ]
+        }
+      ]
+    }
+  ]
+}
