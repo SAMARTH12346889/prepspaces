@@ -1,0 +1,135 @@
+{
+  "moduleNumber": "DA M21",
+  "title": "DAX Fundamentals & Business Calculations",
+  "subtitle": "Data Analytics & Business Intelligence · Module 21",
+  "badges": [
+    "Row & Filter Context",
+    "CALCULATE, FILTER & KEEPFILTERS",
+    "SUMX, RELATED & Context Transition",
+    "VAR/RETURN & Metrics Library Lab"
+  ],
+  "overview": {
+    "description": "Master Data Analysis Expressions (DAX) in Power BI: syntax, calculated columns vs. measures, row context vs. filter context, CALCULATE and FILTER, iterator functions (SUMX, AVERAGEX, CONCATENATEX), DISTINCTCOUNT vs. COUNTROWS, RELATED/RELATEDTABLE, IF/SWITCH, VAR/RETURN, context transition, dynamic KPI selectors, debugging, and building a verified retail metrics library.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Power Query M prepares and cleans data during refresh; DAX (Data Analysis Expressions) calculates dynamic business metrics inside the semantic model. DAX expressions return either Scalar values (numbers, text, dates) or Table values (such as FILTER())."
+      },
+      {
+        "type": "table",
+        "headers": ["Syntax Element", "Format", "Example"],
+        "rows": [
+          ["Column Reference", "TableName[ColumnName]", "FactSales[SalesAmount]"],
+          ["Table with Spaces", "'Table Name'[ColumnName]", "'Sales Transactions'[SalesAmount]"],
+          ["Measure Reference", "[Measure Name]", "DIVIDE([Total Profit], [Total Revenue], 0)"],
+          ["Logical Operators", "&& (AND), || (OR), NOT()", "FactSales[Qty] >= 2 && FactSales[Status] = \"Completed\""]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-contexts-aggregations",
+      "badge": "Section 5–7",
+      "title": "Calculated Columns vs. Measures, Row/Filter Context & Aggregations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Row context evaluates an expression for a single current row (calculated columns and X-iterators like SUMX). Filter context is the set of active filters from slicers, visual rows/columns, page/report filters, relationships, and CALCULATE()."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Prefer Measures over Calculated Columns for business aggregations so results respond to slicers without bloating model memory.",
+            "Always use DIVIDE(Numerator, Denominator, 0) instead of `/` to handle zero/blank denominators safely.",
+            "COUNTROWS(Table) counts rows; DISTINCTCOUNT(Table[Col]) counts unique values (use DISTINCTCOUNTNOBLANK to exclude blanks)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-calculate-filter-iterators",
+      "badge": "Section 8–10",
+      "title": "CALCULATE, FILTER, KEEPFILTERS & Iterator Functions (SUMX, AVERAGEX)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "CALCULATE(Expression, Filter1, ...) evaluates an expression under a modified filter context. By default, a CALCULATE filter on a column replaces existing filters on that column—wrap it in KEEPFILTERS(...) to intersect with user slicer selections instead."
+        },
+        {
+          "type": "table",
+          "headers": ["Function", "Behavior", "Example"],
+          "rows": [
+            ["SUM / AVERAGE", "Direct column aggregation", "SUM(FactSales[SalesAmount])"],
+            ["SUMX / AVERAGEX", "Row-by-row expression evaluation, then aggregate", "SUMX(FactSales, FactSales[Quantity] * RELATED(DimProduct[UnitCost]))"],
+            ["FILTER(Table, Cond)", "Returns a filtered table (use only when needed)", "FILTER(FactSales, FactSales[SalesAmount] >= 10000)"],
+            ["CONCATENATEX", "Joins text across iterated rows", "CONCATENATEX(VALUES(DimProduct[ProductName]), DimProduct[ProductName], \", \")"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3-related-switch-var-transition",
+      "badge": "Section 11–14",
+      "title": "RELATED, RELATEDTABLE, SWITCH, VAR/RETURN & Context Transition",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "RELATED(Dim[Col]) pulls a single value from the 1-side dimension into a row context (many-to-one).",
+            "RELATEDTABLE(Fact) returns related many-side rows for a 1-side dimension row (e.g., COUNTROWS(RELATEDTABLE(FactSales))).",
+            "SWITCH(TRUE(), ...) replaces deeply nested IFs—order mutually exclusive thresholds from highest to lowest.",
+            "VAR / RETURN stores intermediate scalars or tables in the defining context, eliminating repeated expressions.",
+            "Context Transition: CALCULATE converts an existing row context into an equivalent filter context. Invoking a [Measure] inside SUMX triggers context transition automatically."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-dynamic-debugging",
+      "badge": "Section 15–16",
+      "title": "Dynamic Measures (SELECTEDVALUE) & Systematic DAX Debugging",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Build dynamic KPI selectors using a disconnected `DATATABLE` + `SELECTEDVALUE('Metric Selector'[Metric], \"Revenue\")` + `SWITCH()`. Debug issues systematically: check syntax -> data types -> Model view relationships -> filter context (using temporary debug Card measures) -> Performance Analyzer."
+        }
+      ]
+    },
+    {
+      "id": "part-5-practical-lab",
+      "badge": "Section 17–21",
+      "title": "Practical Lab: Retail_Sales_Analytics_DAX.pbix Business Metrics Library",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Extend `Products.csv` with `UnitCost` (Laptop 45000, Mouse 300, Keyboard 900, Monitor 11000), refresh Power BI, create an organized `M_Measures` table, and build 6 core Completed-order measures (excluding Pending order SO1006):"
+        },
+        {
+          "type": "table",
+          "headers": ["Measure", "DAX Pattern", "Verified Expected Value"],
+          "rows": [
+            ["Total Revenue", "CALCULATE([Gross Sales All Statuses], FactSales[Status] = \"Completed\")", "₹94,000"],
+            ["Total Cost", "CALCULATE(SUMX(FactSales, FactSales[Quantity] * RELATED(DimProduct[UnitCost])), FactSales[Status] = \"Completed\")", "₹69,400"],
+            ["Total Profit", "[Total Revenue] - [Total Cost] (Measure Branching)", "₹24,600"],
+            ["Profit Margin", "DIVIDE([Total Profit], [Total Revenue], 0) formatted as %", "26.17%"],
+            ["Order Count", "CALCULATE(DISTINCTCOUNT(FactSales[SalesOrderID]), FactSales[Status] = \"Completed\")", "5"],
+            ["Average Order Value", "VAR Revenue = [Total Revenue] VAR Orders = [Order Count] RETURN DIVIDE(Revenue, Orders)", "₹18,800"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Conditional Extensions: High Value Revenue (SalesAmount >= 10000) = ₹90,000 across 2 completed orders; Profitability Status = 'Moderate' (between 15% and 30%)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Microsoft Learn — Learn DAX Basics & DAX Syntax Reference",
+            "Microsoft Learn — CALCULATE, SUMX, AVERAGEX, RELATED, RELATEDTABLE & VAR Docs",
+            "Microsoft Learn — Performance Analyzer in Power BI Desktop"
+          ]
+        }
+      ]
+    }
+  ]
+}

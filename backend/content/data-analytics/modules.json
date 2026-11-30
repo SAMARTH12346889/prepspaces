@@ -218,5 +218,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "dax-fundamentals-business-calculations",
+    "courseId": "data-analytics",
+    "index": 21,
+    "name": "DA M21. DAX Fundamentals & Business Calculations",
+    "route": "/learning/data-analytics/dax-fundamentals-business-calculations",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

@@ -535,6 +535,18 @@ const routeMeta = {
     keywords: "Power BI Data Modeling, Star Schema, Cardinality, Cross-Filter Direction, USERELATIONSHIP, DimDate, Measures, Calculated Columns, High Cardinality, VertiPaq, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/power-bi-data-modeling-relationships`,
   },
+  "/learning/data-analytics/dax-fundamentals-business-calculations": {
+    title: "DA M21: DAX Fundamentals & Business Calculations | PrepSpaces",
+    description: "Master DAX syntax, calculated columns vs. measures, row & filter context, CALCULATE, FILTER, KEEPFILTERS, SUMX/AVERAGEX, DISTINCTCOUNT, RELATED/RELATEDTABLE, VAR/RETURN, context transition, and dynamic KPIs.",
+    keywords: "DAX, Data Analysis Expressions, CALCULATE, FILTER, SUMX, DISTINCTCOUNT, RELATED, RELATEDTABLE, VAR RETURN, Context Transition, Power BI, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/dax-fundamentals-business-calculations`,
+  },
+  "/courses/data-analytics/dax-fundamentals-business-calculations": {
+    title: "DA M21: DAX Fundamentals & Business Calculations | PrepSpaces",
+    description: "Master DAX syntax, calculated columns vs. measures, row & filter context, CALCULATE, FILTER, KEEPFILTERS, SUMX/AVERAGEX, DISTINCTCOUNT, RELATED/RELATEDTABLE, VAR/RETURN, context transition, and dynamic KPIs.",
+    keywords: "DAX, Data Analysis Expressions, CALCULATE, FILTER, SUMX, DISTINCTCOUNT, RELATED, RELATEDTABLE, VAR RETURN, Context Transition, Power BI, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/dax-fundamentals-business-calculations`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
