@@ -341,6 +341,7 @@ export const DATA_ANALYTICS_MODULES = [
 export const DATA_SCIENCE_MODULES = [
   { id: "statistical-thinking-data-analysis", name: "DS01. Statistical Thinking & Data Analysis", route: "/learning/data-science" },
   { id: "data-quality-statistical-preprocessing", name: "DS02. Data Quality & Statistical Preprocessing", route: "/learning/data-science/data-quality-statistical-preprocessing" },
+  { id: "exploratory-data-analysis-descriptive-statistics", name: "DS03. Exploratory Data Analysis & Descriptive Statistics", route: "/learning/data-science/exploratory-data-analysis-descriptive-statistics" },
 ];
 
 export default function ModuleNav({

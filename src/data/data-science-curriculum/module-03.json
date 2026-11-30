@@ -1,0 +1,431 @@
+{
+  "moduleNumber": "03",
+  "title": "DS03 — Exploratory Data Analysis & Descriptive Statistics",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Intermediate",
+    "Core Statistical Module · Theory + Mathematics + Python + Research Labs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "Exploratory Data Analysis (EDA) and Descriptive Statistics are essential components of statistical investigation. Once a dataset has been collected, inspected, and prepared (DS01 & DS02), DS03 answers the next key question: What does the data actually tell us?"
+    },
+    {
+      "type": "p",
+      "text": "Exploratory Data Analysis is the systematic investigation of a dataset using statistical summaries, visualizations, comparisons, and analytical techniques to understand its structure and discover meaningful patterns. EDA helps generate and investigate hypotheses, though a pattern discovered during exploration is not automatically proof of a causal effect."
+    },
+    {
+      "type": "p",
+      "text": "Descriptive statistics are numerical and graphical methods (such as mean, median, mode, range, variance, standard deviation, and quartiles) used to summarize and describe the characteristics of observed data."
+    },
+    {
+      "type": "table",
+      "headers": ["Exploratory Data Analysis", "Descriptive Statistics"],
+      "rows": [
+        ["Broad investigative process", "Collection of summarization techniques"],
+        ["Explores patterns and relationships", "Calculates summary measures"],
+        ["Uses visualizations and numerical methods", "Uses measures such as mean and variance"],
+        ["Helps formulate further questions", "Describes observed data"],
+        ["May examine one or multiple variables", "Can summarize individual or multiple variables"]
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "1.4 Module Learning Objectives"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Explain the purpose and workflow of EDA and perform univariate, bivariate, and multivariate exploration.",
+        "Calculate and interpret mean, weighted mean, geometric mean, median, and mode.",
+        "Understand range, variance, standard deviation, coefficient of variation, and mean absolute deviation.",
+        "Calculate quartiles, percentiles, and interquartile range (IQR), and interpret boxplots and five-number summaries.",
+        "Construct and interpret frequency, relative frequency, cumulative frequency, and grouped distributions (Sturges' rule, histograms vs bar charts, ogives).",
+        "Understand skewness and kurtosis (mesokurtic, leptokurtic, platykurtic).",
+        "Calculate and interpret covariance, Pearson correlation, Spearman rank correlation, and correlation matrices.",
+        "Identify trends, clusters, anomalies, Anscombe's Quartet, and Simpson's paradox, and apply robust descriptive statistics (median, IQR, MAD, trimmed/winsorized mean)."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Exploratory Data Analysis Framework",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. Univariate, Bivariate and Multivariate Exploration"
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Univariate", "Bivariate", "Multivariate"],
+          "rows": [
+            ["Variables", "One", "Two", "Three or more"],
+            ["Main objective", "Describe distribution, central tendency, spread", "Investigate relationships & group differences", "Understand joint structure & interactions"],
+            ["Example", "Customer income", "Income vs expenditure", "Income, age, expenditure & location"],
+            ["Common visualization", "Histogram, boxplot, bar chart", "Scatterplot, grouped boxplot, stacked bar", "Pair plot, correlation heatmap"],
+            ["Common statistics", "Mean, median, SD, frequencies", "Covariance, Pearson/Spearman correlation, cross-tab", "Correlation matrix, PCA, cluster exploration"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**2.1–2.3 Key Details:** Categorical univariate analysis computes Relative Frequency = Category Frequency / Total Observations (e.g., 450/1000 = 0.45 = 45%). Bivariate analysis covers Numerical vs Numerical (scatterplots, covariance, correlation), Categorical vs Numerical (grouped stats, boxplots), and Categorical vs Categorical (contingency tables, row/column %). Multivariate analysis examines correlation matrices, pair plots, heatmaps, PCA, and cluster exploration."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Measures of Central Tendency",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3. Mean, Weighted Mean, Geometric Mean, Median and Mode"
+        },
+        {
+          "type": "p",
+          "text": "**3.2–3.4 Arithmetic Mean:** Population mean μ = ΣXᵢ / N; Sample mean x̄ = ΣXᵢ / n. For [60, 70, 75, 80, 90], x̄ = 375/5 = 75. Key property: Σ(Xᵢ − x̄) = 0. However, the mean is sensitive to outliers: changing 28 to 280 in [20, 22, 24, 26, 28] shifts the mean from 24 to 74.4."
+        },
+        {
+          "type": "p",
+          "text": "**3.5 Weighted Mean:** x̄_w = Σ(wᵢXᵢ) / Σwᵢ. For Assignment (80, 20%), Midterm (70, 30%), Final (90, 50%), weighted score = 16 + 21 + 45 = 82 (not 80)."
+        },
+        {
+          "type": "p",
+          "text": "**3.6 Geometric Mean:** GM = (∏ Xᵢ)^(1/n) = exp((1/n) Σ ln Xᵢ) for positive multiplicative factors. For annual multipliers 1.10, 1.20, 0.90: GM = (1.188)^(1/3) ≈ 1.059 (5.9% compound growth)."
+        },
+        {
+          "type": "p",
+          "text": "**3.7–3.12 Median & Mode:** The median is the middle value at position (n+1)/2 (for [20, 22, 24, 26, 280], median remains 24). The mode is the most frequent value (unimodal, bimodal, multimodal). Use Mean for symmetric numerical data, Median for skewed numerical data, Mode for nominal categories, Weighted Mean for weighted scores, and Geometric Mean for compound growth."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Measures of Dispersion and Variability",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Range, Variance, Standard Deviation, CV and MAD"
+        },
+        {
+          "type": "p",
+          "text": "Two classes can both have mean 74 while Class A [70, 72, 74, 76, 78] is tight and Class B [30, 50, 74, 98, 118] is widely dispersed."
+        },
+        {
+          "type": "table",
+          "headers": ["Measure", "Formula / Definition", "Sensitivity to outliers"],
+          "rows": [
+            ["Range", "Xₘₐₓ − Xₘᵢₙ", "Very high"],
+            ["Population Variance (σ²)", "Σ(Xᵢ − μ)² / N", "High (squared deviations)"],
+            ["Sample Variance (s²)", "Σ(Xᵢ − x̄)² / (n − 1) (Bessel's correction for unbiasedness)", "High"],
+            ["Standard Deviation (s)", "√s² (returns to original units)", "High"],
+            ["Coefficient of Variation (CV)", "(s / x̄) × 100 (for ratio-scale positive means)", "Sensitive through SD and mean"],
+            ["Mean Absolute Deviation", "(1/n) Σ |Xᵢ − x̄|", "Moderate"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Worked Example [2, 4, 6]:** Mean = 4, squared deviations = 4 + 0 + 4 = 8. Population σ² = 8/3 = 2.667; Sample s² = 8/(3−1) = 4; Sample SD s = √4 = 2. For Machine A (mean 100, SD 5 → CV = 5%) vs Machine B (mean 500, SD 20 → CV = 4%), Machine A has greater relative variability."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Quartiles, Percentiles and Interquartile Range",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Quantiles, IQR and Five-Number Summary"
+        },
+        {
+          "type": "p",
+          "text": "Quartiles divide an ordered dataset into four sections: Q1 (25th percentile), Q2 (50th / median), Q3 (75th percentile). For [10, 20, 30, 40, 50, 60, 70, 80]: Q1 = 25, Q2 = 45, Q3 = 65, IQR = Q3 − Q1 = 40. Note that software packages (Excel, R, NumPy, pandas) may use slightly different quantile interpolation conventions."
+        },
+        {
+          "type": "p",
+          "text": "**Percentiles & Boxplots:** Percentiles divide ordered data into 100 sections (e.g., 95th percentile response time = 800 ms means ~95% of requests are ≤ 800 ms). Distinguish percentile value (numerical threshold) from percentile rank (percentage at or below a value). The five-number summary is Minimum, Q1, Median, Q3, Maximum; in a Tukey boxplot, whiskers extend to the most extreme points within 1.5×IQR fences and points beyond are plotted individually."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Frequency and Cumulative Distributions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "6. Frequency, Relative Frequency, Cumulative Frequency & Histograms"
+        },
+        {
+          "type": "p",
+          "text": "Four forms: Absolute frequency (count f), Relative frequency (f / n), Percentage frequency ((f / n) × 100), and Cumulative frequency (running total). Cumulative Relative Frequency CRF = Cumulative Frequency / n. For grouped distributions, Class Width = Upper Boundary − Lower Boundary, and Sturges' rule suggests k = 1 + 3.322 log₁₀(n) classes as an initial guideline (e.g., n = 100 → k ≈ 8)."
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Histogram", "Bar chart"],
+          "rows": [
+            ["Data", "Numerical, generally continuous", "Categorical or discrete categories"],
+            ["Bars", "Usually adjacent (area represents frequency if unequal widths)", "Usually separated with gaps"],
+            ["Horizontal axis", "Numerical intervals", "Categories"],
+            ["Main purpose", "Distribution shape", "Category comparison"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An ogive (cumulative frequency curve) plots cumulative frequency against class boundaries to estimate medians and percentiles."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Skewness and Kurtosis",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Understanding Skewness"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution", "Tail & Shape", "Typical Mean / Median / Mode Pattern"],
+          "rows": [
+            ["Symmetrical (γ₁ ≈ 0)", "Balanced left and right sides", "Mean = Median = Mode (theoretical normal)"],
+            ["Positive / Right-Skewed (γ₁ > 0)", "Longer tail toward higher values (e.g., income)", "Mode < Median < Mean"],
+            ["Negative / Left-Skewed (γ₁ < 0)", "Longer tail toward lower values (e.g., easy exam)", "Mean < Median < Mode"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Population skewness γ₁ = E[(X − μ)³] / σ³. Pearson's coefficients: Sk₁ = (x̄ − Mode) / s and Sk₂ = 3(x̄ − Median) / s."
+        },
+        {
+          "type": "h3",
+          "text": "8. Understanding Kurtosis"
+        },
+        {
+          "type": "p",
+          "text": "Population kurtosis β₂ = E[(X − μ)⁴] / σ⁴; Excess kurtosis γ₂ = β₂ − 3. Mesokurtic (γ₂ = 0, normal reference), Leptokurtic (γ₂ > 0, heavier tails / more extreme observations), Platykurtic (γ₂ < 0, lighter tails). Kurtosis primarily describes relative tail behaviour rather than simply peak height."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Correlation and Covariance",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Covariance & 10. Correlation"
+        },
+        {
+          "type": "p",
+          "text": "**Covariance:** Population Cov(X,Y) = (1/N) Σ(Xᵢ − μ_X)(Yᵢ − μ_Y); Sample s_XY = (1/(n−1)) Σ(Xᵢ − x̄)(Yᵢ − ȳ). Positive covariance means variables move together; negative means opposite directions; zero means no linear co-variation (though nonlinear relationships can still exist). Limitation: units are product of X and Y units (e.g., hour-marks)."
+        },
+        {
+          "type": "p",
+          "text": "**Pearson Correlation (r):** r = Cov(X,Y) / (s_X s_Y), dimensionless with −1 ≤ r ≤ +1. Measures linear association only (Y = X² over symmetric X has r ≈ 0 despite exact determinism). Descriptive strength guidelines: 0.00–0.19 very weak, 0.20–0.39 weak, 0.40–0.59 moderate, 0.60–0.79 strong, 0.80–1.00 very strong."
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Pearson Correlation", "Spearman Rank Correlation"],
+          "rows": [
+            ["Data basis", "Original numerical measurements", "Ranks"],
+            ["Main relationship", "Linear", "Monotonic (need not be straight line)"],
+            ["Outlier sensitivity", "Sensitive", "Often more resistant"],
+            ["Ordinal rankings", "Not directly suited", "Suitable"],
+            ["Output range", "−1 to +1", "−1 to +1"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Correlation ≠ Causation & Anscombe's Quartet:** Ice cream sales and swimming accidents correlate due to warmer weather (confounding). Anscombe's Quartet proves four datasets with nearly identical means, variances, and correlations can have completely different scatterplots — always visualize alongside summary statistics."
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Multivariate Exploration and Pattern Discovery",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11. Trends, Clusters, Anomalies, Correlation Matrices & Simpson's Paradox"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Trends: General movement over time or ordered variables (distinguish long-term growth/seasonality from short-term random noise).",
+            "Clusters: Groups sharing similar characteristics (e.g., frequency vs spending segments).",
+            "Anomalies: Unusual observations or patterns — investigate whether error or real event.",
+            "Correlation Matrix: Pairwise correlations across numerical variables (diagonal = 1.00); helps spot related features and potential multicollinearity.",
+            "Simpson's Paradox: An aggregated relationship reverses when separated into subgroups (e.g., Hospital A vs B overall vs stratified by patient severity)."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Analytical requirement", "Suitable visualization"],
+          "rows": [
+            ["Numerical distribution", "Histogram / Density plot"],
+            ["Numerical spread & extremes", "Boxplot / Dot plot"],
+            ["Categorical frequencies", "Bar chart"],
+            ["Two numerical variables", "Scatterplot"],
+            ["Numerical by category", "Grouped boxplot"],
+            ["Time-based trends", "Line chart"],
+            ["Many variables / correlations", "Pair plot / Correlation heatmap"],
+            ["Two categorical variables", "Stacked bar chart / Mosaic plot"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Robust Descriptive Statistics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12. Median, IQR, MAD, Trimmed Mean & Winsorized Mean"
+        },
+        {
+          "type": "table",
+          "headers": ["Objective", "Classical measure", "Robust alternative"],
+          "rows": [
+            ["Central location", "Mean", "Median"],
+            ["Spread", "Standard deviation", "MAD = Median(|Xᵢ − x̃|); Scaled MAD = 1.4826 × MAD"],
+            ["Spread", "Range", "IQR = Q₃ − Q₁"],
+            ["Central summary", "Arithmetic mean", "Trimmed mean (removes k% from each tail)"],
+            ["Central summary", "Arithmetic mean", "Winsorized mean (replaces tail extremes with boundary values)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Worked MAD Example [2, 4, 6, 8, 100]:** Median = 6, absolute deviations = [4, 2, 0, 2, 94] → sorted [0, 2, 2, 4, 94] → MAD = 2. Reporting both classical (Mean ₹75,000, SD ₹95,000) and robust (Median ₹35,000, IQR ₹40,000, MAD ₹12,000) summaries gives a complete picture."
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Integrated E-Commerce Case Study",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13. Case Study: Exploratory Analysis of 20,000 E-Commerce Customers"
+        },
+        {
+          "type": "p",
+          "text": "Across 9 variables (Customer ID, Age, Annual income, Monthly spending, Purchase frequency, Website visits, Product category, Membership, Satisfaction): Univariate monthly spending shows Mean ₹5,500 vs Median ₹3,800 (Q1 ₹2,000, Q3 ₹6,000, SD ₹7,000), indicating right skew. Bivariate income vs spending yields r = 0.72 (strong positive linear association, not proof of causation). Multivariate correlation matrices, grouped summaries, frequency tables, P90/P95, and robust summaries (Median, IQR, MAD, trimmed mean) complete the investigation."
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Practical Python Laboratories",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "14. Lab 01: Univariate EDA (Pandas + NumPy + Matplotlib)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nspending = pd.Series([\n    1200, 1500, 1800, 2000, 2200, 2500, 2800, 3000, 3500, 4000,\n    4500, 5000, 6000, 7500, 9000, 12000, 15000, 18000, 25000, 45000\n])\nprint(\"Mean:\", spending.mean(), \"Median:\", spending.median())\nprint(\"Var:\", spending.var(), \"SD:\", spending.std())\nprint(\"IQR:\", spending.quantile(0.75) - spending.quantile(0.25))\nprint(\"P90:\", spending.quantile(0.90), \"P95:\", spending.quantile(0.95))\nprint(\"Skew:\", spending.skew(), \"Excess Kurtosis:\", spending.kurt())"
+        },
+        {
+          "type": "h3",
+          "text": "15. Lab 02: Bivariate Analysis & Correlation"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"Study_Hours\": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],\n    \"Exam_Score\": [45, 50, 58, 61, 68, 72, 75, 83, 87, 91]\n})\nprint(\"Covariance:\", df[\"Study_Hours\"].cov(df[\"Exam_Score\"]))\nprint(\"Pearson r:\", df[\"Study_Hours\"].corr(df[\"Exam_Score\"], method=\"pearson\"))\nprint(\"Spearman rho:\", df[\"Study_Hours\"].corr(df[\"Exam_Score\"], method=\"spearman\"))"
+        },
+        {
+          "type": "h3",
+          "text": "16. Lab 03: Multivariate EDA & Correlation Matrix"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"Age\": [22, 25, 31, 28, 35, 42, 24, 30, 38, 45],\n    \"Income\": [30000, 40000, 55000, 45000, 70000, 85000, 35000, 60000, 75000, 95000],\n    \"Website_Visits\": [20, 25, 18, 30, 12, 10, 28, 22, 14, 8],\n    \"Monthly_Spending\": [3000, 4500, 6000, 5000, 8500, 10000, 4000, 7500, 9000, 12000],\n    \"Purchases\": [3, 4, 5, 4, 7, 8, 4, 6, 7, 9]\n})\nprint(df.describe())\nprint(df.corr(method=\"pearson\"))"
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Assignment & Knowledge Assessment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "17. University-Level Assignment (100 Marks)"
+        },
+        {
+          "type": "p",
+          "text": "Select a public dataset (≥ 500 observations, ≥ 8 variables from UCI, Kaggle, or India Open Government Data) and produce a Comprehensive EDA Report covering Sections A–H: Dataset understanding (10), Univariate analysis (20), Bivariate analysis (15), Multivariate analysis (15), Descriptive statistics & formulas (15), Skewness/kurtosis & distribution interpretation (10), Robust descriptive statistics (5), and Final report & interpretation (10)."
+        },
+        {
+          "type": "h3",
+          "text": "18. DS03 Examination"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 15-question DS03 Examination, explore the 3 EDA Levels, review the Mathematical Formula Reference, and track the Python Labs."
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Revision, Formulas & Next Module",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "20. Important Mathematical Formula Reference"
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Formulas"],
+          "rows": [
+            ["Central tendency", "Mean = ΣXᵢ/n  |  Weighted = ΣwᵢXᵢ/Σwᵢ  |  GM = (∏ Xᵢ)^(1/n)"],
+            ["Dispersion", "Range = Xₘₐₓ − Xₘᵢₙ  |  s² = Σ(Xᵢ − x̄)²/(n−1)  |  s = √s²  |  CV = (s/x̄)×100"],
+            ["Quantiles & Frequency", "IQR = Q₃ − Q₁  |  RF = f/n  |  CRF = CF/n"],
+            ["Distribution shape", "γ₁ = E[(X−μ)³]/σ³  |  γ₂ = E[(X−μ)⁴]/σ⁴ − 3"],
+            ["Association", "Cov(X,Y) = E[(X−μ_X)(Y−μ_Y)]  |  r = s_XY / (s_X s_Y)"],
+            ["Robust statistics", "MAD = Median(|Xᵢ − x̃|)  |  MAD_scaled = 1.4826 × MAD"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "21. Recommended Academic Learning Resources"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "NIST — Engineering Statistics Handbook: Exploratory Data Analysis & Skewness/Kurtosis",
+            "Pennsylvania State University — STAT 200 (Describing Data) & STAT 505 (Applied Multivariate Statistical Analysis)",
+            "Technical University of Denmark — Introduction to Statistics with Python"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "23. Connection to the Next Module"
+        },
+        {
+          "type": "p",
+          "text": "Foundation completed: DS03 — Exploratory Data Analysis & Descriptive Statistics. Proposed Next Module (Phase 1): DS04 — Probability Theory & Random Variables (sample spaces, probability rules, conditional probability, independence, Bayes' theorem, random variables, expected value, variance, and probability distributions)."
+        }
+      ]
+    }
+  ]
+}

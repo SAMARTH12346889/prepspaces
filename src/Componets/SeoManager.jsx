@@ -325,6 +325,12 @@ const routeMeta = {
     keywords: "Data Quality, Statistical Preprocessing, MCAR MAR MNAR, Imputation, Outlier Detection, IQR, Z-score, Modified Z-score, Box-Cox, Yeo-Johnson, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/data-quality-statistical-preprocessing`,
   },
+  "/learning/data-science/exploratory-data-analysis-descriptive-statistics": {
+    title: "DS03: Exploratory Data Analysis & Descriptive Statistics | PrepSpaces",
+    description: "Master Exploratory Data Analysis and Descriptive Statistics: univariate, bivariate, and multivariate EDA, central tendency, dispersion, quantiles, skewness, kurtosis, covariance, correlation, and robust statistics.",
+    keywords: "Exploratory Data Analysis, Descriptive Statistics, Univariate Bivariate Multivariate, Mean Median Mode, Variance Standard Deviation, Skewness Kurtosis, Pearson Spearman Correlation, MAD, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/exploratory-data-analysis-descriptive-statistics`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

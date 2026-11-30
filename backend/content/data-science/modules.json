@@ -20,5 +20,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "exploratory-data-analysis-descriptive-statistics",
+    "courseId": "data-science",
+    "index": 3,
+    "name": "DS03. Exploratory Data Analysis & Descriptive Statistics",
+    "route": "/learning/data-science/exploratory-data-analysis-descriptive-statistics",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
