@@ -379,6 +379,18 @@ const routeMeta = {
     keywords: "Statistics for Data Analysts, Descriptive Statistics, Variance, Standard Deviation, IQR, Bayes Theorem, Normal Binomial Poisson, Central Limit Theorem, Standard Error, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/statistics-probability-for-data-analysts`,
   },
+  "/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation": {
+    title: "DA M8: Statistical Inference, Hypothesis Testing & Experimentation | PrepSpaces",
+    description: "Master confidence intervals, standard errors, p-values, Type I/II errors, statistical power, t-tests, chi-square tests, ANOVA, experimental design, and A/B testing.",
+    keywords: "Statistical Inference, Confidence Intervals, Hypothesis Testing, P-Values, T-Test, Chi-Square, ANOVA, Experimental Design, A/B Testing, Sample Ratio Mismatch, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation`,
+  },
+  "/courses/data-analytics/statistical-inference-hypothesis-testing-experimentation": {
+    title: "DA M8: Statistical Inference, Hypothesis Testing & Experimentation | PrepSpaces",
+    description: "Master confidence intervals, standard errors, p-values, Type I/II errors, statistical power, t-tests, chi-square tests, ANOVA, experimental design, and A/B testing.",
+    keywords: "Statistical Inference, Confidence Intervals, Hypothesis Testing, P-Values, T-Test, Chi-Square, ANOVA, Experimental Design, A/B Testing, Sample Ratio Mismatch, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

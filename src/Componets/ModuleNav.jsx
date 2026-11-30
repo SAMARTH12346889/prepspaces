@@ -315,6 +315,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "excel-for-data-analysis", name: "DA M5. Excel for Data Analysis", route: "/learning/data-analytics/excel-for-data-analysis" },
   { id: "advanced-excel-pivot-tables-dashboards", name: "DA M6. Advanced Excel, Pivot Tables & Spreadsheet Dashboards", route: "/learning/data-analytics/advanced-excel-pivot-tables-dashboards" },
   { id: "statistics-probability-for-data-analysts", name: "DA M7. Statistics & Probability for Data Analysts", route: "/learning/data-analytics/statistics-probability-for-data-analysts" },
+  { id: "statistical-inference-hypothesis-testing-experimentation", name: "DA M8. Statistical Inference, Hypothesis Testing & Experimentation", route: "/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation" },
 ];
 
 export default function ModuleNav({

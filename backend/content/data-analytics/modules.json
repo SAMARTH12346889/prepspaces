@@ -75,5 +75,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "statistical-inference-hypothesis-testing-experimentation",
+    "courseId": "data-analytics",
+    "index": 8,
+    "name": "DA M8. Statistical Inference, Hypothesis Testing & Experimentation",
+    "route": "/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
