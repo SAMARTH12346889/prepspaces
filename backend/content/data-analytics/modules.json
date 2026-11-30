@@ -240,5 +240,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "power-bi-data-visualization-reports-dashboard-design",
+    "courseId": "data-analytics",
+    "index": 23,
+    "name": "DA M23. Power BI Data Visualization, Reports & Dashboard Design",
+    "route": "/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

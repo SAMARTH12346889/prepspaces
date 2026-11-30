@@ -559,6 +559,18 @@ const routeMeta = {
     keywords: "Advanced DAX, Time Intelligence, ALLSELECTED, ALLEXCEPT, REMOVEFILTERS, DATESYTD, DATEADD, RANKX, Budget Variance, Semi-Additive, DAX Studio, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations`,
   },
+  "/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design": {
+    title: "DA M23: Power BI Data Visualization, Reports & Dashboard Design | PrepSpaces",
+    description: "Master Power BI visual analytics, chart selection, conditional formatting, Sync Slicers, Cross-Filtering, Drill-Through, Report Page Tooltips, Bookmarks, Dynamic Titles, Field Parameters, Decomposition Tree, Accessibility, and Report QA.",
+    keywords: "Power BI Visualization, Dashboard Design, Report Page Tooltip, Drill-Through, Field Parameters, Bookmarks, Conditional Formatting, Decomposition Tree, Accessibility, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design`,
+  },
+  "/courses/data-analytics/power-bi-data-visualization-reports-dashboard-design": {
+    title: "DA M23: Power BI Data Visualization, Reports & Dashboard Design | PrepSpaces",
+    description: "Master Power BI visual analytics, chart selection, conditional formatting, Sync Slicers, Cross-Filtering, Drill-Through, Report Page Tooltips, Bookmarks, Dynamic Titles, Field Parameters, Decomposition Tree, Accessibility, and Report QA.",
+    keywords: "Power BI Visualization, Dashboard Design, Report Page Tooltip, Drill-Through, Field Parameters, Bookmarks, Conditional Formatting, Decomposition Tree, Accessibility, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

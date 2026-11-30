@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   Code2,
@@ -526,6 +527,13 @@ export default function DataAnalyticsAdvancedDax() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DA M21 — DAX Fundamentals &amp; Business Calculations</span>
+          </button>
+          <button
+            onClick={() => navigate("/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <span>Next: DA M23 — Power BI Data Visualization, Reports &amp; Dashboard Design</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>
