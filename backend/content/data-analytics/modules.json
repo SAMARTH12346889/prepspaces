@@ -86,5 +86,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "sql-fundamentals-for-data-analysts",
+    "courseId": "data-analytics",
+    "index": 9,
+    "name": "DA M9. SQL Fundamentals for Data Analysts",
+    "route": "/learning/data-analytics/sql-fundamentals-for-data-analysts",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

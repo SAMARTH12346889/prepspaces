@@ -391,6 +391,18 @@ const routeMeta = {
     keywords: "Statistical Inference, Confidence Intervals, Hypothesis Testing, P-Values, T-Test, Chi-Square, ANOVA, Experimental Design, A/B Testing, Sample Ratio Mismatch, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation`,
   },
+  "/learning/data-analytics/sql-fundamentals-for-data-analysts": {
+    title: "DA M9: SQL Fundamentals for Data Analysts | PrepSpaces",
+    description: "Master relational databases, PostgreSQL data types, SELECT, DISTINCT, WHERE, LIKE/ILIKE, IN, BETWEEN, NULL handling, CASE, aggregates, GROUP BY, HAVING, and retail SQL analysis.",
+    keywords: "SQL Fundamentals, PostgreSQL, Relational Database, SELECT, WHERE, GROUP BY, HAVING, CASE, NULL Three-Valued Logic, Primary Key, Foreign Key, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/sql-fundamentals-for-data-analysts`,
+  },
+  "/courses/data-analytics/sql-fundamentals-for-data-analysts": {
+    title: "DA M9: SQL Fundamentals for Data Analysts | PrepSpaces",
+    description: "Master relational databases, PostgreSQL data types, SELECT, DISTINCT, WHERE, LIKE/ILIKE, IN, BETWEEN, NULL handling, CASE, aggregates, GROUP BY, HAVING, and retail SQL analysis.",
+    keywords: "SQL Fundamentals, PostgreSQL, Relational Database, SELECT, WHERE, GROUP BY, HAVING, CASE, NULL Three-Valued Logic, Primary Key, Foreign Key, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/sql-fundamentals-for-data-analysts`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
