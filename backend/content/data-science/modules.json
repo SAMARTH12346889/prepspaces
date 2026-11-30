@@ -119,5 +119,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "nonparametric-robust-statistical-methods",
+    "courseId": "data-science",
+    "index": 12,
+    "name": "DS12. Nonparametric & Robust Statistical Methods",
+    "route": "/learning/data-science/nonparametric-robust-statistical-methods",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

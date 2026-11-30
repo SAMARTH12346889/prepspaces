@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   HelpCircle,
@@ -539,6 +540,14 @@ export default function DataScienceRegression() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DS10 — Causal Inference &amp; Observational Studies</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-science/nonparametric-robust-statistical-methods")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+          >
+            <span>Next: DS12 — Nonparametric &amp; Robust Statistical Methods</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

@@ -379,6 +379,12 @@ const routeMeta = {
     keywords: "Regression Analysis, Generalized Linear Models, OLS, Multiple Linear Regression, VIF Multicollinearity, Logistic Regression, Odds Ratio, Poisson Regression, Logit Link, IRLS, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/regression-analysis-generalized-linear-models`,
   },
+  "/learning/data-science/nonparametric-robust-statistical-methods": {
+    title: "DS12: Nonparametric & Robust Statistical Methods | PrepSpaces",
+    description: "Master Nonparametric and Robust Statistical Methods: Sign test, Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis, Friedman test, permutation tests, MAD, Huber and Theil-Sen regression, Spearman and Kendall rank correlation.",
+    keywords: "Nonparametric Statistics, Robust Statistics, Mann-Whitney U, Wilcoxon Signed-Rank, Kruskal-Wallis, Friedman Test, Permutation Test, MAD, Theil-Sen Regression, Spearman Kendall, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/nonparametric-robust-statistical-methods`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

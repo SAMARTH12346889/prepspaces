@@ -350,6 +350,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "experimental-design-ab-testing", name: "DS09. Experimental Design & A/B Testing", route: "/learning/data-science/experimental-design-ab-testing" },
   { id: "causal-inference-observational-studies", name: "DS10. Causal Inference & Observational Studies", route: "/learning/data-science/causal-inference-observational-studies" },
   { id: "regression-analysis-generalized-linear-models", name: "DS11. Regression Analysis & Generalized Linear Models", route: "/learning/data-science/regression-analysis-generalized-linear-models" },
+  { id: "nonparametric-robust-statistical-methods", name: "DS12. Nonparametric & Robust Statistical Methods", route: "/learning/data-science/nonparametric-robust-statistical-methods" },
 ];
 
 export default function ModuleNav({
