@@ -307,6 +307,18 @@ const routeMeta = {
     keywords: "Data Analytics, Business Intelligence, Descriptive Diagnostic Predictive Prescriptive Analytics, Business Analytics Lifecycle, KPIs, ROAS, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics`,
   },
+  "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
+    title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
+    description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",
+    keywords: "Business Problem Solving, KPI Frameworks, SMART Goals, OKRs, KPI Tree, KPI Dictionary, North Star Metric, Balanced Scorecard, CLV, CAC, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/business-problem-solving-kpi-frameworks`,
+  },
+  "/courses/data-analytics/business-problem-solving-kpi-frameworks": {
+    title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
+    description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",
+    keywords: "Business Problem Solving, KPI Frameworks, SMART Goals, OKRs, KPI Tree, KPI Dictionary, North Star Metric, Balanced Scorecard, CLV, CAC, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/business-problem-solving-kpi-frameworks`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

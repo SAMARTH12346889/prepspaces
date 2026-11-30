@@ -9,5 +9,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "business-problem-solving-kpi-frameworks",
+    "courseId": "data-analytics",
+    "index": 2,
+    "name": "DA M2. Business Problem Solving, Metrics & KPI Frameworks",
+    "route": "/learning/data-analytics/business-problem-solving-kpi-frameworks",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
   }
 ]
