@@ -1,0 +1,203 @@
+{
+  "moduleNumber": "DA M25",
+  "title": "Tableau & Modern BI Ecosystem",
+  "subtitle": "Tableau Desktop, Live vs. Extract, Discrete vs. Continuous, LOD Expressions, Dashboard Actions, Looker Studio & BI Platform Selection",
+  "badges": [
+    "Data Analytics & BI",
+    "Tableau & Modern BI",
+    "Module 25"
+  ],
+  "overview": {
+    "description": "Master Tableau Desktop, Tableau's calculation and LOD engine, interactive dashboard actions, data storytelling, Looker Studio, and enterprise BI platform selection across Tableau, Power BI, and Looker Studio.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "DA M25 expands your Business Intelligence toolkit beyond Microsoft Power BI into Tableau and the broader modern BI ecosystem. You will learn how Tableau's visual exploration model, blue/green pills, Order of Operations, Level of Detail (LOD) expressions, and Dashboard Actions work—and how to recreate the exact same executive dashboard in both Tableau and Power BI."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tableau Ecosystem & Interface: Desktop, Prep Builder, Cloud, Server, Public, Mobile; Data Source tab, Data pane, Rows/Columns shelves, Marks card, Filters/Pages shelves, Worksheets, Dashboards, and Stories.",
+          "Data Connectivity & Modeling: Relationships vs. Physical Joins (Inner, Left, Right, Full Outer) vs. Unions; Live connections vs. Hyper Extracts.",
+          "Fields & Calculations: Dimensions vs. Measures, Discrete (blue pills -> headers) vs. Continuous (green pills -> axes), Calculated Fields, Table Calculations (RUNNING_SUM, WINDOW_SUM, RANK, LOOKUP, INDEX) with Addressing & Partitioning.",
+          "Filters, Parameters, Sets & LODs: Tableau's 8-stage Order of Operations, Context Filters vs. Dimension Filters, Parameters, IN/OUT Sets, Groups/Hierarchies, and FIXED / INCLUDE / EXCLUDE LOD expressions.",
+          "Interactivity, Storytelling & Multi-BI Comparison: Filter/Highlight/URL/Go-to-Sheet/Parameter/Set Actions, Tableau Stories, Looker Studio for marketing analytics, Tableau vs. Power BI vs. Looker Studio selection, and the dual-platform Retail Dashboard Lab."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "tableau-ecosystem-interface",
+      "badge": "01 · Ecosystem & Interface",
+      "title": "Tableau Ecosystem & Desktop Workspace",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tableau is an end-to-end visual analytics platform spanning Tableau Desktop (authoring), Tableau Prep Builder (cleaning & shaping), Tableau Cloud / Server (enterprise publishing & governance), Tableau Public (portfolio sharing—never for confidential data), and Tableau Mobile."
+        },
+        {
+          "type": "table",
+          "headers": ["Workbook Component", "Purpose"],
+          "rows": [
+            ["Data Source Tab", "Connect files/databases, configure relationships, joins, unions, and data types"],
+            ["Data Pane", "Lists Dimensions (categorical/grouping) and Measures (quantitative/aggregatable)"],
+            ["Rows & Columns Shelves", "Define vertical and horizontal axes or headers"],
+            ["Marks Card", "Controls Color, Size, Label, Detail, Tooltip, and Shape encodings"],
+            ["Worksheet", "One individual visualization (e.g., bar chart, trend line, map)"],
+            ["Dashboard", "Combines multiple worksheets, KPIs, containers, and interactive actions"],
+            ["Story", "Ordered sequence of story points communicating an analytical narrative"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections-live-vs-extract",
+      "badge": "02 · Connections & Extracts",
+      "title": "Relationships vs. Joins vs. Unions & Live vs. Extract",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Relationships: Connect logical tables on common keys while preserving each table's native grain (preventing premature duplication).",
+            "Joins (Inner, Left, Right, Full Outer): Physically merge columns and rows on matching keys—always validate totals to catch many-to-many row multiplication.",
+            "Unions: Vertically append rows from compatible datasets (e.g., Sales_2024 + Sales_2025)."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "Live Connection", "Hyper Extract (.hyper)"],
+          "rows": [
+            ["Data Retrieval", "Queries underlying database on interaction", "Uses stored local/cloud Hyper snapshot"],
+            ["Freshness", "Near-real-time (depends on source updates)", "Depends on extract refresh schedule"],
+            ["Performance", "Depends on database & network speed", "Typically faster for heavy analytical dashboards"],
+            ["Best Used When", "Data changes continuously & DB is fast", "Performance matters or source is expensive/offline"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dimensions-measures-discrete-continuous",
+      "badge": "03 · Field Roles & Pills",
+      "title": "Dimensions, Measures & Discrete (Blue) vs. Continuous (Green)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A common misconception is that blue means Dimension and green means Measure. In Tableau, blue means Discrete (distinct categories/headers) and green means Continuous (unbroken range/axis)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Dimensions: Qualitative/categorical fields used to slice and group (Region, Category, Customer Name, Order Date).",
+            "Measures: Quantitative fields aggregated via SUM(), AVG(), MIN(), MAX(), COUNT(), COUNTD(), MEDIAN().",
+            "Order Date Example: Discrete Month produces separate headers (Jan | Feb | Mar); Continuous Month produces a chronological time axis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calculated-fields-table-calcs",
+      "badge": "04 · Calculations",
+      "title": "Calculated Fields & Table Calculations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Calculated fields compute new row-level or aggregate metrics across your workbook, whereas Table Calculations (RUNNING_SUM, WINDOW_SUM, RANK, LOOKUP, INDEX) compute across values already aggregated in the current view."
+        },
+        {
+          "type": "code",
+          "language": "sql",
+          "code": "// Profit Margin (Aggregate Calculated Field)\nSUM([Profit]) / SUM([Sales])\n\n// Sales Performance Tier\nIF SUM([Sales]) >= 100000 THEN \"High\"\nELSEIF SUM([Sales]) >= 50000 THEN \"Medium\"\nELSE \"Low\"\nEND\n\n// Cumulative Running Sales (Table Calculation)\nRUNNING_SUM(SUM([Sales]))"
+        },
+        {
+          "type": "p",
+          "text": "Addressing defines the direction a table calculation moves (e.g., across Months); Partitioning defines where the calculation restarts (e.g., per Region)."
+        }
+      ]
+    },
+    {
+      "id": "order-of-operations-parameters-sets",
+      "badge": "05 · Order of Operations",
+      "title": "Filters, Order of Operations, Parameters & Sets",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Extract Filters (restrict data pulled into .hyper)",
+            "Data Source Filters (limit records at source level)",
+            "Context Filters (create a primary subset before FIXED LODs)",
+            "FIXED Level of Detail (LOD) Calculations",
+            "Dimension Filters (filter categorical fields)",
+            "INCLUDE and EXCLUDE LOD Calculations",
+            "Measure Filters (filter aggregated numeric results)",
+            "Table Calculation Filters (filter view after table calcs run)"
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Parameters: User-controlled dynamic inputs (e.g., Select Metric or Top N) wired into calculated fields via CASE/IF.",
+            "Sets: Dynamic or fixed IN/OUT subsets of dimension members (e.g., Top 10 Customers by Sales).",
+            "Groups & Hierarchies: Combine cities into custom regions (Groups) or enable drill-down paths like Country -> State -> City (Hierarchies)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lod-expressions",
+      "badge": "06 · LOD Expressions",
+      "title": "Level of Detail (FIXED, INCLUDE, EXCLUDE)",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["LOD Type", "Behavior", "Example Syntax & Use Case"],
+          "rows": [
+            ["FIXED", "Computes at explicitly specified dimensions, independent of view dimensions (after Context filters)", "{ FIXED [Customer Name] : SUM([Sales]) } — Customer lifetime spend"],
+            ["INCLUDE", "Adds specified dimensions to the current view's grain before re-aggregating", "{ INCLUDE [Customer Name] : SUM([Sales]) } — Avg customer spend per region"],
+            ["EXCLUDE", "Removes specified dimensions from the current view's grain", "{ EXCLUDE [Region] : SUM([Sales]) } — Category total compared to regional category"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Always check grain when computing averages: an average of customer-level averages (225) differs from the overall average order value (200) when customers place different numbers of orders."
+        }
+      ]
+    },
+    {
+      "id": "dashboard-actions-storytelling",
+      "badge": "07 · Actions & Storytelling",
+      "title": "Interactive Dashboard Actions, Publishing & Storytelling",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Dashboard Actions: Filter Actions (cross-filter sheets), Highlight Actions (emphasize marks while keeping context), URL Actions, Go to Sheet Actions, Parameter Actions, and Set Actions.",
+            "Tableau Stories: Combine story points (What Happened -> Why It Happened -> What Should We Do) into a guided executive narrative.",
+            "Workbook Formats & Governance: .twb (workbook XML), .twbx (packaged workbook with data/images), .tds/.tdsx (data sources), .hyper (extracts). Enforce Row-Level Security in platform/data rules—never rely on hiding sheets or filters."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modern-bi-comparison-lab",
+      "badge": "08 · Modern BI & Lab",
+      "title": "Tableau vs. Power BI vs. Looker Studio & Dual-Platform Lab",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Capability", "Tableau", "Microsoft Power BI", "Looker Studio"],
+          "rows": [
+            ["Core Strength", "Visual exploration & analytical flexibility", "Integrated semantic modeling, DAX & Microsoft ecosystem", "Lightweight marketing & web reporting"],
+            ["Data Prep & Modeling", "Tableau Prep, Relationships, Joins, LODs", "Power Query, Star Schema, DAX", "Calculated fields & data blending"],
+            ["Common Data Sources", "Warehouses, SQL, Cloud, Spreadsheets", "SQL Server, Azure, Fabric, Excel, APIs", "GA4, Google Ads, Sheets, BigQuery"],
+            ["Publishing", "Tableau Cloud / Tableau Server", "Power BI Service / Apps", "Web-based Google sharing"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In the DA M25 Practical Lab, build the 7-worksheet Retail Executive Dashboard in Tableau (.twbx) using Sample Superstore (with Filter Actions, Metric Parameter, Top N Parameter, Customer Set, RUNNING_SUM, and FIXED LOD), then recreate the exact same KPIs and interactions in Power BI (.pbix) using DAX and compare both platforms."
+        }
+      ]
+    }
+  ]
+}

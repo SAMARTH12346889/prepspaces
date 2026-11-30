@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   FileText,
   Sparkles,
@@ -122,11 +123,11 @@ export default function DataAnalyticsPowerBiService() {
             <span>Previous: DA M23 — Power BI Data Visualization, Reports &amp; Dashboard Design</span>
           </button>
           <button
-            onClick={() => navigate("/learning")}
+            onClick={() => navigate("/learning/data-analytics/tableau-modern-bi-ecosystem")}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-xs sm:text-sm font-semibold cursor-pointer"
           >
-            <FileText size={16} />
-            <span>All Data Analytics Modules</span>
+            <span>Next: DA M25 — Tableau &amp; Modern BI Ecosystem</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

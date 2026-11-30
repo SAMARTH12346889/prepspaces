@@ -583,6 +583,18 @@ const routeMeta = {
     keywords: "Power BI Service, Workspace Roles, Power BI Apps, Data Gateway, Scheduled Refresh, Row-Level Security, Object-Level Security, Deployment Pipelines, PL-300, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/power-bi-service-deployment-security-administration`,
   },
+  "/learning/data-analytics/tableau-modern-bi-ecosystem": {
+    title: "DA M25: Tableau & Modern BI Ecosystem | PrepSpaces",
+    description: "Master Tableau Desktop, Live vs. Hyper Extracts, Discrete vs. Continuous pills, Calculated Fields, Table Calculations, Order of Operations, FIXED/INCLUDE/EXCLUDE LODs, Dashboard Actions, Looker Studio, and BI platform selection.",
+    keywords: "Tableau Desktop, LOD Expressions, FIXED INCLUDE EXCLUDE, Table Calculations, Dashboard Actions, Looker Studio, Power BI vs Tableau, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/tableau-modern-bi-ecosystem`,
+  },
+  "/courses/data-analytics/tableau-modern-bi-ecosystem": {
+    title: "DA M25: Tableau & Modern BI Ecosystem | PrepSpaces",
+    description: "Master Tableau Desktop, Live vs. Hyper Extracts, Discrete vs. Continuous pills, Calculated Fields, Table Calculations, Order of Operations, FIXED/INCLUDE/EXCLUDE LODs, Dashboard Actions, Looker Studio, and BI platform selection.",
+    keywords: "Tableau Desktop, LOD Expressions, FIXED INCLUDE EXCLUDE, Table Calculations, Dashboard Actions, Looker Studio, Power BI vs Tableau, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/tableau-modern-bi-ecosystem`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

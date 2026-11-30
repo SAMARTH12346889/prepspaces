@@ -262,5 +262,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "tableau-modern-bi-ecosystem",
+    "courseId": "data-analytics",
+    "index": 25,
+    "name": "DA M25. Tableau & Modern BI Ecosystem",
+    "route": "/learning/data-analytics/tableau-modern-bi-ecosystem",
+    "questionCount": 8,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
