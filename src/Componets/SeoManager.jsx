@@ -439,6 +439,18 @@ const routeMeta = {
     keywords: "Python for Data Analysts, Jupyter Notebook, Decimal, Lists, Dictionaries, Comprehensions, Exception Handling, CSV, JSON, openpyxl, Virtual Environments, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/python-programming-essentials-for-analysts`,
   },
+  "/learning/data-analytics/numpy-pandas-data-manipulation": {
+    title: "DA M13: NumPy, Pandas & Data Manipulation | PrepSpaces",
+    description: "Master NumPy ndarrays, vectorization, broadcasting, pandas Series and DataFrames, CSV/Excel/JSON ingestion, missing values, deduplication, .str/.dt cleaning, GroupBy, validated merges, pivot/melt reshaping, and multi-file retail integration.",
+    keywords: "NumPy, pandas, DataFrame, Series, Vectorization, Broadcasting, Data Cleaning, GroupBy, merge validate, pivot_table, melt, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/numpy-pandas-data-manipulation`,
+  },
+  "/courses/data-analytics/numpy-pandas-data-manipulation": {
+    title: "DA M13: NumPy, Pandas & Data Manipulation | PrepSpaces",
+    description: "Master NumPy ndarrays, vectorization, broadcasting, pandas Series and DataFrames, CSV/Excel/JSON ingestion, missing values, deduplication, .str/.dt cleaning, GroupBy, validated merges, pivot/melt reshaping, and multi-file retail integration.",
+    keywords: "NumPy, pandas, DataFrame, Series, Vectorization, Broadcasting, Data Cleaning, GroupBy, merge validate, pivot_table, melt, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/numpy-pandas-data-manipulation`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

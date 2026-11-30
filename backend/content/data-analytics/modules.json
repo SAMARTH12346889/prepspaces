@@ -130,5 +130,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "numpy-pandas-data-manipulation",
+    "courseId": "data-analytics",
+    "index": 13,
+    "name": "DA M13. NumPy, Pandas & Data Manipulation",
+    "route": "/learning/data-analytics/numpy-pandas-data-manipulation",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

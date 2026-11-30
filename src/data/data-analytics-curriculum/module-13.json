@@ -1,0 +1,212 @@
+{
+  "moduleNumber": "DA M13",
+  "title": "NumPy, Pandas & Data Manipulation",
+  "subtitle": "Python + NumPy + pandas + Data Engineering Foundations",
+  "badges": [
+    "University-Level Curriculum",
+    "NumPy & Vectorization",
+    "pandas DataFrames & Merge",
+    "Multi-File Data Cleaning Lab"
+  ],
+  "overview": {
+    "description": "Develop the ability to manipulate, clean, combine, transform, validate, summarize, and export structured datasets using NumPy and pandas. Learn to work with real-world business data containing missing values, duplicate records, inconsistent formats, incorrect data types, and multiple information sources.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "DA M12 taught you Python programming fundamentals. DA M13 moves into NumPy and pandas—the core Python libraries used to ingest messy CSV, Excel, and JSON files, clean and validate records, join tables with cardinality checks, reshape data, and produce trustworthy analytical reports."
+      },
+      {
+        "type": "h3",
+        "text": "What You Will Build"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vectorized numerical computations and broadcasting with NumPy ndarrays.",
+          "Multi-format data ingestion from CSV, Excel (openpyxl), and nested JSON.",
+          "Structured data profiling, missing-value treatment, key-based deduplication, and type coercion.",
+          "Validated relational merges (validate='many_to_one', indicator=True), GroupBy named aggregations, and pivot/melt reshaping.",
+          "An end-to-end 5-file retail integration pipeline reconciling ₹148,900 net revenue across January and February 2026."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-numpy",
+      "badge": "Part 1",
+      "title": "NumPy: ndarrays, Dimensions, Indexing, Vectorization & Broadcasting",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NumPy (Numerical Python) provides the homogeneous multidimensional `ndarray`. Unlike Python lists where `prices * 2` repeats the list, NumPy arrays execute element-wise vectorized operations (`prices * 2` doubles every element)."
+        },
+        {
+          "type": "table",
+          "headers": ["Attribute / Function", "Purpose", "Example"],
+          "rows": [
+            ["ndim / shape / size / dtype", "Inspect dimensions, row/col lengths, total elements, and type", "sales.shape -> (2, 3)"],
+            ["zeros / ones / arange / linspace / full / eye", "Specialized array creation", "np.linspace(0, 100, 5)"],
+            ["Boolean Indexing", "Filter arrays with & (AND), | (OR), and parentheses", "prices[(prices >= 1000) & (prices <= 5000)]"],
+            ["reshape / flatten / ravel / .T", "Change dimensions or transpose", "np.arange(1, 13).reshape(3, 4)"],
+            ["axis=0 / axis=1", "0 = down rows (per column); 1 = across columns (per row)", "np.sum(sales, axis=0)"],
+            ["Broadcasting", "Operate across compatible array shapes without loops", "sales * np.array([1.0, 1.1, 1.2])"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note: `np.std()` defaults to population standard deviation (`ddof=0`); pass `ddof=1` for sample standard deviation."
+        }
+      ]
+    },
+    {
+      "id": "part-2-pandas-series-dataframes",
+      "badge": "Part 2",
+      "title": "pandas Series, DataFrames & Multi-Format Data Ingestion",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A `Series` is a 1D labeled array; a `DataFrame` is a 2D labeled table where each column is a `Series`. pandas reads tabular and semi-structured data from CSV, Excel, JSON, SQL, and Parquet."
+        },
+        {
+          "type": "table",
+          "headers": ["Format", "pandas Function", "Key Options"],
+          "rows": [
+            ["CSV", "pd.read_csv()", "usecols, dtype='string', parse_dates, na_values, chunksize, encoding"],
+            ["Excel (.xlsx)", "pd.read_excel()", "sheet_name='Products' or None (all sheets), engine='openpyxl'"],
+            ["JSON", "pd.read_json() / pd.json_normalize()", "orient='records', flatten nested dicts"],
+            ["SQL / Parquet", "pd.read_sql() / pd.read_parquet()", "Direct DB query or columnar analytical storage"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3-inspection-selection-filtering",
+      "badge": "Part 3",
+      "title": "Dataset Inspection, Selection (loc/iloc), Filtering & Sorting",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Always profile an unfamiliar dataset before transforming it using `head()`, `tail()`, `sample(5, random_state=42)`, `shape`, `info()`, `describe(include='all')`, `value_counts(dropna=False)`, `nunique()`, `isna().sum()`, and `duplicated().sum()`."
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Basis", "Slice Endpoint Behavior"],
+          "rows": [
+            ["df.loc[row_label, col_label]", "Label-based", "Inclusive of endpoint"],
+            ["df.iloc[row_pos, col_pos]", "Integer position-based", "Exclusive of endpoint"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "# Filtering with &, |, isin(), between(), and query()\nhigh_west = df[(df[\"revenue\"] > 30000) & (df[\"city\"].isin([\"Mumbai\", \"Pune\"]))]\nsorted_df = high_west.sort_values(by=[\"city\", \"revenue\"], ascending=[True, False])"
+        }
+      ]
+    },
+    {
+      "id": "part-4-cleaning-types-strings-dates",
+      "badge": "Part 4",
+      "title": "Missing Values, Deduplication, Type Conversion, Strings & Dates",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Missing Values: Distinguish 'unknown' from zero. Use `dropna(subset=[...])` for required keys, `fillna()`, median for skewed numeric columns, or `ffill()`/`bfill()` where justified.",
+            "Duplicates: Match deduplication `subset=[...]` to the table's grain (e.g., `drop_duplicates(subset=['customer_id'], keep='last')` after sorting by `updated_at`).",
+            "Types: Use `pd.to_numeric(col, errors='coerce')` so invalid text like `'two'` becomes `NaN`, and `.astype('Int64')` for nullable integers.",
+            "Strings (`.str`): `.str.strip()`, `.str.lower()`, `.str.title()`, `.str.replace(',', '', regex=False)`, `.str.contains(..., case=False, na=False)`.",
+            "Dates (`.dt`): `pd.to_datetime(col, errors='coerce')` turns invalid dates into `NaT`; extract `.dt.year`, `.dt.month`, `.dt.day_name()`, `.dt.to_period('M')`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5-groupby-merge-reshape",
+      "badge": "Part 5",
+      "title": "GroupBy Aggregations, Merge/Join/Concat & Reshaping (Pivot/Melt)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Use named aggregations with `groupby(..., as_index=False).agg(...)` for clean business summaries. When combining tables, prefer `pd.merge()` with `validate=` and `indicator=True` to catch duplicate keys and orphan records."
+        },
+        {
+          "type": "code",
+          "text": "# Safe Many-to-One Merge with Audit Indicator\nmerged = orders.merge(\n    customers[[\"customer_id\", \"customer_name\", \"city\"]],\n    on=\"customer_id\",\n    how=\"left\",\n    validate=\"many_to_one\",\n    indicator=True\n)\nunmatched = merged[merged[\"_merge\"] == \"left_only\"]"
+        },
+        {
+          "type": "table",
+          "headers": ["Reshaping Method", "Direction", "Key Behavior"],
+          "rows": [
+            ["df.pivot()", "Long -> Wide", "Requires unique index-column pairs; no aggregation"],
+            ["df.pivot_table()", "Long -> Wide", "Aggregates duplicate pairs via aggfunc='sum'/'mean' + fill_value=0"],
+            ["df.melt()", "Wide -> Long", "Unpivots columns into var_name and value_name rows"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab",
+      "badge": "Part 6",
+      "title": "Practical Lab: 5-File Retail Integration & Verified Results",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In `DA_M13_Pandas_Project/`, generate `customers.csv` (8 rows), `orders.csv` (11 rows), `order_items.csv` (14 rows), `products.xlsx` (6 products), and `region_map.json`, then run `src/clean_analyze.py` to clean, validate, merge, analyze, and export CSV, JSON, and multi-sheet Excel reports."
+        },
+        {
+          "type": "h3",
+          "text": "Verified Practical Lab Results"
+        },
+        {
+          "type": "table",
+          "headers": ["Audit / Metric", "Verified Value"],
+          "rows": [
+            ["Customers (Raw -> Clean)", "8 -> 7 (1 duplicate ID 101 removed; Neha's missing email preserved)"],
+            ["Orders (Raw -> Valid before customer match)", "11 -> 9 (1 duplicate 5002 removed, 1 invalid date 5008 excluded)"],
+            ["Orders with unknown customer", "1 (Order 5007 -> Customer 999)"],
+            ["Order Items (Raw -> Final enriched)", "14 -> 9 (1 dup line 10, 1 invalid qty 'two', 2 missing orders, 1 missing product 999)"],
+            ["Completed Net Revenue", "₹148,900 (Gross ₹155,500 - Discounts ₹6,600; 10 units)"],
+            ["Category Breakdown", "Electronics ₹143,500 + Accessories ₹5,400 + Furniture ₹0 = ₹148,900"],
+            ["Monthly Breakdown", "January 2026: ₹132,500 | February 2026: ₹16,400 | Total: ₹148,900"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note: After merging `products` into `product_summary` to retain unsold items (Office Chair, Webcam at ₹0), re-sort by `net_revenue` descending. Similarly, merge `category_summary` into distinct `products[['category']]` so zero-revenue categories (Furniture) appear."
+        }
+      ]
+    },
+    {
+      "id": "part-7-mistakes-resources",
+      "badge": "Part 7",
+      "title": "Common pandas Mistakes, Assignments & Official References",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Never use Python `and`/`or` inside DataFrame masks—use `&`/`|` with parentheses.",
+            "Do not blindly `fillna(0)` across an entire DataFrame; treat unknown text/emails separately from zero quantities.",
+            "Unlike SQL equality joins, pandas `merge()` matches `NaN`/`NA` keys on both sides—filter null keys before merging.",
+            "Always work on `df.copy()` when creating cleaned outputs and validate totals with `np.isclose()`."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Official NumPy & pandas References"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "NumPy — Absolute Beginners & Quickstart (numpy.org/doc/stable/)",
+            "pandas — Getting Started & User Guide (pandas.pydata.org/docs/)",
+            "pandas — Merging, Joining, Concatenating & Reshaping Guides"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Next Module: DA M14 — Data Visualization & Exploratory Data Analysis (EDA) with Python (Matplotlib, Seaborn, distributions, correlations, and visual storytelling)."
+        }
+      ]
+    }
+  ]
+}
