@@ -355,6 +355,18 @@ const routeMeta = {
     keywords: "Excel for Data Analysis, Excel Tables, XLOOKUP, VLOOKUP, INDEX MATCH, SUMIFS, COUNTIFS, Data Validation, Conditional Formatting, Data Cleaning, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/excel-for-data-analysis`,
   },
+  "/learning/data-analytics/advanced-excel-pivot-tables-dashboards": {
+    title: "DA M6: Advanced Excel, Pivot Tables & Spreadsheet Dashboards | PrepSpaces",
+    description: "Master dynamic arrays (UNIQUE, SORT, FILTER, LET), PivotTables, PivotCharts, Slicers, Timelines, Power Query (Append & Merge), What-If Analysis, Solver, forecasting, and interactive dashboards.",
+    keywords: "Advanced Excel, PivotTables, PivotCharts, Slicers, Timelines, Power Query, Dynamic Arrays, What-If Analysis, Goal Seek, Solver, FORECAST.ETS, Excel Dashboard, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/advanced-excel-pivot-tables-dashboards`,
+  },
+  "/courses/data-analytics/advanced-excel-pivot-tables-dashboards": {
+    title: "DA M6: Advanced Excel, Pivot Tables & Spreadsheet Dashboards | PrepSpaces",
+    description: "Master dynamic arrays (UNIQUE, SORT, FILTER, LET), PivotTables, PivotCharts, Slicers, Timelines, Power Query (Append & Merge), What-If Analysis, Solver, forecasting, and interactive dashboards.",
+    keywords: "Advanced Excel, PivotTables, PivotCharts, Slicers, Timelines, Power Query, Dynamic Arrays, What-If Analysis, Goal Seek, Solver, FORECAST.ETS, Excel Dashboard, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/advanced-excel-pivot-tables-dashboards`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

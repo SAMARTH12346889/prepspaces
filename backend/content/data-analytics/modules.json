@@ -53,5 +53,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "advanced-excel-pivot-tables-dashboards",
+    "courseId": "data-analytics",
+    "index": 6,
+    "name": "DA M6. Advanced Excel, Pivot Tables & Spreadsheet Dashboards",
+    "route": "/learning/data-analytics/advanced-excel-pivot-tables-dashboards",
+    "questionCount": 20,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
   }
 ]
