@@ -607,6 +607,18 @@ const routeMeta = {
     keywords: "Marketing Analytics, Sales Pipeline, RFM, CLV, Cohort Analysis, P&L Variance, Supply Chain Analytics, HR Analytics, Healthcare Analytics, E-Commerce Analytics, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/industry-specific-business-functional-analytics`,
   },
+  "/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics": {
+    title: "DA M27: Data Storytelling, Decision Intelligence & AI-Assisted Analytics | PrepSpaces",
+    description: "Master executive storytelling (SCQA, Pyramid, What-So What-Now What), ROI/Payback/NPV, Decision Trees (EMV), Linear Optimization, Monte Carlo simulation, and responsible AI validation.",
+    keywords: "Data Storytelling, Decision Intelligence, ROI NPV Payback, Decision Trees, Monte Carlo, Linear Programming, AI Hallucination Validation, Responsible AI, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics`,
+  },
+  "/courses/data-analytics/data-storytelling-decision-intelligence-ai-analytics": {
+    title: "DA M27: Data Storytelling, Decision Intelligence & AI-Assisted Analytics | PrepSpaces",
+    description: "Master executive storytelling (SCQA, Pyramid, What-So What-Now What), ROI/Payback/NPV, Decision Trees (EMV), Linear Optimization, Monte Carlo simulation, and responsible AI validation.",
+    keywords: "Data Storytelling, Decision Intelligence, ROI NPV Payback, Decision Trees, Monte Carlo, Linear Programming, AI Hallucination Validation, Responsible AI, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

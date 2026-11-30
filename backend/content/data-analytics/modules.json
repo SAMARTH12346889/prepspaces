@@ -284,5 +284,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "data-storytelling-decision-intelligence-ai-analytics",
+    "courseId": "data-analytics",
+    "index": 27,
+    "name": "DA M27. Data Storytelling, Decision Intelligence & AI-Assisted Analytics",
+    "route": "/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
