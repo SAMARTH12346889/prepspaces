@@ -1,0 +1,361 @@
+{
+  "moduleNumber": "07",
+  "title": "DA M7 — Statistics & Probability for Data Analysts",
+  "badges": [
+    "Module 7 — Intermediate",
+    "Data Analytics & Business Intelligence",
+    "Statistical Thinking & Excel"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "Module Purpose & Learning Outcomes"
+    },
+    {
+      "type": "p",
+      "text": "Learn how to describe the behaviour of business data, measure variation, recognize unusual observations, reason about uncertainty, and understand how probability distributions and sampling help analysts make better decisions."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Summarize numerical business data using mean, median, mode, weighted average, variance, standard deviation and range.",
+        "Interpret percentiles, quartiles, interquartile range (IQR), frequency distributions, histograms and box plots.",
+        "Explain how skewness and outliers affect statistical summaries.",
+        "Apply complement, addition, multiplication, conditional probability and Bayes' theorem to business scenarios.",
+        "Distinguish discrete from continuous random variables and select Normal, Binomial and Poisson distributions appropriately.",
+        "Explain sampling distributions, standard error and the Central Limit Theorem (CLT).",
+        "Compare regional sales distributions without relying on revenue totals or averages alone, and verify calculations in Excel."
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "2. Prerequisites & Course Boundaries"
+    },
+    {
+      "type": "table",
+      "headers": ["Earlier module", "Knowledge used in DA M7"],
+      "rows": [
+        ["DA M2 — Business Problems, Metrics & KPIs", "Business questions, KPI definitions, revenue and conversion metrics"],
+        ["DA M3 — Data Fundamentals", "Variables, records, measurement scales, sampling and data sources"],
+        ["DA M4 — Data Quality, Governance & Ethics", "Missing values, unusual records, bias, privacy and responsible interpretation"],
+        ["DA M5 — Excel for Data Analysis", "Formulas, functions, sorting, filtering and data preparation"],
+        ["DA M6 — Advanced Excel & Dashboards", "Tables, PivotTables, charts, dynamic arrays and reporting"]
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "descriptive-stats",
+      "badge": "Section 3",
+      "title": "3. Descriptive Statistics & Central Tendency",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3.1 Population, Sample, Parameter & Statistic"
+        },
+        {
+          "type": "table",
+          "headers": ["Term", "Meaning", "Business example"],
+          "rows": [
+            ["Population", "The complete group being studied", "Every order placed in a year"],
+            ["Sample", "A subset selected from the population", "500 randomly selected orders"],
+            ["Parameter", "A numerical characteristic of a population", "True average value of all annual orders"],
+            ["Statistic", "A numerical characteristic calculated from a sample", "Average value of the 500 selected orders"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "3.2–3.4 Mean, Median, Mode & Weighted Averages"
+        },
+        {
+          "type": "code",
+          "text": "Sample Mean:      x̄ = Σxᵢ / n          (Excel: =AVERAGE(Sales[OrderValue]))\nMedian:           Middle ordered value (Excel: =MEDIAN(Sales[OrderValue]))\nMode:             Most frequent value  (Excel: =IFERROR(MODE.SNGL(Sales[OrderValue]), \"No unique mode\"))\nWeighted Average: x̄_w = Σ(wᵢ · xᵢ) / Σwᵢ (Excel: =SUMPRODUCT(Sales[UnitPrice], Sales[Units]) / SUM(Sales[Units]))"
+        },
+        {
+          "type": "p",
+          "text": "**Choosing the right measure:** Use **Mean** for balanced distributions, **Median** when extreme orders skew spending/salaries/delivery times, **Mode** for most common categories/sizes, and **Weighted Average** when subgroups have different unit counts (e.g. ₹135/unit vs. simple ₹150 average)."
+        }
+      ]
+    },
+    {
+      "id": "dispersion",
+      "badge": "Section 4",
+      "title": "4. Measures of Dispersion: Range, Variance & Standard Deviation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4.1–4.4 Measuring Variation"
+        },
+        {
+          "type": "p",
+          "text": "Two regions can share the exact same mean (₹1,500) yet have completely different consistency (Region A: ₹1,400–₹1,600 vs. Region B: ₹500–₹2,500)."
+        },
+        {
+          "type": "code",
+          "text": "Range:               Max - Min                     (Excel: =MAX(Sales[OrderValue])-MIN(Sales[OrderValue]))\nPopulation Variance: σ² = Σ(xᵢ - μ)² / N           (Excel: =VAR.P(...))\nSample Variance:     s² = Σ(xᵢ - x̄)² / (n - 1)     (Excel: =VAR.S(...))\nPopulation / Sample SD: σ = √σ²  |  s = √s²        (Excel: =STDEV.P(...) / =STDEV.S(...))"
+        },
+        {
+          "type": "p",
+          "text": "Important: Do not confuse **Standard Deviation** (variation among individual observations) with **Standard Error** (variation of a sample statistic across repeated samples)."
+        }
+      ]
+    },
+    {
+      "id": "positions-outliers",
+      "badge": "Section 5",
+      "title": "5. Percentiles, Quartiles, IQR & Z-Scores",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5.1–5.5 Position, IQR Fences & Z-Scores"
+        },
+        {
+          "type": "code",
+          "text": "IQR:          IQR = Q3 - Q1    (Excel: =QUARTILE.INC(r,3)-QUARTILE.INC(r,1))\nLower Fence:  Q1 - 1.5 × IQR   |   Upper Fence: Q3 + 1.5 × IQR\n90th %ile:    =PERCENTILE.INC(Sales[OrderValue], 0.90)\nZ-score:      z = (x - μ) / σ  (Excel: =STANDARDIZE(x, mean, sd))"
+        },
+        {
+          "type": "p",
+          "text": "Note: The `1.5 × IQR` rule and `|z| ≥ 3` rule are screening heuristics, not proof of an error. Use IQR for skewed business data."
+        }
+      ]
+    },
+    {
+      "id": "freq-shape",
+      "badge": "Sections 6–7",
+      "title": "6–7. Frequency Distributions, Histograms, Box Plots & Skewness",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "6. Frequency Tables & Excel Formulas"
+        },
+        {
+          "type": "p",
+          "text": "Organize numeric values into non-overlapping, equal-width intervals using `=COUNTIFS(Sales[OrderValue], \">=900\", Sales[OrderValue], \"<=1399\")`, relative frequency (`=B2/$B$8`), and cumulative frequency (`=SUM($B$2:B2)`)."
+        },
+        {
+          "type": "h3",
+          "text": "7. Histograms, Box Plots & Skewness"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution shape", "Typical pattern", "Mean vs. Median (unimodal)"],
+          "rows": [
+            ["Symmetric", "Balanced around the centre", "Mean ≈ Median"],
+            ["Right-skewed (positive)", "Long tail to higher values (e.g., customer spending)", "Mean > Median"],
+            ["Left-skewed (negative)", "Long tail to lower values", "Mean < Median"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Histograms display continuous numerical intervals with touching bars; bar charts compare discrete categories with gaps. Box plots display Q1, Median, Q3, and whiskers (check whether software uses Min/Max or Tukey `1.5 × IQR` fences). Sample skewness in Excel: `=SKEW(Sales[OrderValue])`."
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "badge": "Section 8",
+      "title": "8. Probability, Conditional Probability & Bayes' Theorem",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8.1–8.4 Basic Rules & Conditional Probability"
+        },
+        {
+          "type": "code",
+          "text": "Complement:     P(Aᶜ) = 1 - P(A)\nAddition:       P(A ∪ B) = P(A) + P(B) - P(A ∩ B)\nMultiplication: P(A ∩ B) = P(A | B) · P(B)\nIndependence:   P(A ∩ B) = P(A) · P(B)   (distinct from mutually exclusive!)\nConditional:    P(A | B) = P(A ∩ B) / P(B)"
+        },
+        {
+          "type": "h3",
+          "text": "8.5–8.6 Bayes' Theorem & Total Probability"
+        },
+        {
+          "type": "code",
+          "text": "Bayes' Theorem:    P(D | F) = [P(F | D) · P(D)] / P(F)\nTotal Probability: P(F)     = P(F | D) · P(D) + P(F | Dᶜ) · P(Dᶜ)\n\nWorked QC Example (10% defect rate, 90% detection, 5% false positive):\n  P(F)     = (0.90 × 0.10) + (0.05 × 0.90) = 0.135 (1,350 flagged of 10,000)\n  P(D | F) = 0.090 / 0.135 = 900 / 1,350 ≈ 0.6667 (66.7%)"
+        }
+      ]
+    },
+    {
+      "id": "distributions",
+      "badge": "Sections 9–10",
+      "title": "9–10. Random Variables & Probability Distributions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Discrete vs. Continuous Random Variables"
+        },
+        {
+          "type": "p",
+          "text": "**Discrete** variables take countable values modeled by a PMF (`E(X) = Σ x·P(X = x)`). **Continuous** variables take values over a range modeled by a PDF (area under curve = probability over an interval; `F(x) = P(X ≤ x)`)."
+        },
+        {
+          "type": "h3",
+          "text": "10. Normal, Binomial & Poisson Distributions"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution", "Type", "Parameters & Formulas", "Excel Function"],
+          "rows": [
+            ["Normal", "Continuous", "N(μ, σ²); 68%–95%–99.7% empirical rule", "=NORM.DIST(45,40,5,TRUE) / =NORM.INV(0.95,40,5)"],
+            ["Binomial", "Discrete", "n fixed independent trials, prob p; μ = np, σ² = np(1-p)", "=BINOM.DIST(2,10,0.10,FALSE)"],
+            ["Poisson", "Discrete", "Event counts over fixed interval, rate λ; μ = σ² = λ", "=POISSON.DIST(5,3,FALSE)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clt",
+      "badge": "Section 11",
+      "title": "11. Sampling Distributions & Central Limit Theorem (CLT)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11.1–11.6 Standard Error & CLT"
+        },
+        {
+          "type": "code",
+          "text": "Standard Error of Mean: SE = σ / √n  (estimated: s / √n)\nCLT Approximation:      X̄ ≈ N(μ, σ² / n) for sufficiently large random samples\nExample (μ=₹1,500, σ=₹400, n=64): SE = 400 / √64 = ₹50\n  P(X̄ > ₹1,600): z = (1600 - 1500) / 50 = 2 → ≈ 2.28%"
+        },
+        {
+          "type": "p",
+          "text": "Multiplying sample size by 4 halves the standard error—but larger samples do **not** fix selection bias. And \"n ≥ 30\" is only a rough classroom guideline, not a universal law."
+        }
+      ]
+    },
+    {
+      "id": "practical-lab",
+      "badge": "Section 12",
+      "title": "12. Practical Lab — Analyze Regional Sales Distributions (32 Orders)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12.1–12.5 Overall Statistics, Frequency Table & Outlier Fences"
+        },
+        {
+          "type": "p",
+          "text": "Enter the 32 ShopSphere orders (`N01–N08`, `S01–S08`, `E01–E08`, `W01–W08`) into an Excel Table named `Sales` (`OrderID`, `Region`, `OrderValue`)."
+        },
+        {
+          "type": "table",
+          "headers": ["Overall Metric", "Result", "Excel Formula"],
+          "rows": [
+            ["Count / Total Sales", "32 / ₹48,860", "=COUNT(Sales[OrderValue]) / =SUM(Sales[OrderValue])"],
+            ["Mean / Median / Mode", "₹1,526.88 / ₹1,430 / ₹1,600", "=AVERAGE(...) / =MEDIAN(...) / =MODE.SNGL(...)"],
+            ["Min / Max / Range", "₹900 / ₹3,700 / ₹2,800", "=MIN(...) / =MAX(...) / =MAX(...)-MIN(...)"],
+            ["Sample Variance / Sample SD", "206,415.73 / ₹454.33", "=VAR.S(...) / =STDEV.S(...)"],
+            ["Q1 / Q3 / IQR", "₹1,335 / ₹1,612.50 / ₹277.50", "=QUARTILE.INC(...,1) / (...,3) / Q3-Q1"],
+            ["1.5×IQR Fences", "Lower ₹918.75 | Upper ₹2,028.75", "Potential outliers: E01 (₹900) & N08 (₹3,700)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "12.6–12.9 Regional Comparison & Interpretation"
+        },
+        {
+          "type": "table",
+          "headers": ["Region", "Total Sales", "Mean", "Median", "Sample SD", "Range", "CV"],
+          "rows": [
+            ["North", "₹14,000", "₹1,750.00", "₹1,525", "₹803.12", "₹2,500", "45.89%"],
+            ["South", "₹13,750", "₹1,718.75", "₹1,725", "₹133.46", "₹400", "7.77%"],
+            ["East", "₹10,150", "₹1,268.75", "₹1,275", "₹213.70", "₹700", "16.84%"],
+            ["West", "₹10,960", "₹1,370.00", "₹1,370", "₹48.99", "₹140", "3.58%"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Management takeaway:** North has the highest total sales (₹14,000) and mean, but is heavily skewed by `N08` (₹3,700) with the highest SD (₹803.12). **South** has the highest typical order value (median ₹1,725) with low variation, **West** is the most consistent (SD ₹48.99, CV 3.58%), and **East** has the lowest typical order value plus low outlier `E01` (₹900)."
+        }
+      ]
+    },
+    {
+      "id": "toolkit-mistakes",
+      "badge": "Sections 13–15",
+      "title": "13–15. Excel Statistical Toolkit, Method Selection & Common Mistakes",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13–14. Toolkit & Method Selection"
+        },
+        {
+          "type": "p",
+          "text": "Use `AVERAGE`/`MEDIAN`/`MODE.SNGL`, `VAR.S`/`STDEV.S`, `QUARTILE.INC`/`PERCENTILE.INC`, `SKEW`, `COUNTIFS`/`AVERAGEIFS`, `NORM.DIST`/`NORM.INV`, `BINOM.DIST`, `POISSON.DIST`, `STANDARDIZE`, and optionally the **Analysis ToolPak** (`Data → Data Analysis → Descriptive Statistics`)."
+        },
+        {
+          "type": "h3",
+          "text": "15. Common Statistical Mistakes to Avoid"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Reporting only the mean without median/shape, or confusing variance (squared units) with standard deviation.",
+            "Using `STDEV.P` on a sample without considering the population-vs-sample question.",
+            "Treating the 90th percentile as a 90% score, or assuming every business metric is normally distributed.",
+            "Confusing histograms (continuous intervals) with bar charts (categories), or applying CLT to individual observations.",
+            "Ranking regions by total revenue alone without comparing typical order values and dispersion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assessment-assignment",
+      "badge": "Sections 16–17",
+      "title": "16–17. Knowledge Assessment & Independent Assignment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "16. Multiple-Choice Assessment (20 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 20-question assessment (passing standard: 15/20) with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "17. Independent Assignment — Regional Sales Statistical Investigation"
+        },
+        {
+          "type": "p",
+          "text": "Analyze 200+ sales transactions across 4+ regions (`RawData`, `DataDictionary`, `DataQuality`, `DescriptiveStats`, `Frequency`, `RegionalAnalysis`, `Probability`, `Dashboard`, `Insights`) covering descriptive stats, histograms & box plots, regional comparison, Bayes' theorem, distribution selection (Normal/Binomial/Poisson), and CLT/standard error."
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment area", "Marks"],
+          "rows": [
+            ["Dataset documentation and quality checks", "10"],
+            ["Descriptive-statistics calculations", "20"],
+            ["Frequency distributions and visualizations", "15"],
+            ["Regional statistical comparison", "20"],
+            ["Probability and distribution analysis", "15"],
+            ["Sampling distribution and CLT explanation", "10"],
+            ["Business interpretation and communication", "10"],
+            ["Total", "100"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-progression",
+      "badge": "Sections 18–20",
+      "title": "18–20. Checklist, Academic Resources & Progression",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "19. Recommended Learning Resources"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "[OpenStax — Introductory Statistics 2e](https://openstax.org/books/introductory-statistics-2e) — Free textbook covering descriptive statistics, probability, normal distributions, and CLT.",
+            "[Penn State — STAT 200: Elementary Statistics](https://online.stat.psu.edu/stat200/) — Applied data visualization, probability, and statistical interpretation.",
+            "[MIT OpenCourseWare — 18.05 Introduction to Probability and Statistics](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/syllabus/) — Enrichment resource for probability, Bayes' theorem, and limit theorems.",
+            "[Microsoft — Excel Statistical Functions Reference](https://support.microsoft.com/en-us/excel/statistical-functions-reference) — Official documentation for Excel statistical functions.",
+            "[Harvard — Statistics 110: Probability](https://stat110.hsites.harvard.edu/about) — Conditional probability, Bayes' theorem, and distributions."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: Completed DA M7 Statistics & Probability for Data Analysts. Suggested Next: DA M8 — Inferential Statistics: Confidence Intervals, Hypothesis Testing & Statistical Significance."
+        }
+      ]
+    }
+  ]
+}

@@ -314,6 +314,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "data-quality-governance-privacy-ethics", name: "DA M4. Data Quality, Governance, Privacy & Ethics", route: "/learning/data-analytics/data-quality-governance-privacy-ethics" },
   { id: "excel-for-data-analysis", name: "DA M5. Excel for Data Analysis", route: "/learning/data-analytics/excel-for-data-analysis" },
   { id: "advanced-excel-pivot-tables-dashboards", name: "DA M6. Advanced Excel, Pivot Tables & Spreadsheet Dashboards", route: "/learning/data-analytics/advanced-excel-pivot-tables-dashboards" },
+  { id: "statistics-probability-for-data-analysts", name: "DA M7. Statistics & Probability for Data Analysts", route: "/learning/data-analytics/statistics-probability-for-data-analysts" },
 ];
 
 export default function ModuleNav({

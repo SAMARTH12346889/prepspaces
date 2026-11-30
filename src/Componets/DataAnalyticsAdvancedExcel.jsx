@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BarChart3,
   BookOpen,
   CheckCircle2,
@@ -613,6 +614,14 @@ export default function DataAnalyticsAdvancedExcel() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DA M5 — Excel for Data Analysis</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-analytics/statistics-probability-for-data-analysts")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+          >
+            <span>Next: DA M7 — Statistics &amp; Probability for Data Analysts</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

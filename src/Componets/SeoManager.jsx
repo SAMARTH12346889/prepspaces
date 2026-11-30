@@ -367,6 +367,18 @@ const routeMeta = {
     keywords: "Advanced Excel, PivotTables, PivotCharts, Slicers, Timelines, Power Query, Dynamic Arrays, What-If Analysis, Goal Seek, Solver, FORECAST.ETS, Excel Dashboard, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/advanced-excel-pivot-tables-dashboards`,
   },
+  "/learning/data-analytics/statistics-probability-for-data-analysts": {
+    title: "DA M7: Statistics & Probability for Data Analysts | PrepSpaces",
+    description: "Master descriptive statistics, dispersion, IQR & Z-scores, histograms, box plots, skewness, conditional probability, Bayes' theorem, Normal/Binomial/Poisson distributions, and CLT.",
+    keywords: "Statistics for Data Analysts, Descriptive Statistics, Variance, Standard Deviation, IQR, Bayes Theorem, Normal Binomial Poisson, Central Limit Theorem, Standard Error, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/statistics-probability-for-data-analysts`,
+  },
+  "/courses/data-analytics/statistics-probability-for-data-analysts": {
+    title: "DA M7: Statistics & Probability for Data Analysts | PrepSpaces",
+    description: "Master descriptive statistics, dispersion, IQR & Z-scores, histograms, box plots, skewness, conditional probability, Bayes' theorem, Normal/Binomial/Poisson distributions, and CLT.",
+    keywords: "Statistics for Data Analysts, Descriptive Statistics, Variance, Standard Deviation, IQR, Bayes Theorem, Normal Binomial Poisson, Central Limit Theorem, Standard Error, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/statistics-probability-for-data-analysts`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

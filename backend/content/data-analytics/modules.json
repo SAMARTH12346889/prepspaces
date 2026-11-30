@@ -64,5 +64,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "statistics-probability-for-data-analysts",
+    "courseId": "data-analytics",
+    "index": 7,
+    "name": "DA M7. Statistics & Probability for Data Analysts",
+    "route": "/learning/data-analytics/statistics-probability-for-data-analysts",
+    "questionCount": 20,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
   }
 ]
