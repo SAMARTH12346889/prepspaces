@@ -163,5 +163,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "business-intelligence-architecture-analytics-systems",
+    "courseId": "data-analytics",
+    "index": 16,
+    "name": "DA M16. Business Intelligence Architecture & Analytics Systems",
+    "route": "/learning/data-analytics/business-intelligence-architecture-analytics-systems",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

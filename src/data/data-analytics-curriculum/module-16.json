@@ -1,0 +1,155 @@
+{
+  "moduleNumber": "DA M16",
+  "title": "Business Intelligence Architecture & Analytics Systems",
+  "subtitle": "Data Analytics & Business Intelligence · Module 16",
+  "badges": [
+    "OLTP vs. OLAP & Data Warehouses",
+    "ETL / ELT, CDC & Streaming",
+    "Semantic Layers & Star Schemas",
+    "Governance, Lineage & Security"
+  ],
+  "overview": {
+    "description": "Understanding how organizations collect, integrate, store, govern, model, and deliver business information through Business Intelligence systems—from operational databases and ETL/ELT pipelines to data warehouses, semantic layers, dashboards, and enterprise governance.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Business Intelligence (BI) Architecture connects scattered operational applications—website activity, payments, inventory, CRM, marketing, shipping, and finance—into a governed analytical environment where stakeholders access consistent, reliable metrics."
+      },
+      {
+        "type": "h3",
+        "text": "7-Stage BI Information Lifecycle"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Data generation in operational business applications.",
+          "Data collection & integration via connectors, APIs, and pipelines.",
+          "Data transformation (cleaning, validation, standardization).",
+          "Analytical storage in data warehouses, data marts, or lakehouses.",
+          "Semantic modelling (shared measures, relationships, hierarchies, security).",
+          "BI reporting & interactive dashboards.",
+          "Data-driven business decisions."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-oltp-olap-storage",
+      "badge": "Section 2–5",
+      "title": "Operational (OLTP) vs. Analytical (OLAP) Systems, Warehouses, Marts & Lakes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Operational systems (OLTP) handle high-concurrency daily transactions with ACID guarantees (Atomicity, Consistency, Isolation, Durability). Analytical systems (OLAP) run complex historical aggregations without disrupting customer-facing apps."
+        },
+        {
+          "type": "table",
+          "headers": ["Storage Concept", "Primary Purpose", "Scope & Format"],
+          "rows": [
+            ["Database (OLTP)", "Daily transactions (Insert/Update/Delete)", "Application-level normalized tables"],
+            ["Data Warehouse", "Enterprise historical analytics (schema-on-write)", "Organization-wide integrated & curated data"],
+            ["Data Mart", "Department/subject-specific analytics (Sales, Finance)", "Dependent (from warehouse), Independent, or Hybrid"],
+            ["Data Lake", "Store raw structured, semi-structured & unstructured data", "Schema-on-read; increasingly paired with warehouses in Lakehouses"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-bi-models-etl-elt",
+      "badge": "Section 6–9",
+      "title": "Managed Self-Service BI, ETL vs. ELT, Connectivity & Batch vs. Streaming",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Managed Self-Service BI follows the principle: governed data at the centre, analytical flexibility at the edge—central teams govern shared semantic models while departmental analysts build reports."
+        },
+        {
+          "type": "table",
+          "headers": ["Pattern", "How It Works", "When to Use"],
+          "rows": [
+            ["ETL (Extract-Transform-Load)", "Transforms in external engine before loading warehouse", "Controlled pre-load cleansing & compliance"],
+            ["ELT (Extract-Load-Transform)", "Loads raw data first, transforms inside cloud warehouse", "Scalable cloud-native transformations"],
+            ["Full vs. Incremental / CDC", "Full reloads all history; Incremental/CDC tracks new/changed/deleted rows", "Daily/hourly updates without reloading years of history"],
+            ["Import vs. DirectQuery", "Import caches data in BI tool; DirectQuery queries source live", "Import for speed; DirectQuery for large or fresher sources"],
+            ["Batch vs. Streaming", "Batch runs on schedule (e.g., 2 AM); Streaming processes continuous events", "Batch for daily KPIs; Streaming for fraud/live alerts"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3-semantic-reporting",
+      "badge": "Section 10–11",
+      "title": "Semantic Layers, Reusable Measures & BI Reporting Layers",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A semantic layer abstracts underlying tables into business concepts (Measures like Net_Sales = Gross_Sales - Discount - Refunds, and Dimensions like Region, Product, Date) so Sales, Finance, and Marketing never report conflicting revenue numbers."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "6 BI Reporting Layers: 1. Data Sources -> 2. Integration & Preparation -> 3. Analytical Storage -> 4. Semantic Layer -> 5. BI Reporting -> 6. Business Consumption.",
+            "Dashboards monitor high-level KPIs at a glance; Reports support multi-page detailed breakdowns and paginated financial statements."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-governance-lineage-roles",
+      "badge": "Section 12–13",
+      "title": "Metadata, Data Lineage, Governance, Security & Team Roles",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Metadata Type", "What It Describes", "Examples"],
+          "rows": [
+            ["Technical", "Schema & structure", "Table/column names, data types, relationships"],
+            ["Business", "Commercial meaning", "Official Net Sales definition, Active Customer rule"],
+            ["Operational", "Pipeline execution", "Last refresh time, rows loaded, job status"],
+            ["Governance", "Control & compliance", "Data owner, sensitivity classification, retention, RLS/CLS"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Data lineage traces data from source systems through transformations to dashboards—critical for troubleshooting broken KPIs. Row-Level Security (RLS) restricts visible rows (e.g., North manager sees only North), while Column-Level Security restricts sensitive fields (e.g., PII). Collaborating with Data Engineers requires specifying exact fields, approved KPI definitions, refresh frequency, and quality rules."
+        }
+      ]
+    },
+    {
+      "id": "part-5-practical-lab",
+      "badge": "Section 14–16",
+      "title": "Enterprise Retail BI Architecture Lab & Star Schema Design",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Design a conceptual BI architecture uniting 7 retail systems (E-commerce, Payments, Inventory, CRM, Marketing, Shipping, Finance) into an Enterprise Data Warehouse and departmental marts modeled as a Star Schema:"
+        },
+        {
+          "type": "code",
+          "text": "Central Fact Table: Fact_Sales\n  (Sales_ID, Order_ID, Customer_ID, Product_ID, Date_ID, Region_ID,\n   Quantity, Gross_Sales, Discount, Refund, Net_Sales)\n\nDimension Tables:\n  - Dim_Customer (Customer_ID, Customer_Segment, Registration_Date, Customer_Status)\n  - Dim_Product  (Product_ID, Product_Name, Category, Brand)\n  - Dim_Date     (Date_ID, Calendar_Date, Month, Quarter, Year, Financial_Year)\n  - Dim_Region   (Region_ID, Region_Name, Country, State)"
+        },
+        {
+          "type": "p",
+          "text": "Boundary & Next Stage: DA M16 focuses on BI architecture concepts and analyst-engineer collaboration (not production Spark/Cloud deployment). The next stage moves into hands-on BI implementation—building interactive dashboards and semantic models."
+        }
+      ]
+    },
+    {
+      "id": "part-6-resources",
+      "badge": "Section 21",
+      "title": "Official Architecture & Governance References",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Microsoft — BI Solution Architecture & Managed Self-Service BI (learn.microsoft.com/power-bi/guidance/)",
+            "Microsoft — Data Lineage in Power BI (learn.microsoft.com/power-bi/collaborate-share/service-data-lineage)",
+            "AWS — ETL vs. ELT Concepts (aws.amazon.com/compare/the-difference-between-etl-and-elt/)",
+            "Google Cloud — Data Warehouses & Streaming Analytics (cloud.google.com/learn/)"
+          ]
+        }
+      ]
+    }
+  ]
+}

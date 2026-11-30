@@ -475,6 +475,18 @@ const routeMeta = {
     keywords: "Business Analytics, Forecasting, Exponential Smoothing, Holt-Winters, Linear Regression, Logistic Regression, RFM, CLV, MAE, RMSE, MAPE, Scenario Analysis, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/business-analytics-techniques-forecasting`,
   },
+  "/learning/data-analytics/business-intelligence-architecture-analytics-systems": {
+    title: "DA M16: Business Intelligence Architecture & Analytics Systems | PrepSpaces",
+    description: "Master BI architecture, OLTP vs. OLAP, data warehouses/marts/lakes, managed self-service BI, ETL vs. ELT, CDC, batch vs. streaming, semantic layers, star schemas, metadata, data lineage, and governance.",
+    keywords: "BI Architecture, OLTP, OLAP, Data Warehouse, Data Mart, Data Lake, ETL, ELT, Semantic Layer, Star Schema, Data Lineage, Data Governance, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/business-intelligence-architecture-analytics-systems`,
+  },
+  "/courses/data-analytics/business-intelligence-architecture-analytics-systems": {
+    title: "DA M16: Business Intelligence Architecture & Analytics Systems | PrepSpaces",
+    description: "Master BI architecture, OLTP vs. OLAP, data warehouses/marts/lakes, managed self-service BI, ETL vs. ELT, CDC, batch vs. streaming, semantic layers, star schemas, metadata, data lineage, and governance.",
+    keywords: "BI Architecture, OLTP, OLAP, Data Warehouse, Data Mart, Data Lake, ETL, ELT, Semantic Layer, Star Schema, Data Lineage, Data Governance, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/business-intelligence-architecture-analytics-systems`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
