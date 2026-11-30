@@ -397,6 +397,12 @@ const routeMeta = {
     keywords: "Time Series Analysis, Statistical Forecasting, ARIMA, SARIMA, Exponential Smoothing, Holt-Winters, STL Decomposition, Stationarity, ADF KPSS, Backtesting, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/time-series-analysis-statistical-forecasting`,
   },
+  "/learning/data-science/bayesian-statistics-computational-inference": {
+    title: "DS15: Bayesian Statistics & Computational Inference | PrepSpaces",
+    description: "Master Bayesian Statistics and Computational Inference: Bayes' theorem, conjugate priors, credible intervals, ROPE & Bayes factors, hierarchical partial pooling, HMC/NUTS MCMC, R-hat/ESS diagnostics, PyMC, and PSIS-LOO.",
+    keywords: "Bayesian Statistics, MCMC, PyMC, ArviZ, Hierarchical Models, Conjugate Priors, Credible Intervals, Bayes Factor, NUTS, LOO-CV, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/bayesian-statistics-computational-inference`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

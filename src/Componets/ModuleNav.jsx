@@ -353,6 +353,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "nonparametric-robust-statistical-methods", name: "DS12. Nonparametric & Robust Statistical Methods", route: "/learning/data-science/nonparametric-robust-statistical-methods" },
   { id: "multivariate-categorical-data-analysis", name: "DS13. Multivariate & Categorical Data Analysis", route: "/learning/data-science/multivariate-categorical-data-analysis" },
   { id: "time-series-analysis-statistical-forecasting", name: "DS14. Time Series Analysis & Statistical Forecasting", route: "/learning/data-science/time-series-analysis-statistical-forecasting" },
+  { id: "bayesian-statistics-computational-inference", name: "DS15. Bayesian Statistics & Computational Inference", route: "/learning/data-science/bayesian-statistics-computational-inference" },
 ];
 
 export default function ModuleNav({

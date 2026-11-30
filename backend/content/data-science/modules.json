@@ -158,5 +158,19 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "bayesian-statistics-computational-inference",
+    "moduleIndex": 15,
+    "title": "Bayesian Statistics & Computational Inference",
+    "subtitle": "Bayes' Theorem, Conjugate Priors, Hierarchical Models, MCMC & PyMC",
+    "description": "Master Bayesian updating, Beta-Binomial/Gamma-Poisson/Dirichlet-Multinomial conjugacy, credible intervals, Bayes factors, hierarchical partial pooling, HMC/NUTS MCMC, and WAIC/PSIS-LOO model comparison.",
+    "duration": "8 hours",
+    "level": "Advanced",
+    "route": "/learning/data-science/bayesian-statistics-computational-inference",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
