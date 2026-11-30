@@ -1,0 +1,13 @@
+[
+  {
+    "id": "intro-data-analytics-bi",
+    "courseId": "data-analytics",
+    "index": 1,
+    "name": "DA M1. Introduction to Data Analytics & Business Intelligence",
+    "route": "/learning/data-analytics",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
+  }
+]

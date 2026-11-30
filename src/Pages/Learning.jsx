@@ -19,6 +19,7 @@ import {
   Blocks,
   Database,
   Server,
+  BarChart3,
   User,
   LogOut,
 } from "lucide-react";
@@ -286,6 +287,26 @@ const learningTracks = [
       "DNS Resolution, Hosting Models & CDNs",
       "Browser Internals: DOM, CSSOM, Render Tree, Reflow & Repaint",
       "DevTools Debugging, Git Workflows & Website Inspection Lab",
+    ],
+  },
+  {
+    id: "data-analytics",
+    title: "Data Analytics & Business Intelligence",
+    tagline: "Foundations, Business Metrics, Analytics Lifecycle & Decision-Making",
+    description:
+      "Master Data Analytics and Business Intelligence from foundational concepts, the four types of analytics, and the 8-stage Business Analytics Lifecycle to KPIs, real-world industry case studies, and practical business performance investigations.",
+    icon: BarChart3,
+    route: "/learning/data-analytics",
+    tag: "Data Analytics & BI",
+    modulesCount: "1 Comprehensive Module",
+    color: "from-stone-900 via-orange-950 to-orange-600",
+    badgeColor: "text-orange-700 bg-orange-50 border-orange-200",
+    highlights: [
+      "Data Analytics vs BI vs Data Science vs Data Engineering",
+      "Descriptive, Diagnostic, Predictive & Prescriptive Analytics",
+      "8-Stage Business Analytics Lifecycle & Professional Roles",
+      "KPIs, Business Metrics, ROAS & Conversion Rate Analysis",
+      "Practical Lab: E-Commerce Performance Investigation",
     ],
   },
 ];

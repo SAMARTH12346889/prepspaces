@@ -295,6 +295,18 @@ const routeMeta = {
     keywords: "Web Architecture, Frontend Engineering Foundations, DOM, CSSOM, Render Tree, Reflow, Repaint, HTTP HTTPS, DNS, Browser DevTools, PrepSpaces",
     canonical: `${BASE_URL}/learning/frontend-engineering/web-architecture-foundations`,
   },
+  "/learning/data-analytics": {
+    title: "DA M1: Introduction to Data Analytics & Business Intelligence | PrepSpaces",
+    description: "Master Data Analytics and Business Intelligence: four types of analytics, 8-stage Business Analytics Lifecycle, KPIs, industry case studies, and practical performance investigation.",
+    keywords: "Data Analytics, Business Intelligence, Descriptive Diagnostic Predictive Prescriptive Analytics, Business Analytics Lifecycle, KPIs, ROAS, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics`,
+  },
+  "/courses/data-analytics": {
+    title: "DA M1: Introduction to Data Analytics & Business Intelligence | PrepSpaces",
+    description: "Master Data Analytics and Business Intelligence: four types of analytics, 8-stage Business Analytics Lifecycle, KPIs, industry case studies, and practical performance investigation.",
+    keywords: "Data Analytics, Business Intelligence, Descriptive Diagnostic Predictive Prescriptive Analytics, Business Analytics Lifecycle, KPIs, ROAS, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

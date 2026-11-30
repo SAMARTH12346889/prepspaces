@@ -215,6 +215,7 @@ const FrontendNextjsArchitecture = React.lazy(() => import("./Componets/Frontend
 const FrontendTestingQuality = React.lazy(() => import("./Componets/FrontendTestingQuality"));
 const FrontendPerfSecuritySeo = React.lazy(() => import("./Componets/FrontendPerfSecuritySeo"));
 const FrontendProductionCapstone = React.lazy(() => import("./Componets/FrontendProductionCapstone"));
+const DataAnalyticsIntro = React.lazy(() => import("./Componets/DataAnalyticsIntro"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2127,6 +2128,13 @@ function App() {
             <Route path="/courses/frontend-engineering/frontend-production-capstone" element={<FrontendProductionCapstone />} />
             <Route path="/learning/frontend/frontend-production-capstone" element={<FrontendProductionCapstone />} />
             <Route path="/learning/frontend/module-14" element={<FrontendProductionCapstone />} />
+
+            {/* DATA ANALYTICS & BUSINESS INTELLIGENCE */}
+            <Route path="/learning/data-analytics" element={<DataAnalyticsIntro />} />
+            <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
+            <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
+            <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />
+            <Route path="/courses/data-analytics" element={<DataAnalyticsIntro />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />

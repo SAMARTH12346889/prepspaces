@@ -1,0 +1,1632 @@
+{
+  "moduleNumber": "01",
+  "title": "DA M1 — Introduction to Data Analytics & Business Intelligence",
+  "badges": [
+    "Phase 1 — Foundation",
+    "Beginner to Intermediate",
+    "University-level curriculum"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "Every organization generates data. An e-commerce company generates information about customer purchases, a bank generates transaction records, a hospital generates patient and operational records, and a technology company generates information about application usage."
+    },
+    {
+      "type": "p",
+      "text": "However, having data does not automatically mean having useful knowledge."
+    },
+    {
+      "type": "p",
+      "text": "Imagine an online business discovers that its monthly sales have decreased by 15%. The management team needs answers:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Why did sales decrease?",
+        "Which products or regions contributed most to the decline?",
+        "Did customer behaviour change?",
+        "Will sales continue declining?",
+        "What should the company do to recover its revenue?"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Simply looking at a spreadsheet cannot answer all these questions. This is where Data Analytics and Business Intelligence become important."
+    },
+    {
+      "type": "p",
+      "text": "Data Analytics helps organizations investigate information, discover patterns, understand problems, evaluate alternatives and make better decisions. Business Intelligence helps organizations collect, organize, monitor and communicate business information through reports, dashboards and other decision-support systems."
+    },
+    {
+      "type": "p",
+      "text": "Throughout this module, you will learn how companies transform raw business information into meaningful insights and practical decisions."
+    },
+    {
+      "type": "h3",
+      "text": "What You Will Learn"
+    },
+    {
+      "type": "p",
+      "text": "By completing this module, you should understand:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "What Data Analytics is and why organizations depend on it.",
+        "How Data Analytics, Business Intelligence, Data Science and Data Engineering differ.",
+        "The four major categories of analytics.",
+        "How the business analytics lifecycle works.",
+        "The responsibilities of different analytics professionals.",
+        "How companies use information to make strategic and operational decisions.",
+        "How to examine a business performance report and identify actionable insights."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Module objective: Estimated learning time is 6–8 hours, including practical work and assessment."
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Fundamentals of Data Analytics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. What Is Data Analytics?"
+        },
+        {
+          "type": "p",
+          "text": "**2.1 Understanding the concept**"
+        },
+        {
+          "type": "p",
+          "text": "Data Analytics is the systematic process of collecting, examining, transforming and interpreting data to discover useful information, answer questions, identify patterns and support decision-making."
+        },
+        {
+          "type": "p",
+          "text": "In simpler terms: Data Analytics means using evidence from data to understand what is happening in a business, why it is happening and what action should be taken."
+        },
+        {
+          "type": "p",
+          "text": "Consider a company that operates an online shopping platform. During one month, it records:"
+        },
+        {
+          "type": "table",
+          "headers": ["Business information", "Recorded value"],
+          "rows": [
+            ["Website visitors", "100,000"],
+            ["Total orders", "3,000"],
+            ["Total revenue", "₹60,00,000"],
+            ["Marketing expenditure", "₹8,00,000"],
+            ["Returning customers", "1,200"],
+            ["Returned orders", "240"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These numbers are examples of raw business data. Simply storing these numbers does not provide sufficient information for management. An analyst starts asking questions:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What percentage of visitors purchased something?",
+            "How much revenue does the average order generate?",
+            "How much does the company spend to generate sales?",
+            "What proportion of customers return to purchase again?",
+            "Which products generate the highest revenue?",
+            "Are product returns increasing?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "By examining these questions, an analyst can identify important patterns and business problems. For example, to answer what percentage of visitors purchased something, the analyst calculates the conversion rate:"
+        },
+        {
+          "type": "code",
+          "text": "Conversion Rate = (Total Orders / Total Visitors) × 100\n                = (3,000 / 100,000) × 100 = 3%"
+        },
+        {
+          "type": "p",
+          "text": "This means approximately 3 out of every 100 website visitors completed an order. The calculated result is more useful than the two original numbers because it provides a measurable indicator of website performance."
+        },
+        {
+          "type": "p",
+          "text": "**2.2 From raw data to business decisions**"
+        },
+        {
+          "type": "p",
+          "text": "A business analytics process can be understood through five stages:"
+        },
+        {
+          "type": "table",
+          "headers": ["Stage", "Concept", "Description"],
+          "rows": [
+            ["Stage 1", "Raw Data", "Individual records, transactions, customer information and operational measurements."],
+            ["Stage 2", "Information", "Organized and processed data that provides context and meaning."],
+            ["Stage 3", "Insights", "Discoveries about patterns, relationships, trends, opportunities or problems."],
+            ["Stage 4", "Decisions", "Evaluating possible actions using the available evidence."],
+            ["Stage 5", "Business Outcomes", "Measurable improvements in revenue, customer satisfaction, operational efficiency or other objectives."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Let's understand this with an example. A food delivery company notices that customer complaints have increased:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Raw data:** 5,000 delivery records and customer complaints.",
+            "**Information:** 18% of deliveries were late.",
+            "**Insight:** Delays are concentrated in three high-demand delivery zones.",
+            "**Decision:** Increase delivery capacity in those zones during peak hours.",
+            "**Outcome:** The company measures whether delivery delays and complaints decrease."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Core principle: An analytics project should not end when an analyst discovers a pattern. It should help someone make a better decision."
+        },
+        {
+          "type": "p",
+          "text": "**2.3 Data, information, insights and knowledge**"
+        },
+        {
+          "type": "p",
+          "text": "These four concepts are related but not identical."
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Meaning", "Example"],
+          "rows": [
+            ["Data", "Individual facts or observations", "250 customer orders"],
+            ["Information", "Organized data with context", "250 orders this Monday"],
+            ["Insight", "A meaningful discovery", "Monday orders are 30% below the average"],
+            ["Knowledge", "Understanding used to guide future decisions", "Monday demand may require a different staffing plan"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An analyst must learn how to move from observations to justified conclusions."
+        },
+        {
+          "type": "p",
+          "text": "**2.4 Why is Data Analytics important?**"
+        },
+        {
+          "type": "p",
+          "text": "Modern companies operate in competitive environments where decisions involving money, customers, employees and resources can have significant consequences. Analytics helps organizations:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Improve decision-making:** Instead of relying exclusively on personal opinions, managers can examine evidence before choosing an action. Example: A retail company uses regional sales data to decide where to open its next store.",
+            "**Understand customers:** Companies examine customer purchasing behaviour, preferences, engagement and feedback. Example: An e-commerce platform identifies which product categories are popular among returning customers.",
+            "**Increase revenue:** Analytics helps identify high-performing products, underperforming marketing channels and opportunities for additional sales.",
+            "**Reduce operational costs:** Organizations examine delays, unnecessary expenses, resource utilization and operational inefficiencies.",
+            "**Identify problems early:** A sudden increase in failed transactions, customer complaints or inventory shortages can be detected through monitoring.",
+            "**Understand market trends:** Companies examine historical performance, customer demand and market information to evaluate opportunities.",
+            "**Measure business performance:** Analytics provides measurable indicators that help organizations assess whether their strategies are working."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**2.5 Business decision-making without and with analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Imagine a retail company planning to spend ₹20 lakh on advertising."
+        },
+        {
+          "type": "table",
+          "headers": ["Approach", "How Decisions Are Made", "Risk Profile"],
+          "rows": [
+            ["Without Analytics", "Management chooses advertising channels mainly through assumptions and personal opinions.", "Higher uncertainty"],
+            ["With Analytics", "Management evaluates historical campaign performance, conversion rates, costs and customer segments.", "Evidence-based decision"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: Analytics does not guarantee that a decision will succeed. Markets change, customers behave unpredictably and data may be incomplete. Its purpose is to improve the quality of decisions by reducing avoidable uncertainty."
+        },
+        {
+          "type": "h3",
+          "text": "3. Data Analytics vs Business Intelligence vs Data Science vs Data Engineering"
+        },
+        {
+          "type": "p",
+          "text": "This is one of the most important foundational concepts in the course. These four fields work together, but they solve different problems. Organizations frequently use these terms interchangeably, especially Data Analytics and Business Intelligence. However, understanding their primary responsibilities is essential."
+        },
+        {
+          "type": "p",
+          "text": "**3.1 Data Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Data Analytics focuses on examining data to answer business questions and discover meaningful insights. Its major activities include:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Understanding business problems.",
+            "Exploring datasets.",
+            "Identifying trends and relationships.",
+            "Comparing business performance.",
+            "Investigating unusual results.",
+            "Communicating findings.",
+            "Recommending possible actions."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: A company discovers that its revenue declined by 12%. A Data Analyst investigates sales by region, product, customer segment and marketing channel to identify where the decline occurred. Central question: What does the available data tell us about this business problem?"
+        },
+        {
+          "type": "p",
+          "text": "**3.2 Business Intelligence (BI)**"
+        },
+        {
+          "type": "p",
+          "text": "Business Intelligence focuses on organizing and presenting business information so that decision-makers can monitor organizational performance. Common BI activities include:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Creating business dashboards.",
+            "Preparing recurring management reports.",
+            "Monitoring KPIs.",
+            "Combining information from different business systems.",
+            "Establishing consistent business definitions.",
+            "Providing stakeholders with access to reliable performance information."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: A retail company's management team wants to monitor daily revenue, sales targets, inventory levels and regional performance. A BI Analyst creates a dashboard that presents these metrics in an accessible format. Central question: How can decision-makers reliably monitor what is happening in the organization?"
+        },
+        {
+          "type": "p",
+          "text": "**3.3 Data Science**"
+        },
+        {
+          "type": "p",
+          "text": "Data Science combines statistical reasoning, mathematics, programming, experimentation and computational methods to extract knowledge from data. It can involve:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Statistical modelling.",
+            "Machine learning.",
+            "Predictive modelling.",
+            "Classification and clustering.",
+            "Recommendation systems.",
+            "Experimental analysis.",
+            "Advanced pattern discovery."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: An online shopping platform wants to predict which customers are likely to stop purchasing. A Data Scientist develops and evaluates a predictive model using historical customer behaviour. Central question: Can we develop analytical models that learn from data and help solve complex problems?"
+        },
+        {
+          "type": "p",
+          "text": "**3.4 Data Engineering**"
+        },
+        {
+          "type": "p",
+          "text": "Data Engineering focuses on designing and maintaining the infrastructure that makes data available, reliable and usable. Its major responsibilities include:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Building data pipelines.",
+            "Collecting data from different systems.",
+            "Integrating databases.",
+            "Processing large volumes of information.",
+            "Maintaining data warehouses and data platforms.",
+            "Managing data quality and reliability.",
+            "Supporting efficient access to data."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: An e-commerce company receives millions of transactions from its website, mobile application, payment gateway and inventory platform. A Data Engineer builds pipelines that collect, process and organize these records for downstream analytics. Central question: How can we reliably collect, move, store and prepare data for use?"
+        },
+        {
+          "type": "p",
+          "text": "**3.5 Complete comparison**"
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "Data Analytics", "BI", "Data Science", "Data Engineering"],
+          "rows": [
+            ["Primary focus", "Discover insights", "Monitor performance", "Build analytical models", "Build data infrastructure"],
+            ["Main objective", "Answer questions", "Support business reporting", "Solve complex analytical problems", "Deliver reliable data"],
+            ["Typical work", "Investigation and analysis", "Reports and dashboards", "Statistical and ML models", "Pipelines and data systems"],
+            ["Main users", "Managers and teams", "Business decision-makers", "Product and research teams", "Data and engineering teams"],
+            ["Common outputs", "Insights and recommendations", "Dashboards and reports", "Models and experiments", "Data pipelines and platforms"],
+            ["Example question", "Why did sales fall?", "What are today's sales?", "Which customers may leave?", "How do we process all sales records?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**3.6 How these fields work together**"
+        },
+        {
+          "type": "p",
+          "text": "Consider a bank that wants to identify suspicious financial transactions:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Data Engineering (Infrastructure):** Collects transaction records, customer information and relevant operational data.",
+            "**Data Science (Modelling):** Develops models that identify unusual transaction patterns and estimate fraud risk.",
+            "**Data Analytics (Investigation):** Examines transaction patterns, investigates incidents and evaluates business impact.",
+            "**Business Intelligence (Monitoring):** Presents fraud trends, transaction volumes and risk indicators through dashboards."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All four disciplines contribute to the same organizational objective. However, their responsibilities can overlap. In smaller organizations, one professional may perform several of these activities."
+        },
+        {
+          "type": "p",
+          "text": "Note: This module introduces these fields and their relationship. Detailed statistical modelling, machine learning, database architecture, advanced SQL and pipeline engineering belong in their respective PrepSpaces courses rather than being retaught here."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — The Four Types of Analytics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Understanding Descriptive, Diagnostic, Predictive and Prescriptive Analytics"
+        },
+        {
+          "type": "p",
+          "text": "Business analytics is commonly organized into four categories. Each category answers a different question."
+        },
+        {
+          "type": "table",
+          "headers": ["Type", "Main question"],
+          "rows": [
+            ["Descriptive", "What happened?"],
+            ["Diagnostic", "Why did it happen?"],
+            ["Predictive", "What might happen next?"],
+            ["Prescriptive", "What should we do about it?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Let's explore each category using the same business scenario: imagine a company that sells electronic products online and experiences declining monthly revenue."
+        },
+        {
+          "type": "p",
+          "text": "**4.1 Descriptive Analytics — What Happened?**"
+        },
+        {
+          "type": "p",
+          "text": "Descriptive Analytics examines historical data to explain what has already happened. Its purpose is to summarize and communicate past and current performance. It answers questions such as:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "How much revenue did we generate last month?",
+            "Which products sold the most?",
+            "How many customers purchased our products?",
+            "Which region generated the highest sales?",
+            "How has performance changed over the last six months?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: A company's management receives the following report:"
+        },
+        {
+          "type": "table",
+          "headers": ["Month", "Revenue"],
+          "rows": [
+            ["January", "₹40 lakh"],
+            ["February", "₹45 lakh"],
+            ["March", "₹48 lakh"],
+            ["April", "₹52 lakh"],
+            ["May", "₹47 lakh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Descriptive analysis reveals that revenue increased from January to April, April recorded the highest revenue, and revenue decreased in May. A descriptive analyst might use tables, charts, performance summaries, historical comparisons, statistical summaries, and dashboards."
+        },
+        {
+          "type": "p",
+          "text": "Business application: A sales manager reviews monthly sales reports to understand whether the company is meeting its targets."
+        },
+        {
+          "type": "p",
+          "text": "Important: Descriptive Analytics tells us what happened. It does not establish why it happened."
+        },
+        {
+          "type": "p",
+          "text": "**4.2 Diagnostic Analytics — Why Did It Happen?**"
+        },
+        {
+          "type": "p",
+          "text": "Diagnostic Analytics investigates the reasons behind observed results. It examines relationships, segments, differences and contributing factors. It answers:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Why did revenue decrease?",
+            "Why did one region perform better than another?",
+            "Why are customer cancellations increasing?",
+            "Why did marketing performance change?",
+            "Which products contributed most to declining profits?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: The company discovers that May revenue dropped from ₹52 lakh to ₹47 lakh. The analyst investigates by product category:"
+        },
+        {
+          "type": "table",
+          "headers": ["Product category", "April revenue", "May revenue"],
+          "rows": [
+            ["Laptops", "₹25 lakh", "₹27 lakh"],
+            ["Smartphones", "₹15 lakh", "₹11 lakh"],
+            ["Accessories", "₹12 lakh", "₹9 lakh"],
+            ["Total", "₹52 lakh", "₹47 lakh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The analysis reveals that laptop revenue increased, smartphone revenue decreased, and accessories also experienced a decline. The largest decrease occurred in smartphone sales. The analyst can investigate further: Were popular smartphone models out of stock? Did a competitor introduce a new product? Did advertising expenditure decrease? Did product prices change? Did website conversion rates decline?"
+        },
+        {
+          "type": "p",
+          "text": "Notice that the analyst has identified where the problem occurred, but still needs more evidence before concluding why it happened. Diagnostic techniques introduced in this course include comparing different time periods, segmenting business performance, examining relationships between variables, investigating outliers, root-cause analysis, and drill-down analysis."
+        },
+        {
+          "type": "p",
+          "text": "Business application: A manufacturing company investigates why production costs increased by examining machine downtime, employee availability and raw material prices."
+        },
+        {
+          "type": "p",
+          "text": "Important: A correlation between two events does not automatically prove that one caused the other. For example, an increase in advertising spending occurring alongside declining sales does not by itself prove that the advertising caused the decline."
+        },
+        {
+          "type": "p",
+          "text": "**4.3 Predictive Analytics — What Might Happen?**"
+        },
+        {
+          "type": "p",
+          "text": "Predictive Analytics uses historical information, statistical techniques and, where appropriate, machine learning to estimate future outcomes. It answers:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What might next month's revenue be?",
+            "Which customers might stop purchasing?",
+            "How much inventory may be required?",
+            "What is the expected product demand?",
+            "Which transactions might carry a high risk of fraud?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: A retail business analyzes historical monthly sales:"
+        },
+        {
+          "type": "table",
+          "headers": ["Month", "Monthly sales"],
+          "rows": [
+            ["January", "1,000 units"],
+            ["February", "1,100 units"],
+            ["March", "1,200 units"],
+            ["April", "1,300 units"],
+            ["May", "1,400 units"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A simple trend-based estimate might suggest that June sales could reach approximately 1,500 units. However, this is only a basic illustration. A reliable predictive model would also consider seasonal demand, marketing activity, pricing, inventory and other relevant factors."
+        },
+        {
+          "type": "p",
+          "text": "Common approaches include time-series forecasting, regression models, classification models, customer behaviour modelling, demand forecasting, and risk estimation. Advanced implementation of these techniques is covered in the Data Science and Machine Learning courses."
+        },
+        {
+          "type": "p",
+          "text": "Business application: An airline estimates passenger demand to plan pricing and available seating capacity."
+        },
+        {
+          "type": "p",
+          "text": "Important: Predictive Analytics estimates likely outcomes. It does not guarantee that those outcomes will happen."
+        },
+        {
+          "type": "p",
+          "text": "**4.4 Prescriptive Analytics — What Should We Do?**"
+        },
+        {
+          "type": "p",
+          "text": "Prescriptive Analytics goes beyond understanding or predicting outcomes. It evaluates possible actions and recommends an appropriate decision under defined objectives and constraints. It answers:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Which action could maximize profit?",
+            "How should inventory be distributed?",
+            "What advertising budget should be assigned to different channels?",
+            "How can delivery routes be optimized?",
+            "Which strategy offers the best trade-off between cost and service quality?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: An e-commerce company expects a significant increase in customer orders next month. It has three warehouses, and management needs to decide how much inventory each warehouse should maintain. Prescriptive analysis can consider forecast customer demand, warehouse capacity, transportation costs, delivery times, inventory availability, and financial constraints to recommend an inventory distribution strategy."
+        },
+        {
+          "type": "p",
+          "text": "Common approaches include mathematical optimization, scenario analysis, simulation, decision analysis, resource allocation, and constraint-based planning."
+        },
+        {
+          "type": "p",
+          "text": "Business application: A logistics company evaluates alternative delivery routes to reduce fuel costs while maintaining delivery commitments."
+        },
+        {
+          "type": "p",
+          "text": "**4.5 Understanding all four through one example**"
+        },
+        {
+          "type": "p",
+          "text": "Imagine an online shopping business whose revenue decreases by 15%:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Descriptive (What happened?):** Revenue decreased by 15% compared with the previous month.",
+            "**Diagnostic (Why did it happen?):** Analysis finds that several popular products had low stock availability and paid-channel conversion declined.",
+            "**Predictive (What might happen next?):** Demand forecasting indicates that some products may experience further stock shortages if inventory is not replenished.",
+            "**Prescriptive (What should we do?):** Evaluate inventory replenishment, marketing adjustments and alternative product allocation under budget and capacity constraints."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**4.6 Comparison of the four categories**"
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Primary output", "Typical result"],
+          "rows": [
+            ["Descriptive", "Historical summary", "Performance report"],
+            ["Diagnostic", "Explanation", "Root-cause findings"],
+            ["Predictive", "Estimated future outcome", "Forecast"],
+            ["Prescriptive", "Recommended action", "Decision strategy"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are complementary approaches, not necessarily four independent sequential projects. Organizations often combine them within the same analytics initiative."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — The Business Analytics Lifecycle",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Understanding the Business Analytics Lifecycle"
+        },
+        {
+          "type": "p",
+          "text": "A business analytics project should follow a structured process. An organization cannot simply collect large amounts of data, create charts and assume that useful insights will automatically appear. It must begin with a clearly defined business problem."
+        },
+        {
+          "type": "p",
+          "text": "The Business Analytics Lifecycle describes the major activities involved in transforming a business requirement into an analytical outcome. We will study the lifecycle through eight stages."
+        },
+        {
+          "type": "p",
+          "text": "**5.1 Stage 1 — Business Problem Definition**"
+        },
+        {
+          "type": "p",
+          "text": "The first step is understanding what problem the organization wants to solve. Consider the statement: \"Our company's performance is poor.\" This is too broad to guide an analytics project. An analyst needs to convert it into a specific question, such as: \"Why did the online store's monthly revenue decrease by 15% compared with the previous month, and which factors contributed most to the decline?\""
+        },
+        {
+          "type": "p",
+          "text": "A properly defined business problem should include the business objective, the affected area, the time period, the expected outcome, and the people who will use the analysis:"
+        },
+        {
+          "type": "table",
+          "headers": ["Element", "Definition"],
+          "rows": [
+            ["Business objective", "Improve revenue"],
+            ["Problem", "Monthly revenue has declined"],
+            ["Area", "E-commerce sales"],
+            ["Period", "Previous two months"],
+            ["Primary users", "Sales and marketing managers"],
+            ["Desired outcome", "Identify the main contributing factors"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "An analyst should also identify the decision that the analysis is expected to support. A report that answers no meaningful business question has limited value."
+        },
+        {
+          "type": "p",
+          "text": "**5.2 Stage 2 — Data Collection**"
+        },
+        {
+          "type": "p",
+          "text": "Once the problem is defined, the analyst determines what information is required. Businesses collect information from internal sources (customer databases, sales records, financial systems, inventory management systems, CRM platforms, website analytics, customer support records, employee management systems) and external sources (market research, public datasets, government statistics, industry reports, economic indicators, third-party market information)."
+        },
+        {
+          "type": "p",
+          "text": "Example: An online store investigating declining sales may require:"
+        },
+        {
+          "type": "table",
+          "headers": ["Data source", "Information"],
+          "rows": [
+            ["Website analytics", "Visitors and user activity"],
+            ["Sales database", "Orders and revenue"],
+            ["Marketing platform", "Campaign expenditure"],
+            ["Inventory system", "Stock availability"],
+            ["Customer records", "Customer segments"],
+            ["Support system", "Complaints and feedback"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The analyst must ensure that the data is relevant, lawfully obtained and suitable for the intended analysis."
+        },
+        {
+          "type": "p",
+          "text": "**5.3 Stage 3 — Data Preparation**"
+        },
+        {
+          "type": "p",
+          "text": "Collected data is not always ready for analysis. It may contain missing values, duplicate records, incorrect dates, inconsistent formats, invalid entries, incorrect product identifiers, or incomplete transactions."
+        },
+        {
+          "type": "table",
+          "headers": ["Order ID", "Customer", "Amount"],
+          "rows": [
+            ["101", "Rahul", "₹2,000"],
+            ["102", "Priya", "₹1,500"],
+            ["103", "Rahul", "₹2,000"],
+            ["103", "Rahul", "₹2,000"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Here, order 103 appears twice. If these records are treated as separate purchases, the business may overestimate its revenue and order volume. Data preparation involves identifying and handling such problems by removing or resolving duplicates, standardizing date formats, validating values, handling missing information appropriately, checking consistency across data sources, and documenting transformations."
+        },
+        {
+          "type": "p",
+          "text": "Important: The correct treatment depends on the business context. Missing values should not automatically be replaced with zero, and records should not be deleted without understanding their meaning."
+        },
+        {
+          "type": "p",
+          "text": "**5.4 Stage 4 — Data Exploration and Analysis**"
+        },
+        {
+          "type": "p",
+          "text": "After preparation, the analyst begins investigating the dataset. The goal is to identify patterns, trends, relationships and unusual observations. For example, comparing sales across regions:"
+        },
+        {
+          "type": "table",
+          "headers": ["Region", "Revenue"],
+          "rows": [
+            ["North", "₹25 lakh"],
+            ["South", "₹40 lakh"],
+            ["East", "₹18 lakh"],
+            ["West", "₹32 lakh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The analyst discovers that the South region generates the highest revenue. However, revenue alone does not determine performance—the South region may also have more customers, greater operating costs or higher marketing expenditure. Common analytical activities include summarizing values, comparing groups, examining trends, measuring business performance, investigating anomalies, and evaluating relationships."
+        },
+        {
+          "type": "p",
+          "text": "**5.5 Stage 5 — Interpretation and Insight Generation**"
+        },
+        {
+          "type": "p",
+          "text": "Analysis produces results, but results must be interpreted correctly. Consider the observation: \"Sales increased by 20%.\" This is a finding, not yet a complete business recommendation. An analyst should investigate which products contributed, which customer groups generated the sales, whether it resulted from higher prices or more orders, whether additional operating costs were required, and if the increase is sustainable."
+        },
+        {
+          "type": "p",
+          "text": "A useful insight connects analytical evidence to the business problem, for example: \"Revenue increased by 20%, primarily because of higher sales in the electronics category. However, profit margins declined, suggesting that the revenue increase did not translate into an equivalent improvement in profitability.\""
+        },
+        {
+          "type": "p",
+          "text": "**5.6 Stage 6 — Communicating Results**"
+        },
+        {
+          "type": "p",
+          "text": "Analysts need to explain their findings to stakeholders such as business managers, department heads, finance teams, marketing managers, executives, and operational teams. Not all stakeholders have technical knowledge, so a report should communicate: what problem was investigated, what information was examined, what the analysis discovered, what the discovery means, what action should be considered, and what limitations or uncertainties remain. Common formats include business reports, data visualizations, interactive dashboards, presentations, and written recommendations."
+        },
+        {
+          "type": "p",
+          "text": "**5.7 Stage 7 — Decision and Implementation**"
+        },
+        {
+          "type": "p",
+          "text": "The business stakeholders evaluate the findings and decide what to do. For example, if delivery delays are associated with customer complaints, management considers increasing delivery staff, changing delivery routes, improving warehouse operations, or adjusting order cut-off times. The recommended action must be evaluated against cost, feasibility, expected benefit and business priorities. The analyst provides evidence; the decision-maker remains responsible for the final business decision."
+        },
+        {
+          "type": "p",
+          "text": "**5.8 Stage 8 — Monitoring and Evaluation**"
+        },
+        {
+          "type": "p",
+          "text": "An analytics project should not finish immediately after a decision is implemented. The company needs to evaluate whether the action achieved its objective. For example, before an operational change late deliveries were 18% and customer complaints 12%; after the change late deliveries fell to 11% and customer complaints to 8%. However, a simple before-and-after comparison may not prove that the intervention alone caused the improvement, as other factors may also have changed. Monitoring ensures that analytics remains connected to actual business performance."
+        },
+        {
+          "type": "p",
+          "text": "**5.9 Complete lifecycle summary**"
+        },
+        {
+          "type": "table",
+          "headers": ["Stage", "Key activity", "Key question"],
+          "rows": [
+            ["1", "Define the problem", "What are we solving?"],
+            ["2", "Collect data", "What information do we need?"],
+            ["3", "Prepare data", "Is the information suitable?"],
+            ["4", "Analyze data", "What patterns exist?"],
+            ["5", "Interpret findings", "What do the results mean?"],
+            ["6", "Communicate", "How do we explain our findings?"],
+            ["7", "Make decisions", "What action should be taken?"],
+            ["8", "Monitor", "Did the action work?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Core principle: Analytics is an ongoing business process. Monitoring can reveal new problems and create the need for another analytical investigation."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Analytics Careers and Professional Roles",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "6. Understanding the Different Professional Roles"
+        },
+        {
+          "type": "p",
+          "text": "A common misconception is that every professional working with business data performs the same job. In reality, organizations divide responsibilities according to their business needs, technical requirements and organizational structure."
+        },
+        {
+          "type": "p",
+          "text": "**6.1 Data Analyst**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Primary responsibility:** Examine data, identify patterns and communicate findings that help answer business questions.",
+            "**Typical responsibilities:** Understand business requirements, retrieve and inspect information, analyze datasets, investigate trends and anomalies, prepare reports, communicate findings, recommend evidence-based actions.",
+            "**Common tools:** Excel, SQL, Python, Power BI, Tableau.",
+            "**Example job assignment:** The sales director wants to understand why revenue decreased in the West region. The Data Analyst examines sales, product categories, customer groups and historical performance before presenting findings.",
+            "**Main deliverable:** An analytical report explaining the findings and their implications."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.2 BI Analyst**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Primary responsibility:** Design and maintain reports, dashboards and performance monitoring solutions.",
+            "**Typical responsibilities:** Develop interactive dashboards, monitor KPIs, prepare scheduled reports, maintain consistent metric definitions, understand reporting requirements, combine business information, support management reporting.",
+            "**Common tools:** Power BI, Tableau, Excel, SQL, reporting and visualization platforms.",
+            "**Example job assignment:** The CEO wants to monitor daily revenue, expenses, inventory and sales targets across all company branches. The BI Analyst develops a centralized reporting dashboard.",
+            "**Main deliverable:** A reliable dashboard that helps management monitor organizational performance."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.3 Business Analyst**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Primary responsibility:** Understand business needs, analyze processes and translate stakeholder requirements into improvements or solutions.",
+            "**Typical responsibilities:** Meet stakeholders, document requirements, examine business processes, identify operational problems, prepare requirement specifications, evaluate potential solutions, coordinate between business and technical teams.",
+            "**Common tools:** Excel, Jira, Confluence, Visio or process modelling tools, SQL and reporting tools where relevant.",
+            "**Example job assignment:** A bank wants to redesign its loan application process. The Business Analyst studies the existing workflow, interviews stakeholders, identifies bottlenecks and documents the requirements for the improved system.",
+            "**Main deliverable:** A clear set of business requirements and process improvement recommendations."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.4 Analytics Consultant**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Primary responsibility:** Help organizations identify business problems and develop analytical strategies to solve them.",
+            "**Typical responsibilities:** Understand client objectives, evaluate analytics maturity, identify opportunities for improvement, develop analytical strategies, coordinate analytical projects, translate technical findings into business recommendations, present findings to senior stakeholders.",
+            "**Common tools:** SQL, Excel, Power BI, Tableau, Python where required, business strategy and presentation tools.",
+            "**Example job assignment:** A retail organization wants to improve profitability across 200 branches. An Analytics Consultant examines business performance, identifies improvement opportunities and proposes an analytics-driven strategy.",
+            "**Main deliverable:** A business-focused analytics strategy and recommendations."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.5 Role comparison**"
+        },
+        {
+          "type": "table",
+          "headers": ["Responsibility", "Data Analyst", "BI Analyst", "Business Analyst", "Analytics Consultant"],
+          "rows": [
+            ["Explore datasets", "High", "Medium", "Variable", "High"],
+            ["Build dashboards", "Common", "Core", "Occasional", "Common"],
+            ["Business requirements", "Common", "Common", "Core", "Core"],
+            ["Process analysis", "Common", "Limited", "Core", "Common"],
+            ["Statistical investigation", "Common", "Variable", "Variable", "Common"],
+            ["Client communication", "Variable", "Variable", "Common", "Core"],
+            ["Strategic recommendations", "Common", "Common", "Common", "Core"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note: These distinctions describe typical responsibilities, not strict job boundaries. Individual employers may combine or rename roles."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — How Organizations Use Data",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Business Applications of Data Analytics"
+        },
+        {
+          "type": "p",
+          "text": "Analytics is not limited to technology companies. Almost every business function generates information that can support better decisions."
+        },
+        {
+          "type": "p",
+          "text": "**7.1 Marketing Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Marketing teams invest money in advertising, promotions, customer acquisition and brand development. They need to understand which activities generate value, which campaigns generate the most conversions, how much customer acquisition costs, and which channels attract valuable customers."
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Meaning"],
+          "rows": [
+            ["Impressions", "Number of times content was displayed"],
+            ["Click-through rate", "Percentage of impressions that generated clicks"],
+            ["Conversion rate", "Percentage of relevant visitors or users who completed a target action"],
+            ["Customer Acquisition Cost", "Average acquisition expenditure per new customer"],
+            ["Return on Ad Spend", "Attributed advertising revenue divided by advertising cost"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Example: A company spends ₹1 lakh on two advertising campaigns:"
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Campaign A", "Campaign B"],
+          "rows": [
+            ["Advertising cost", "₹1,00,000", "₹1,00,000"],
+            ["Attributed revenue", "₹4,00,000", "₹2,50,000"],
+            ["ROAS", "4.0x", "2.5x"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Campaign A generates more attributed revenue per rupee of advertising expenditure. However, the company should also examine profit margin, attribution quality and other costs before deciding to move its entire budget."
+        },
+        {
+          "type": "p",
+          "text": "**7.2 Financial Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Financial teams use analytics for revenue analysis, expense monitoring, cash-flow analysis, profitability evaluation, budget variance analysis, financial risk monitoring, and fraud detection. Example: A company expects monthly operating expenses of ₹20 lakh but records ₹25 lakh. The financial analyst investigates the additional ₹5 lakh by examining salaries, utilities, transportation, maintenance and other expenditure categories to identify the sources of overspending."
+        },
+        {
+          "type": "p",
+          "text": "**7.3 Sales Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Sales analytics helps organizations understand how effectively they generate revenue: which products generate the most sales, which sales representatives meet targets, which geographic markets perform best, how many leads become paying customers, and what the average order value is."
+        },
+        {
+          "type": "p",
+          "text": "**7.4 Operations Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Operations analytics focuses on improving the efficiency and reliability of organizational activities: production monitoring, machine utilization, quality control, process efficiency, resource allocation, and downtime investigation. Example: A factory produces 10,000 products per day, but 800 fail quality inspections; the company examines machine performance, raw materials, production shifts and process records to identify contributors to defects."
+        },
+        {
+          "type": "p",
+          "text": "**7.5 Supply Chain Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Supply chains involve suppliers, warehouses, transportation providers and customers. Analytics supports demand estimation, inventory planning, supplier evaluation, transportation analysis, warehouse monitoring, and delivery performance."
+        },
+        {
+          "type": "p",
+          "text": "**7.6 Human Resources Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Human Resources Analytics (People Analytics) examines workforce information including recruitment performance, employee retention, training effectiveness, workforce planning, employee engagement, and absenteeism monitoring. Note: Employee information requires particular care regarding confidentiality, privacy and fairness."
+        },
+        {
+          "type": "p",
+          "text": "**7.7 Product and Customer Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Technology companies use product analytics to understand user engagement, feature adoption, customer retention, conversion funnels, user journeys, and product performance. Example: A learning platform discovers that many students register but do not finish their first course module, and examines registration, first-module engagement, device type and feedback to identify friction points."
+        },
+        {
+          "type": "p",
+          "text": "**7.8 Healthcare Analytics**"
+        },
+        {
+          "type": "p",
+          "text": "Healthcare organizations use analytics for patient flow management, hospital resource allocation, appointment scheduling, medical supply management, operational quality monitoring, and population health analysis. Healthcare data is highly sensitive and must be managed with appropriate privacy and security safeguards."
+        },
+        {
+          "type": "p",
+          "text": "**7.9 Banking and Financial Services**"
+        },
+        {
+          "type": "p",
+          "text": "Applications include transaction monitoring, credit risk evaluation, fraud detection, customer segmentation, financial product analysis, and regulatory reporting. Analytics can prioritize suspicious activity, but final decisions must account for false positives, fairness, security and applicable regulatory requirements."
+        },
+        {
+          "type": "p",
+          "text": "**7.10 Industry application summary**"
+        },
+        {
+          "type": "table",
+          "headers": ["Industry", "Important analytics application"],
+          "rows": [
+            ["E-commerce", "Customer purchases and conversion"],
+            ["Banking", "Transaction and financial risk"],
+            ["Healthcare", "Patient flow and resource allocation"],
+            ["Manufacturing", "Production quality and efficiency"],
+            ["Education", "Learning progress and engagement"],
+            ["Telecom", "Customer retention and network performance"],
+            ["Logistics", "Delivery and transportation efficiency"],
+            ["Retail", "Inventory and product demand"],
+            ["Technology", "User behaviour and product adoption"],
+            ["Human Resources", "Workforce and employee retention"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Real-World Business Analytics Case Studies",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8. Applying Analytics to Business Scenarios"
+        },
+        {
+          "type": "p",
+          "text": "The following cases are realistic, teaching-oriented business scenarios. Their numerical details are illustrative rather than published company performance figures."
+        },
+        {
+          "type": "p",
+          "text": "**Case Study 1 — E-commerce: Declining Sales**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Business background:** An online retailer sells electronics and household products and experiences declining monthly revenue despite spending more money on advertising.",
+            "**Available information:** Monthly revenue, website visits, product-level orders, advertising expenditure, customer conversion rates, inventory availability.",
+            "**Analytical investigation:** Website traffic increased but conversion rates decreased. Paid advertising brought more visitors, but they converted at a lower rate. Stock availability issues affected several popular products.",
+            "**Possible recommendations:** Review advertising audience targeting, investigate landing-page performance, resolve inventory problems, examine checkout abandonment, monitor conversion rates by acquisition channel."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lesson outcome: More website traffic does not necessarily produce more revenue."
+        },
+        {
+          "type": "p",
+          "text": "**Case Study 2 — Banking: Suspicious Transactions**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Business background:** A financial institution processes millions of transactions and wants to improve its ability to identify potentially fraudulent activity.",
+            "**Available information:** Transaction amounts, transaction timing, merchant information, account history, geographic patterns, previous investigation outcomes.",
+            "**Analytical investigation:** Examines unusual patterns, such as transaction frequencies or activity differing significantly from historical customer behaviour. Statistical analysis and predictive models prioritize transactions for review.",
+            "**Possible recommendations:** Improve transaction monitoring, review high-risk activity, examine false-positive rates, create investigation procedures, continuously evaluate system performance."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lesson outcome: Analytics can help identify risk signals, but unusual activity is not automatically proof of fraud."
+        },
+        {
+          "type": "p",
+          "text": "**Case Study 3 — Manufacturing: Production Inefficiency**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Business background:** A manufacturing company experiences increasing production costs.",
+            "**Available information:** Daily production volume, machine downtime, defective products, employee shifts, maintenance records, raw material usage.",
+            "**Analytical investigation:** Production efficiency is lower during certain operating periods and some machines experience repeated interruptions.",
+            "**Possible recommendations:** Investigate machine maintenance, evaluate production schedules, examine quality-control procedures, compare operating performance across shifts, monitor defect rates."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lesson outcome: Operations analytics can identify inefficiencies and help prioritize improvement opportunities."
+        },
+        {
+          "type": "p",
+          "text": "**Case Study 4 — Online Education: Student Engagement**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Business background:** An online learning platform has many registered learners, but relatively few complete their courses.",
+            "**Available information:** Student registrations, course enrolments, module progress, assessment submissions, learning sessions, feedback records.",
+            "**Analytical investigation:** Segmentation reveals student engagement declines significantly after the first few modules due to potentially difficult material, inconsistent study schedules and navigation problems.",
+            "**Possible recommendations:** Improve introductory guidance, review difficult lessons, improve course navigation, introduce progress reminders, monitor module-level completion patterns."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lesson outcome: Analytics can help educational organizations understand learner behaviour and improve learning experiences."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Business Metrics and Decision-Making Foundations",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Understanding KPIs and Business Metrics"
+        },
+        {
+          "type": "p",
+          "text": "Before working with dashboards and reports, you must understand what organizations measure. A business metric is a measurement used to track an aspect of performance. A Key Performance Indicator (KPI) is a measurement selected to evaluate progress toward an important objective. Not every metric is a KPI—for example, an e-commerce company may monitor website visits, page views, orders and customer complaints, while its most important KPI might be monthly profitable revenue growth."
+        },
+        {
+          "type": "p",
+          "text": "**9.1 Common business metrics**"
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "What it measures"],
+          "rows": [
+            ["Revenue", "Money generated from sales"],
+            ["Profit", "Financial gain after applicable costs"],
+            ["Revenue Growth", "Change in revenue over time"],
+            ["Conversion Rate", "Proportion completing a desired action"],
+            ["Average Order Value", "Average value per order"],
+            ["Customer Retention Rate", "Proportion of customers retained"],
+            ["Return Rate", "Proportion of orders returned, under a defined method"],
+            ["Customer Acquisition Cost", "Cost of acquiring a new customer"],
+            ["Inventory Turnover", "How frequently inventory is sold and replenished"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**9.2 Essential introductory formulas**"
+        },
+        {
+          "type": "code",
+          "text": "Revenue         = Number of Orders × Average Order Value\nGrowth Rate     = ((Current - Previous) / Previous) × 100\nConversion Rate = (Conversions / Total Eligible Visitors) × 100\nAOV             = Total Revenue / Number of Orders\nROAS            = Attributed Advertising Revenue / Advertising Cost\nProfit          = Revenue - Applicable Costs"
+        },
+        {
+          "type": "p",
+          "text": "Note: Each metric requires a clear definition. For example, conversion rate may be calculated using visitors, sessions, leads or eligible customers, depending on the business question. A useful analyst always documents the denominator and measurement period."
+        },
+        {
+          "type": "p",
+          "text": "**9.3 Metrics versus KPIs: Example**"
+        },
+        {
+          "type": "p",
+          "text": "Imagine a company wants to increase its profitability:"
+        },
+        {
+          "type": "table",
+          "headers": ["Measurement", "Classification"],
+          "rows": [
+            ["Monthly profit", "Primary KPI"],
+            ["Revenue", "Supporting metric"],
+            ["Operating expenses", "Supporting metric"],
+            ["Number of website visits", "Supporting metric"],
+            ["Advertising cost", "Supporting metric"],
+            ["Product return rate", "Supporting metric"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The company needs more than one metric to understand why profitability changes. A KPI tells management what outcome matters most, while supporting metrics help explain the performance."
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Practical Business Intelligence and Decision-Making",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10. How Organizations Use Analytics Reports"
+        },
+        {
+          "type": "p",
+          "text": "A business report is not merely a collection of numbers. It should help a reader understand organizational performance. A useful business report commonly contains:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Business objective:** What the organization wants to measure.",
+            "**Time period:** The dates covered by the report.",
+            "**Performance indicators:** The important metrics.",
+            "**Comparisons:** Current versus previous periods, targets or relevant business segments.",
+            "**Findings:** What the data reveals.",
+            "**Recommendations:** What actions deserve consideration.",
+            "**Limitations:** Missing information, assumptions or uncertainty."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**10.1 Why context matters**"
+        },
+        {
+          "type": "p",
+          "text": "Imagine two stores:"
+        },
+        {
+          "type": "table",
+          "headers": ["Store", "Revenue", "Operating costs", "Profit"],
+          "rows": [
+            ["Store A", "₹50 lakh", "₹45 lakh", "₹5 lakh"],
+            ["Store B", "₹40 lakh", "₹25 lakh", "₹15 lakh"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Store A generates more revenue, yet Store A profit is ₹5 lakh while Store B profit is ₹15 lakh. Store B generates less revenue but has higher profit."
+        },
+        {
+          "type": "p",
+          "text": "Core principle: A business metric should never be interpreted in isolation when other measures materially affect the business outcome."
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Practical Lab: Business Performance Investigation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "DA M1 LAB — Business Performance Investigation"
+        },
+        {
+          "type": "p",
+          "text": "**Lab Objective:** You are working as a Junior Data Analyst at an e-commerce company that sells electronic products through its website. Management has noticed that website traffic increased last month, but revenue declined. Your task is to examine the business performance report, identify important patterns, investigate the potential causes and present actionable recommendations."
+        },
+        {
+          "type": "p",
+          "text": "**Business Situation:** The company wants to understand why revenue declined, which marketing channels contributed to the decline, whether higher traffic generated better business outcomes, which areas require further investigation, and what actions management should consider."
+        },
+        {
+          "type": "p",
+          "text": "**Dataset — Monthly Business Performance (Simulated for this lab)**"
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Month 1", "Month 2"],
+          "rows": [
+            ["Website sessions", "100,000", "120,000"],
+            ["Total orders", "3,000", "2,641"],
+            ["Average order value", "₹2,000", "₹2,100"],
+            ["Marketing expenditure", "₹8,00,000", "₹10,00,000"],
+            ["Return rate", "8%", "12%"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Marketing channel performance**"
+        },
+        {
+          "type": "table",
+          "headers": ["Channel", "M1 Sessions", "M1 Orders", "M2 Sessions", "M2 Orders"],
+          "rows": [
+            ["Paid Advertising", "40,000", "1,000", "60,000", "900"],
+            ["Organic Search", "35,000", "1,400", "38,000", "1,444"],
+            ["Email", "25,000", "600", "22,000", "297"],
+            ["Total", "100,000", "3,000", "120,000", "2,641"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Additional information: Paid advertising expenditure increased from ₹5 lakh to ₹7.5 lakh (remaining marketing expenditure covers other marketing activities). Average order value increased from ₹2,000 to ₹2,100. Return rate increased from 8% to 12%."
+        },
+        {
+          "type": "p",
+          "text": "**Task 1 — Understand the business situation**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "What is the company's primary business problem?",
+            "Why is increasing website traffic not necessarily a positive business outcome?",
+            "What additional information would you request from the company?",
+            "Which business departments should participate in the investigation?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Task 2 — Calculate business metrics**"
+        },
+        {
+          "type": "code",
+          "text": "A. Overall Conversion Rate: CR = (Orders / Sessions) × 100\n   Month 1: (3,000 / 100,000) × 100 = 3.00%\n   Month 2: (2,641 / 120,000) × 100 ≈ 2.20%\n\nB. Revenue: Revenue = Orders × AOV\n   Month 1: 3,000 × ₹2,000 = ₹60,00,000\n   Month 2: 2,641 × ₹2,100 = ₹55,46,100\n\nC. Revenue Growth\n   ((55,46,100 - 60,00,000) / 60,00,000) × 100 ≈ -7.57%\n\nD. Paid Advertising ROAS (using attributed paid-channel orders × AOV)\n   Month 1: (1,000 × 2,000) / 5,00,000 = 4.0x\n   Month 2: (900 × 2,100) / 7,50,000 = 2.52x"
+        },
+        {
+          "type": "p",
+          "text": "**Task 3 — Interpret the results**"
+        },
+        {
+          "type": "table",
+          "headers": ["Finding", "Observation"],
+          "rows": [
+            ["Website traffic", "Increased by 20%"],
+            ["Orders", "Decreased by approximately 12%"],
+            ["Conversion rate", "Fell from 3% to 2.20%"],
+            ["Average order value", "Increased by 5%"],
+            ["Revenue", "Decreased by approximately 7.57%"],
+            ["Return rate", "Increased from 8% to 12%"],
+            ["Paid advertising ROAS", "Decreased from 4.0x to 2.52x"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Task 4 — Investigate channel performance**"
+        },
+        {
+          "type": "table",
+          "headers": ["Channel", "Month 1 CR", "Month 2 CR"],
+          "rows": [
+            ["Paid Advertising", "2.50%", "1.50%"],
+            ["Organic Search", "4.00%", "3.80%"],
+            ["Email", "2.40%", "1.35%"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Which channel generates the highest conversion rate?",
+            "Which channel experiences the most significant deterioration?",
+            "Is paid advertising generating more orders despite increased traffic?",
+            "What could explain the decline in email performance?",
+            "What additional information should be checked before changing the marketing strategy?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Task 5 — Provide actionable recommendations**"
+        },
+        {
+          "type": "p",
+          "text": "Prepare recommendations for management connected to the results, covering areas such as paid advertising audience targeting, campaign performance by device and location, product availability, website landing-page performance, checkout abandonment, email campaign quality, customer purchase behaviour, and product return reasons."
+        },
+        {
+          "type": "p",
+          "text": "**Task 6 — Prepare a business report**"
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: A professional business performance report containing an executive summary, business problem, KPIs, performance comparisons, analytical findings, possible contributing factors, recommended actions, further information required, and limitations of the analysis."
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Lab Solution and Analytical Reasoning",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11. Interpreting the Lab Results"
+        },
+        {
+          "type": "p",
+          "text": "**11.1 What happened?**"
+        },
+        {
+          "type": "p",
+          "text": "Website traffic increased from 100,000 to 120,000 sessions. However, orders decreased from 3,000 to 2,641. The overall conversion rate fell from 3% to approximately 2.20%, indicating that a smaller proportion of website sessions resulted in orders."
+        },
+        {
+          "type": "p",
+          "text": "**11.2 Why might it have happened?**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Paid Advertising:** Traffic increased by 50%, but orders decreased by 10%. Conversion rate decreased from 2.50% to 1.50%. This suggests the additional paid traffic was less effective at generating purchases; investigate targeting, campaign relevance, landing-page experience and traffic quality.",
+            "**Organic Search:** Traffic increased from 35,000 to 38,000 sessions and orders increased slightly from 1,400 to 1,444, while conversion rate declined from 4% to 3.8%. Organic Search remains the strongest channel by conversion rate in the supplied data.",
+            "**Email:** Traffic decreased from 25,000 to 22,000 sessions, orders declined from 600 to 297, and conversion rate decreased from 2.40% to 1.35%. This is a particularly important area for investigation—possible causes include changes in campaign audience, email content, offer, sending schedule or tracking."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**11.3 What should management do?**"
+        },
+        {
+          "type": "table",
+          "headers": ["Priority", "Recommended investigation/action", "Reason"],
+          "rows": [
+            ["High", "Audit paid advertising campaigns", "Spending increased while conversion efficiency declined"],
+            ["High", "Investigate email performance", "Orders and conversion rate dropped significantly"],
+            ["High", "Examine return reasons", "Return rate increased"],
+            ["Medium", "Review product availability", "Stock problems may affect purchases"],
+            ["Medium", "Examine checkout experience", "Overall conversion declined"],
+            ["Medium", "Segment customers and devices", "Identify where performance changed"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note: These are recommendations for investigation and controlled improvements, not proven explanations of the decline. The company should also establish whether tracking definitions, attribution methods and reporting coverage remained consistent between the two months."
+        },
+        {
+          "type": "p",
+          "text": "**11.4 Example executive summary**"
+        },
+        {
+          "type": "p",
+          "text": "\"The e-commerce company's website traffic increased by 20% during Month 2, but total orders declined by approximately 12%. Overall conversion rate decreased from 3.00% to approximately 2.20%, while monthly revenue declined by approximately 7.57%. Channel-level investigation indicates that paid advertising and email experienced substantial conversion deterioration. Paid advertising expenditure increased by 50%, while its calculated return on attributed advertising spend declined from 4.0x to 2.52x. Management should prioritize an investigation of paid advertising quality, email campaign performance, customer checkout behaviour and product return reasons. Further segmentation and validation are necessary before concluding that any single factor caused the revenue reduction.\""
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Analytical Thinking and Professional Responsibility",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12. Common Mistakes in Business Analytics"
+        },
+        {
+          "type": "p",
+          "text": "An analyst must know not only how to find insights but also how to avoid misleading conclusions."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 1: Confusing correlation with causation — Two metrics may move together without one directly causing the other. For example, advertising expenditure increases while revenue decreases; this does not prove advertising caused the decline."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 2: Ignoring business context — A company generates higher revenue but may also experience higher expenses. Therefore, revenue growth alone does not necessarily mean profitability improved."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 3: Using incomplete information — A dataset covering only one customer group may not represent the entire business."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 4: Ignoring data quality — Duplicate transactions, inconsistent definitions and missing information can produce misleading results."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 5: Choosing misleading visualizations — A chart with an inappropriate scale can exaggerate changes and mislead decision-makers."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 6: Making recommendations without evidence — A recommendation should be supported by relevant information and should acknowledge uncertainty."
+        },
+        {
+          "type": "p",
+          "text": "Mistake 7: Ignoring privacy and fairness — Customer, financial and employee information should be accessed and analyzed only for appropriate purposes. Analysts should consider data confidentiality, access permissions, consent and lawful data use, fair representation, bias, security, and retention and data minimization."
+        },
+        {
+          "type": "p",
+          "text": "Core principle: A good analyst does not manipulate results to support a preferred conclusion. The analysis should fairly represent the available evidence, including inconvenient findings and limitations."
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Knowledge Check and Assessment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13. Knowledge Check & Assessment"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 10-question multiple-choice knowledge assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "14. Short-Answer Questions"
+        },
+        {
+          "type": "p",
+          "text": "Write your answers in your own words:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Explain Data Analytics and why it is important for modern organizations.",
+            "Differentiate Data Analytics from Business Intelligence.",
+            "Explain the relationship between Data Science and Data Engineering.",
+            "Describe the four types of analytics with one business example each.",
+            "Why must an analytics project begin with a clearly defined business problem?",
+            "Explain the major stages of the Business Analytics Lifecycle.",
+            "Differentiate a Data Analyst from a Business Analyst.",
+            "How can analytics help a company improve customer retention?",
+            "Why is revenue not always an accurate indicator of business success?",
+            "Explain why correlation does not necessarily indicate causation."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "15. Practical Assignment — Independent Business Analysis"
+        },
+        {
+          "type": "p",
+          "text": "**Assignment title:** Business Performance and Decision-Making Analysis. Choose one business scenario: Online shopping platform, Food delivery company, Retail store, Banking institution, Online education platform, or Manufacturing company."
+        },
+        {
+          "type": "p",
+          "text": "Prepare a report explaining: the organization's business model, its main business objective, five important metrics it should measure, potential sources of relevant data, three business problems analytics could help investigate, which of the four analytics categories would be appropriate for each problem, and how the organization could use the findings to improve performance."
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: A structured business report with at least one comparison table, at least one appropriate chart or visualization, clear explanations of findings, and practical, evidence-based recommendations."
+        },
+        {
+          "type": "h3",
+          "text": "16. Module Evaluation Rubric"
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment component", "Weight"],
+          "rows": [
+            ["Conceptual understanding", "20%"],
+            ["Four types of analytics", "15%"],
+            ["Business Analytics Lifecycle", "15%"],
+            ["Practical lab calculations", "20%"],
+            ["Interpretation and recommendations", "20%"],
+            ["Professional reporting", "10%"],
+            ["Total", "100%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Resources and Further Learning",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "17. Recommended Learning Resources"
+        },
+        {
+          "type": "p",
+          "text": "The module structure draws on the foundations emphasized in leading business analytics education, particularly the integration of business problems, analytical reasoning, practical applications and managerial decisions."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Harvard Business School Online — Business Analytics:** A useful reference for descriptive analytics, decision-making, data interpretation and the analytical decision lifecycle. [View course and syllabus](https://online.hbs.edu/courses/business-analytics)",
+            "**Wharton School — Business Analytics: From Data to Insights:** Covers descriptive, predictive and prescriptive analytics using business situations and decision-making frameworks. [View program and curriculum](https://executiveeducation.wharton.upenn.edu/online-learning/self-paced-online-programs/business-analytics-from-data-to-insights/)",
+            "**UC Berkeley — Business Analytics and AI:** Provides a reference for integrating business analytics, AI, experimentation and data-driven decisions. [View program curriculum](https://em-executive.berkeley.edu/ai-business-analytics)",
+            "**Microsoft Learn:** Provides documentation and practical learning resources relevant to Business Intelligence and organizational reporting. [Explore Power BI learning](https://learn.microsoft.com/en-us/training/powerplatform/power-bi)",
+            "**Tableau:** Useful for understanding how business information can be presented through visualizations and dashboards. [Explore Tableau training](https://www.tableau.com/learn/training)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-14",
+      "badge": "Part 14",
+      "title": "PART 14 — Module Completion",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "18. What You Should Be Able to Do"
+        },
+        {
+          "type": "p",
+          "text": "After completing DA M1, you should be capable of approaching a basic business problem with an analytical mindset:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Explain Data Analytics and its importance to organizations.",
+            "Differentiate Data Analytics, Business Intelligence, Data Science and Data Engineering.",
+            "Identify and explain descriptive, diagnostic, predictive and prescriptive analytics.",
+            "Describe the complete Business Analytics Lifecycle.",
+            "Understand the responsibilities of different analytics professionals.",
+            "Identify how analytics is used across major business functions.",
+            "Interpret fundamental business performance metrics.",
+            "Examine a business report and identify important patterns.",
+            "Distinguish analytical findings from assumptions and unsupported conclusions.",
+            "Communicate evidence-based recommendations in a business report."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "19. Final Conceptual Summary"
+        },
+        {
+          "type": "p",
+          "text": "The most important idea in this entire module is understanding how business questions connect to analytical methods and decisions."
+        },
+        {
+          "type": "table",
+          "headers": ["Business question", "Appropriate approach"],
+          "rows": [
+            ["How much revenue did we generate?", "Descriptive Analytics"],
+            ["Why did revenue decrease?", "Diagnostic Analytics"],
+            ["What might revenue be next month?", "Predictive Analytics"],
+            ["How should we allocate our marketing budget?", "Prescriptive Analytics"],
+            ["How can management monitor revenue daily?", "Business Intelligence"],
+            ["How can we build a reliable data pipeline?", "Data Engineering"],
+            ["How can we predict customer churn using models?", "Data Science"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Remember these five principles:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Data alone does not create business value.",
+            "Analytics must begin with a meaningful business question.",
+            "A discovered pattern is not automatically a proven explanation.",
+            "Recommendations should be based on evidence, objectives and constraints.",
+            "The success of an analytics initiative should ultimately be evaluated through its contribution to business outcomes."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: You have studied the foundations of Data Analytics and Business Intelligence, explored the analytics lifecycle, examined business applications and completed a practical business performance investigation. Next module: DA M2 — Understanding Business Data, Data Types & Data Quality."
+        }
+      ]
+    }
+  ]
+}
