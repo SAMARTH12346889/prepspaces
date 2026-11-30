@@ -1,0 +1,149 @@
+{
+  "moduleNumber": "DA M18",
+  "title": "Data Preparation & Transformation with Power Query",
+  "subtitle": "Data Analytics & Business Intelligence · Module 18",
+  "badges": [
+    "Power Query Editor & M Language",
+    "Excel, CSV, Folders & Databases",
+    "Append, Merge, Pivot & Unpivot",
+    "Query Folding & RetailPro Lab"
+  ],
+  "overview": {
+    "description": "Master Power Query and the M transformation language in Excel and Power BI: connecting to files, folders, and databases, profiling data quality, handling nulls/errors/duplicates, reshaping with Pivot/Unpivot, combining queries with Append/Merge, optimizing with Query Folding, and building a repeatable 4-month RetailPro consolidation pipeline.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "In DA M17, you designed fact tables, dimension tables, and star schemas. DA M18 teaches how to extract, clean, reshape, combine, and validate the raw operational files that populate those models during data refresh."
+      },
+      {
+        "type": "table",
+        "headers": ["Technology", "Primary Role", "When It Executes"],
+        "rows": [
+          ["Power Query", "Visual data preparation interface", "During data refresh"],
+          ["M Language", "Functional transformation script (`let ... in`)", "Generated/edited in Power Query"],
+          ["SQL", "Querying & transforming relational databases", "Inside the database engine"],
+          ["DAX", "Analytical measures & KPIs on loaded models", "Dynamically at report query time"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-interface-sources",
+      "badge": "Section 1–3",
+      "title": "Power Query Editor, Applied Steps & Data Connectivity",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Power Query Editor records every transformation in Applied Steps (Source -> Promoted Headers -> Changed Type -> Removed Duplicates -> Added Custom), making cleaning repeatable on refresh."
+        },
+        {
+          "type": "table",
+          "headers": ["Source", "M Connector", "Key Best Practice"],
+          "rows": [
+            ["Excel (.xlsx)", "Excel.Workbook(File.Contents(...))", "Connect to structured Excel Tables rather than sheet positions"],
+            ["CSV", "Csv.Document(..., [Delimiter=\",\", Encoding=65001])", "Verify delimiter and UTF-8 (65001) encoding"],
+            ["Folder", "Folder.Files(pFolderPath)", "Use Combine & Transform; filter out temp/unrelated files"],
+            ["SQL Database", "Sql.Database(server, db)", "Encourage Query Folding by filtering early"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-profiling-types-cleaning",
+      "badge": "Section 4–7",
+      "title": "Data Profiling, Data Types (Locale), Nulls, Errors & Duplicates",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Profiling (View tab): Enable Column Quality (Valid/Error/Empty %), Column Distribution, and Column Profile—switch scope from Top 1,000 rows to Entire Dataset for reliable checks.",
+            "Data Types & Identifiers: Keep ProductID, CustomerID, and Postal Codes as Text so leading zeros (00125) are never stripped. Use Data Type -> Using Locale (e.g., en-IN) for DD/MM/YYYY dates.",
+            "Nulls & Errors: Confirm business meaning before replacing null with 0. Use `try Number.FromText([QtyText]) otherwise null` and preserve invalid rows in an exception query.",
+            "Duplicates: Deduplicate using explicit business keys (`Table.Distinct(Source, {\"OrderID\", \"OrderLineNumber\"})`), never blindly on partial columns.",
+            "Text Standardization: `Text.Proper(Text.Trim(Text.Clean([City])))` plus Split/Merge/Extract before joins."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3-append-merge-reshape",
+      "badge": "Section 8–11",
+      "title": "Append vs. Merge, Pivot/Unpivot, Custom Columns & Group By",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Operation", "Direction / Purpose", "M Function"],
+          "rows": [
+            ["Append Queries", "Stacks rows vertically (matches by column name)", "Table.Combine({Jan, Feb, Mar})"],
+            ["Merge Queries", "Joins columns horizontally (Left/Right/Full/Inner/Anti)", "Table.NestedJoin + Table.ExpandTableColumn"],
+            ["Pivot Column", "Rows -> Columns (requires aggregation like Sum)", "Table.Pivot"],
+            ["Unpivot Other Columns", "Columns -> Attribute-Value rows (future-proof for new months)", "Table.UnpivotOtherColumns"],
+            ["Group By", "Aggregates rows & changes table grain", "Table.Group"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Warning: Before a many-to-one Merge, verify the lookup table has unique keys—duplicate lookup keys multiply fact rows! Also distinguish Power Query Merge (physical preparation) from Power BI Relationships (logical star-schema filter propagation)."
+        }
+      ]
+    },
+    {
+      "id": "part-4-m-language-params",
+      "badge": "Section 12–13",
+      "title": "Parameters, Reusable Functions & M Language (`let ... in`, `each`)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Parameters (`pFolderPath`, `pStartDate`) centralize environment inputs. M uses a case-sensitive functional `let ... in` block where `each [Sales] > 10000` is shorthand for `(_) => _[Sales] > 10000`."
+        },
+        {
+          "type": "code",
+          "text": "let\n  Source = SalesData,\n  ChangedTypes = Table.TransformColumnTypes(\n    Source,\n    {{\"OrderID\", type text}, {\"OrderDate\", type date}, {\"Quantity\", Int64.Type}, {\"UnitPrice\", Currency.Type}, {\"Discount\", Currency.Type}},\n    \"en-IN\"\n  ),\n  ReplacedNullDiscount = Table.ReplaceValue(ChangedTypes, null, 0, Replacer.ReplaceValue, {\"Discount\"}),\n  AddedNetSales = Table.AddColumn(\n    ReplacedNullDiscount,\n    \"NetSales\",\n    each if [Quantity] = null or [UnitPrice] = null then null else ([Quantity] * [UnitPrice]) - [Discount],\n    Currency.Type\n  )\nin\n  AddedNetSales"
+        }
+      ]
+    },
+    {
+      "id": "part-5-dependencies-folding",
+      "badge": "Section 14–16",
+      "title": "Query Dependencies, Reference vs. Duplicate, Query Folding & Refresh",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Reference vs. Duplicate: Reference (`Sales_Staging -> FactSales`) depends on the staging query (best for shared cleaning); Duplicate copies steps into an independent query.",
+            "Disable Load on Staging: Set `Stg_Sales`, `Stg_Customers` to Connection Only (Enable Load off) so only clean dimensional tables enter the semantic model.",
+            "Query Folding: Translates Power Query steps into native source SQL so databases filter millions of rows before transfer—filter and remove columns early before non-foldable steps."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab",
+      "badge": "Section 17–22",
+      "title": "Practical Lab: RetailPro 4-Month Folder Consolidation & Verified Totals",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Combine `Sales_2026_01.csv` through `Sales_2026_04.csv` from `RetailPro/` via Folder -> Combine & Transform into `Sales_Staging`, apply `en-IN` date types, keep IDs as Text, replace the single missing February discount with 0 (confirmed rule), verify unique `OrderID + OrderLineNumber`, calculate `GrossSales` and `NetSales`, retain source file names, and branch Reference queries `FactSales_Prepared` and `Sales_By_Region`."
+        },
+        {
+          "type": "table",
+          "headers": ["Validation Metric", "Verified Expected Result"],
+          "rows": [
+            ["Transaction lines", "12"],
+            ["Distinct orders", "11"],
+            ["Total quantity", "18 units"],
+            ["Gross sales", "₹2,15,000"],
+            ["Discounts", "₹16,050"],
+            ["Net sales", "₹1,98,950"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Next Learning Direction: Data Warehousing, ETL/ELT Pipelines & Data Integration—automating enterprise pipelines, maintaining historical SCDs at scale, and operating production analytical platforms."
+        }
+      ]
+    }
+  ]
+}

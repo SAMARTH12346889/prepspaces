@@ -325,6 +325,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "business-analytics-techniques-forecasting", name: "DA M15. Business Analytics Techniques & Forecasting", route: "/learning/data-analytics/business-analytics-techniques-forecasting" },
   { id: "business-intelligence-architecture-analytics-systems", name: "DA M16. Business Intelligence Architecture & Analytics Systems", route: "/learning/data-analytics/business-intelligence-architecture-analytics-systems" },
   { id: "dimensional-modeling-analytical-data-design", name: "DA M17. Dimensional Modeling & Analytical Data Design", route: "/learning/data-analytics/dimensional-modeling-analytical-data-design" },
+  { id: "data-preparation-transformation-power-query", name: "DA M18. Data Preparation & Transformation with Power Query", route: "/learning/data-analytics/data-preparation-transformation-power-query" },
 ];
 
 export default function ModuleNav({

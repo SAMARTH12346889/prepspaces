@@ -499,6 +499,18 @@ const routeMeta = {
     keywords: "Dimensional Modeling, Star Schema, Snowflake Schema, Fact Table, Dimension Table, Grain, Surrogate Key, SCD Type 2, Role-Playing Dimension, DAX Measures, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/dimensional-modeling-analytical-data-design`,
   },
+  "/learning/data-analytics/data-preparation-transformation-power-query": {
+    title: "DA M18: Data Preparation & Transformation with Power Query | PrepSpaces",
+    description: "Master Power Query and M language in Excel and Power BI: connecting files/folders/databases, profiling data quality, locale & text IDs, Append/Merge, Pivot/Unpivot, parameters, query folding, and RetailPro consolidation.",
+    keywords: "Power Query, M Language, Append Queries, Merge Queries, Unpivot, Query Folding, Column Quality, Using Locale, Excel, Power BI, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-preparation-transformation-power-query`,
+  },
+  "/courses/data-analytics/data-preparation-transformation-power-query": {
+    title: "DA M18: Data Preparation & Transformation with Power Query | PrepSpaces",
+    description: "Master Power Query and M language in Excel and Power BI: connecting files/folders/databases, profiling data quality, locale & text IDs, Append/Merge, Pivot/Unpivot, parameters, query folding, and RetailPro consolidation.",
+    keywords: "Power Query, M Language, Append Queries, Merge Queries, Unpivot, Query Folding, Column Quality, Using Locale, Excel, Power BI, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-preparation-transformation-power-query`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
