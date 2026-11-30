@@ -1,18 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  HelpCircle,
-  Layers,
-  LineChart,
-  ListChecks,
-  TrendingUp,
-  XCircle,
-} from "lucide-react";
-import ModuleNav from "./ModuleNav";
+import React from "react";
+import DataScienceModuleLayout from "./DataScienceModuleLayout";
 import DataScienceIntroSections from "./DataScienceIntroSections";
 
 const PPDAC_STAGES = [
@@ -239,350 +226,35 @@ const QUIZ_QUESTIONS = [
 ];
 
 export default function DataScienceIntro() {
-  const navigate = useNavigate();
-
-  const [activeTab, setActiveTab] = useState("curriculum");
-  const [activeWorkbenchTab, setActiveWorkbenchTab] = useState("ppdac");
-  const [selectedStage, setSelectedStage] = useState("problem");
-  const [checkedLabItems, setCheckedLabItems] = useState({});
-  const [answers, setAnswers] = useState({});
-  const [showResults, setShowResults] = useState(false);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const toggleLabItem = (id) => {
-    setCheckedLabItems((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const completedLabItems = LAB_CHECKLIST_ITEMS.filter((e) => checkedLabItems[e.id]).length;
-
-  const handleSelectAnswer = (qId, optionIdx) => {
-    if (showResults) return;
-    setAnswers((prev) => ({ ...prev, [qId]: optionIdx }));
-  };
-
-  const handleSubmitQuiz = () => {
-    setShowResults(true);
-  };
-
-  const handleResetQuiz = () => {
-    setAnswers({});
-    setShowResults(false);
-  };
-
-  const scoreCount = QUIZ_QUESTIONS.filter((q) => answers[q.id] === q.correctIndex).length;
-  const activeStage = PPDAC_STAGES.find((s) => s.id === selectedStage) || PPDAC_STAGES[0];
-
   return (
-    <div className="min-h-screen bg-[#faf8f4] text-[#18181b] font-sans">
-      <ModuleNav track="data-science" currentModuleId="statistical-thinking-data-analysis" />
-
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-        {/* Header */}
-        <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-10 shadow-xs relative overflow-hidden">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-700">
-              DS01 &middot; Phase 1 — Statistical Data Analysis
-            </span>
-            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-700 font-bold">
-              STATISTICAL THINKING &middot; RESEARCH DESIGN &middot; MEASUREMENT &middot; BIAS &middot; LABS
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#18181b] tracking-tight">
-            DS01 &mdash; Statistical Thinking &amp; Data Analysis
-          </h1>
-          <p className="mt-3 text-sm sm:text-base md:text-lg leading-relaxed text-stone-600 max-w-4xl">
-            Beginner to Intermediate &middot; Foundation Module (Theory + Research + Practical Lab). Learn how to formulate statistical questions, define populations and observational units, classify measurement scales, design studies, and evaluate evidence before writing analytical code.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-6">
-            <button
-              onClick={() => setActiveTab("curriculum")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-                activeTab === "curriculum"
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-              }`}
-            >
-              <BookOpen size={16} />
-              <span>Full Curriculum Specification</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab("workbench")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-                activeTab === "workbench"
-                  ? "bg-[#f97316] text-white shadow-xs"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-              }`}
-            >
-              <LineChart size={16} />
-              <span>Interactive Workbenches &amp; Assessment</span>
-            </button>
-          </div>
-        </div>
-
-        {activeTab === "curriculum" ? (
-          <DataScienceIntroSections />
-        ) : (
-          <div className="space-y-8">
-            <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
-              <button
-                onClick={() => setActiveWorkbenchTab("ppdac")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                  activeWorkbenchTab === "ppdac"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
-                }`}
-              >
-                1. PPDAC Investigation Framework
-              </button>
-              <button
-                onClick={() => setActiveWorkbenchTab("lab")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                  activeWorkbenchTab === "lab"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
-                }`}
-              >
-                2. DS01 Practical Lab Checklist
-              </button>
-              <button
-                onClick={() => setActiveWorkbenchTab("reference")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                  activeWorkbenchTab === "reference"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
-                }`}
-              >
-                3. Question Types &amp; Lab 02 Reference
-              </button>
-              <button
-                onClick={() => setActiveWorkbenchTab("quiz")}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                  activeWorkbenchTab === "quiz"
-                    ? "bg-[#f97316] text-white shadow-xs"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"
-                }`}
-              >
-                4. Knowledge Assessment (12 Questions)
-              </button>
-            </div>
-
-            {activeWorkbenchTab === "ppdac" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex items-center gap-2">
-                  <Layers className="text-[#f97316]" size={20} />
-                  <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
-                    PPDAC Statistical Investigation Framework Explorer
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                  {PPDAC_STAGES.map((stage) => (
-                    <button
-                      key={stage.id}
-                      onClick={() => setSelectedStage(stage.id)}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                        selectedStage === stage.id
-                          ? "border-[#f97316] bg-orange-50/70 shadow-xs"
-                          : "border-stone-200 bg-stone-50 hover:bg-stone-100"
-                      }`}
-                    >
-                      <div className="font-bold text-sm text-stone-900">{stage.title}</div>
-                      <div className="text-xs text-stone-600 mt-1">{stage.summary}</div>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 space-y-3">
-                  <div className="font-bold text-stone-900 text-sm sm:text-base">
-                    {activeStage.title} &mdash; Key Principles
-                  </div>
-                  <ul className="space-y-2">
-                    {activeStage.details.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700">
-                        <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            )}
-
-            {activeWorkbenchTab === "lab" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <ListChecks className="text-[#f97316]" size={20} />
-                    <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
-                      DS01 Practical Labs &mdash; Investigation &amp; Claim Evaluation
-                    </h2>
-                  </div>
-                  <span className="rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-xs font-bold text-stone-700">
-                    {completedLabItems} / {LAB_CHECKLIST_ITEMS.length} Completed
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  {LAB_CHECKLIST_ITEMS.map((item) => {
-                    const checked = Boolean(checkedLabItems[item.id]);
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => toggleLabItem(item.id)}
-                        className={`w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                          checked
-                            ? "border-emerald-300 bg-emerald-50/70"
-                            : "border-stone-200 bg-stone-50 hover:bg-stone-100"
-                        }`}
-                      >
-                        <CheckCircle2
-                          size={18}
-                          className={checked ? "text-emerald-600 shrink-0" : "text-stone-300 shrink-0"}
-                        />
-                        <span className={`text-xs sm:text-sm font-medium ${checked ? "text-emerald-950" : "text-stone-700"}`}>
-                          {item.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {activeWorkbenchTab === "reference" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-4">
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="text-[#f97316]" size={20} />
-                  <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
-                    DS01 &mdash; Question Types &amp; Lab 02 Calculations Reference
-                  </h2>
-                </div>
-                <div className="rounded-2xl bg-stone-900 text-stone-100 p-5 font-mono text-xs overflow-x-auto">
-                  <pre className="whitespace-pre leading-relaxed">{LAB_REFERENCE_SNIPPET}</pre>
-                </div>
-              </div>
-            )}
-
-            {activeWorkbenchTab === "quiz" && (
-              <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 sm:p-8 shadow-xs space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
-                  <div className="flex items-center gap-2">
-                    <HelpCircle className="text-[#f97316]" size={20} />
-                    <h2 className="text-lg sm:text-xl font-bold text-[#18181b]">
-                      DS01 &mdash; Knowledge Assessment
-                    </h2>
-                  </div>
-
-                  {showResults ? (
-                    <div className="flex items-center gap-3">
-                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
-                        Score: {scoreCount} / {QUIZ_QUESTIONS.length} ({Math.round((scoreCount / QUIZ_QUESTIONS.length) * 100)}%)
-                      </span>
-                      <button
-                        onClick={handleResetQuiz}
-                        className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer"
-                      >
-                        Retry Quiz
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={handleSubmitQuiz}
-                      disabled={Object.keys(answers).length < QUIZ_QUESTIONS.length}
-                      className="px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] disabled:opacity-50 text-white text-xs sm:text-sm font-bold cursor-pointer"
-                    >
-                      Submit Assessment ({Object.keys(answers).length}/{QUIZ_QUESTIONS.length})
-                    </button>
-                  )}
-                </div>
-
-                <div className="space-y-6">
-                  {QUIZ_QUESTIONS.map((q, idx) => {
-                    const userChoice = answers[q.id];
-                    const isCorrect = userChoice === q.correctIndex;
-                    return (
-                      <div key={q.id} className="rounded-2xl border border-stone-200 p-5 space-y-3 bg-stone-50/50">
-                        <div className="font-bold text-sm sm:text-base text-stone-900">
-                          Q{idx + 1}. {q.question}
-                        </div>
-
-                        <div className="space-y-2">
-                          {q.options.map((opt, optIdx) => {
-                            const selected = userChoice === optIdx;
-                            let btnStyle = "border-stone-200 bg-white text-stone-700 hover:bg-stone-50";
-                            if (showResults) {
-                              if (optIdx === q.correctIndex) {
-                                btnStyle = "border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold";
-                              } else if (selected && optIdx !== q.correctIndex) {
-                                btnStyle = "border-rose-300 bg-rose-50 text-rose-900";
-                              }
-                            } else if (selected) {
-                              btnStyle = "border-[#f97316] bg-orange-50 text-stone-900 font-semibold";
-                            }
-
-                            return (
-                              <button
-                                key={optIdx}
-                                onClick={() => handleSelectAnswer(q.id, optIdx)}
-                                className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer ${btnStyle}`}
-                              >
-                                {showResults && optIdx === q.correctIndex && (
-                                  <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                                )}
-                                {showResults && selected && optIdx !== q.correctIndex && (
-                                  <XCircle size={16} className="text-rose-500 shrink-0" />
-                                )}
-                                <span>{opt}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {showResults && (
-                          <div
-                            className={`p-3 rounded-xl text-xs ${
-                              isCorrect
-                                ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
-                                : "bg-stone-100 text-stone-800 border border-stone-200"
-                            }`}
-                          >
-                            <strong>Explanation:</strong> {q.explanation}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Footer Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-stone-200">
-          <button
-            onClick={() => navigate("/learning")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            <ArrowLeft size={16} />
-            <span>Back to Learning Tracks</span>
-          </button>
-
-          <button
-            onClick={() => navigate("/learning/data-science/data-quality-statistical-preprocessing")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
-          >
-            <span>Next: DS02 — Data Quality &amp; Statistical Preprocessing</span>
-            <ArrowRight size={16} />
-          </button>
-        </div>
-      </main>
-    </div>
+    <DataScienceModuleLayout
+      moduleId="statistical-thinking-data-analysis"
+      orangeBadge="DS01 · Phase 1 — Statistical Data Analysis"
+      emeraldBadge="STATISTICAL THINKING · RESEARCH DESIGN · MEASUREMENT · BIAS · LABS"
+      title="DS01 — Statistical Thinking & Data Analysis"
+      description="Beginner to Intermediate · Foundation Module (Theory + Research + Practical Lab). Learn how to formulate statistical questions, define populations and observational units, classify measurement scales, design studies, and evaluate evidence before writing analytical code."
+      sectionsComponent={<DataScienceIntroSections />}
+      explorerTabLabel="1. PPDAC Investigation Framework"
+      explorerHeading="PPDAC Statistical Investigation Framework Explorer"
+      explorerDetailsSuffix="Key Principles"
+      explorerItems={PPDAC_STAGES}
+      labTabLabel="2. DS01 Practical Lab Checklist"
+      labHeading="DS01 Practical Labs — Investigation & Claim Evaluation"
+      labItems={LAB_CHECKLIST_ITEMS}
+      formulasTabLabel="3. Question Types & Lab 02 Reference"
+      formulasHeading="DS01 — Question Types & Lab 02 Calculations Reference"
+      formulasSnippet={LAB_REFERENCE_SNIPPET}
+      quizTabLabel="4. Knowledge Assessment (12 Questions)"
+      quizHeading="DS01 — Knowledge Assessment"
+      quizQuestions={QUIZ_QUESTIONS}
+      prevNav={{
+        label: "Back to Learning Tracks",
+        route: "/learning",
+      }}
+      nextNav={{
+        label: "Next: DS02 — Data Quality & Statistical Preprocessing",
+        route: "/learning/data-science/data-quality-statistical-preprocessing",
+      }}
+    />
   );
 }
