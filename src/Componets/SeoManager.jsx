@@ -361,6 +361,12 @@ const routeMeta = {
     keywords: "Hypothesis Testing, P-values, Statistical Power, Type I Type II Error, Cohen's d, Welch t-test, Paired t-test, ANOVA, Bonferroni Benjamini-Hochberg, Chi-square Goodness-of-Fit, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/hypothesis-testing-statistical-decision-making`,
   },
+  "/learning/data-science/experimental-design-ab-testing": {
+    title: "DS09: Experimental Design & A/B Testing | PrepSpaces",
+    description: "Master Experimental Design and A/B Testing: randomization, blocking, factorial designs, repeated-measures, ATE/ITT, MDE and sample size planning, sequential testing, SRM, and CUPED.",
+    keywords: "Experimental Design, AB Testing, Randomization, Factorial Design, Interaction Effects, Minimum Detectable Effect, Sample Ratio Mismatch, Intent-to-Treat, CUPED, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/experimental-design-ab-testing`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

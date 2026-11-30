@@ -1,0 +1,200 @@
+{
+  "moduleNumber": "09",
+  "title": "DS09 — Experimental Design & A/B Testing",
+  "badges": [
+    "Phase 3 — Statistical Inference & Experimental Methods",
+    "Intermediate to Advanced",
+    "Core Experimental Module · Randomization + Factorial + MDE + A/B Testing"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Experimental Design and A/B Testing teach data scientists how to determine whether a change actually causes an improvement. Unlike observational studies where confounding variables (such as student motivation) can distort comparisons, controlled experiments deliberately introduce a treatment, assign experimental units via randomization, and measure outcomes under planned conditions."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Apply the four foundational principles of experimental design: Randomization, Replication, Control, and Blocking.",
+        "Implement simple, block, stratified, and persistent (SHA-256) randomization, and diagnose Sample Ratio Mismatch (SRM) via A/A tests.",
+        "Design 2×2 and full/fractional factorial experiments, and compute main effects and interaction effects.",
+        "Distinguish between-subject and within-subject (repeated-measures) designs, order effects, counterbalancing, and carryover.",
+        "Estimate Average Treatment Effects (ATE), distinguish Intent-to-Treat (ITT) from per-protocol analysis, and define primary, secondary, and guardrail metrics.",
+        "Plan Minimum Detectable Effects (MDE), statistical power, two-proportion sample sizes, fixed-horizon vs group sequential / alpha-spending rules, and evaluate experimental validity."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "1–2. Principles of Experimental Design & Control Groups",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1. Observation vs Experimentation & Core Elements"
+        },
+        {
+          "type": "p",
+          "text": "An experiment defines experimental units (the entity receiving the condition — individual user, or entire department/classroom if contamination is possible), treatment (independent variable), control/comparison condition (existing, placebo, or active control), primary outcome (dependent variable), assignment method, and prespecified analysis plan. Four core principles: Randomization, Replication, Control, and Blocking."
+        },
+        {
+          "type": "p",
+          "text": "**2.4 Treatment Effect Example:** Control 500/5,000 (10%) vs Treatment 600/5,000 (12%) → Absolute Effect = 12% − 10% = 2 percentage points; Relative Lift = ((12% − 10%)/10%) × 100 = 20%."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "3–4. Randomization, Persistent Assignment & Blocking",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3. Randomization & Allocation"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Simple randomization: Independent assignment with predetermined probabilities (e.g., 50:50).",
+            "Block randomization: Randomize within blocks (e.g., blocks of 4: A,B,B,A) to keep group sizes balanced during gradual recruitment (use random block sizes to preserve concealment).",
+            "Stratified randomization: Divide into key subgroups (e.g., Mobile vs Desktop) and randomize within each stratum.",
+            "Persistent assignment: Hash stable user_id (e.g., SHA-256 mod 100 < 50) so users do not flip versions across visits."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "4. Blocking & Randomized Block Design"
+        },
+        {
+          "type": "p",
+          "text": "Blocking groups similar units (e.g., prior academic ability or office locations Mumbai/Pune/Bengaluru) before randomization to reduce unexplained variability and increase precision. Avoid creating too many strata (e.g., 3×2×4 = 24 strata) when sample size is small."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "5–6. Factorial Designs & Repeated-Measures Experiments",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Factorial Designs, Main Effects & Interactions"
+        },
+        {
+          "type": "table",
+          "headers": ["Page design", "CTA wording", "Enrollment rate"],
+          "rows": [
+            ["Existing", "Enroll Now", "10%"],
+            ["Existing", "Start Learning", "12%"],
+            ["Redesigned", "Enroll Now", "14%"],
+            ["Redesigned", "Start Learning", "18%"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Main effect of Page Design = (14%+18%)/2 − (10%+12%)/2 = 16% − 11% = +5 pp. Main effect of CTA = 15% − 12% = +3 pp. Interaction effect: CTA lift is +2 pp on Existing vs +4 pp on Redesigned (interaction = 4 − 2 = 2 pp). Full factorial requires N = ∏ L_i runs (e.g., 2³ = 8); fractional factorials reduce runs at the cost of confounding some higher-order effects."
+        },
+        {
+          "type": "h3",
+          "text": "6. Repeated-Measures (Within-Subject) Designs"
+        },
+        {
+          "type": "p",
+          "text": "Measuring the same participants under both Interface A and B controls individual differences and improves sample efficiency, but introduces order effects (practice, fatigue) and carryover effects. Counterbalancing (Group 1: A→B, Group 2: B→A; or Latin squares) distributes order effects; use between-subject designs when carryover is strong/irreversible."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "7–9. Treatment Effects, A/B Testing Lifecycle & Metrics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Potential Outcomes, ATE, ITT & Metrics"
+        },
+        {
+          "type": "p",
+          "text": "Potential outcomes τ_i = Y_i(1) − Y_i(0); Average Treatment Effect ATE = E[Y(1) − Y(0)], estimated by Ȳ_T − Ȳ_C. Intent-to-Treat (ITT) analyses all units by original randomized assignment (preserving randomization), whereas per-protocol / treatment-on-treated analyses risk compliance selection bias. Define Primary metrics (e.g., 7-day conversion), Secondary metrics (CTR), and Guardrail metrics (page load time, refunds, cancellations)."
+        },
+        {
+          "type": "h3",
+          "text": "8–9. A/B Testing Lifecycle, A/A Tests & SRM"
+        },
+        {
+          "type": "p",
+          "text": "A/A tests assign both groups the identical experience to detect tracking bugs or allocation flaws. Sample Ratio Mismatch (SRM, e.g., 60%/40% observed vs 50%/50% planned) signals assignment or logging failures and must be resolved before interpreting outcomes. Track funnel conversion, engagement, retention (R₇), and revenue per user (RPU) while watching for novelty effects."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "10–12. MDE, Power, Sample Size, Sequential Testing & Validity",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10. Minimum Detectable Effect (MDE) & Two-Proportion Sample Size"
+        },
+        {
+          "type": "p",
+          "text": "For 50:50 independent two-sided proportions (α = 0.05, power = 80%, z_(1−α/2) = 1.96, z_(1−β) = 0.84) with baseline p₁ = 0.10: detecting p₂ = 0.12 (MDE = 2 pp) requires ~3,840 per group (7,680 total); MDE = 1 pp requires ~14,740/group; MDE = 0.5 pp requires ~58,800/group."
+        },
+        {
+          "type": "h3",
+          "text": "11. Continuous Peeking vs Fixed-Horizon & Sequential Testing"
+        },
+        {
+          "type": "p",
+          "text": "Repeatedly peeking at ordinary p-values and stopping when p < 0.05 inflates false positives. Use fixed-horizon testing (wait until planned n and duration) or prespecified group sequential designs with alpha-spending boundaries (e.g., O'Brien–Fleming) or always-valid confidence sequences."
+        },
+        {
+          "type": "h3",
+          "text": "12. Four Types of Experimental Validity"
+        },
+        {
+          "type": "table",
+          "headers": ["Validity Type", "Core Question & Threats"],
+          "rows": [
+            ["Internal", "Can the effect be attributed to the treatment? (selection, history, attrition, contamination, non-compliance)"],
+            ["External", "Does it generalize beyond desktop/country/season tested?"],
+            ["Construct", "Does the metric measure the intended concept? (page views ≠ learning)"],
+            ["Statistical Conclusion", "Are sample size, independence, multiple-testing, and uncertainty handled properly?"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "13–16. Case Study, Python Labs & Advanced Experimentation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13–15. Online Learning Case Study & Python Randomization"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import hashlib, numpy as np, pandas as pd\n\n# Simple randomization\nnp.random.seed(42)\nusers = pd.DataFrame({\"user_id\": range(1, 1001)})\nusers[\"group\"] = np.random.choice([\"control\", \"treatment\"], size=len(users), p=[0.5, 0.5])\n\n# Persistent deterministic assignment\ndef assign_group(user_id):\n    value = hashlib.sha256(str(user_id).encode()).hexdigest()\n    return \"treatment\" if (int(value[:8], 16) % 100) < 50 else \"control\"\n\nprint(assign_group(\"user_1024\"))"
+        },
+        {
+          "type": "h3",
+          "text": "16. Advanced Concepts in Modern Experimentation"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Cluster randomized trials: Assign classrooms/departments when individuals contaminate each other; account for intra-cluster correlation.",
+            "Covariate adjustment & CUPED: Controlled-experiment Using Pre-Experiment Data reduces outcome variance and boosts power.",
+            "Non-compliance, interference (network effects), difference-in-differences, and multi-armed bandits vs fixed-horizon A/B tests."
+          ]
+        }
+      ]
+    }
+  ]
+}

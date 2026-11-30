@@ -86,5 +86,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "experimental-design-ab-testing",
+    "courseId": "data-science",
+    "index": 9,
+    "name": "DS09. Experimental Design & A/B Testing",
+    "route": "/learning/data-science/experimental-design-ab-testing",
+    "questionCount": 8,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

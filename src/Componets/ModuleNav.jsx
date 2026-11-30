@@ -347,6 +347,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "probability-distributions-statistical-simulation", name: "DS06. Probability Distributions & Statistical Simulation", route: "/learning/data-science/probability-distributions-statistical-simulation" },
   { id: "sampling-theory-estimation-confidence-intervals", name: "DS07. Sampling Theory, Estimation & Confidence Intervals", route: "/learning/data-science/sampling-theory-estimation-confidence-intervals" },
   { id: "hypothesis-testing-statistical-decision-making", name: "DS08. Hypothesis Testing & Statistical Decision-Making", route: "/learning/data-science/hypothesis-testing-statistical-decision-making" },
+  { id: "experimental-design-ab-testing", name: "DS09. Experimental Design & A/B Testing", route: "/learning/data-science/experimental-design-ab-testing" },
 ];
 
 export default function ModuleNav({
