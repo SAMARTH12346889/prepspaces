@@ -319,6 +319,12 @@ const routeMeta = {
     keywords: "Statistical Thinking, Data Analysis, Data Science, PPDAC, Measurement Scales, Observational Studies, Experimental Studies, Bias, Confounding, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science`,
   },
+  "/learning/data-science/data-quality-statistical-preprocessing": {
+    title: "DS02: Data Quality & Statistical Preprocessing | PrepSpaces",
+    description: "Master Data Quality and Statistical Preprocessing: six quality dimensions, MCAR/MAR/MNAR missingness, imputation, measurement errors, outlier detection (IQR, Z-score, MAD), transformations, and validation.",
+    keywords: "Data Quality, Statistical Preprocessing, MCAR MAR MNAR, Imputation, Outlier Detection, IQR, Z-score, Modified Z-score, Box-Cox, Yeo-Johnson, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/data-quality-statistical-preprocessing`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

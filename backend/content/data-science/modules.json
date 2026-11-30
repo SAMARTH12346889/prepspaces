@@ -9,5 +9,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "data-quality-statistical-preprocessing",
+    "courseId": "data-science",
+    "index": 2,
+    "name": "DS02. Data Quality & Statistical Preprocessing",
+    "route": "/learning/data-science/data-quality-statistical-preprocessing",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
