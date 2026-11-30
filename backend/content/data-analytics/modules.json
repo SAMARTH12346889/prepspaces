@@ -273,5 +273,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "industry-specific-business-functional-analytics",
+    "courseId": "data-analytics",
+    "index": 26,
+    "name": "DA M26. Industry-Specific Business & Functional Analytics",
+    "route": "/learning/data-analytics/industry-specific-business-functional-analytics",
+    "questionCount": 8,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

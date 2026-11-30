@@ -595,6 +595,18 @@ const routeMeta = {
     keywords: "Tableau Desktop, LOD Expressions, FIXED INCLUDE EXCLUDE, Table Calculations, Dashboard Actions, Looker Studio, Power BI vs Tableau, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/tableau-modern-bi-ecosystem`,
   },
+  "/learning/data-analytics/industry-specific-business-functional-analytics": {
+    title: "DA M26: Industry-Specific Business & Functional Analytics | PrepSpaces",
+    description: "Apply analytics across Marketing, Sales, Customer (RFM/CLV), Product (Funnels/Cohorts), Finance (P&L/Variance), Operations (TAT/SLA), Supply Chain, HR, Healthcare, and E-Commerce.",
+    keywords: "Marketing Analytics, Sales Pipeline, RFM, CLV, Cohort Analysis, P&L Variance, Supply Chain Analytics, HR Analytics, Healthcare Analytics, E-Commerce Analytics, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/industry-specific-business-functional-analytics`,
+  },
+  "/courses/data-analytics/industry-specific-business-functional-analytics": {
+    title: "DA M26: Industry-Specific Business & Functional Analytics | PrepSpaces",
+    description: "Apply analytics across Marketing, Sales, Customer (RFM/CLV), Product (Funnels/Cohorts), Finance (P&L/Variance), Operations (TAT/SLA), Supply Chain, HR, Healthcare, and E-Commerce.",
+    keywords: "Marketing Analytics, Sales Pipeline, RFM, CLV, Cohort Analysis, P&L Variance, Supply Chain Analytics, HR Analytics, Healthcare Analytics, E-Commerce Analytics, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/industry-specific-business-functional-analytics`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

@@ -1,0 +1,162 @@
+{
+  "moduleNumber": "DA M26",
+  "title": "Industry-Specific Business & Functional Analytics",
+  "subtitle": "Marketing, Sales, Customer, Product, Finance, Operations, Supply Chain, HR, Healthcare & E-Commerce Analytics",
+  "badges": [
+    "Data Analytics & BI",
+    "Domain Analytics",
+    "Module 26"
+  ],
+  "overview": {
+    "description": "Translate analytical, SQL, Python, Power BI, and Tableau skills into domain-specific KPIs, diagnostic frameworks, and evidence-based business recommendations across ten core industries.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Data analytics only creates value when numbers connect to real business operations. In DA M26, you learn how to define leading vs. lagging indicators, respect data granularity, and apply domain-specific KPIs across Marketing, Sales, Customer, Product, Finance, Operations, Supply Chain, HR, Healthcare, and E-Commerce."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Foundations: Business Metrics vs. KPIs, Leading vs. Lagging Indicators, Descriptive/Diagnostic/Predictive/Prescriptive levels, and Data Granularity.",
+          "Commercial & Growth Domains: Marketing (CTR, CPC, CPA, CAC, ROAS, Marketing ROI, Attribution), Sales (Win Rate, Stage Conversion, Pipeline Coverage, Territory Achievement), Customer (RFM, Retention, Churn, CLV), and Product (Activation, Funnels, Cohorts, DAU/MAU).",
+          "Financial & Operational Domains: Finance (P&L, Gross/Operating/Net Margin, Budget & Cost Variance, Cash Flow), Operations (Productivity, Bottlenecks, Median/P90 TAT, SLA Compliance, First-Pass Yield), and Supply Chain (Inventory Turnover, DIO, Stockout Rate, Supplier OTD).",
+          "People, Healthcare & Digital Retail: HR (Recruitment Funnel, Time to Hire/Fill, Turnover, Retention), Healthcare (Patient Volume, Waiting Time, Bed Occupancy, LOS, Readmissions), and E-Commerce (Conversion, AOV, Support/Confidence/Lift Basket Analysis, Order Contribution).",
+          "Governance & Pitfalls: Simpson's Paradox, Correlation vs. Causation, KPI Dictionaries, SQL/Python KPI pipelines, and the Dual-Domain E-Commerce + HR Lab."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "analytics-fundamentals-granularity",
+      "badge": "01 · Domain Foundations",
+      "title": "Metrics vs. KPIs, Leading/Lagging Indicators & Granularity",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every industry analysis begins by separating general metrics from strategic KPIs, distinguishing leading signals from lagging outcomes, and verifying what a single row represents (granularity)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Metric vs. KPI: A metric measures an activity (e.g., website visitors); a KPI is tied directly to an organizational objective (e.g., on-time delivery rate >= 95%).",
+            "Leading vs. Lagging: Leading indicators signal future results (qualified leads, demo requests, training completion); lagging indicators record past outcomes (revenue, profit, churn).",
+            "Data Granularity: Counting 3 order-item rows as 3 orders overstates order volume. Always verify grain (transaction, order-item, customer, daily, monthly) before aggregating."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing-and-sales-analytics",
+      "badge": "02 · Marketing & Sales",
+      "title": "Marketing Campaigns, CAC/ROAS/ROI & Sales Pipeline KPIs",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "CTR = (Clicks / Impressions) * 100\nCPC = Advertising Spend / Clicks\nCPA = Campaign Spend / Conversions\nCAC = Relevant Acquisition Costs / New Customers Acquired\nROAS = Attributed Revenue / Advertising Spend\nMarketing ROI = ((Incremental Gross Profit - Marketing Cost) / Marketing Cost) * 100\nSales Win Rate = (Won Deals / (Won Deals + Lost Deals)) * 100\nPipeline Coverage = Qualified Pipeline Value / Remaining Sales Target"
+        },
+        {
+          "type": "p",
+          "text": "Remember: ROAS measures top-line attributed revenue, not profit. Always distinguish CPA (cost per lead/conversion) from CAC (cost per paying new customer), and evaluate Marketing Attribution models (First-click, Last-click, Linear, Time-decay, Data-driven) knowing they do not prove causality."
+        }
+      ]
+    },
+    {
+      "id": "customer-and-product-analytics",
+      "badge": "03 · Customer & Product",
+      "title": "RFM Segmentation, Churn, CLV, Funnels & Cohort Retention",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Metric / Method", "Formula / Meaning", "Decision Focus"],
+          "rows": [
+            ["RFM Analysis", "Recency, Frequency, Monetary value scoring", "Separate loyal VIPs from at-risk and inactive buyers"],
+            ["Retention Rate", "((End Customers - New Customers) / Start Customers) * 100", "Measure how well the existing base stays active"],
+            ["Churn Rate", "(Lost Customers / Start Customers) * 100", "Track subscription cancellations or retail inactivity"],
+            ["CLV (Approx.)", "(ARPU * Gross Margin) / Churn Rate", "Compare long-term customer value against CAC"],
+            ["Activation & Cohorts", "Milestone completion within N days; Month 0..N retention table", "Measure whether newer cohorts retain better after product changes"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance-and-operations-analytics",
+      "badge": "04 · Finance & Operations",
+      "title": "P&L Margins, Budget Variance, Cash Flow, TAT & SLAs",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Finance P&L: Gross Profit = Revenue - COGS; Operating Profit = Gross Profit - Operating Expenses; Net Profit Margin = (Net Profit / Revenue) * 100.",
+            "Variance & Cash Flow: Variance = Actual - Budget (interpret contextually: >Budget is favorable for revenue, unfavorable for expense). Positive accounting profit can still coincide with cash shortages if Accounts Receivable days are high.",
+            "Operations: Productivity = Output / Input; Turnaround Time (TAT) = Completion Time - Start Time (track Median and 90th percentile alongside Mean to capture tail delays); SLA Compliance = (Requests Within SLA / Eligible Requests) * 100."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply-chain-hr-healthcare",
+      "badge": "05 · Supply Chain, HR & Healthcare",
+      "title": "Inventory Turnover, People Analytics & Hospital Operations",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Domain", "Core KPIs", "Critical Analytical Guardrail"],
+          "rows": [
+            ["Supply Chain", "Inventory Turnover (COGS / Avg Inventory), DIO, Stockout Rate, Supplier OTD & Fill Rate", "Very high turnover can signal dangerous understocking and stockouts"],
+            ["Human Resources", "Recruitment Funnel, Time to Hire vs. Time to Fill, Turnover Rate, Early-Tenure Attrition", "Protect employee privacy; prevent small-group re-identification"],
+            ["Healthcare", "Patient Volume, Median Wait Time, Bed Occupancy Rate, Length of Stay (LOS), Readmission Rate", "De-identify patient data; shorter LOS is not better if readmissions rise"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecommerce-and-basket-analysis",
+      "badge": "06 · E-Commerce & Basket",
+      "title": "E-Commerce Funnels, AOV, Market Basket & Order Contribution",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "AOV = Total Order Revenue / Completed Orders\nSupport(A -> B) = P(A and B)\nConfidence(A -> B) = P(B | A)\nLift(A -> B) = P(B | A) / P(B)   [Lift > 1 indicates positive association]\nOrder Contribution = Net Revenue - (Product Cost + Shipping + Payment Fees + Other Variable Costs)"
+        },
+        {
+          "type": "p",
+          "text": "High revenue with heavy discounting and shipping costs can produce weak or negative order contribution. Always evaluate promotions at the contribution-margin level."
+        }
+      ]
+    },
+    {
+      "id": "sql-python-and-pitfalls",
+      "badge": "07 · Implementation & Pitfalls",
+      "title": "SQL/Python KPI Pipelines, Simpson's Paradox & KPI Governance",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Simpson's Paradox: An aggregate trend (e.g., overall recruitment source success rate) can reverse when segmented by job type or customer tier—always segment before concluding.",
+            "Correlation vs. Causation: Coupon users spending more does not prove coupons caused higher spend; high-intent buyers may simply seek coupons.",
+            "KPI Dictionary: Document KPI name, business objective, formula, denominator, data source, owner, and inclusion/exclusion rules so every team reports the same truth."
+          ]
+        },
+        {
+          "type": "code",
+          "language": "sql",
+          "code": "SELECT\n    SUM(net_revenue) AS total_revenue,\n    COUNT(DISTINCT order_id) AS total_orders,\n    COUNT(DISTINCT customer_id) AS unique_customers,\n    AVG(net_revenue) AS average_order_value\nFROM orders\nWHERE order_status = 'Completed';"
+        }
+      ]
+    },
+    {
+      "id": "dual-domain-lab-and-assessment",
+      "badge": "08 · Dual-Domain Lab",
+      "title": "Lab A (E-Commerce) & Lab B (HR) Dashboards + Assessment",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Apply the full industry analytics framework across two contrasting datasets: Lab A (E-Commerce Orders, Order Items, Customers, Website Events -> Revenue, Conversion Funnel, Basket & Channel CAC) and Lab B (HR Employees, Recruitment, Attendance -> Headcount, Turnover, Tenure Attrition, Recruitment Funnel & Offer Acceptance)."
+        }
+      ]
+    }
+  ]
+}
