@@ -355,6 +355,12 @@ const routeMeta = {
     keywords: "Sampling Theory, Stratified Cluster Sampling, Sampling Bias, Standard Error, Maximum Likelihood Estimation, Method of Moments, Confidence Intervals, Sample Size Determination, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/sampling-theory-estimation-confidence-intervals`,
   },
+  "/learning/data-science/hypothesis-testing-statistical-decision-making": {
+    title: "DS08: Hypothesis Testing & Statistical Decision-Making | PrepSpaces",
+    description: "Master Hypothesis Testing and Statistical Decision-Making: null/alternative hypotheses, p-values, Type I/II errors, statistical power, Cohen's d, z-tests, t-tests, ANOVA, multiple testing corrections, and chi-square goodness-of-fit.",
+    keywords: "Hypothesis Testing, P-values, Statistical Power, Type I Type II Error, Cohen's d, Welch t-test, Paired t-test, ANOVA, Bonferroni Benjamini-Hochberg, Chi-square Goodness-of-Fit, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/hypothesis-testing-statistical-decision-making`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

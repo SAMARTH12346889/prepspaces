@@ -346,6 +346,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "probability-theory-random-variables", name: "DS05. Probability Theory & Random Variables", route: "/learning/data-science/probability-theory-random-variables" },
   { id: "probability-distributions-statistical-simulation", name: "DS06. Probability Distributions & Statistical Simulation", route: "/learning/data-science/probability-distributions-statistical-simulation" },
   { id: "sampling-theory-estimation-confidence-intervals", name: "DS07. Sampling Theory, Estimation & Confidence Intervals", route: "/learning/data-science/sampling-theory-estimation-confidence-intervals" },
+  { id: "hypothesis-testing-statistical-decision-making", name: "DS08. Hypothesis Testing & Statistical Decision-Making", route: "/learning/data-science/hypothesis-testing-statistical-decision-making" },
 ];
 
 export default function ModuleNav({

@@ -75,5 +75,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "hypothesis-testing-statistical-decision-making",
+    "courseId": "data-science",
+    "index": 8,
+    "name": "DS08. Hypothesis Testing & Statistical Decision-Making",
+    "route": "/learning/data-science/hypothesis-testing-statistical-decision-making",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]
