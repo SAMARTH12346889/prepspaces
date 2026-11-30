@@ -225,6 +225,7 @@ const DataAnalyticsStatistics = React.lazy(() => import("./Componets/DataAnalyti
 const DataAnalyticsInference = React.lazy(() => import("./Componets/DataAnalyticsInference"));
 const DataAnalyticsSqlFundamentals = React.lazy(() => import("./Componets/DataAnalyticsSqlFundamentals"));
 const DataAnalyticsSqlJoins = React.lazy(() => import("./Componets/DataAnalyticsSqlJoins"));
+const DataAnalyticsAdvancedSql = React.lazy(() => import("./Componets/DataAnalyticsAdvancedSql"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2180,6 +2181,10 @@ function App() {
             <Route path="/learning/data-analytics/module-10" element={<DataAnalyticsSqlJoins />} />
             <Route path="/learning/data-analytics/da-m10" element={<DataAnalyticsSqlJoins />} />
             <Route path="/courses/data-analytics/sql-joins-subqueries-business-data-analysis" element={<DataAnalyticsSqlJoins />} />
+            <Route path="/learning/data-analytics/advanced-sql-analytical-querying" element={<DataAnalyticsAdvancedSql />} />
+            <Route path="/learning/data-analytics/module-11" element={<DataAnalyticsAdvancedSql />} />
+            <Route path="/learning/data-analytics/da-m11" element={<DataAnalyticsAdvancedSql />} />
+            <Route path="/courses/data-analytics/advanced-sql-analytical-querying" element={<DataAnalyticsAdvancedSql />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />

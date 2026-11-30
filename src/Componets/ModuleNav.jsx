@@ -318,6 +318,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "statistical-inference-hypothesis-testing-experimentation", name: "DA M8. Statistical Inference, Hypothesis Testing & Experimentation", route: "/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation" },
   { id: "sql-fundamentals-for-data-analysts", name: "DA M9. SQL Fundamentals for Data Analysts", route: "/learning/data-analytics/sql-fundamentals-for-data-analysts" },
   { id: "sql-joins-subqueries-business-data-analysis", name: "DA M10. SQL Joins, Subqueries & Business Data Analysis", route: "/learning/data-analytics/sql-joins-subqueries-business-data-analysis" },
+  { id: "advanced-sql-analytical-querying", name: "DA M11. Advanced SQL & Analytical Querying", route: "/learning/data-analytics/advanced-sql-analytical-querying" },
 ];
 
 export default function ModuleNav({

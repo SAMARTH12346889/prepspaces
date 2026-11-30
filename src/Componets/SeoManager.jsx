@@ -415,6 +415,18 @@ const routeMeta = {
     keywords: "SQL Joins, INNER JOIN, LEFT JOIN, Join Fanout, CTE, Subqueries, EXISTS, PostgreSQL, Data Reconciliation, EXPLAIN ANALYZE, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/sql-joins-subqueries-business-data-analysis`,
   },
+  "/learning/data-analytics/advanced-sql-analytical-querying": {
+    title: "DA M11: Advanced SQL & Analytical Querying | PrepSpaces",
+    description: "Master PostgreSQL window functions, ROW_NUMBER/RANK/DENSE_RANK, NTILE, LAG/LEAD, running totals, moving averages, MoM/YoY trends, cohort retention, churn, funnels, RFM segmentation, EXPLAIN ANALYZE, and views.",
+    keywords: "Window Functions, OVER, PARTITION BY, ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, Cohort Analysis, Customer Churn, Conversion Funnel, RFM Analysis, PostgreSQL, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/advanced-sql-analytical-querying`,
+  },
+  "/courses/data-analytics/advanced-sql-analytical-querying": {
+    title: "DA M11: Advanced SQL & Analytical Querying | PrepSpaces",
+    description: "Master PostgreSQL window functions, ROW_NUMBER/RANK/DENSE_RANK, NTILE, LAG/LEAD, running totals, moving averages, MoM/YoY trends, cohort retention, churn, funnels, RFM segmentation, EXPLAIN ANALYZE, and views.",
+    keywords: "Window Functions, OVER, PARTITION BY, ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, Cohort Analysis, Customer Churn, Conversion Funnel, RFM Analysis, PostgreSQL, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/advanced-sql-analytical-querying`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

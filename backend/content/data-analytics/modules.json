@@ -108,5 +108,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "advanced-sql-analytical-querying",
+    "courseId": "data-analytics",
+    "index": 11,
+    "name": "DA M11. Advanced SQL & Analytical Querying",
+    "route": "/learning/data-analytics/advanced-sql-analytical-querying",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

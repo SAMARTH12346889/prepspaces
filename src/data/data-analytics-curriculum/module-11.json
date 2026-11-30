@@ -1,0 +1,304 @@
+{
+  "moduleNumber": "DA M11",
+  "title": "Advanced SQL & Analytical Querying",
+  "subtitle": "Advanced PostgreSQL + Business Analytics",
+  "badges": [
+    "University-Level Curriculum",
+    "Window Functions & CTEs",
+    "Cohorts, Churn & Funnels",
+    "RFM & Query Optimization"
+  ],
+  "overview": {
+    "description": "Develop the ability to write advanced SQL queries that analyze business performance across time, rank customers and products, measure customer retention, identify churn, evaluate conversion funnels, perform RFM segmentation, and create reusable analytical datasets.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "DA M9 taught you how to retrieve and aggregate data. DA M10 taught you how to combine related tables, use subqueries and CTEs, and validate business information. DA M11 takes you further: analyzing data across rows, calculating trends, understanding customer behavior, and building analytical queries used in professional business intelligence and product analytics."
+      },
+      {
+        "type": "h3",
+        "text": "Executive Questions Answered in DA M11"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Who are our top 10 highest-value customers, and which products lead each category?",
+          "How has revenue changed compared with the previous month (MoM) and previous year (YoY)?",
+          "Which customers purchased again after their first order, and what percentage returned?",
+          "Which customers are becoming inactive (90-day churn threshold)?",
+          "Where are users abandoning the e-commerce conversion funnel?",
+          "Which customers are recent, frequent, and high-spending (RFM segmentation)?",
+          "How can we build reusable SQL views and optimize execution plans?"
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-window-functions",
+      "badge": "Part 1",
+      "title": "Advanced SQL & Window Functions (OVER, PARTITION BY)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A window function performs calculations across a set of related rows while preserving the individual rows in the result. Unlike GROUP BY, which collapses 5 sales rows into 3 summary rows, OVER (PARTITION BY salesperson) keeps all 5 rows and attaches each salesperson's total alongside every transaction."
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "GROUP BY", "PARTITION BY (Window Function)"],
+          "rows": [
+            ["Purpose", "Creates summary groups", "Creates analytical windows"],
+            ["Row Count", "Usually reduces rows", "Preserves all individual rows"],
+            ["Usage", "Used with grouped aggregations", "Used with OVER() window functions"],
+            ["Example Use", "Total sales by region", "Each sale alongside its regional total"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "SELECT\n  order_id,\n  salesperson,\n  revenue,\n  SUM(revenue) OVER (PARTITION BY salesperson) AS salesperson_total,\n  SUM(revenue) OVER (PARTITION BY region, category) AS regional_category_revenue\nFROM sales;"
+        }
+      ]
+    },
+    {
+      "id": "part-2-ranking-ntile",
+      "badge": "Part 2",
+      "title": "Ranking Functions (ROW_NUMBER, RANK, DENSE_RANK) & NTILE",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ranking functions assign numerical positions to rows based on an ORDER BY inside OVER(). Choosing the right function determines how ties are handled."
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "ROW_NUMBER()", "RANK()", "DENSE_RANK()"],
+          "rows": [
+            ["Unique number per row", "Yes", "Not necessarily", "Not necessarily"],
+            ["Same rank for ties", "No", "Yes", "Yes"],
+            ["Rank gaps after ties", "No", "Yes (1, 2, 2, 4)", "No (1, 2, 2, 3)"],
+            ["Typical use", "Latest order / dedup / top N rows", "Competition rankings", "Top-N distinct performance tiers"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "-- Top 3 products within every category using DENSE_RANK\nWITH product_revenue AS (\n  SELECT p.product_id, p.product_name, p.category,\n         SUM(oi.quantity * oi.unit_price - oi.discount_amount) AS revenue\n  FROM products p\n  JOIN order_items oi ON p.product_id = oi.product_id\n  JOIN orders o ON oi.order_id = o.order_id\n  WHERE o.status = 'completed'\n  GROUP BY p.product_id, p.product_name, p.category\n),\nranked_products AS (\n  SELECT *,\n         DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS category_rank\n  FROM product_revenue\n)\nSELECT * FROM ranked_products\nWHERE category_rank <= 3\nORDER BY category, category_rank;"
+        },
+        {
+          "type": "p",
+          "text": "NTILE(n) divides ordered rows into n approximately equal-sized buckets (e.g., NTILE(4) for quartiles, NTILE(5) for quintiles). Add a secondary tie-breaker column in ORDER BY for deterministic bucket assignment."
+        }
+      ]
+    },
+    {
+      "id": "part-3-lag-lead-frames-moving-avg",
+      "badge": "Part 3",
+      "title": "LAG, LEAD, Running Totals, Window Frames (ROWS vs RANGE) & Moving Averages",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LAG() retrieves a value from a preceding row and LEAD() retrieves a value from a following row without requiring a self-join. Pair them with PARTITION BY customer_id to compute days between repeat purchases."
+        },
+        {
+          "type": "code",
+          "text": "-- Days since previous order per customer + Cumulative spend + 3-row moving average\nSELECT customer_id, order_id, order_date, order_total,\n       order_date - LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date, order_id) AS days_since_prev,\n       SUM(order_total) OVER (\n         PARTITION BY customer_id\n         ORDER BY order_date, order_id\n         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS cumulative_customer_spend,\n       ROUND(AVG(order_total) OVER (\n         ORDER BY order_date, order_id\n         ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n       ), 2) AS moving_avg_3_orders\nFROM orders\nWHERE status = 'completed';"
+        },
+        {
+          "type": "p",
+          "text": "ROWS vs RANGE: ROWS uses physical row positions, whereas RANGE includes all peer rows with equal ORDER BY values. When ORDER BY is present without an explicit frame, PostgreSQL defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW—always specify ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW for exact row-by-row running totals."
+        }
+      ]
+    },
+    {
+      "id": "part-4-time-series-mom-yoy",
+      "badge": "Part 4",
+      "title": "Time-Based Analysis: Month-over-Month (MoM) & Year-over-Year (YoY)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "MoM compares the current month to the previous calendar month; YoY compares the current month to the same month 12 months earlier, controlling for seasonality."
+        },
+        {
+          "type": "code",
+          "text": "MoM Growth (%) = ((Current - Previous) / Previous) * 100\nYoY Growth (%) = ((Current Year - Previous Year) / Previous Year) * 100"
+        },
+        {
+          "type": "p",
+          "text": "Missing-Month Trap: If March has zero sales and is absent from monthly_sales, LAG(revenue) compares April directly to February! Always generate a continuous monthly calendar with GENERATE_SERIES(..., INTERVAL '1 month') and LEFT JOIN + COALESCE(revenue, 0) before applying LAG(revenue, 1) or LAG(revenue, 12)."
+        }
+      ]
+    },
+    {
+      "id": "part-5-cohort-analysis",
+      "badge": "Part 5",
+      "title": "Acquisition Cohort Analysis & Monthly Retention in SQL",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cohort analysis groups customers by their first completed purchase month (Month 0) and tracks what percentage return in Month 1, Month 2, Month 3, etc. This separates true customer retention from new-customer acquisition growth."
+        },
+        {
+          "type": "code",
+          "text": "WITH first_purchase AS (\n  SELECT customer_id,\n         DATE_TRUNC('month', MIN(order_date))::DATE AS cohort_month\n  FROM orders\n  WHERE status = 'completed'\n  GROUP BY customer_id\n),\ncustomer_activity AS (\n  SELECT DISTINCT customer_id,\n         DATE_TRUNC('month', order_date)::DATE AS activity_month\n  FROM orders\n  WHERE status = 'completed'\n),\ncohort_data AS (\n  SELECT fp.customer_id, fp.cohort_month,\n         ((EXTRACT(YEAR FROM ca.activity_month) - EXTRACT(YEAR FROM fp.cohort_month)) * 12\n          + EXTRACT(MONTH FROM ca.activity_month) - EXTRACT(MONTH FROM fp.cohort_month))::INTEGER AS month_number\n  FROM first_purchase fp\n  JOIN customer_activity ca ON fp.customer_id = ca.customer_id\n  WHERE ca.activity_month >= fp.cohort_month\n),\ncohort_sizes AS (\n  SELECT cohort_month, COUNT(*) AS cohort_size\n  FROM first_purchase\n  GROUP BY cohort_month\n),\nretention AS (\n  SELECT cohort_month, month_number, COUNT(DISTINCT customer_id) AS active_customers\n  FROM cohort_data\n  GROUP BY cohort_month, month_number\n)\nSELECT r.cohort_month, r.month_number, s.cohort_size, r.active_customers,\n       ROUND(r.active_customers * 100.0 / NULLIF(s.cohort_size, 0), 2) AS retention_percentage\nFROM retention r\nJOIN cohort_sizes s ON r.cohort_month = s.cohort_month\nORDER BY r.cohort_month, r.month_number;"
+        }
+      ]
+    },
+    {
+      "id": "part-6-retention-churn",
+      "badge": "Part 6",
+      "title": "Customer Retention & Operational Churn (90-Day Inactivity)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In non-subscription e-commerce, customers do not formally cancel. Analysts define an operational churn/inactivity threshold (e.g., no completed purchase in the past 90 days relative to the analysis date)."
+        },
+        {
+          "type": "code",
+          "text": "Retention Rate = ((E - N) / S) * 100   [E = End, N = New, S = Start]\nChurn Rate     = (Customers Lost / Customers at Start) * 100"
+        },
+        {
+          "type": "code",
+          "text": "WITH last_purchase AS (\n  SELECT customer_id, MAX(order_date) AS last_purchase_date\n  FROM orders\n  WHERE status = 'completed'\n  GROUP BY customer_id\n)\nSELECT c.customer_id, c.customer_name, lp.last_purchase_date,\n       DATE '2026-04-30' - lp.last_purchase_date AS days_inactive,\n       CASE\n         WHEN lp.last_purchase_date IS NULL THEN 'Never Purchased'\n         WHEN lp.last_purchase_date < DATE '2026-04-30' - 90 THEN 'Inactive More Than 90 Days'\n         ELSE 'Recently Active'\n       END AS customer_status\nFROM customers c\nLEFT JOIN last_purchase lp ON c.customer_id = lp.customer_id;"
+        }
+      ]
+    },
+    {
+      "id": "part-7-funnel-analysis",
+      "badge": "Part 7",
+      "title": "Sequential Conversion Funnel Analysis",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Funnel analysis measures step-by-step progression (product_view -> add_to_cart -> begin_checkout -> purchase) and pinpoints where users drop off. Sequential funnels verify that each step's timestamp strictly follows the prior step."
+        },
+        {
+          "type": "code",
+          "text": "Step Conversion (%)    = (Users completing stage / Users entering previous stage) * 100\nOverall Conversion (%) = (Purchase users / Product viewers) * 100\nDrop-off (%)           = 100% - Step Conversion (%)"
+        },
+        {
+          "type": "p",
+          "text": "Production Note: Always define whether your funnel is session-based, user-based, or event-based, and handle repeated events/retries explicitly so out-of-order events are not falsely counted as completed funnels."
+        }
+      ]
+    },
+    {
+      "id": "part-8-rfm-analysis",
+      "badge": "Part 8",
+      "title": "Recency, Frequency & Monetary (RFM) Segmentation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "RFM scores customers from 1 to 5 across three dimensions: Recency (days since last purchase—fewer days is better), Frequency (completed orders—more is better), and Monetary Value (total spend—higher is better)."
+        },
+        {
+          "type": "code",
+          "text": "-- Corrected RFM Scoring Direction: 5 = Best on all three dimensions\nWITH customer_rfm AS (\n  SELECT customer_id,\n         DATE '2026-04-30' - MAX(order_date) AS recency_days,\n         COUNT(DISTINCT order_id) AS frequency,\n         SUM(order_total) AS monetary_value\n  FROM orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2025-05-01'\n    AND order_date < DATE '2026-05-01'\n  GROUP BY customer_id\n),\nrfm_scores AS (\n  SELECT *,\n         6 - NTILE(5) OVER (ORDER BY recency_days ASC, customer_id) AS r_score,\n         6 - NTILE(5) OVER (ORDER BY frequency DESC, customer_id) AS f_score,\n         6 - NTILE(5) OVER (ORDER BY monetary_value DESC, customer_id) AS m_score\n  FROM customer_rfm\n)\nSELECT *, r_score + f_score + m_score AS total_rfm_score,\n       CASE\n         WHEN r_score >= 4 AND f_score >= 4 AND m_score >= 4 THEN 'Champions'\n         WHEN r_score >= 3 AND f_score >= 4 THEN 'Loyal Customers'\n         WHEN r_score >= 4 AND f_score <= 2 THEN 'New or Potential Customers'\n         WHEN r_score <= 2 AND f_score >= 3 THEN 'At Risk'\n         ELSE 'Needs Attention'\n       END AS customer_segment\nFROM rfm_scores\nORDER BY total_rfm_score DESC;"
+        }
+      ]
+    },
+    {
+      "id": "part-9-optimization-views",
+      "badge": "Part 9",
+      "title": "Query Optimization (EXPLAIN ANALYZE) & Reusable Views / Materialized Views",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "PostgreSQL parses, rewrites, plans, and executes SQL queries using table statistics. Use EXPLAIN to inspect the estimated plan and EXPLAIN ANALYZE (on read queries) to measure actual execution time, loops, and row counts across Sequential Scan, Index Scan, Index Only Scan, Bitmap Index Scan, Nested Loop, Hash Join, and Merge Join."
+        },
+        {
+          "type": "table",
+          "headers": ["Object Type", "Storage Behavior", "Refresh / Use Case"],
+          "rows": [
+            ["Regular View (CREATE VIEW)", "Virtual—no physical data stored; runs query on access", "Consistent metric definitions & access control"],
+            ["Materialized View (CREATE MATERIALIZED VIEW)", "Stores physical result snapshot on disk", "Fast dashboards; update via REFRESH MATERIALIZED VIEW"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-10-practical-lab-da11",
+      "badge": "Part 10",
+      "title": "Practical Lab: da11 Schema (Customers, Orders & Funnel Events)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Create an isolated schema da11 with 9 customers, 23 orders (22 completed, 1 cancelled) spanning 2025–2026, and 15 funnel events across 6 sessions (S1–S6)."
+        },
+        {
+          "type": "code",
+          "text": "CREATE SCHEMA da11;\n\nCREATE TABLE da11.customers (\n  customer_id INTEGER PRIMARY KEY,\n  customer_name VARCHAR(100) NOT NULL,\n  signup_date DATE NOT NULL\n);\n\nCREATE TABLE da11.orders (\n  order_id BIGINT PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES da11.customers(customer_id),\n  order_date DATE NOT NULL,\n  status VARCHAR(20) NOT NULL,\n  order_total NUMERIC(12,2) NOT NULL CHECK (order_total >= 0)\n);\n\nCREATE TABLE da11.user_events (\n  event_id BIGINT PRIMARY KEY,\n  user_id INTEGER NOT NULL,\n  session_id VARCHAR(30) NOT NULL,\n  event_name VARCHAR(50) NOT NULL,\n  event_time TIMESTAMPTZ NOT NULL\n);"
+        },
+        {
+          "type": "code",
+          "text": "INSERT INTO da11.customers VALUES\n(1, 'Asha', '2025-01-01'), (2, 'Ravi', '2025-01-05'), (3, 'Neha', '2025-01-20'),\n(4, 'Imran', '2025-02-03'), (5, 'Maya', '2025-02-10'), (6, 'Kabir', '2025-03-01'),\n(7, 'Sara', '2025-03-12'), (8, 'Dev', '2026-01-01'), (9, 'Zara', '2026-02-01');\n\nINSERT INTO da11.orders VALUES\n(1001, 1, '2025-01-05', 'completed', 10000), (1002, 1, '2025-02-05', 'completed', 5000),\n(1003, 1, '2025-03-15', 'completed', 8000), (1004, 2, '2025-01-10', 'completed', 4000),\n(1005, 2, '2025-03-10', 'completed', 6000), (1006, 3, '2025-01-22', 'completed', 3000),\n(1007, 3, '2025-02-12', 'cancelled', 2000), (1008, 3, '2025-04-04', 'completed', 3500),\n(1009, 4, '2025-02-08', 'completed', 7000), (1010, 4, '2025-03-08', 'completed', 6500),\n(1011, 5, '2025-02-15', 'completed', 2500), (1012, 5, '2025-04-18', 'completed', 4000),\n(1013, 6, '2025-03-05', 'completed', 9000), (1014, 6, '2025-04-09', 'completed', 5000),\n(1015, 7, '2025-03-20', 'completed', 2000), (1016, 8, '2026-01-05', 'completed', 12000),\n(1017, 8, '2026-02-05', 'completed', 9000), (1018, 1, '2026-01-10', 'completed', 11000),\n(1019, 2, '2026-01-15', 'completed', 4500), (1020, 4, '2026-02-12', 'completed', 8000),\n(1021, 9, '2026-02-15', 'completed', 7000), (1022, 5, '2026-03-20', 'completed', 3000),\n(1023, 9, '2026-03-10', 'completed', 3000);"
+        },
+        {
+          "type": "code",
+          "text": "INSERT INTO da11.user_events VALUES\n(1, 1, 'S1', 'product_view', '2026-04-01 10:00:00+05:30'),\n(2, 1, 'S1', 'add_to_cart', '2026-04-01 10:02:00+05:30'),\n(3, 1, 'S1', 'begin_checkout', '2026-04-01 10:04:00+05:30'),\n(4, 1, 'S1', 'purchase', '2026-04-01 10:05:00+05:30'),\n(5, 2, 'S2', 'product_view', '2026-04-01 11:00:00+05:30'),\n(6, 2, 'S2', 'add_to_cart', '2026-04-01 11:05:00+05:30'),\n(7, 2, 'S2', 'begin_checkout', '2026-04-01 11:08:00+05:30'),\n(8, 3, 'S3', 'product_view', '2026-04-01 12:00:00+05:30'),\n(9, 4, 'S4', 'product_view', '2026-04-01 13:00:00+05:30'),\n(10, 4, 'S4', 'add_to_cart', '2026-04-01 13:03:00+05:30'),\n(11, 5, 'S5', 'product_view', '2026-04-01 14:00:00+05:30'),\n(12, 5, 'S5', 'add_to_cart', '2026-04-01 14:03:00+05:30'),\n(13, 5, 'S5', 'begin_checkout', '2026-04-01 14:05:00+05:30'),\n(14, 5, 'S5', 'purchase', '2026-04-01 14:07:00+05:30'),\n(15, 6, 'S6', 'product_view', '2026-04-01 15:00:00+05:30');"
+        }
+      ]
+    },
+    {
+      "id": "part-11-lab-tasks",
+      "badge": "Part 11",
+      "title": "Lab Tasks 1–10 & Funnel Progression Verification",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Task 1: Customer purchase summary (orders, spending, last_purchase_date) using FILTER + LEFT JOIN.",
+            "Task 2: Rank customers by completed revenue using RANK() OVER (ORDER BY revenue DESC).",
+            "Task 3: Monthly cumulative running total with ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.",
+            "Task 4: 3-month moving average over a continuous monthly calendar.",
+            "Task 5: Continuous MoM revenue growth using GENERATE_SERIES + LAG(revenue).",
+            "Task 6: Continuous YoY revenue growth using LAG(revenue, 12) (Jan 2025: 17,000 vs Jan 2026: 27,500 = +61.76%).",
+            "Task 7: Customer acquisition cohort retention table by cohort_month and month_number.",
+            "Task 8: 90-day inactivity churn classification as of April 30, 2026.",
+            "Task 9: RFM segmentation scoring across Recency, Frequency, and Monetary quintiles.",
+            "Task 10: Unified executive retention & revenue dataset combining ranks, AOV, recency days, and churn status.",
+            "Funnel Extension: Verify 6 product_view -> 4 add_to_cart -> 3 begin_checkout -> 2 purchase (33.33% overall conversion)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-12-assignments-resources",
+      "badge": "Part 12",
+      "title": "Practice Assignments (1–7), Official Resources & Summary",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7 Advanced Practice Assignments"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Assignment 1 — Revenue Ranking: Compare ROW_NUMBER, RANK, DENSE_RANK, top 5 per category, and NTILE(5) customer quintiles.",
+            "Assignment 2 — Time-Series Analysis: Cumulative revenue, 3-month moving average, LAG/LEAD, MoM, YoY with gap-filled months.",
+            "Assignment 3 — Customer Cohort Analysis: Acquisition cohorts, cohort sizes, monthly retention %, and incomplete-period caveats.",
+            "Assignment 4 — Customer Churn Analysis: 30/60/90-day inactivity thresholds and reactivation recommendations.",
+            "Assignment 5 — RFM Segmentation: 5-level R/F/M scoring, segments, and targeted retention strategies.",
+            "Assignment 6 — Conversion Funnel Analysis: Stage conversion rates, drop-off %, session vs. user funnels.",
+            "Assignment 7 — Query Performance Analysis: Subquery vs. CTE EXPLAIN ANALYZE comparison and indexing."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Official PostgreSQL Technical References"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "PostgreSQL — Window Functions (postgresql.org/docs/current/functions-window.html)",
+            "PostgreSQL — Window Function Tutorial (postgresql.org/docs/current/tutorial-window.html)",
+            "PostgreSQL — Common Table Expressions / WITH Queries (postgresql.org/docs/current/queries-with.html)",
+            "PostgreSQL — Using EXPLAIN (postgresql.org/docs/current/using-explain.html)",
+            "PostgreSQL — CREATE VIEW & CREATE MATERIALIZED VIEW"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Next Logical Module: DA M12 — Python for Data Analytics, where you will perform programmatic data manipulation, visualization, and statistical analysis using Python and pandas."
+        }
+      ]
+    }
+  ]
+}
