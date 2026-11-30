@@ -349,6 +349,12 @@ const routeMeta = {
     keywords: "Probability Distributions, Statistical Simulation, Binomial Poisson Normal Exponential Gamma, Law of Large Numbers, Central Limit Theorem, Monte Carlo Simulation, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/probability-distributions-statistical-simulation`,
   },
+  "/learning/data-science/sampling-theory-estimation-confidence-intervals": {
+    title: "DS07: Sampling Theory, Estimation & Confidence Intervals | PrepSpaces",
+    description: "Master Sampling Theory, Estimation, and Confidence Intervals: probability sampling, sampling bias, standard error, unbiasedness/consistency/efficiency/MSE, MLE, Method of Moments, z/t/Wilson confidence intervals, and sample size determination.",
+    keywords: "Sampling Theory, Stratified Cluster Sampling, Sampling Bias, Standard Error, Maximum Likelihood Estimation, Method of Moments, Confidence Intervals, Sample Size Determination, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/sampling-theory-estimation-confidence-intervals`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

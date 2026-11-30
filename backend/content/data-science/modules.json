@@ -64,5 +64,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "sampling-theory-estimation-confidence-intervals",
+    "courseId": "data-science",
+    "index": 7,
+    "name": "DS07. Sampling Theory, Estimation & Confidence Intervals",
+    "route": "/learning/data-science/sampling-theory-estimation-confidence-intervals",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

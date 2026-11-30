@@ -345,6 +345,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "statistical-visualization-analytical-interpretation", name: "DS04. Statistical Visualization & Analytical Interpretation", route: "/learning/data-science/statistical-visualization-analytical-interpretation" },
   { id: "probability-theory-random-variables", name: "DS05. Probability Theory & Random Variables", route: "/learning/data-science/probability-theory-random-variables" },
   { id: "probability-distributions-statistical-simulation", name: "DS06. Probability Distributions & Statistical Simulation", route: "/learning/data-science/probability-distributions-statistical-simulation" },
+  { id: "sampling-theory-estimation-confidence-intervals", name: "DS07. Sampling Theory, Estimation & Confidence Intervals", route: "/learning/data-science/sampling-theory-estimation-confidence-intervals" },
 ];
 
 export default function ModuleNav({

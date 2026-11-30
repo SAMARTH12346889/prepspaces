@@ -222,6 +222,7 @@ const DataScienceEda = React.lazy(() => import("./Componets/DataScienceEda"));
 const DataScienceVisualization = React.lazy(() => import("./Componets/DataScienceVisualization"));
 const DataScienceProbability = React.lazy(() => import("./Componets/DataScienceProbability"));
 const DataScienceDistributions = React.lazy(() => import("./Componets/DataScienceDistributions"));
+const DataScienceSampling = React.lazy(() => import("./Componets/DataScienceSampling"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
@@ -2191,6 +2192,10 @@ function App() {
             <Route path="/learning/data-science/module-6" element={<DataScienceDistributions />} />
             <Route path="/learning/data-science/ds06" element={<DataScienceDistributions />} />
             <Route path="/courses/data-science/probability-distributions-statistical-simulation" element={<DataScienceDistributions />} />
+            <Route path="/learning/data-science/sampling-theory-estimation-confidence-intervals" element={<DataScienceSampling />} />
+            <Route path="/learning/data-science/module-7" element={<DataScienceSampling />} />
+            <Route path="/learning/data-science/ds07" element={<DataScienceSampling />} />
+            <Route path="/courses/data-science/sampling-theory-estimation-confidence-intervals" element={<DataScienceSampling />} />
             <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />
