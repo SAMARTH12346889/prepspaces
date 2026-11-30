@@ -174,5 +174,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "dimensional-modeling-analytical-data-design",
+    "courseId": "data-analytics",
+    "index": 17,
+    "name": "DA M17. Dimensional Modeling & Analytical Data Design",
+    "route": "/learning/data-analytics/dimensional-modeling-analytical-data-design",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

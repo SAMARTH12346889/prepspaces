@@ -487,6 +487,18 @@ const routeMeta = {
     keywords: "BI Architecture, OLTP, OLAP, Data Warehouse, Data Mart, Data Lake, ETL, ELT, Semantic Layer, Star Schema, Data Lineage, Data Governance, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/business-intelligence-architecture-analytics-systems`,
   },
+  "/learning/data-analytics/dimensional-modeling-analytical-data-design": {
+    title: "DA M17: Dimensional Modeling & Analytical Data Design | PrepSpaces",
+    description: "Master fact and dimension tables, fact grain, star vs. snowflake schemas, transactional & snapshot fact tables, surrogate keys, SCD Type 2, role-playing DimDate, DAX measures, and retail star schema design.",
+    keywords: "Dimensional Modeling, Star Schema, Snowflake Schema, Fact Table, Dimension Table, Grain, Surrogate Key, SCD Type 2, Role-Playing Dimension, DAX Measures, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/dimensional-modeling-analytical-data-design`,
+  },
+  "/courses/data-analytics/dimensional-modeling-analytical-data-design": {
+    title: "DA M17: Dimensional Modeling & Analytical Data Design | PrepSpaces",
+    description: "Master fact and dimension tables, fact grain, star vs. snowflake schemas, transactional & snapshot fact tables, surrogate keys, SCD Type 2, role-playing DimDate, DAX measures, and retail star schema design.",
+    keywords: "Dimensional Modeling, Star Schema, Snowflake Schema, Fact Table, Dimension Table, Grain, Surrogate Key, SCD Type 2, Role-Playing Dimension, DAX Measures, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/dimensional-modeling-analytical-data-design`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
