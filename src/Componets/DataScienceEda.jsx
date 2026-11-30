@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
   HelpCircle,
@@ -569,6 +570,14 @@ export default function DataScienceEda() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DS02 — Data Quality &amp; Statistical Preprocessing</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-science/statistical-visualization-analytical-interpretation")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+          >
+            <span>Next: DS04 — Statistical Visualization &amp; Analytical Interpretation</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

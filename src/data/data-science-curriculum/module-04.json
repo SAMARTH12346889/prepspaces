@@ -1,0 +1,362 @@
+{
+  "moduleNumber": "04",
+  "title": "DS04 — Statistical Visualization & Analytical Interpretation",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Intermediate",
+    "Core Statistical Module · Theory + Visualization + Python + Research Labs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "Statistical visualization is the process of representing numerical information, distributions, relationships, and uncertainty through graphical methods so that complex datasets can be understood, investigated, and communicated effectively. While DS03 focused on numerical descriptive statistics, two groups can share the same average while having very different distributions, or share a low Pearson correlation despite a strong nonlinear relationship."
+    },
+    {
+      "type": "h3",
+      "text": "1.2–1.3 Learning Outcomes & Workflow Position"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Explain the five principles of statistical visualization (Accuracy, Clarity, Appropriate Chart Selection, Context, Honest Communication) and visual encoding channels.",
+        "Construct and interpret histograms (bin width rules: Square-root, Sturges', Scott's, Freedman–Diaconis), frequency polygons, and density histograms.",
+        "Understand Kernel Density Estimation (KDE), bandwidth selection, and Empirical Cumulative Distribution Functions (ECDFs).",
+        "Interpret boxplots (1.5×IQR rule) and violin plots across multiple groups.",
+        "Construct and investigate scatterplots, overplotting solutions, fitted lines, and pair plots.",
+        "Interpret Q-Q plots vs P-P plots for distribution and tail comparisons.",
+        "Create and interpret correlation matrices and heatmaps (Pearson vs Spearman, multicollinearity preview).",
+        "Communicate statistical uncertainty with standard errors, confidence intervals, error bars, bootstrap intervals, and regression confidence bands.",
+        "Identify misleading visualizations (truncated axes, inconsistent scales, area-vs-radius errors, dual-axis distortion, hiding sample size) and write evidence-based interpretations."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Principles of Statistical Visualization",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. Principles, Visual Encoding & Chart Selection"
+        },
+        {
+          "type": "p",
+          "text": "**2.2 Five Essential Principles:** Accuracy (proportional representation, honest scales), Clarity (avoid clutter and excessive colours), Appropriate Chart Selection (match chart to question and variable types), Context (title, axis labels, units, time period, source, legend), and Honest Communication (present evidence without exaggeration)."
+        },
+        {
+          "type": "p",
+          "text": "**2.3 Visual Encoding:** Position (scatterplot coordinates) and Length (bar length) are best for accurate quantitative comparisons; Area (proportional symbols — scale by area, not radius, since doubling diameter quadruples area), Colour (heatmap intensity), and Shape (categories) require careful design."
+        },
+        {
+          "type": "table",
+          "headers": ["Research objective", "Variable types", "Recommended visualization"],
+          "rows": [
+            ["Understand numerical distribution", "One numerical", "Histogram"],
+            ["Display distribution smoothness", "One numerical", "Density plot (KDE)"],
+            ["Show observed cumulative proportions", "One numerical", "Empirical CDF (ECDF)"],
+            ["Compare numerical distributions", "Numerical + categorical", "Boxplot or violin plot"],
+            ["Investigate two numerical variables", "Two numerical", "Scatterplot"],
+            ["Compare several numerical relationships", "Multiple numerical", "Pair plot"],
+            ["Compare observed vs theoretical distribution", "One numerical + reference", "Q-Q plot"],
+            ["Examine many pairwise correlations", "Multiple numerical", "Correlation heatmap"],
+            ["Show estimate and uncertainty", "Estimate + interval", "Error-bar or interval plot"],
+            ["Compare category frequencies", "Categorical", "Bar chart"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Histograms and Frequency Plots",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3. Histograms, Bin Width Rules & Frequency Density"
+        },
+        {
+          "type": "p",
+          "text": "A histogram divides numerical observations into adjacent intervals (bins). Too few wide bins hide local patterns; too many narrow bins make random noise look like structure. Inspect six features: Centre, Spread, Shape, Modality, Gaps, and Outliers."
+        },
+        {
+          "type": "table",
+          "headers": ["Rule", "Formula", "Note"],
+          "rows": [
+            ["Square-root rule", "k ≈ √n", "For n = 400, k ≈ 20"],
+            ["Sturges' rule", "k = 1 + 3.322 log₁₀(n)", "Traditional starting point for roughly normal data"],
+            ["Scott's rule", "h = 3.5 s n⁻¹/³", "Uses sample standard deviation s"],
+            ["Freedman–Diaconis rule", "h = 2(IQR) n⁻¹/³", "Uses robust IQR; good with extreme values"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**3.6–3.7 Frequency Polygons & Density Histograms:** A frequency polygon connects bin midpoints with line segments (useful for comparing multiple distributions). In a density histogram, Density = Frequency / (n × w) so total bar area equals 1 (essential when bin widths are unequal)."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Density Plots and Empirical Distributions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Density Plots & Kernel Density Estimation (KDE)"
+        },
+        {
+          "type": "p",
+          "text": "For a continuous random variable, probability is the area under the density curve over an interval: P(a ≤ X ≤ b) = ∫_a^b f(x) dx, with total area ∫_{-∞}^{∞} f(x) dx = 1. KDE estimates density non-parametrically: f̂_h(x) = (1 / (nh)) Σ K((x − Xᵢ) / h), commonly using a Gaussian kernel. Small bandwidth h reveals fine detail plus noise; large bandwidth oversmooths and hides subgroups."
+        },
+        {
+          "type": "h3",
+          "text": "5. Empirical Distributions and ECDF"
+        },
+        {
+          "type": "p",
+          "text": "An Empirical Cumulative Distribution Function (ECDF) plots F_n(x) = (1/n) Σ I(Xᵢ ≤ x). For [2, 3, 3, 4, 5], F_n(4) = 0.80 means 80% of observed deliveries took 4 days or less."
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Histogram", "KDE", "ECDF"],
+          "rows": [
+            ["Displays frequencies", "Yes", "Indirectly", "Cumulative proportions"],
+            ["Smooth curve", "No", "Yes", "No (step function)"],
+            ["Depends on bin width / bandwidth", "Bin width", "Bandwidth", "Neither"],
+            ["Shows cumulative probabilities", "Not directly", "Not directly", "Yes"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Box Plots and Violin Plots",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "6. Box Plots & 7. Violin Plots"
+        },
+        {
+          "type": "p",
+          "text": "A Tukey boxplot displays Q1, Median (Q2), Q3, IQR = Q3 − Q1, whiskers extending to the most extreme observations within 1.5×IQR fences (e.g., Q1=20, Q3=60 → IQR=40 → fences −40 and 120), and individual potential outliers beyond. Limitation: a boxplot can hide bimodality."
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Box plot", "Violin plot"],
+          "rows": [
+            ["Median & Quartiles", "Yes", "Often embedded"],
+            ["Distribution shape & density", "Limited", "Yes (mirrored KDE width)"],
+            ["Bimodality", "Often hidden", "Reveals multiple peaks"],
+            ["Small-sample caution", "Shows raw extremes", "Smooth density can look misleading; overlay points"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Scatter Plots and Pairwise Relationships",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8. Scatter Plots & 9. Pair Plots"
+        },
+        {
+          "type": "p",
+          "text": "Scatterplots reveal positive linear, negative linear, no apparent linear, or nonlinear relationships, plus bivariate outliers. Solve overplotting in large datasets using transparency (alpha), jittering, hexbin plots, 2D density plots, or sampling. A third variable can be encoded via colour, shape, size, or facets; a fitted least-squares line Ŷ = b₀ + b₁X summarizes linear trends but does not prove causation."
+        },
+        {
+          "type": "p",
+          "text": "**9. Pair Plots:** A scatterplot matrix displays all p(p−1)/2 unordered pairs for p variables (e.g., p=10 → 45 pairs) with univariate distributions on the diagonal."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Q-Q Plots and Distribution Comparisons",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10. Understanding Q-Q Plots"
+        },
+        {
+          "type": "p",
+          "text": "A Quantile-Quantile (Q-Q) plot compares sorted observed quantiles against theoretical reference quantiles (or another sample). Approximate alignment along a straight line suggests compatibility with the reference model (does not prove exact normality); systematic curvature indicates skewness; tail deviations or S-shapes indicate heavier/lighter tails or outliers."
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Q-Q plot", "P-P plot"],
+          "rows": [
+            ["Compares", "Quantiles", "Cumulative probabilities"],
+            ["Main sensitivity", "Tail differences", "Central distribution differences"],
+            ["Axes", "Theoretical vs Observed quantiles", "Theoretical vs Observed CDFs"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Correlation Matrices and Heatmaps",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11. Correlation Matrices & Heatmaps"
+        },
+        {
+          "type": "p",
+          "text": "A Pearson correlation matrix is symmetric (r_XY = r_YX), has 1 on the diagonal (r_XX = 1), and values in [−1, +1]. Heatmaps encode these values with colour (centered at 0 with diverging colormaps). They help spot strong associations, redundancy, and potential multicollinearity (e.g., monthly vs annual salary, diagnosed further with VIF), but conceal nonlinear patterns and never establish causation."
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Visualizing Statistical Uncertainty & Confidence Intervals",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12. Standard Error, Confidence Intervals & Error Bars"
+        },
+        {
+          "type": "p",
+          "text": "Sampling variability means sample estimates differ from population parameters. A 95% frequentist confidence interval means that under repeated sampling, ~95% of intervals constructed by the procedure contain the fixed population parameter: x̄ ± t_(α/2, n−1) · (s / √n). Worked example: x̄ = 75, s = 10, n = 100 → SE = 10/10 = 1 → 95% CI ≈ 75 ± 1.96(1) = (73.04, 76.96)."
+        },
+        {
+          "type": "table",
+          "headers": ["Quantity", "What it represents", "Typical visual use"],
+          "rows": [
+            ["Standard deviation (s)", "Dispersion of individual observations", "Distribution/variability display"],
+            ["Standard error (s / √n)", "Sampling variability of an estimator (decreases as n grows)", "Error bars around an estimate"],
+            ["Confidence interval", "Inferential uncertainty range for a parameter", "Error bars / shaded confidence bands"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**12.9–12.12 Key Distinctions:** Overlapping individual 95% CIs do not automatically mean groups are not significantly different — test Δ = μ_A − μ_B directly. Bootstrap CIs resample with replacement (1,000+ times) when analytical SE formulas are unavailable. Distinguish regression confidence bands (mean response uncertainty) from prediction intervals (wider, includes individual outcome variation)."
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Misleading Visualizations and Graphical Integrity",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13. Common Graphical Distortions & Ethical Checklist"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Truncated Y-axis in bar charts: Starting above zero exaggerates small magnitude differences (95 vs 100 starting at 90).",
+            "Inconsistent axis scales & aspect ratios: Side-by-side charts with different Y-scales or extreme aspect ratios distort slopes and comparisons.",
+            "Cherry-picking time periods: Showing only a favourable 3-month window while hiding an annual decline.",
+            "Inappropriate chart types: 3D pie charts, too many pie slices, histograms for nominal categories, line charts for unrelated categories.",
+            "Visual encoding & colour errors: Scaling circle radius instead of area, rainbow colormaps, non-accessible red/green palettes, misleading dual-axis scales.",
+            "Omitted sample sizes & uncertainty: Reporting 90% (n=10) vs 85% (n=5,000) without n or error bars."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Integrated E-Commerce Case Study",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "14. Case Study: Statistical Visualization for 50,000 E-Commerce Customers"
+        },
+        {
+          "type": "p",
+          "text": "Using 10 variables (Customer ID, Age, Annual income, Monthly spending, Purchase frequency, Website visits, Product category, Membership, Delivery time, Satisfaction): (1) Histogram, KDE, ECDF, and boxplot reveal right-skewed monthly spending (most ₹2k–₹6k, tail >₹20k); (2) Boxplots/violin plots compare Regular (₹3,500) vs Premium (₹7,200) spending; (3) Scatterplots and correlation matrix examine income vs spending and visits vs purchases; (4) Grouped boxplots/ECDFs compare delivery times across regions (West 2d, South/East 3d, North 4d); (5) Error bars show satisfaction with 95% CIs; (6) Integrity review checks scales, bin widths, sample sizes, and uncertainty."
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Practical Python Laboratories (Labs 01–06)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "16–18. Labs 01–03: Histograms, KDE, ECDF, Box/Violin & Pair Plots"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np, pandas as pd, seaborn as sns, matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nspending = rng.lognormal(mean=8.0, sigma=0.7, size=1000)\ndf_spend = pd.DataFrame({\"spending\": spending})\n\nsns.histplot(data=df_spend, x=\"spending\", bins=30, stat=\"count\")\nsns.kdeplot(data=df_spend, x=\"spending\", fill=True)\nsns.ecdfplot(data=df_spend, x=\"spending\")\n\n# Lab 02: Boxplot & Violin plot\nn = 300\ndf_dept = pd.DataFrame({\n    \"Department\": [\"CS\"] * n + [\"Eng\"] * n + [\"Math\"] * n,\n    \"Score\": np.concatenate([rng.normal(80, 8, n), rng.normal(75, 12, n), rng.normal(85, 6, n)])\n})\nsns.boxplot(data=df_dept, x=\"Department\", y=\"Score\")\nsns.violinplot(data=df_dept, x=\"Department\", y=\"Score\", inner=\"quart\", cut=0)"
+        },
+        {
+          "type": "h3",
+          "text": "19–21. Labs 04–06: Q-Q Plots, Correlation Heatmaps & 95% CI Error Bars"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "from scipy import stats\n\n# Lab 04: Q-Q plot\nnormal_data = rng.normal(loc=70, scale=10, size=1000)\nskewed_data = rng.lognormal(mean=3, sigma=0.5, size=1000)\nstats.probplot(normal_data, dist=\"norm\", plot=plt)\n\n# Lab 05: Heatmap\n# sns.heatmap(df.corr(method=\"pearson\"), annot=True, fmt=\".2f\", cmap=\"coolwarm\", center=0, vmin=-1, vmax=1)\n\n# Lab 06: 95% Confidence Interval Error Bars\ngroups = {\"Programme A\": rng.normal(80, 10, 100), \"Programme B\": rng.normal(83, 10, 100), \"Programme C\": rng.normal(76, 12, 100)}\nfor name, vals in groups.items():\n    m, se = np.mean(vals), stats.sem(vals)\n    ci = stats.t.interval(confidence=0.95, df=len(vals) - 1, loc=m, scale=se)\n    print(name, round(m, 2), \"95% CI:\", (round(ci[0], 2), round(ci[1], 2)))"
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Assignment, Examination & Revision",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "22. University-Level Assignment (100 Marks)"
+        },
+        {
+          "type": "p",
+          "text": "Select a real dataset (≥ 500 observations, ≥ 8 variables) and produce a Professional Statistical Visualization Report covering Sections A–G: Visualization design principles (10), Histograms/density/ECDF (15), Boxplots & violin plots (10), Scatterplots & pairwise relationships (15), Q-Q plots & distribution comparisons (10), Correlation matrix & heatmap (10), Uncertainty & CIs (10), Misleading visualization evaluation (10), and Final interpretation (10)."
+        },
+        {
+          "type": "h3",
+          "text": "25. Important Technical Distinctions"
+        },
+        {
+          "type": "table",
+          "headers": ["Do not confuse", "Correct distinction"],
+          "rows": [
+            ["Histogram vs Bar chart", "Numerical intervals vs categories"],
+            ["Density vs Probability", "Density height vs area over an interval"],
+            ["Density plot vs ECDF", "Estimated smooth density vs observed cumulative step function"],
+            ["Standard deviation vs Standard error", "Data variation vs estimator sampling variability"],
+            ["Confidence interval vs Prediction interval", "Parameter uncertainty vs future individual observation uncertainty"],
+            ["Correlation vs Causation", "Association vs causal effect"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "26. Recommended Academic Learning Resources"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "American Statistical Association — GAISE College Report (2026)",
+            "NIST — Gallery of Graphical Techniques",
+            "Texas A&M University — Applied Statistics for Quantitative Research (Data Visualization)",
+            "University of Melbourne — Statistical Consulting Centre (Error Bars on Graphs)",
+            "Principles of Effective Data Visualization — Cell Patterns (2020) & University of Edinburgh FDS"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "28. Connection to the Next Module"
+        },
+        {
+          "type": "p",
+          "text": "Foundation completed: DS04 — Statistical Visualization & Analytical Interpretation. Next Module (Phase 1): DS05 — Probability Theory & Random Variables (sample spaces, probability rules, conditional probability, independence, Bayes' theorem, discrete/continuous random variables, expected value, and variance)."
+        }
+      ]
+    }
+  ]
+}

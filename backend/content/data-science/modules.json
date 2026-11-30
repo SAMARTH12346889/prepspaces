@@ -31,5 +31,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "statistical-visualization-analytical-interpretation",
+    "courseId": "data-science",
+    "index": 4,
+    "name": "DS04. Statistical Visualization & Analytical Interpretation",
+    "route": "/learning/data-science/statistical-visualization-analytical-interpretation",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

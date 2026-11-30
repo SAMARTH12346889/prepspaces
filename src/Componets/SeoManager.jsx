@@ -331,6 +331,12 @@ const routeMeta = {
     keywords: "Exploratory Data Analysis, Descriptive Statistics, Univariate Bivariate Multivariate, Mean Median Mode, Variance Standard Deviation, Skewness Kurtosis, Pearson Spearman Correlation, MAD, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/exploratory-data-analysis-descriptive-statistics`,
   },
+  "/learning/data-science/statistical-visualization-analytical-interpretation": {
+    title: "DS04: Statistical Visualization & Analytical Interpretation | PrepSpaces",
+    description: "Master Statistical Visualization and Analytical Interpretation: histograms, KDE, ECDF, boxplots, violin plots, scatterplots, Q-Q plots, correlation heatmaps, confidence intervals, and graphical integrity.",
+    keywords: "Statistical Visualization, Histograms, KDE, ECDF, Boxplots, Violin Plots, Q-Q Plots, Correlation Heatmaps, Confidence Intervals, Misleading Charts, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/statistical-visualization-analytical-interpretation`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",
