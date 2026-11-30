@@ -1,0 +1,13 @@
+[
+  {
+    "id": "statistical-thinking-data-analysis",
+    "courseId": "data-science",
+    "index": 1,
+    "name": "DS01. Statistical Thinking & Data Analysis",
+    "route": "/learning/data-science",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
+  }
+]

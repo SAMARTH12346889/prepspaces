@@ -307,6 +307,18 @@ const routeMeta = {
     keywords: "Data Analytics, Business Intelligence, Descriptive Diagnostic Predictive Prescriptive Analytics, Business Analytics Lifecycle, KPIs, ROAS, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics`,
   },
+  "/learning/data-science": {
+    title: "DS01: Statistical Thinking & Data Analysis | PrepSpaces",
+    description: "Master Statistical Thinking and Data Analysis: formulating statistical questions, populations and samples, measurement scales, observational vs experimental studies, bias, and claim evaluation.",
+    keywords: "Statistical Thinking, Data Analysis, Data Science, PPDAC, Measurement Scales, Observational Studies, Experimental Studies, Bias, Confounding, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science`,
+  },
+  "/courses/data-science": {
+    title: "DS01: Statistical Thinking & Data Analysis | PrepSpaces",
+    description: "Master Statistical Thinking and Data Analysis: formulating statistical questions, populations and samples, measurement scales, observational vs experimental studies, bias, and claim evaluation.",
+    keywords: "Statistical Thinking, Data Analysis, Data Science, PPDAC, Measurement Scales, Observational Studies, Experimental Studies, Bias, Confounding, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

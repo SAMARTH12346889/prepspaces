@@ -338,6 +338,10 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "capstone-projects-portfolio-professional-readiness", name: "DA M28. Capstone Projects, Portfolio & Professional Readiness", route: "/learning/data-analytics/capstone-projects-portfolio-professional-readiness" },
 ];
 
+export const DATA_SCIENCE_MODULES = [
+  { id: "statistical-thinking-data-analysis", name: "DS01. Statistical Thinking & Data Analysis", route: "/learning/data-science" },
+];
+
 export default function ModuleNav({
   track: propTrack,
   trackId,
@@ -372,9 +376,11 @@ export default function ModuleNav({
       if (rawTrack === "backend-engineering" || rawTrack === "backend") return "backend-engineering";
       if (rawTrack === "frontend-engineering" || rawTrack === "frontend") return "frontend-engineering";
       if (rawTrack === "data-analytics" || rawTrack === "da") return "data-analytics";
+      if (rawTrack === "data-science" || rawTrack === "ds") return "data-science";
       return rawTrack;
     }
     const path = (location?.pathname || "").toLowerCase();
+    if (path.includes("/learning/data-science") || path.includes("/courses/data-science") || path.includes("/learn/data-science")) return "data-science";
     if (path.includes("/learning/data-analytics") || path.includes("/courses/data-analytics") || path.includes("/learn/data-analytics")) return "data-analytics";
     if (path.includes("/learning/frontend-engineering") || path.includes("/learning/frontend") || path.includes("/courses/frontend-engineering") || path.includes("/courses/frontend") || path.includes("/learn/frontend-engineering")) return "frontend-engineering";
     if (path.includes("/learning/backend-engineering") || path.includes("/learning/backend") || path.includes("/courses/backend-engineering") || path.includes("/courses/backend") || path.includes("/learn/backend-engineering")) return "backend-engineering";
@@ -410,6 +416,8 @@ export default function ModuleNav({
     frontend: "frontend-engineering",
     "data-analytics": "data-analytics",
     da: "data-analytics",
+    "data-science": "data-science",
+    ds: "data-science",
   };
   const resolvedCourseId = courseIdMap[track] || track;
 
@@ -444,6 +452,9 @@ export default function ModuleNav({
       case "data-analytics":
       case "da":
         return DATA_ANALYTICS_MODULES;
+      case "data-science":
+      case "ds":
+        return DATA_SCIENCE_MODULES;
       case "cloud":
         return CLOUD_MODULES;
       default:
@@ -660,6 +671,7 @@ export default function ModuleNav({
       track === "backend-engineering" || track === "backend" ? "foundations" :
       track === "frontend-engineering" || track === "frontend" ? "web-architecture-foundations" :
       track === "data-analytics" || track === "da" ? "intro-data-analytics-bi" :
+      track === "data-science" || track === "ds" ? "statistical-thinking-data-analysis" :
       "intro"
     )
       ? "/learning"
@@ -669,6 +681,8 @@ export default function ModuleNav({
       ? "/learning/frontend-engineering"
       : track === "data-analytics" || track === "da"
       ? "/learning/data-analytics"
+      : track === "data-science" || track === "ds"
+      ? "/learning/data-science"
       : track === "devops"
       ? "/learning/devops/linux"
       : track === "system-design"
@@ -865,6 +879,8 @@ export default function ModuleNav({
                   ? "Frontend Engineering"
                   : track === "data-analytics" || track === "da"
                   ? "Data Analytics & BI"
+                  : track === "data-science" || track === "ds"
+                  ? "Data Science & Statistical Computing"
                   : ""
               }
             />
