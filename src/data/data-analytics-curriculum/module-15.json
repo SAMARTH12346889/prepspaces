@@ -1,0 +1,169 @@
+{
+  "moduleNumber": "DA M15",
+  "title": "Business Analytics Techniques & Forecasting",
+  "subtitle": "Data Analytics & Business Intelligence · Module 15",
+  "badges": [
+    "Statistical Modeling & OLS",
+    "Exponential Smoothing & Holt-Winters",
+    "RFM, CLV & Logistic Interpretation",
+    "Forecast Evaluation & Scenarios"
+  ],
+  "overview": {
+    "description": "Statistical modelling, business forecasting, customer analytics, and data-driven decision-making. Learn to distinguish forecasts from goals, smooth and forecast time series, build and diagnose OLS and logistic regression models, calculate CLV, evaluate forecast errors chronologically, and run scenario/sensitivity analyses.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Business Analytics uses historical data, statistical techniques, mathematical models, and domain knowledge to understand performance and guide decisions across four levels: Descriptive (What happened?), Diagnostic (Why?), Predictive (What might happen?), and Prescriptive (What should we do?)."
+      },
+      {
+        "type": "h3",
+        "text": "Forecast vs. Goal vs. Plan"
+      },
+      {
+        "type": "table",
+        "headers": ["Concept", "Meaning", "Example"],
+        "rows": [
+          ["Forecast", "Evidence-based estimate of a future outcome", "Expected sales are ₹15 lakh"],
+          ["Goal", "Desired business outcome", "Target sales are ₹18 lakh"],
+          ["Plan", "Actions intended to achieve the goal", "Increase marketing & expand distribution to close the ₹3 lakh gap"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-trends-smoothing",
+      "badge": "Section 3–5",
+      "title": "Trend, Seasonality, Moving Averages & Exponential Smoothing",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Decompose time series into Trend (T_t), Seasonality (S_t), Cyclic variation, and Irregular variation (E_t). Use Additive (Y_t = T_t + S_t + E_t) when seasonal swings are constant in absolute units, and Multiplicative (Y_t = T_t * S_t * E_t) when swings scale proportionally with level."
+        },
+        {
+          "type": "table",
+          "headers": ["Forecasting / Smoothing Technique", "Level", "Trend", "Seasonality", "Best Business Fit"],
+          "rows": [
+            ["Simple Moving Average (SMA)", "Yes", "No", "No", "Basic short-term smoothing (equal weights)"],
+            ["Weighted Moving Average (WMA)", "Yes", "No", "No", "Emphasizing recent months (weights sum to 1)"],
+            ["Simple Exponential Smoothing (SES)", "Yes", "No", "No", "Stable level; higher alpha = faster response to recent obs"],
+            ["Holt's Linear Method", "Yes", "Yes", "No", "Gradually increasing or decreasing trend"],
+            ["Holt-Winters Exponential Smoothing", "Yes", "Yes", "Yes", "Trend + recurring seasonal cycles (e.g., seasonal_periods=12)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-regression-assumptions",
+      "badge": "Section 6–10",
+      "title": "Simple & Multiple Linear Regression (OLS), LINE Assumptions & Diagnostics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Correlation measures association but does not establish causation or handle confounding variables. Simple Linear Regression (y_hat = b_0 + b_1 * x) and Multiple Linear Regression (smf.ols('Sales ~ Advertising + Price + Discount + C(Region)', data=df)) estimate conditional associations holding other included predictors constant."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "LINE Assumptions: Linearity (mean response linear in predictors), Independence (especially critical in time series), Normality of errors (for small-sample inference, checked via Q-Q plot), Equal variance / Homoscedasticity (no funnel shape in Residuals vs. Fitted).",
+            "Multicollinearity: Highly correlated predictors inflate coefficient variance (inspect via VIF).",
+            "R-squared vs. Adjusted R-squared: Ordinary R² never decreases when adding predictors; Adjusted R² penalizes unnecessary predictors relative to sample size."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3-logistic-rfm-clv",
+      "badge": "Section 11–13",
+      "title": "Logistic Regression Interpretation, RFM Segmentation & Customer Lifetime Value",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Logistic regression (`smf.logit('Churn ~ Tenure + Monthly_Spend + Complaints', data=df)`) models binary outcomes (0/1) via log-odds and outputs probabilities in [0, 1]. Odds = p / (1 - p); exponentiated coefficients (`np.exp(model.params)`) are Odds Ratios—an odds ratio of 1.20 means 20% higher odds per unit increase, NOT a 20-percentage-point probability jump."
+        },
+        {
+          "type": "code",
+          "text": "Simplified Contribution-Based CLV:\nCLV = (AOV * Frequency * Lifespan * Gross_Margin) - CAC\nExample: (2000 * 4 * 3 * 0.40) - 1500 = 9600 - 1500 = ₹8,100"
+        },
+        {
+          "type": "p",
+          "text": "RFM segments customers by Recency (days since last purchase), Frequency (order count), and Monetary Value (total spend). Conceptual K-Means clustering partitions standardized numerical features into K similarity groups requiring business interpretation."
+        }
+      ]
+    },
+    {
+      "id": "part-4-forecast-evaluation",
+      "badge": "Section 14–15",
+      "title": "Demand vs. Sales, Chronological Splits & Forecast Error Metrics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Always distinguish Demand (what customers wanted) from Sales (what inventory allowed). Split time series chronologically (never shuffle randomly!)—e.g., first 42 months train, last 6 months test—or use rolling forecasting origin evaluation."
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Formula / Meaning", "Key Characteristic"],
+          "rows": [
+            ["Error (e_t)", "Actual_t - Forecast_t", "+ = underforecast; - = overforecast"],
+            ["MAE", "mean(|e_t|)", "Easy interpretation in original units"],
+            ["RMSE", "sqrt(mean(e_t^2))", "Penalizes large errors more than MAE; original units"],
+            ["MAPE (%)", "100 * mean(|e_t / Actual_t|)", "Undefined when Actual_t = 0; unstable near zero"],
+            ["WAPE (%)", "100 * sum(|e_t|) / sum(|Actual_t|)", "Volume-weighted aggregate error"],
+            ["Bias", "mean(e_t)", "Detects systematic over/underforecasting"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5-scenario-sensitivity",
+      "badge": "Section 16–17",
+      "title": "Scenario Analysis, Profit Sensitivity & Executive Recommendations",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Scenario analysis compares Pessimistic, Base-case, and Optimistic assumption bundles. Sensitivity analysis isolates how changing one or two inputs (e.g., selling price or variable cost per unit) impacts revenue and profit (`Profit = Revenue - Variable_Costs - Fixed_Costs`)."
+        },
+        {
+          "type": "p",
+          "text": "Every executive recommendation must answer five questions: (1) What problem was investigated? (2) What does history show? (3) What do models estimate? (4) What are uncertainties/risks? (5) What action should management consider?"
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab",
+      "badge": "Section 18–19",
+      "title": "Retail Sales Forecasting Lab & Report Deliverables",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Part 1–3: Load 36–48 months of monthly_sales.csv, check missing months (`resample('MS').sum(min_count=1)`), and plot 3-month & 6-month SMAs.",
+            "Part 4–5: Chronological split (final 6 months as test) and fit Naive, 3-Month Moving Average, Seasonal Naive, SES, Holt, and Holt-Winters (`trend='add', seasonal='add', seasonal_periods=12`).",
+            "Part 6–7: Evaluate all models with MAE, MSE, RMSE, MAPE, WAPE, and Bias; plot Actual vs. Forecasted lines.",
+            "Part 8–9: Select the simplest reliable model, quantify 6-month revenue/inventory implications, and document over/underforecasting risks."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Curriculum Boundary: DA M15 focuses on statistical interpretation, introductory regression, and classical forecasting for business decisions. Advanced ML pipelines, K-Means engineering, tree ensembles, and deep learning belong in the separate Machine Learning course."
+        }
+      ]
+    },
+    {
+      "id": "part-7-resources",
+      "badge": "Section 24",
+      "title": "University & Official Technical Resources",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Forecasting: Principles and Practice (otexts.com/fpp3/) — Rob J. Hyndman & George Athanasopoulos",
+            "Penn State STAT 501 — Regression Methods (online.stat.psu.edu/stat501/)",
+            "Statsmodels Documentation (statsmodels.org/stable/index.html)",
+            "Kaggle Datasets for Business & Forecasting Practice (kaggle.com/datasets)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -463,6 +463,18 @@ const routeMeta = {
     keywords: "Exploratory Data Analysis, EDA, Matplotlib, Seaborn, Plotly Express, Correlation, Simpson's Paradox, Box Plot, Histogram, Time-Series, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/exploratory-data-analysis-data-visualization-python`,
   },
+  "/learning/data-analytics/business-analytics-techniques-forecasting": {
+    title: "DA M15: Business Analytics Techniques & Forecasting | PrepSpaces",
+    description: "Master moving averages, exponential smoothing (SES, Holt, Holt-Winters), simple & multiple linear regression, LINE residual diagnostics, logistic odds ratios, RFM, CLV, chronological forecast evaluation, and scenario/sensitivity analysis.",
+    keywords: "Business Analytics, Forecasting, Exponential Smoothing, Holt-Winters, Linear Regression, Logistic Regression, RFM, CLV, MAE, RMSE, MAPE, Scenario Analysis, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/business-analytics-techniques-forecasting`,
+  },
+  "/courses/data-analytics/business-analytics-techniques-forecasting": {
+    title: "DA M15: Business Analytics Techniques & Forecasting | PrepSpaces",
+    description: "Master moving averages, exponential smoothing (SES, Holt, Holt-Winters), simple & multiple linear regression, LINE residual diagnostics, logistic odds ratios, RFM, CLV, chronological forecast evaluation, and scenario/sensitivity analysis.",
+    keywords: "Business Analytics, Forecasting, Exponential Smoothing, Holt-Winters, Linear Regression, Logistic Regression, RFM, CLV, MAE, RMSE, MAPE, Scenario Analysis, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/business-analytics-techniques-forecasting`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

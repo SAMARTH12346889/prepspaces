@@ -229,6 +229,7 @@ const DataAnalyticsAdvancedSql = React.lazy(() => import("./Componets/DataAnalyt
 const DataAnalyticsPythonEssentials = React.lazy(() => import("./Componets/DataAnalyticsPythonEssentials"));
 const DataAnalyticsNumpyPandas = React.lazy(() => import("./Componets/DataAnalyticsNumpyPandas"));
 const DataAnalyticsEdaVisualization = React.lazy(() => import("./Componets/DataAnalyticsEdaVisualization"));
+const DataAnalyticsForecasting = React.lazy(() => import("./Componets/DataAnalyticsForecasting"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2200,6 +2201,10 @@ function App() {
             <Route path="/learning/data-analytics/module-14" element={<DataAnalyticsEdaVisualization />} />
             <Route path="/learning/data-analytics/da-m14" element={<DataAnalyticsEdaVisualization />} />
             <Route path="/courses/data-analytics/exploratory-data-analysis-data-visualization-python" element={<DataAnalyticsEdaVisualization />} />
+            <Route path="/learning/data-analytics/business-analytics-techniques-forecasting" element={<DataAnalyticsForecasting />} />
+            <Route path="/learning/data-analytics/module-15" element={<DataAnalyticsForecasting />} />
+            <Route path="/learning/data-analytics/da-m15" element={<DataAnalyticsForecasting />} />
+            <Route path="/courses/data-analytics/business-analytics-techniques-forecasting" element={<DataAnalyticsForecasting />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />

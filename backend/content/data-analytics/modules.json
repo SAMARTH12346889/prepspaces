@@ -152,5 +152,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "business-analytics-techniques-forecasting",
+    "courseId": "data-analytics",
+    "index": 15,
+    "name": "DA M15. Business Analytics Techniques & Forecasting",
+    "route": "/learning/data-analytics/business-analytics-techniques-forecasting",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

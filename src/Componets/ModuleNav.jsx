@@ -322,6 +322,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "python-programming-essentials-for-analysts", name: "DA M12. Python Programming Essentials for Analysts", route: "/learning/data-analytics/python-programming-essentials-for-analysts" },
   { id: "numpy-pandas-data-manipulation", name: "DA M13. NumPy, Pandas & Data Manipulation", route: "/learning/data-analytics/numpy-pandas-data-manipulation" },
   { id: "exploratory-data-analysis-data-visualization-python", name: "DA M14. Exploratory Data Analysis & Data Visualization with Python", route: "/learning/data-analytics/exploratory-data-analysis-data-visualization-python" },
+  { id: "business-analytics-techniques-forecasting", name: "DA M15. Business Analytics Techniques & Forecasting", route: "/learning/data-analytics/business-analytics-techniques-forecasting" },
 ];
 
 export default function ModuleNav({
