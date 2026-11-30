@@ -319,6 +319,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "sql-fundamentals-for-data-analysts", name: "DA M9. SQL Fundamentals for Data Analysts", route: "/learning/data-analytics/sql-fundamentals-for-data-analysts" },
   { id: "sql-joins-subqueries-business-data-analysis", name: "DA M10. SQL Joins, Subqueries & Business Data Analysis", route: "/learning/data-analytics/sql-joins-subqueries-business-data-analysis" },
   { id: "advanced-sql-analytical-querying", name: "DA M11. Advanced SQL & Analytical Querying", route: "/learning/data-analytics/advanced-sql-analytical-querying" },
+  { id: "python-programming-essentials-for-analysts", name: "DA M12. Python Programming Essentials for Analysts", route: "/learning/data-analytics/python-programming-essentials-for-analysts" },
 ];
 
 export default function ModuleNav({

@@ -119,5 +119,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "python-programming-essentials-for-analysts",
+    "courseId": "data-analytics",
+    "index": 12,
+    "name": "DA M12. Python Programming Essentials for Analysts",
+    "route": "/learning/data-analytics/python-programming-essentials-for-analysts",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

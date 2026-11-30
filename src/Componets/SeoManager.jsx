@@ -427,6 +427,18 @@ const routeMeta = {
     keywords: "Window Functions, OVER, PARTITION BY, ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, Cohort Analysis, Customer Churn, Conversion Funnel, RFM Analysis, PostgreSQL, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/advanced-sql-analytical-querying`,
   },
+  "/learning/data-analytics/python-programming-essentials-for-analysts": {
+    title: "DA M12: Python Programming Essentials for Analysts | PrepSpaces",
+    description: "Master Python 3, Jupyter Notebook, data types, Decimal currency math, lists, tuples, sets, dictionaries, functions, comprehensions, exception handling, CSV/JSON/Excel files, virtual environments, and automated transaction analysis.",
+    keywords: "Python for Data Analysts, Jupyter Notebook, Decimal, Lists, Dictionaries, Comprehensions, Exception Handling, CSV, JSON, openpyxl, Virtual Environments, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/python-programming-essentials-for-analysts`,
+  },
+  "/courses/data-analytics/python-programming-essentials-for-analysts": {
+    title: "DA M12: Python Programming Essentials for Analysts | PrepSpaces",
+    description: "Master Python 3, Jupyter Notebook, data types, Decimal currency math, lists, tuples, sets, dictionaries, functions, comprehensions, exception handling, CSV/JSON/Excel files, virtual environments, and automated transaction analysis.",
+    keywords: "Python for Data Analysts, Jupyter Notebook, Decimal, Lists, Dictionaries, Comprehensions, Exception Handling, CSV, JSON, openpyxl, Virtual Environments, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/python-programming-essentials-for-analysts`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",
