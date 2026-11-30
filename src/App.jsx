@@ -236,6 +236,7 @@ const DataAnalyticsPowerQuery = React.lazy(() => import("./Componets/DataAnalyti
 const DataAnalyticsPowerBiFundamentals = React.lazy(() => import("./Componets/DataAnalyticsPowerBiFundamentals"));
 const DataAnalyticsPowerBiModeling = React.lazy(() => import("./Componets/DataAnalyticsPowerBiModeling"));
 const DataAnalyticsDaxFundamentals = React.lazy(() => import("./Componets/DataAnalyticsDaxFundamentals"));
+const DataAnalyticsAdvancedDax = React.lazy(() => import("./Componets/DataAnalyticsAdvancedDax"));
 const MachineLearningIntro = React.lazy(() => import("./Componets/MachineLearningIntro"));
 const MachineLearningNumpy = React.lazy(() => import("./Componets/MachineLearningNumpy"));
 const MachineLearningPandas = React.lazy(() => import("./Componets/MachineLearningPandas"));
@@ -2235,6 +2236,10 @@ function App() {
             <Route path="/learning/data-analytics/module-21" element={<DataAnalyticsDaxFundamentals />} />
             <Route path="/learning/data-analytics/da-m21" element={<DataAnalyticsDaxFundamentals />} />
             <Route path="/courses/data-analytics/dax-fundamentals-business-calculations" element={<DataAnalyticsDaxFundamentals />} />
+            <Route path="/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations" element={<DataAnalyticsAdvancedDax />} />
+            <Route path="/learning/data-analytics/module-22" element={<DataAnalyticsAdvancedDax />} />
+            <Route path="/learning/data-analytics/da-m22" element={<DataAnalyticsAdvancedDax />} />
+            <Route path="/courses/data-analytics/advanced-dax-time-intelligence-analytical-calculations" element={<DataAnalyticsAdvancedDax />} />
 
             {/* COURSE ALIASES FOR SEAMLESS DIRECT URL NAVIGATION */}
             <Route path="/courses/operating-systems" element={<OSIntro />} />

@@ -229,5 +229,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "advanced-dax-time-intelligence-analytical-calculations",
+    "courseId": "data-analytics",
+    "index": 22,
+    "name": "DA M22. Advanced DAX, Time Intelligence & Analytical Calculations",
+    "route": "/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

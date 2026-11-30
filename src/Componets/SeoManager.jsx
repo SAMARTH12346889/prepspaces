@@ -547,6 +547,18 @@ const routeMeta = {
     keywords: "DAX, Data Analysis Expressions, CALCULATE, FILTER, SUMX, DISTINCTCOUNT, RELATED, RELATEDTABLE, VAR RETURN, Context Transition, Power BI, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/dax-fundamentals-business-calculations`,
   },
+  "/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations": {
+    title: "DA M22: Advanced DAX, Time Intelligence & Analytical Calculations | PrepSpaces",
+    description: "Master ALL/ALLEXCEPT/ALLSELECTED/REMOVEFILTERS, Time Intelligence (MTD, QTD, YTD, Indian FY, MoM, YoY), rolling & cumulative totals, RANKX, dynamic segmentation, Budget vs. Actual, semi-additive inventory, and DAX Studio.",
+    keywords: "Advanced DAX, Time Intelligence, ALLSELECTED, ALLEXCEPT, REMOVEFILTERS, DATESYTD, DATEADD, RANKX, Budget Variance, Semi-Additive, DAX Studio, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations`,
+  },
+  "/courses/data-analytics/advanced-dax-time-intelligence-analytical-calculations": {
+    title: "DA M22: Advanced DAX, Time Intelligence & Analytical Calculations | PrepSpaces",
+    description: "Master ALL/ALLEXCEPT/ALLSELECTED/REMOVEFILTERS, Time Intelligence (MTD, QTD, YTD, Indian FY, MoM, YoY), rolling & cumulative totals, RANKX, dynamic segmentation, Budget vs. Actual, semi-additive inventory, and DAX Studio.",
+    keywords: "Advanced DAX, Time Intelligence, ALLSELECTED, ALLEXCEPT, REMOVEFILTERS, DATESYTD, DATEADD, RANKX, Budget Variance, Semi-Additive, DAX Studio, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

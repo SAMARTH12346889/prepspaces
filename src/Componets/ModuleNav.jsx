@@ -329,6 +329,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "power-bi-fundamentals-data-connectivity", name: "DA M19. Power BI Fundamentals & Data Connectivity", route: "/learning/data-analytics/power-bi-fundamentals-data-connectivity" },
   { id: "power-bi-data-modeling-relationships", name: "DA M20. Power BI Data Modeling & Relationships", route: "/learning/data-analytics/power-bi-data-modeling-relationships" },
   { id: "dax-fundamentals-business-calculations", name: "DA M21. DAX Fundamentals & Business Calculations", route: "/learning/data-analytics/dax-fundamentals-business-calculations" },
+  { id: "advanced-dax-time-intelligence-analytical-calculations", name: "DA M22. Advanced DAX, Time Intelligence & Analytical Calculations", route: "/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations" },
 ];
 
 export default function ModuleNav({
