@@ -571,6 +571,18 @@ const routeMeta = {
     keywords: "Power BI Visualization, Dashboard Design, Report Page Tooltip, Drill-Through, Field Parameters, Bookmarks, Conditional Formatting, Decomposition Tree, Accessibility, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design`,
   },
+  "/learning/data-analytics/power-bi-service-deployment-security-administration": {
+    title: "DA M24: Power BI Service, Deployment, Security & Administration | PrepSpaces",
+    description: "Master Power BI Service workspaces, Admin/Member/Contributor/Viewer roles, Apps & Audiences, Gateways, Scheduled Refresh, Dynamic RLS, OLS, Deployment Pipelines, Endorsement, and PL-300 prep.",
+    keywords: "Power BI Service, Workspace Roles, Power BI Apps, Data Gateway, Scheduled Refresh, Row-Level Security, Object-Level Security, Deployment Pipelines, PL-300, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-service-deployment-security-administration`,
+  },
+  "/courses/data-analytics/power-bi-service-deployment-security-administration": {
+    title: "DA M24: Power BI Service, Deployment, Security & Administration | PrepSpaces",
+    description: "Master Power BI Service workspaces, Admin/Member/Contributor/Viewer roles, Apps & Audiences, Gateways, Scheduled Refresh, Dynamic RLS, OLS, Deployment Pipelines, Endorsement, and PL-300 prep.",
+    keywords: "Power BI Service, Workspace Roles, Power BI Apps, Data Gateway, Scheduled Refresh, Row-Level Security, Object-Level Security, Deployment Pipelines, PL-300, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/power-bi-service-deployment-security-administration`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

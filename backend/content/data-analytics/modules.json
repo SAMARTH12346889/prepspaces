@@ -251,5 +251,16 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "power-bi-service-deployment-security-administration",
+    "courseId": "data-analytics",
+    "index": 24,
+    "name": "DA M24. Power BI Service, Deployment, Security & Administration",
+    "route": "/learning/data-analytics/power-bi-service-deployment-security-administration",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

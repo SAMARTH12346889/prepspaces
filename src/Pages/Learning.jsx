@@ -298,7 +298,7 @@ const learningTracks = [
     icon: BarChart3,
     route: "/learning/data-analytics",
     tag: "Data Analytics & BI",
-    modulesCount: "23 Comprehensive Modules",
+    modulesCount: "24 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
     badgeColor: "text-orange-700 bg-orange-50 border-orange-200",
     highlights: [

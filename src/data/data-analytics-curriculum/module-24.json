@@ -1,0 +1,234 @@
+{
+  "moduleNumber": "DA M24",
+  "title": "Power BI Service, Deployment, Security & Administration",
+  "subtitle": "Cloud Workspaces, Apps, Gateways, Refresh, RLS/OLS, Deployment Pipelines, Governance & PL-300 Prep",
+  "badges": [
+    "Data Analytics & BI",
+    "Enterprise Power BI",
+    "Module 24"
+  ],
+  "overview": {
+    "description": "Publish, secure, refresh, distribute, monitor, and govern enterprise Power BI solutions across Development, Test, and Production environments.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Building a report in Power BI Desktop is only half of enterprise BI delivery. In DA M24, you move from local development to cloud-scale Power BI Service administration—managing workspaces, apps, gateways, scheduled refreshes, Row-Level & Object-Level Security, deployment pipelines, endorsement, and PL-300 readiness."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Power BI Service Architecture: Workspaces, Shared Semantic Models, Reports, Single-Page Service Dashboards, Apps, Gateways, and Capacities.",
+          "Access Control & Licensing: Admin/Member/Contributor/Viewer workspace roles, Microsoft Entra ID security groups, Free vs. Pro vs. PPU vs. Fabric F64+ capacity consumption, and App Audiences.",
+          "Data Refresh & Gateways: Manual vs. Scheduled refresh (Pro 8/day, PPU/Capacity up to 48/day), storage-mode refresh behavior, and Standard vs. Personal vs. VNet Data Gateways.",
+          "Enterprise Data Security: Static & Dynamic RLS (USERPRINCIPALNAME()), Viewer-role enforcement rule, Object-Level Security (OLS) for sensitive tables/columns, Sensitivity Labels, and Publish-to-Web warnings.",
+          "Lifecycle, Monitoring & PL-300: Dev -> Test -> Prod Deployment Pipelines, Deployment Rules, Performance Analyzer, Lineage & Impact Analysis, Promoted vs. Certified endorsement, and the 13-deliverable Enterprise Lab."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "power-bi-service-architecture",
+      "badge": "01 · Cloud Architecture",
+      "title": "Power BI Service vs. Desktop & Core Components",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Power BI Desktop is the local authoring environment; Power BI Service (app.powerbi.com, part of Microsoft Fabric) is the cloud platform for publishing, sharing, securing, refreshing, and governing BI solutions."
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Role in Enterprise BI"],
+          "rows": [
+            ["Workspace", "Collaborative cloud environment for developing and managing semantic models and reports"],
+            ["Semantic Model", "Published analytical model (tables, relationships, DAX, RLS/OLS, source connections) shared across reports"],
+            ["Report", "Multi-page interactive analytical canvas based primarily on one semantic model"],
+            ["Dashboard", "Single-page monitoring canvas in Power BI Service combining pinned tiles from multiple reports/models"],
+            ["App", "Packaged collection of approved reports and dashboards distributed to defined consumer audiences"],
+            ["Gateway", "Connectivity bridge enabling Power BI Service to reach private on-premises or VNet data sources"],
+            ["Capacity", "Dedicated compute resources (e.g., Fabric F-SKUs) powering workloads and free-viewer distribution"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workspaces-roles-licensing",
+      "badge": "02 · Workspaces & Licensing",
+      "title": "Workspace Roles, Entra Groups & Licensing",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Workspace Role", "Key Capabilities", "Typical Persona & RLS Behavior"],
+          "rows": [
+            ["Admin", "Full workspace settings, add/remove users, delete workspace, publish/manage apps", "BI Platform Administrator (bypasses RLS)"],
+            ["Member", "Publish/edit content, update apps, share content, manage most items", "BI Team Lead (bypasses RLS)"],
+            ["Contributor", "Create, edit, and publish reports/models; cannot manage workspace access", "Power BI Developer (bypasses RLS)"],
+            ["Viewer", "Read-only consumption, interact with visuals and slicers", "Business Consumers & Managers (RLS IS enforced)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Licensing Comparison (Free, Pro, PPU & Fabric Capacity)"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Power BI Free: Personal authoring and consumption of shared content only when both report and semantic model reside on qualifying capacity (e.g., Fabric F64 or higher).",
+            "Power BI Pro: Required to publish to shared workspaces, collaborate, and share/consume in standard workspaces.",
+            "Power BI Premium Per User (PPU): Includes Pro features plus PPU-only capabilities (48 refreshes/day, larger models); consumers of PPU-only workspaces also need PPU.",
+            "Microsoft Entra ID Security Groups: Assign workspace roles and app audiences to groups (e.g., BI-Developers, Finance-Viewers) rather than individual users."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps-and-audiences",
+      "badge": "03 · Apps & Distribution",
+      "title": "Power BI Apps, Audiences & Hidden Content Warning",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Never give business consumers direct editing access to a development workspace. Package approved content into a Power BI App with tailored Audiences (Executive, Finance, Regional Management)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Workspace vs. App: Workspaces are for creators and collaborators; Apps are read-only distribution portals for consumers.",
+            "App Updates: Changes made in the workspace do not reach app users until you click Update app.",
+            "Security Warning on Hidden Content: Hiding a report from an app navigation menu is NOT security—users with direct links or underlying model permissions may still access it. Always enforce access with Permissions, RLS, and OLS."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refresh-and-gateways",
+      "badge": "04 · Refresh & Gateways",
+      "title": "Scheduled Refresh, Storage Modes & Data Gateways",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["License / Capacity", "Max Scheduled Refreshes / Day", "Notes"],
+          "rows": [
+            ["Power BI Pro", "8", "Disabled automatically after 4 consecutive failures"],
+            ["Power BI PPU", "48", "Requires PPU workspace and PPU consumers"],
+            ["Premium / Fabric Capacity", "Up to 48", "Subject to capacity compute limits"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Gateway Types & When They Are Needed"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Standard On-Premises Data Gateway: Enterprise-grade, supports shared data sources, DirectQuery, Live Connections, Scheduled Refresh, and clustering/high availability.",
+            "Personal Mode Gateway: Single-user only; Import scheduled refresh only; not suitable for team administration or DirectQuery.",
+            "Virtual Network (VNet) Data Gateway: Microsoft-managed gateway for data sources secured inside Azure VNets without local installation.",
+            "Storage Mode Nuance: Only Import models require traditional full data refresh; DirectQuery queries the source live, Direct Lake reads OneLake, and Live Connection delegates to an external model."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row-level-security",
+      "badge": "05 · Row-Level Security",
+      "title": "Static & Dynamic Row-Level Security (RLS)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "RLS restricts which rows of data a user can query inside a shared semantic model so one model serves all regions or representatives securely."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Static RLS: Hardcoded DAX filter per role (e.g., DimRegion[Region] = \"West\"). Simple for a few fixed groups.",
+            "Dynamic RLS: Uses USERPRINCIPALNAME() against a UserRegionAccess mapping table so one role scales across hundreds of users and multi-region directors.",
+            "Critical RLS Rule: RLS does NOT restrict workspace Admin, Member, or Contributor users. Always assign RLS consumers the Viewer role or distribute via an App without elevated workspace roles."
+          ]
+        },
+        {
+          "type": "code",
+          "language": "dax",
+          "code": "// Dynamic RLS Role Filter on UserRegionAccess table\nUserRegionAccess[Email] = USERPRINCIPALNAME()"
+        }
+      ]
+    },
+    {
+      "id": "object-level-security-governance",
+      "badge": "06 · OLS & Governance",
+      "title": "Object-Level Security (OLS), Sensitivity Labels & Secure Sharing",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Object-Level Security (OLS): Secures entire tables or sensitive columns (such as Salary or Cost) and hides their metadata from unauthorized roles—configured via Tabular Editor, TMSL, or TOM.",
+            "Hiding vs. Security: Hiding a column in Power BI Desktop Report/Fields view is a UI convenience, NOT security. Use OLS for object protection.",
+            "Sensitivity Labels: Apply Microsoft Purview classifications (Public, General, Confidential, Highly Confidential) for governance and DLP.",
+            "Publish to Web Warning: Publish to web creates a public unauthenticated URL. NEVER use it for confidential business, customer, employee, or financial data."
+          ]
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "{\n  \"roles\": [\n    {\n      \"name\": \"Department Users\",\n      \"modelPermission\": \"read\",\n      \"tablePermissions\": [\n        {\n          \"name\": \"Employee\",\n          \"columnPermissions\": [\n            { \"name\": \"Salary\", \"metadataPermission\": \"none\" }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "id": "deployment-pipelines-monitoring",
+      "badge": "07 · Lifecycle & Monitoring",
+      "title": "Deployment Pipelines, Version Control & Performance Monitoring",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Enterprise BI separates Development, Test, and Production workspaces using Deployment Pipelines (2–10 stages) and Deployment Rules (mapping Retail_Dev -> Retail_Test -> Retail_Production)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Git + PBIP vs. Deployment Pipelines: Git with Power BI Project (PBIP) files tracks source history and code diffs; Deployment Pipelines manage stage-to-stage promotion in the Service.",
+            "Monitoring Suite: Performance Analyzer (visual query/render timings), Refresh History, Usage Metrics, Gateway Monitoring, Fabric Capacity Metrics, and DAX Studio.",
+            "Endorsement & Lineage: Promoted (owner-recommended) vs. Certified (formally reviewed and approved by authorized stewards). Use Lineage View and Impact Analysis before renaming or removing model columns."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl300-and-capstone-lab",
+      "badge": "08 · PL-300 & Enterprise Lab",
+      "title": "PL-300 Exam Blueprint & 10-Step Enterprise Deployment Lab",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["PL-300 Functional Area", "Exam Weight", "PrepSpaces Modules"],
+          "rows": [
+            ["Prepare the data", "25–30%", "DA M18 – M19 (Power Query & Connectivity)"],
+            ["Model the data", "25–30%", "DA M20 – M22 (Star Schema & DAX)"],
+            ["Visualize and analyze the data", "25–30%", "DA M23 (Reports, UX & AI Visuals)"],
+            ["Manage and secure Power BI", "15–20%", "DA M24 (Service, RLS/OLS, Gateways, Pipelines)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Passing score: 700+. In the DA M24 Practical Lab, deploy Retail_Enterprise_Analytics.pbix across Development, Test, and Production workspaces, configure Dynamic RLS + OLS, schedule refresh, publish the Retail Business Intelligence app with 3 audiences (Executive, Finance, Regional Management), and document your production support record."
+        },
+        {
+          "type": "h3",
+          "text": "Microsoft Learn Official References"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Power BI Service Fundamentals: https://learn.microsoft.com/en-us/power-bi/fundamentals/service-basic-concepts",
+            "Workspace Roles: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+            "Power BI Apps & Audiences: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps",
+            "On-Premises Data Gateways: https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+            "Row-Level Security (RLS): https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls",
+            "Deployment Pipelines Overview: https://learn.microsoft.com/en-us/power-bi/create-reports/deployment-pipelines-overview",
+            "PL-300 Study Guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -331,6 +331,7 @@ export const DATA_ANALYTICS_MODULES = [
   { id: "dax-fundamentals-business-calculations", name: "DA M21. DAX Fundamentals & Business Calculations", route: "/learning/data-analytics/dax-fundamentals-business-calculations" },
   { id: "advanced-dax-time-intelligence-analytical-calculations", name: "DA M22. Advanced DAX, Time Intelligence & Analytical Calculations", route: "/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations" },
   { id: "power-bi-data-visualization-reports-dashboard-design", name: "DA M23. Power BI Data Visualization, Reports & Dashboard Design", route: "/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design" },
+  { id: "power-bi-service-deployment-security-administration", name: "DA M24. Power BI Service, Deployment, Security & Administration", route: "/learning/data-analytics/power-bi-service-deployment-security-administration" },
 ];
 
 export default function ModuleNav({
