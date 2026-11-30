@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowRight,
   BarChart3,
   BookOpen,
   CheckCircle2,
@@ -599,6 +600,14 @@ export default function DataAnalyticsMetricsKpis() {
           >
             <ArrowLeft size={16} />
             <span>Previous: DA M1 — Intro to Data Analytics &amp; BI</span>
+          </button>
+
+          <button
+            onClick={() => navigate("/learning/data-analytics/data-fundamentals-sources-collection")}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs"
+          >
+            <span>Next: DA M3 — Data Fundamentals, Sources &amp; Collection</span>
+            <ArrowRight size={16} />
           </button>
         </div>
       </main>

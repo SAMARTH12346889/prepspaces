@@ -20,5 +20,16 @@
     "hasTopics": true,
     "hasCommands": false,
     "hasScenarios": true
+  },
+  {
+    "id": "data-fundamentals-sources-collection",
+    "courseId": "data-analytics",
+    "index": 3,
+    "name": "DA M3. Data Fundamentals, Sources & Collection",
+    "route": "/learning/data-analytics/data-fundamentals-sources-collection",
+    "questionCount": 17,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
   }
 ]

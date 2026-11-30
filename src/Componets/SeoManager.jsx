@@ -319,6 +319,18 @@ const routeMeta = {
     keywords: "Business Problem Solving, KPI Frameworks, SMART Goals, OKRs, KPI Tree, KPI Dictionary, North Star Metric, Balanced Scorecard, CLV, CAC, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-analytics/business-problem-solving-kpi-frameworks`,
   },
+  "/learning/data-analytics/data-fundamentals-sources-collection": {
+    title: "DA M3: Data Fundamentals, Sources & Collection | PrepSpaces",
+    description: "Master structured, semi-structured, and unstructured data, granularity, primary/foreign keys, measurement scales, OLTP vs. OLAP, CSV/Excel/JSON, metadata, sampling, and Source Inventory.",
+    keywords: "Data Fundamentals, Structured Semi-Structured Unstructured Data, Granularity, Primary Key, Foreign Key, Nominal Ordinal Interval Ratio, OLTP OLAP, Sampling, Source Inventory, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-fundamentals-sources-collection`,
+  },
+  "/courses/data-analytics/data-fundamentals-sources-collection": {
+    title: "DA M3: Data Fundamentals, Sources & Collection | PrepSpaces",
+    description: "Master structured, semi-structured, and unstructured data, granularity, primary/foreign keys, measurement scales, OLTP vs. OLAP, CSV/Excel/JSON, metadata, sampling, and Source Inventory.",
+    keywords: "Data Fundamentals, Structured Semi-Structured Unstructured Data, Granularity, Primary Key, Foreign Key, Nominal Ordinal Interval Ratio, OLTP OLAP, Sampling, Source Inventory, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-analytics/data-fundamentals-sources-collection`,
+  },
   "/learning/frontend-engineering/semantic-html": {
     title: "Module 02: Semantic HTML and Modern Document Engineering | PrepSpaces",
     description: "Master semantic HTML5 landmarks, document outlines, multimedia & responsive images, accessible forms & Constraint Validation API, accessible tables, Open Graph/SEO metadata, and WCAG.",

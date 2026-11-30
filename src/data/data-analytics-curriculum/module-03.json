@@ -1,0 +1,634 @@
+{
+  "moduleNumber": "03",
+  "title": "DA M3 — Data Fundamentals, Sources & Collection",
+  "badges": [
+    "Phase 1 — Business, Data & Analytics Foundations",
+    "Beginner to Intermediate",
+    "University-level curriculum"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "In DA M1, you learned what Data Analytics and Business Intelligence are. In DA M2, you learned how to identify business problems, define KPIs, create measurement frameworks and decide what an organization should measure. Now comes the next fundamental question: where does business data come from, how is it organized, and how can we understand whether it is suitable for analysis?"
+    },
+    {
+      "type": "p",
+      "text": "Imagine your manager gives you five different files: `orders.csv`, `customers.xlsx`, `website_events.json`, `product_reviews.txt`, and `market_data.csv`. Some contain rows and columns, some contain nested objects, and some contain free-form text. Before analyzing them, you must understand their structure, their sources, their relationships and their limitations."
+    },
+    {
+      "type": "h3",
+      "text": "Learning Objectives"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Differentiate structured, semi-structured and unstructured data.",
+        "Understand rows, columns, records, fields, entities and attributes.",
+        "Understand primary keys, foreign keys and unique identifiers.",
+        "Classify data using nominal, ordinal, interval and ratio measurement scales.",
+        "Differentiate quantitative and qualitative variables.",
+        "Identify internal and external data sources.",
+        "Understand transactional, operational and analytical systems (OLTP vs. OLAP).",
+        "Inspect CSV, Excel, JSON and database formats.",
+        "Understand surveys, transaction records, customer events, web analytics and public datasets.",
+        "Understand data dictionaries, metadata and documentation.",
+        "Evaluate different data collection methods.",
+        "Understand populations, samples, sampling frames and introductory sampling techniques.",
+        "Build a source inventory for a business analytics project."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Module objective: Estimated learning time is 8–10 hours, including practical datasets, exercises and the source inventory lab."
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Understanding Data Structures",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. What Is Data?"
+        },
+        {
+          "type": "p",
+          "text": "Data consists of recorded observations, measurements, facts, events or representations of something. When several related observations are organized together, they form a **dataset**."
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Meaning", "Example"],
+          "rows": [
+            ["Data", "Individual facts or observations", "₹45,000"],
+            ["Record", "A collection of related field values", "One customer order"],
+            ["Dataset", "A collection of related records", "All customer orders"],
+            ["Database", "An organized collection of related datasets", "E-commerce database"],
+            ["Data warehouse", "A system designed to integrate and support analytical queries", "Enterprise sales warehouse"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "3. Structured, Semi-Structured and Unstructured Data"
+        },
+        {
+          "type": "p",
+          "text": "**3.1 Structured Data:** Information organized according to a predefined structure or schema (rows and columns with consistent data types), commonly stored in relational databases, data warehouses, spreadsheets, and CSV tables and queried with SQL."
+        },
+        {
+          "type": "p",
+          "text": "**3.2 Semi-Structured Data:** Has identifiable organizational elements (keys, values, tags, nested objects, arrays) without one rigid tabular schema. Example JSON:"
+        },
+        {
+          "type": "code",
+          "text": "{\n  \"customer_id\": \"C101\",\n  \"name\": \"Rahul\",\n  \"city\": \"Mumbai\",\n  \"orders\": [\n    { \"order_id\": \"ORD1001\", \"amount\": 45000 },\n    { \"order_id\": \"ORD1002\", \"amount\": 1200 }\n  ],\n  \"preferences\": { \"language\": \"English\", \"notifications\": true }\n}"
+        },
+        {
+          "type": "p",
+          "text": "**3.3 Unstructured Data:** Does not follow a fixed predefined tabular schema (e.g., customer review paragraphs, emails, images, call recordings, videos, PDFs, social media posts). Often requires text processing or specialized techniques."
+        },
+        {
+          "type": "p",
+          "text": "**3.4 One source can contain all three types:** An email has structured fields (sender, recipient, timestamp), unstructured body/attachments, and potentially semi-structured attached JSON."
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Structured", "Semi-structured", "Unstructured"],
+          "rows": [
+            ["Organization", "Fixed schema", "Flexible organization", "No fixed business schema"],
+            ["Typical form", "Tables", "Nested documents", "Text and media"],
+            ["Rows and columns", "Usually", "Not necessarily", "Not inherently"],
+            ["Examples", "SQL tables", "JSON, XML", "Videos, free text"],
+            ["Querying", "Relatively straightforward", "Requires parsing or document queries", "Often specialized processing"],
+            ["Common analysis", "SQL, spreadsheets", "JSON parsing, extraction", "Text, image and audio processing"],
+            ["Business use", "Sales reporting", "Application event data", "Customer sentiment"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — How Data Is Organized",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Rows, Columns, Records, Fields, Entities & Attributes"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "ShopSphere example"],
+          "rows": [
+            ["Entity", "Customer"],
+            ["Attribute", "Customer city"],
+            ["Column", "City"],
+            ["Row", "Information about customer C101"],
+            ["Record", "C101, Rahul, Mumbai, 25"],
+            ["Field", "The customer's city"],
+            ["Field value", "Mumbai"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "5. Understanding Data Granularity (Data Grain)"
+        },
+        {
+          "type": "p",
+          "text": "Data granularity (data grain) describes the level of detail represented by one row (e.g., transaction-level, customer-level, product-level, or daily aggregate). Core principle: Before calculating any metric, identify exactly what one row represents—counting rows in an order-level table gives order count, not unique customer count."
+        },
+        {
+          "type": "h3",
+          "text": "6. Primary Keys, Foreign Keys and Identifiers"
+        },
+        {
+          "type": "p",
+          "text": "A **primary key** uniquely identifies every row in a table (unique values, no NULLs). A **foreign key** references a key (usually primary key) in another table to enforce referential integrity and create relationships (such as one-to-many from `customers` to `orders`). Keys may be **natural keys** (domain-existing), **surrogate keys** (artificial IDs), or **composite keys** (multiple columns combined)."
+        },
+        {
+          "type": "code",
+          "text": "CREATE TABLE customers (\n  customer_id VARCHAR(20) PRIMARY KEY,\n  customer_name VARCHAR(100),\n  city VARCHAR(100)\n);\n\nCREATE TABLE orders (\n  order_id VARCHAR(20) PRIMARY KEY,\n  customer_id VARCHAR(20),\n  order_amount DECIMAL(12, 2),\n  FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);"
+        },
+        {
+          "type": "table",
+          "headers": ["Key Problem", "Example", "Consequence"],
+          "rows": [
+            ["Duplicate primary key", "Two records with O101", "Ambiguous records"],
+            ["Missing primary key", "Blank Customer ID", "Record identification failure"],
+            ["Orphan foreign key", "Order linked to non-existent C999", "Broken relationship"],
+            ["Inconsistent identifiers", "C-101 versus C101", "Failed matching"],
+            ["Reused identifier", "Old ID reassigned to another customer", "Incorrect historical linkage"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Data Types and Measurement Scales",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Quantitative vs. Qualitative Variables"
+        },
+        {
+          "type": "table",
+          "headers": ["Classification", "Meaning", "Examples"],
+          "rows": [
+            ["Quantitative discrete", "Countable numerical values", "Number of orders, customers"],
+            ["Quantitative continuous", "Measured numerical values across a range", "Delivery time, weight, distance"],
+            ["Qualitative nominal", "Unordered categories", "Payment method, city, brand"],
+            ["Qualitative ordinal", "Ordered categories (intervals not guaranteed equal)", "Satisfaction level, Bronze/Silver/Gold"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: Numeric-looking data is not always quantitative! Postal codes (`411001`), customer IDs, phone numbers, and account numbers contain digits but are nominal identifiers/categories—averaging them has no meaningful interpretation."
+        },
+        {
+          "type": "h3",
+          "text": "8. The Four Levels of Measurement"
+        },
+        {
+          "type": "table",
+          "headers": ["Measurement scale", "Categories", "Order", "Equal intervals", "True zero", "Business examples"],
+          "rows": [
+            ["Nominal", "Yes", "No", "No", "N/A", "Payment method, City"],
+            ["Ordinal", "Yes", "Yes", "Not guaranteed", "N/A", "Satisfaction rating, Priority"],
+            ["Interval", "Yes/numerical", "Yes", "Yes", "No", "Temperature (°C), Calendar year"],
+            ["Ratio", "Yes/numerical", "Yes", "Yes", "Yes", "Revenue, Orders, Duration, Age"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Internal and External Data Sources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Internal vs. External Data"
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "Internal Data", "External Data"],
+          "rows": [
+            ["Origin", "Within the company (CRM, ERP, POS, HR, Payments, Web Analytics, Support)", "Outside the company (Gov portals, market research, weather, industry reports)"],
+            ["Ownership", "Organization or relevant data owner", "Third party or public publisher"],
+            ["Main use", "Measure internal performance", "Add market and environmental context"],
+            ["Risk", "Inconsistent internal systems & definitions", "Delayed updates, licensing limits, inconsistent external definitions"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "10. Primary vs. Secondary Data"
+        },
+        {
+          "type": "p",
+          "text": "**Primary data** is collected directly for the current investigation (new survey, interviews, A/B experiment, direct observation). **Secondary data** already exists and is reused for a new analytical purpose (historical sales, previous surveys, government datasets). These classifications are independent: a new survey of your own customers is both **internal** and **primary**, while a government census dataset is **external** and **secondary**."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Transactional, Operational and Analytical Data Sources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11–13. OLTP vs. OLAP & Organizational Data Flow"
+        },
+        {
+          "type": "p",
+          "text": "**Transactional systems** record individual business events (orders, payments, refunds). **Operational data** supports day-to-day operations (inventory availability, fulfillment status, delivery tracking). **Analytical data** integrates and transforms historical records for reporting and decision-making."
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "OLTP (Online Transaction Processing)", "OLAP (Online Analytical Processing)"],
+          "rows": [
+            ["Main objective", "Run business operations", "Analyze business performance"],
+            ["Typical work", "Create and update records", "Retrieve and aggregate data"],
+            ["Data", "Current operational records", "Historical and integrated data"],
+            ["Query pattern", "Individual transactions", "Large analytical queries"],
+            ["Example", "Place an order", "Analyze five years of sales"],
+            ["Primary users", "Applications and operational teams", "Analysts and decision-makers"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Common Data Formats",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "14–17. CSV, Excel, JSON and Relational Databases"
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "CSV", "Excel", "JSON", "Database"],
+          "rows": [
+            ["Main structure", "Flat table", "Workbook and sheets", "Objects and arrays", "Tables and relationships"],
+            ["Human readability", "High", "High", "High for small files", "Through database tools"],
+            ["Multiple tables", "Separate files", "Multiple sheets", "Nested or separate objects", "Native support"],
+            ["Rich calculations", "External tools", "Built in", "Requires processing", "Queries and functions"],
+            ["Relationships", "Not native", "Manual or formula-based", "Can be represented", "Native relational support"],
+            ["Flexible schema", "Limited", "Moderate", "High", "Depends on schema design"],
+            ["Typical use", "Data exchange", "Business analysis", "API exchange", "Systematic data management"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Common format pitfalls:** CSV (unquoted commas in text, ambiguous `01/02/2026` dates, stripped leading zeros on postal codes, text encoding); Excel (hidden rows, merged cells, mixed tables on one sheet, undocumented manual edits); JSON (missing keys, nested arrays, inconsistent types, duplicate events)."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Common Business Data Collection Sources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "18–22. Surveys, Transactions, Customer Events, Web Analytics & Public Datasets"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Surveys:** Closed-ended, multiple-choice, and open-ended questions; watch out for nonresponse, response bias, and poor wording.",
+            "**Transaction Data:** Individual purchases, payments, refunds; distinguish payment attempts from completed orders, and refunds from product returns.",
+            "**Customer Events:** User activity logs (`product_view`, `add_to_cart`, `checkout_start`, `purchase`) with nested properties; watch for duplicate events, bot traffic, and anonymous/cross-device identity gaps.",
+            "**Web Analytics:** Users, sessions, page views, traffic sources, landing pages, conversions; verify platform-specific session and engagement definitions.",
+            "**Public Datasets:** [Open Government Data India](https://www.data.gov.in/), [World Bank Open Data](https://data.worldbank.org/), [Google Dataset Search](https://datasetsearch.research.google.com/), [Kaggle Datasets](https://www.kaggle.com/datasets), and [WHO Data](https://www.who.int/data). Always verify publisher, collection date, coverage, missing values, and licensing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Data Dictionaries, Metadata and Documentation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "23–25. Metadata Types & Data Dictionaries"
+        },
+        {
+          "type": "p",
+          "text": "**Metadata** is data that describes other data across five dimensions: **Descriptive** (identity & purpose), **Structural** (columns, types, grain, relationships), **Administrative** (access, retention, owner, schedule), **Technical** (format, encoding, date pattern, storage), and **Provenance** (origin and transformation lineage)."
+        },
+        {
+          "type": "table",
+          "headers": ["Data dictionary", "Metadata"],
+          "rows": [
+            ["Focuses on individual fields and variables", "Can describe an entire dataset or its components"],
+            ["Explains field names, types, units, allowed values, keys", "Explains identity, structure, origin, ownership, lineage, licensing"],
+            ["Usually focuses on technical and business definitions", "Has a broader dataset-level scope"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Data Collection Methods",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "26–27. Primary Data Collection Methods"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Surveys & Questionnaires:** Standardized quantitative/qualitative collection at scale; risk of nonresponse and response bias.",
+            "**Interviews:** Structured, semi-structured, or unstructured conversations for rich exploratory insight; time-consuming and prone to interviewer bias.",
+            "**Observation:** Recording behaviours and operational processes directly as they occur.",
+            "**Experiments (A/B Testing):** Controlled changes across assigned groups to investigate causal effects.",
+            "**Sensors & Automated Collection:** GPS, IoT, smart meters, application event tracking, and server logs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Introductory Sampling",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "28–30. Population, Sample, Probability & Non-Probability Sampling"
+        },
+        {
+          "type": "p",
+          "text": "A **population** is the entire target group; a **sample** is a selected subset; a **sampling frame** is the operational list from which the sample is drawn; and a **sampling unit** is the individual element selected."
+        },
+        {
+          "type": "table",
+          "headers": ["Probability Method", "How selection happens", "Typical example"],
+          "rows": [
+            ["Simple random", "Equal-probability random selection", "500 random customer IDs"],
+            ["Systematic", "Every kth unit after random start (k = N / n)", "Every 20th customer"],
+            ["Stratified", "Random sample from each defined subgroup (stratum)", "Customers from North, South, East, West"],
+            ["Cluster", "Randomly selected naturally occurring groups", "20 randomly selected retail stores"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Non-Probability Method", "Selection basis", "Limitation"],
+          "rows": [
+            ["Convenience", "Easy availability (first 100 support visitors)", "Weak generalization"],
+            ["Purposive", "Deliberate selection for relevance (20 high-value returners)", "Researcher judgment influences inclusion"],
+            ["Voluntary response", "Self-selection (open website survey)", "Overrepresents extreme experiences"],
+            ["Snowball", "Participant referrals (hard-to-reach sellers)", "Substantial network/selection bias"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "31–32. Sampling Bias, Errors & Sample Size Planning"
+        },
+        {
+          "type": "p",
+          "text": "Watch out for **Selection bias**, **Nonresponse bias**, **Coverage bias**, **Measurement bias** (leading questions), and **Recall bias**. Remember: a larger sample reduces sampling error, but does **not** fix selection bias, coverage error, or poor survey wording."
+        },
+        {
+          "type": "code",
+          "text": "Initial Sample Size (Proportion): n0 = (Z² × p × (1 - p)) / e²\nExample (95% confidence Z=1.96, p=0.5, e=0.05): n0 = (1.96² × 0.5 × 0.5) / 0.05² ≈ 384.16 → 385 responses\nAdjusted for 80% expected response rate: Invitations = 385 / 0.80 ≈ 482"
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Data Source Inventory and Management",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "33. Source Inventory Register"
+        },
+        {
+          "type": "p",
+          "text": "A **data source inventory** is a structured register of available datasets documenting Source ID, name, domain, internal/external type, collection method, format, structure, grain, primary identifier, owner, location, refresh frequency, coverage, quality limitations, access classification, and usage conditions."
+        },
+        {
+          "type": "table",
+          "headers": ["Source ID", "Source", "Format", "Structure", "Purpose"],
+          "rows": [
+            ["SRC001", "Orders", "CSV", "Structured", "Sales analysis"],
+            ["SRC002", "Customers", "Excel", "Structured", "Customer segmentation"],
+            ["SRC003", "Website events", "JSON", "Semi-structured", "User behaviour"],
+            ["SRC004", "Product reviews", "CSV + text", "Mixed", "Customer feedback"],
+            ["SRC005", "Public holiday calendar", "CSV", "Structured", "Seasonal analysis"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Practical Lab: ShopSphere Multi-Dataset Investigation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "34–39. DA M3 LAB — Inspect Five Datasets and Prepare a Source Inventory"
+        },
+        {
+          "type": "p",
+          "text": "**Dataset A — Orders.csv (Structured, CSV, Order grain):**"
+        },
+        {
+          "type": "code",
+          "text": "order_id,customer_id,order_date,product_id,amount,status,channel\nO101,C101,2026-11-01,P101,45000,Delivered,Organic\nO102,C102,2026-11-01,P102,1200,Delivered,Paid_Search\nO103,C101,2026-11-02,P103,2500,Cancelled,Email\nO103,C101,2026-11-02,P103,2500,Cancelled,Email\nO104,,2026-11-03,P104,3200,Returned,Paid_Social\nO105,C104,2026-11-03,P102,950,Deliverd,Referral"
+        },
+        {
+          "type": "p",
+          "text": "**Dataset B — Customers.json (Semi-structured, JSON, Customer object grain):** 4 customer objects with `customer_id`, `membership`, nested `preferences` (`language`, Boolean `notifications`)."
+        },
+        {
+          "type": "p",
+          "text": "**Dataset C — Product Reviews (Mixed CSV + unstructured text, Review grain):** `review_id`, `customer_id`, `product_id`, ordinal `rating` (1–5), and free-text `review_text`."
+        },
+        {
+          "type": "p",
+          "text": "**Dataset D — Website Events.json (Semi-structured, JSON, Event grain):** Events (`product_view`, `add_to_cart`) with `event_id`, nullable `customer_id` (anonymous browsing), `session_id`, `timestamp`, `device`, and nested `properties`."
+        },
+        {
+          "type": "p",
+          "text": "**Dataset E — Public Holiday Calendar (Structured, External CSV, Holiday grain):** `holiday_id`, `date`, `holiday_name`, `region` (India) — external secondary source requiring regional coverage validation."
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Lab Solution & Completed Source Inventory",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "40–41. Structural Comparison, Quality Findings & Source Inventory"
+        },
+        {
+          "type": "table",
+          "headers": ["Source ID", "Dataset", "Format / Structure", "Grain", "Identifier", "Main Risk / Quality Finding"],
+          "rows": [
+            ["SRC001", "Orders", "CSV / Structured", "One order", "order_id", "Duplicate O103, missing customer_id (O104), typo 'Deliverd'"],
+            ["SRC002", "Customers", "JSON / Semi-structured", "One customer", "customer_id", "Flexible JSON schema; validate membership tiers"],
+            ["SRC003", "Product Reviews", "CSV + text / Mixed", "One review", "review_id", "Free-text interpretation; ordinal rating"],
+            ["SRC004", "Website Events", "JSON / Semi-structured", "One event", "event_id", "Anonymous events (null customer_id); identity rules"],
+            ["SRC005", "Holiday Calendar", "CSV / Structured (External)", "One holiday", "holiday_id", "Regional coverage & licensing validation"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: Do not automatically delete all records with missing identifiers—anonymous website sessions (`customer_id: null`) have valid business meaning."
+        }
+      ]
+    },
+    {
+      "id": "part-14",
+      "badge": "Part 14",
+      "title": "PART 14 — Professional Data Management Practices",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "42. Six Dimensions of Data Quality (Fitness for Use)"
+        },
+        {
+          "type": "table",
+          "headers": ["Quality dimension", "Key question", "Example issue"],
+          "rows": [
+            ["Accuracy", "Is it correct?", "Customer in Mumbai recorded as Pune"],
+            ["Completeness", "Is required information present?", "Order records missing customer IDs"],
+            ["Consistency", "Is it represented uniformly?", "Mumbai vs. Bombay vs. MUMBAI"],
+            ["Validity", "Does it follow the rules?", "Negative product quantity in standard purchase"],
+            ["Uniqueness", "Are duplicate records controlled?", "Two orders sharing order_id O103"],
+            ["Timeliness", "Is it up to date?", "Yesterday's stock report for real-time inventory"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-15",
+      "badge": "Part 15",
+      "title": "PART 15 — Knowledge Assessment & Assignment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "43. Multiple-Choice Knowledge Assessment (17 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 17-question multiple-choice assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "44. Short-Answer Questions"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Explain the difference between structured, semi-structured and unstructured data.",
+            "Differentiate a row, record, field and attribute.",
+            "Explain the relationship between entities and attributes.",
+            "What is data granularity, and why is it important?",
+            "Differentiate primary keys, foreign keys and surrogate keys.",
+            "Explain quantitative and qualitative variables with examples.",
+            "Describe the four levels of measurement.",
+            "Why is a postal code not necessarily a quantitative variable?",
+            "Differentiate internal, external, primary and secondary data.",
+            "Explain OLTP and OLAP using an e-commerce example.",
+            "Compare CSV, Excel, JSON and relational databases.",
+            "Explain metadata and its importance.",
+            "What is a data dictionary?",
+            "Explain the difference between population, sample and sampling frame.",
+            "Compare probability and non-probability sampling.",
+            "What is selection bias?",
+            "Why does a larger sample not automatically guarantee accurate results?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "45. Independent Practical Assignment & Rubric"
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: Identify at least eight data sources for a business organization (sales, customers, products, payments, website events, feedback, inventory, external market) and deliver source classification, field inspection, data types, measurement scales, primary/foreign keys, provenance, data dictionary, metadata, complete source inventory, and quality assessment."
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment component", "Weight"],
+          "rows": [
+            ["Data structure classification", "15%"],
+            ["Rows, columns and granularity", "10%"],
+            ["Keys and relationships", "15%"],
+            ["Measurement scales and variables", "15%"],
+            ["Source identification", "15%"],
+            ["Metadata and documentation", "10%"],
+            ["Sampling understanding", "10%"],
+            ["Source inventory and final reporting", "10%"],
+            ["Total", "100%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-16",
+      "badge": "Part 16",
+      "title": "PART 16 — Recommended Resources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "46. Further Learning and Reference Materials"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**OpenStax — Statistics:** [Levels of measurement](https://openstax.org/books/statistics/pages/1-3-frequency-frequency-tables-and-levels-of-measurement)",
+            "**PostgreSQL — Database Constraints:** [Database constraints documentation](https://www.postgresql.org/docs/17/ddl-constraints.html)",
+            "**IETF Data Formats:** [RFC 4180 — CSV](https://www.rfc-editor.org/info/rfc4180/) and [RFC 8259 — JSON](https://www.rfc-editor.org/info/rfc8259/)",
+            "**W3C — Data Documentation:** [Data on the Web Best Practices](https://www.w3.org/TR/dwbp/)",
+            "**Statistics Canada — Sampling:** [Introduction to Statistical Sampling](https://www.statcan.gc.ca/en/training/statistical/0412) and [Where does data come from?](https://www.statcan.gc.ca/en/our-data/where)",
+            "**Microsoft Learn — OLTP and OLAP:** [Introduction to OLAP](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-17",
+      "badge": "Part 17",
+      "title": "PART 17 — Module Completion",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "47–48. Learning Outcome Checklist & Final Conceptual Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Fundamental understanding"],
+          "rows": [
+            ["Structured data", "Fixed schema and organized records"],
+            ["Semi-structured data", "Flexible organization with identifiable structure"],
+            ["Unstructured data", "Content without a fixed tabular business schema"],
+            ["Row / Column", "One record or observation / One field across records"],
+            ["Entity / Attribute", "Object or concept represented / Characteristic of an entity"],
+            ["Primary key / Foreign key", "Unique row identifier / Reference to a related record"],
+            ["Nominal / Ordinal", "Unordered categories / Ordered categories"],
+            ["Interval / Ratio", "Equal intervals without true zero / Equal intervals with true zero"],
+            ["Internal / External data", "Generated within vs. obtained from outside an organization"],
+            ["OLTP / OLAP", "Transaction processing vs. Analytical processing"],
+            ["Metadata / Data dictionary", "Information describing data / Documentation of dataset fields"],
+            ["Sampling / Source inventory", "Selecting a subset of a population / Register of available datasets"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: You have learned how business data is structured, connected through identifiers, collected, documented, and inventoried for ShopSphere. Next module: DA M4 — Data Quality, Data Profiling & Data Cleaning Fundamentals."
+        }
+      ]
+    }
+  ]
+}
