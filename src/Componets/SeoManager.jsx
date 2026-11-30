@@ -403,6 +403,12 @@ const routeMeta = {
     keywords: "Bayesian Statistics, MCMC, PyMC, ArviZ, Hierarchical Models, Conjugate Priors, Credible Intervals, Bayes Factor, NUTS, LOO-CV, PrepSpaces",
     canonical: `${BASE_URL}/learning/data-science/bayesian-statistics-computational-inference`,
   },
+  "/learning/data-science/monte-carlo-simulation-reproducible-research": {
+    title: "DS16: Monte Carlo Methods, Simulation & Reproducible Research | PrepSpaces",
+    description: "Master Monte Carlo Methods, Simulation & Reproducible Research: PRNGs & SeedSequence, Monte Carlo integration, variance reduction, bootstrap resampling, simulation studies, uncertainty propagation, sensitivity analysis, and numerical stability.",
+    keywords: "Monte Carlo Simulation, Variance Reduction, Antithetic Variates, Control Variates, Importance Sampling, Bootstrap, Simulation Study, Uncertainty Propagation, Reproducible Research, PrepSpaces",
+    canonical: `${BASE_URL}/learning/data-science/monte-carlo-simulation-reproducible-research`,
+  },
   "/learning/data-analytics/business-problem-solving-kpi-frameworks": {
     title: "DA M2: Business Problem Solving, Metrics & KPI Frameworks | PrepSpaces",
     description: "Master business problem formulation, stakeholder briefs, SMART goals, OKRs, KPI trees, KPI dictionaries, North Star Metrics, Balanced Scorecards, and ShopSphere analytics.",

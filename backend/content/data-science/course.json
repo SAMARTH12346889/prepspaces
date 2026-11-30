@@ -6,8 +6,8 @@
   "icon": "LineChart",
   "route": "/learning/data-science",
   "tag": "Data Science & Statistics",
-  "modulesCount": "15 Comprehensive Modules",
-  "totalModules": 15,
+  "modulesCount": "16 Comprehensive Modules",
+  "totalModules": 16,
   "color": "from-stone-900 via-orange-950 to-orange-600",
   "badgeColor": "text-orange-700 bg-orange-50 border-orange-200",
   "highlights": [

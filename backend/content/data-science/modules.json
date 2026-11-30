@@ -172,5 +172,19 @@
     "hasTopics": true,
     "hasCommands": true,
     "hasScenarios": true
+  },
+  {
+    "id": "monte-carlo-simulation-reproducible-research",
+    "moduleIndex": 16,
+    "title": "Monte Carlo Methods, Simulation & Reproducible Research",
+    "subtitle": "PRNGs, Monte Carlo Integration, Variance Reduction, Bootstrap & Reproducibility",
+    "description": "Master pseudorandom generators & SeedSequence, Monte Carlo estimation & integration, variance reduction (antithetic, control variates, importance sampling), bootstrap, simulation studies, uncertainty propagation, and reproducible workflows.",
+    "duration": "8 hours",
+    "level": "Advanced",
+    "route": "/learning/data-science/monte-carlo-simulation-reproducible-research",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
   }
 ]

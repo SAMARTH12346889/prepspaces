@@ -231,6 +231,7 @@ const DataScienceNonparametric = React.lazy(() => import("./Componets/DataScienc
 const DataScienceMultivariate = React.lazy(() => import("./Componets/DataScienceMultivariate"));
 const DataScienceTimeSeries = React.lazy(() => import("./Componets/DataScienceTimeSeries"));
 const DataScienceBayesian = React.lazy(() => import("./Componets/DataScienceBayesian"));
+const DataScienceMonteCarlo = React.lazy(() => import("./Componets/DataScienceMonteCarlo"));
 const DataAnalyticsMetricsKpis = React.lazy(() => import("./Componets/DataAnalyticsMetricsKpis"));
 const DataAnalyticsDataSources = React.lazy(() => import("./Componets/DataAnalyticsDataSources"));
 const DataAnalyticsGovernanceEthics = React.lazy(() => import("./Componets/DataAnalyticsGovernanceEthics"));
@@ -2236,6 +2237,10 @@ function App() {
             <Route path="/learning/data-science/module-15" element={<DataScienceBayesian />} />
             <Route path="/learning/data-science/ds15" element={<DataScienceBayesian />} />
             <Route path="/courses/data-science/bayesian-statistics-computational-inference" element={<DataScienceBayesian />} />
+            <Route path="/learning/data-science/monte-carlo-simulation-reproducible-research" element={<DataScienceMonteCarlo />} />
+            <Route path="/learning/data-science/module-16" element={<DataScienceMonteCarlo />} />
+            <Route path="/learning/data-science/ds16" element={<DataScienceMonteCarlo />} />
+            <Route path="/courses/data-science/monte-carlo-simulation-reproducible-research" element={<DataScienceMonteCarlo />} />
             <Route path="/learning/data-analytics/intro-data-analytics-bi" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/module-1" element={<DataAnalyticsIntro />} />
             <Route path="/learning/data-analytics/da-m1" element={<DataAnalyticsIntro />} />

@@ -354,6 +354,7 @@ export const DATA_SCIENCE_MODULES = [
   { id: "multivariate-categorical-data-analysis", name: "DS13. Multivariate & Categorical Data Analysis", route: "/learning/data-science/multivariate-categorical-data-analysis" },
   { id: "time-series-analysis-statistical-forecasting", name: "DS14. Time Series Analysis & Statistical Forecasting", route: "/learning/data-science/time-series-analysis-statistical-forecasting" },
   { id: "bayesian-statistics-computational-inference", name: "DS15. Bayesian Statistics & Computational Inference", route: "/learning/data-science/bayesian-statistics-computational-inference" },
+  { id: "monte-carlo-simulation-reproducible-research", name: "DS16. Monte Carlo Methods, Simulation & Reproducible Research", route: "/learning/data-science/monte-carlo-simulation-reproducible-research" },
 ];
 
 export default function ModuleNav({
