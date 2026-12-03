@@ -392,9 +392,11 @@ function InterviewRoomInner() {
 
   // Analytics deduplication refs & course ref (avoids re-binding startCamera)
   const selectedCourseRef = useRef(selectedCourse);
-  selectedCourseRef.current = selectedCourse;
   const selectedModuleRef = useRef(selectedModule);
-  selectedModuleRef.current = selectedModule;
+  useEffect(() => {
+    selectedCourseRef.current = selectedCourse;
+    selectedModuleRef.current = selectedModule;
+  }, [selectedCourse, selectedModule]);
   const setupTrackedRef = useRef(false);
   const lastMicPermOutcomeRef = useRef(null);
   const textModeTrackedSessionRef = useRef(null);
