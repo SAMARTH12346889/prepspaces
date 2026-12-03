@@ -99,6 +99,7 @@ authRouter.post("/google", async (c) => {
 
     // Check if user already exists
     let user = await getUserByEmail(email, c.env);
+    let isNewUser = false;
 
     if (user) {
       // Update Google metadata without overwriting password or other providers
@@ -108,6 +109,7 @@ authRouter.post("/google", async (c) => {
       user.lastLoginAt = new Date().toISOString();
       await saveUser(user, c.env);
     } else {
+      isNewUser = true;
       // Create new user account
       user = {
         id: `usr_${crypto.randomUUID()}`,
@@ -147,6 +149,7 @@ authRouter.post("/google", async (c) => {
 
     return c.json({
       success: true,
+      isNewUser,
       token,
       user: sanitizedUser,
     });
@@ -236,6 +239,7 @@ authRouter.post("/register", async (c) => {
 
     return c.json({
       success: true,
+      isNewUser: true,
       token,
       user: sanitizedUser,
     });
@@ -320,6 +324,7 @@ authRouter.post("/login", async (c) => {
 
     return c.json({
       success: true,
+      isNewUser: false,
       token,
       user: sanitizedUser,
     });
@@ -380,4 +385,94 @@ authRouter.post("/logout", async (c) => {
   }
 
   return c.json({ success: true, message: "Logged out successfully." });
+});
+
+function timingSafeStringEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  let diff = a.length ^ b.length;
+  const maxLen = Math.max(a.length, b.length);
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+/**
+ * 6. Protected Admin Signup Metrics Endpoint
+ * GET /api/auth/admin/signups
+ * Requires Authorization: Bearer <ADMIN_API_KEY> matching Worker secret ADMIN_API_KEY
+ */
+authRouter.get("/admin/signups", async (c) => {
+  const configuredKey = c.env?.ADMIN_API_KEY;
+  if (!configuredKey) {
+    return c.json(
+      { error: "Not Configured", message: "ADMIN_API_KEY is not configured." },
+      503
+    );
+  }
+
+  const authHeader = c.req.header("Authorization") || "";
+  const providedKey = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (!timingSafeStringEqual(providedKey, configuredKey)) {
+    return c.json({ error: "Unauthorized", message: "Invalid admin token." }, 401);
+  }
+
+  const kv = c.env?.PREPSPACES_DB;
+  if (!kv) {
+    return c.json(
+      { error: "Service Unavailable", message: "PREPSPACES_DB KV binding unavailable." },
+      503
+    );
+  }
+
+  const userKeys = [];
+  let cursor;
+  while (true) {
+    const page = await kv.list({ prefix: "user:id:", limit: 1000, cursor });
+    for (const key of page.keys || []) {
+      userKeys.push(key.name);
+    }
+    if (page.list_complete || !page.cursor) break;
+    cursor = page.cursor;
+  }
+
+  const byProvider = {};
+  const byDay = {};
+  let inspected = 0;
+
+  for (let i = 0; i < userKeys.length; i += 20) {
+    const batch = userKeys.slice(i, i + 20);
+    const records = await Promise.all(
+      batch.map((keyName) => kv.get(keyName, "json").catch(() => null))
+    );
+    for (const user of records) {
+      if (!user) continue;
+      inspected += 1;
+      const provider = String(user.authProvider || "unknown");
+      byProvider[provider] = (byProvider[provider] || 0) + 1;
+
+      const created = user.createdAt ? new Date(user.createdAt) : null;
+      const dayKey =
+        created && !Number.isNaN(created.getTime())
+          ? created.toISOString().slice(0, 10)
+          : "unknown";
+      if (!byDay[dayKey]) {
+        byDay[dayKey] = { total: 0 };
+      }
+      byDay[dayKey].total += 1;
+      byDay[dayKey][provider] = (byDay[dayKey][provider] || 0) + 1;
+    }
+  }
+
+  const signupsByDateUtc = Object.fromEntries(
+    Object.entries(byDay).sort(([a], [b]) => a.localeCompare(b))
+  );
+
+  return c.json({
+    success: true,
+    storage: "Cloudflare Workers KV (PREPSPACES_DB)",
+    totalUsers: inspected,
+    byProvider,
+    signupsByDateUtc,
+  });
 });
