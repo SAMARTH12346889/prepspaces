@@ -527,7 +527,7 @@ export function buildSiteManifest() {
     ["/learn/cybersecurity/intro", "/learning/cybersecurity"],
   ]);
   for (const [alias, target] of aliasMap.entries()) {
-    if (alias.startsWith("/learn/") && target.startsWith("/courses/")) {
+    if (alias.startsWith("/learn/") && target !== `/learning/${alias.slice("/learn/".length)}`) {
       directLearnOverrides.set(alias, target);
     }
   }

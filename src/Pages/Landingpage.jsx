@@ -5,6 +5,8 @@ import { useNavigate, Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
 import { openConsentPreferences } from "../services/consentService";
+import { BRAND_INFO, HOME_PAGE } from "../data/seoContent";
+import generatedManifest from "../data/generatedManifest.js";
 import {
   Home,
   BookOpen,
@@ -263,11 +265,8 @@ export default function Landingpage() {
                   day: "numeric",
                 })}
               </p>
-              <h1 className="text-lg font-black tracking-tight text-[#18181b] lg:text-2xl xl:text-3xl truncate">
-                Welcome to PrepSpaces
-              </h1>
-              <p className="text-xs text-stone-500 mt-0.5 truncate">
-                Technical interview preparation, structured engineering tracks, and architecture mastery.
+              <p className="text-base font-bold tracking-tight text-[#18181b] lg:text-lg truncate">
+                PrepSpaces Engineering Workspace
               </p>
             </div>
           </div>
@@ -339,27 +338,35 @@ export default function Landingpage() {
             <div className="relative z-10 max-w-2xl">
               {/* Badge */}
               <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/10 border border-white/15 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                <BookOpen size={12} className="text-[#f97316]" />
-                <span>YOUR LEARNING SPACE</span>
+                <Mic size={12} className="text-[#f97316]" />
+                <span>{BRAND_INFO.trackCount} TRACKS &bull; {BRAND_INFO.totalModuleCount} MODULES &bull; FREE AI INTERVIEWS</span>
               </div>
 
-              <h2 className="mt-3 sm:mt-4 text-xl sm:text-2xl font-extrabold tracking-tight text-white md:text-4xl leading-tight">
-                Build skills. Learn by doing.
-              </h2>
+              <h1 className="mt-3 sm:mt-4 text-xl sm:text-2xl font-extrabold tracking-tight text-white md:text-4xl leading-tight">
+                {HOME_PAGE.h1}
+              </h1>
 
-              <p className="mt-2 sm:mt-3 text-xs md:text-sm text-stone-300 leading-relaxed max-w-xl">
-                Explore structured technical learning tracks, understand core concepts, and develop practical skills through focused lessons.
+              <p className="mt-2 sm:mt-3 text-xs md:text-sm text-stone-300 leading-relaxed max-w-2xl">
+                {HOME_PAGE.whatIsPrepSpaces}
               </p>
 
               <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
                 <TrackedLink
-                  ctaId="home_hero_explore_tracks"
-                  to="/learning"
+                  ctaId="home_hero_start_interview"
+                  to="/ai-interview"
                   className="flex items-center gap-2 rounded-xl bg-[#f97316] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-[#ea580c] active:scale-95 cursor-pointer"
                 >
-                  <BookOpen size={15} />
-                  <span>Explore Learning Tracks</span>
+                  <Mic size={15} />
+                  <span>Start a Free Mock Interview</span>
                   <ChevronRight size={15} />
+                </TrackedLink>
+                <TrackedLink
+                  ctaId="home_hero_explore_tracks"
+                  to="/learning"
+                  className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20 active:scale-95 cursor-pointer"
+                >
+                  <BookOpen size={15} className="text-orange-400" />
+                  <span>Explore {BRAND_INFO.trackCount} Engineering Tracks</span>
                 </TrackedLink>
               </div>
             </div>
@@ -375,15 +382,15 @@ export default function Landingpage() {
                     LEARNING PATHS
                   </span>
                   <span className="rounded-full bg-orange-50 text-[#ea580c] border border-orange-200/60 px-2.5 py-0.5 text-[11px] sm:text-xs font-bold">
-                    5 Flagship Tracks
+                    {availableTracks.length} of {BRAND_INFO.trackCount} Tracks
                   </span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#18181b]">Explore All Tracks</h3>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#18181b]">Explore Flagship Tracks</h2>
                 <p className="mt-1 text-xs md:text-sm text-stone-500 leading-relaxed">
                   Explore AI, system design, operating systems, networks, and DevOps through structured masterclass tracks.
                 </p>
 
-                {/* Real Available Tracks - Exactly 5 Flagship Tracks */}
+                {/* Featured Tracks */}
                 <div className="my-3.5 sm:my-5 space-y-2 sm:space-y-3">
                   {availableTracks.map((track) => {
                     const Icon = track.icon;
@@ -519,6 +526,79 @@ export default function Landingpage() {
                 <span>Go to Study Curriculum</span>
                 <ChevronRight size={15} />
               </TrackedLink>
+            </div>
+          </section>
+
+          {/* ================= ALL ENGINEERING TRACKS + CONCEPTS + GUIDES DIRECTORY ================= */}
+          <section className="rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/85 p-4 sm:p-6 md:p-8 shadow-2xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div>
+                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-stone-400">
+                  COMPLETE PLATFORM DIRECTORY
+                </span>
+                <h2 className="text-lg sm:text-2xl font-extrabold text-[#18181b] mt-1">
+                  All {BRAND_INFO.trackCount} Engineering Tracks ({BRAND_INFO.totalModuleCount} Modules)
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs font-bold">
+                <Link
+                  to="/concepts"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] px-3 py-1.5 text-stone-800 hover:border-orange-300 hover:text-[#ea580c] transition"
+                >
+                  <span>{BRAND_INFO.conceptCount} Concept Guides ({BRAND_INFO.conceptCategoryCount} Hubs)</span>
+                  <ArrowRight size={13} />
+                </Link>
+                <Link
+                  to="/guides"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] px-3 py-1.5 text-stone-800 hover:border-orange-300 hover:text-[#ea580c] transition"
+                >
+                  <span>{BRAND_INFO.guideCount} Interview Prep Guides</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {generatedManifest.tracks.map((track) => (
+                <Link
+                  key={track.id}
+                  to={track.route}
+                  className="flex items-start justify-between gap-3 rounded-2xl border border-[#e7e3da] bg-[#fbfaf7] p-4 hover:border-orange-300 hover:bg-white transition"
+                >
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#18181b]">{track.title}</h3>
+                    <p className="mt-1 text-xs text-stone-500 line-clamp-2">{track.tagline}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-orange-50 border border-orange-200/70 px-2.5 py-0.5 text-[11px] font-mono font-bold text-[#ea580c]">
+                    {track.moduleCount} modules
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* ================= VISIBLE HOMEPAGE FAQ ================= */}
+          <section className="rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/85 p-4 sm:p-6 md:p-8 shadow-2xs space-y-4">
+            <div>
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-stone-400">
+                QUICK ANSWERS
+              </span>
+              <h2 className="text-lg sm:text-2xl font-extrabold text-[#18181b] mt-1">
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {HOME_PAGE.faqs.map((faq) => (
+                <article
+                  key={faq.question}
+                  className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-4 sm:p-5"
+                >
+                  <h3 className="text-sm font-bold text-[#18181b]">{faq.question}</h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </article>
+              ))}
             </div>
           </section>
 

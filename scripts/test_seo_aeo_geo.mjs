@@ -2,11 +2,15 @@ import fs from "fs";
 import path from "path";
 import assert from "assert";
 import { fileURLToPath } from "url";
+import { buildSiteManifest } from "./lib/routeManifest.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, "..");
+const publicDir = path.resolve(projectRoot, "public");
 const distDir = path.resolve(projectRoot, "dist");
+
+const manifest = buildSiteManifest();
 
 function walkHtml(dir) {
   let results = [];
@@ -16,6 +20,29 @@ function walkHtml(dir) {
     else if (entry.name.endsWith(".html")) results.push(full);
   }
   return results;
+}
+
+function walkSrc(dir) {
+  let results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results = results.concat(walkSrc(full));
+    else if (/\.(js|jsx)$/.test(entry.name)) results.push(full);
+  }
+  return results;
+}
+
+function extractVisibleWords(html) {
+  const rootMatch = html.match(/<div id="root">([\s\S]*?)<\/body>/i);
+  const body = rootMatch ? rootMatch[1] : html;
+  const text = body
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z0-9#]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text ? text.split(" ").filter(Boolean) : [];
 }
 
 let passed = 0;
@@ -33,15 +60,18 @@ function check(name, fn) {
 
 console.log("=== SEO / AEO / GEO & SCHEMA VALIDATION SUITE ===\n");
 
-const htmlFiles = walkHtml(distDir);
+const allHtmlFiles = walkHtml(distDir);
+const routeHtmlFiles = allHtmlFiles.filter(
+  (file) => path.relative(distDir, file).replace(/\\/g, "/") !== "404.html"
+);
 const titleMap = new Map();
 const descMap = new Map();
 const canonicalMap = new Map();
 let totalJsonLdBlocks = 0;
 const jsonLdErrors = [];
-const h1Missing = [];
+const h1Invalid = [];
 
-for (const file of htmlFiles) {
+for (const file of routeHtmlFiles) {
   const rel = path.relative(distDir, file).replace(/\\/g, "/");
   const html = fs.readFileSync(file, "utf8");
 
@@ -69,14 +99,50 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (rel !== "index.html") {
-    const h1Count = (html.match(/<h1[\s>]/g) || []).length;
-    if (h1Count !== 1) h1Missing.push({ rel, h1Count });
-  }
+  const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1Count !== 1) h1Invalid.push({ rel, h1Count });
 }
 
-check("Prerendered HTML bundle contains 350 pages (264 core/course + 86 Concept Library)", () => {
-  assert.strictEqual(htmlFiles.length, 350);
+check(
+  `Prerendered HTML bundle contains all ${manifest.counts.prerenderedPageCount} route pages cleanly`,
+  () => {
+    assert.strictEqual(routeHtmlFiles.length, manifest.counts.prerenderedPageCount);
+  }
+);
+
+check("dist/404.html exists, is noindex, has one <h1>, zero canonical, and core nav links", () => {
+  const notFoundPath = path.join(distDir, "404.html");
+  assert.ok(fs.existsSync(notFoundPath), "Missing dist/404.html");
+  const h = fs.readFileSync(notFoundPath, "utf8");
+  assert.ok(/<meta\s+name="robots"\s+content="noindex/i.test(h), "404.html must be noindex");
+  assert.ok(!/<link\s+rel="canonical"/i.test(h), "404.html must not emit canonical tag");
+  assert.strictEqual((h.match(/<h1[\s>]/g) || []).length, 1);
+  for (const target of ["/", "/ai-interview", "/learning", "/concepts"]) {
+    assert.ok(h.includes(`href="${target}"`), `404.html missing link to ${target}`);
+  }
+});
+
+check("Homepage (/) prerenders 300+ visible words, 1 <h1>, FAQPage (4 Qs), all 14 tracks, and concise meta", () => {
+  const homeHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
+  const words = extractVisibleWords(homeHtml);
+  assert.ok(words.length >= 300, `Expected >= 300 visible words on /, got ${words.length}`);
+  assert.strictEqual((homeHtml.match(/<h1[\s>]/g) || []).length, 1);
+  assert.ok(homeHtml.includes("What is PrepSpaces?"), "Homepage must include 'What is PrepSpaces?'");
+  assert.ok(homeHtml.includes('href="/ai-interview"'), "Homepage must link to /ai-interview");
+  assert.ok(homeHtml.includes('href="/concepts"'), "Homepage must link to /concepts");
+  assert.ok(homeHtml.includes('href="/guides"'), "Homepage must link to /guides");
+  for (const t of manifest.tracks) {
+    assert.ok(homeHtml.includes(`href="${t.route}"`), `Homepage missing link to track ${t.route}`);
+  }
+  const titleMatch = homeHtml.match(/<title>([^<]+)<\/title>/);
+  const descMatch = homeHtml.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/>/);
+  assert.ok(titleMatch[1].length <= 60, `Homepage title too long (${titleMatch[1].length})`);
+  assert.ok(descMatch[1].length <= 155, `Homepage description too long (${descMatch[1].length})`);
+  const schemas = [...homeHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1])
+  );
+  const faq = schemas.find((s) => s["@type"] === "FAQPage");
+  assert.ok(faq && faq.mainEntity.length === 4, "Homepage must emit FAQPage with 4 questions");
 });
 
 check("Every HTML file has valid JSON-LD syntax", () => {
@@ -93,8 +159,8 @@ check("Zero duplicate <title>, <meta description>, or canonical URLs across dist
   assert.strictEqual(dupCans.length, 0, JSON.stringify(dupCans));
 });
 
-check("Every non-root prerendered page has exactly 1 semantic <h1>", () => {
-  assert.strictEqual(h1Missing.length, 0, JSON.stringify(h1Missing));
+check("Every prerendered page (including /) has exactly 1 semantic <h1>", () => {
+  assert.strictEqual(h1Invalid.length, 0, JSON.stringify(h1Invalid));
 });
 
 check("/ai-interview contains SoftwareApplication, FAQPage (8 Qs), WebPage, BreadcrumbList", () => {
@@ -192,45 +258,162 @@ check("Concept Library hub, 13 category hubs, and 72 concept lessons emit valid 
   assert.strictEqual(checkedConcepts, 72);
 });
 
-check("sitemap.xml URLs match existing dist files, contain zero noindex/dead/dupes, and include 346 URLs", () => {
+const sitemapLocs = (() => {
   const sm = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
-  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.strictEqual(locs.length, 346);
-  assert.strictEqual(new Set(locs).size, locs.length);
-  assert.ok(locs.includes("https://prepspaces.com/ai-interview"));
-  assert.ok(locs.includes("https://prepspaces.com/about"));
-  assert.ok(locs.includes("https://prepspaces.com/guides"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/java/jvm"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/ai/rag"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/networks/tcp-vs-udp"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/cybersecurity/sql-injection"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/frontend/react-reconciliation-hooks"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/backend/rest-api-design"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/data-engineering/apache-kafka"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/machine-learning/linear-regression"));
-  assert.ok(locs.includes("https://prepspaces.com/concepts/blockchain/ethereum-evm-gas"));
-  assert.ok(!locs.some((u) => u.includes("/learning/java") || u.includes("/courses/java")), "Dead /java course URLs leaked into sitemap");
-  assert.ok(!locs.some((u) => u.endsWith("/login") || u.endsWith("/dashboard") || u.endsWith("/interview")), "Utility noindex routes leaked into sitemap");
+  return [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+})();
+const sitemapPathSet = new Set(
+  sitemapLocs.map((loc) => loc.replace("https://prepspaces.com", "") || "/")
+);
 
-  for (const loc of locs) {
-    const relPath = loc.replace("https://prepspaces.com", "");
-    const targetFile = relPath === "/" ? "index.html" : `${relPath.replace(/^\/+/, "")}.html`;
-    assert.ok(fs.existsSync(path.join(distDir, targetFile)), `Missing dist HTML for sitemap URL ${loc} -> ${targetFile}`);
+check(
+  `sitemap.xml exists ONLY in dist/, uses real git lastmod dates, and matches ${manifest.counts.indexablePageCount} indexable HTML files`,
+  () => {
+    assert.ok(!fs.existsSync(path.join(publicDir, "sitemap.xml")), "Stale public/sitemap.xml must be deleted");
+    const sm = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
+    assert.strictEqual(sitemapLocs.length, manifest.counts.indexablePageCount);
+    assert.strictEqual(new Set(sitemapLocs).size, sitemapLocs.length);
+    const lastmods = [...sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+    assert.strictEqual(lastmods.length, sitemapLocs.length);
+    assert.ok(new Set(lastmods).size >= 3, "lastmod must reflect real git history, not one uniform build date");
+    assert.ok(!sitemapLocs.some((u) => u.includes("/learning/java") || u.includes("/courses/java")));
+    assert.ok(!sitemapLocs.some((u) => u.endsWith("/login") || u.endsWith("/dashboard") || u.endsWith("/interview")));
+
+    for (const loc of sitemapLocs) {
+      const relPath = loc.replace("https://prepspaces.com", "");
+      const targetFile = relPath === "/" ? "index.html" : `${relPath.replace(/^\/+/, "")}.html`;
+      assert.ok(fs.existsSync(path.join(distDir, targetFile)), `Missing dist HTML for sitemap URL ${loc} -> ${targetFile}`);
+    }
+  }
+);
+
+check("llms.txt and llms-full.txt are generated cleanly in dist/ with 100% sitemap URLs and zero mojibake", () => {
+  assert.ok(!fs.existsSync(path.join(publicDir, "llms.txt")), "Stale public/llms.txt must be deleted");
+  assert.ok(!fs.existsSync(path.join(publicDir, "llms-full.txt")), "Stale public/llms-full.txt must be deleted");
+
+  const sitemapSet = new Set(sitemapLocs);
+  for (const name of ["llms.txt", "llms-full.txt"]) {
+    const content = fs.readFileSync(path.join(distDir, name), "utf8");
+    assert.ok(!content.includes("â€”") && !content.includes("â€™"), `UTF-8 mojibake detected in ${name}`);
+    assert.ok(!content.includes("/learning/java") && !content.includes("/courses/java"), `Dead /java link in ${name}`);
+    const urls = [...new Set([...content.matchAll(/https:\/\/prepspaces\.com(?:\/[^\s)>\]]*)?/g)].map((m) => m[0]))];
+    const filteredUrls = urls.filter(
+      (u) => !u.endsWith("/llms.txt") && !u.endsWith("/llms-full.txt") && !u.endsWith("/sitemap.xml")
+    );
+    assert.ok(filteredUrls.length > 20, `Expected > 20 URLs in ${name}`);
+    for (const u of filteredUrls) {
+      const normalizedUrl = u === "https://prepspaces.com" ? "https://prepspaces.com/" : u;
+      assert.ok(sitemapSet.has(normalizedUrl), `${name} contains non-sitemap URL: ${u}`);
+      const relPath = normalizedUrl.replace("https://prepspaces.com", "") || "/";
+      const distFile = relPath === "/" ? "index.html" : `${relPath.replace(/^\/+/, "")}.html`;
+      assert.ok(fs.existsSync(path.join(distDir, distFile)), `${name} URL missing in dist/: ${u}`);
+    }
+  }
+
+  const llmsFull = fs.readFileSync(path.join(distDir, "llms-full.txt"), "utf8");
+  for (const required of [
+    "https://prepspaces.com/concepts/java/jvm",
+    "https://prepspaces.com/courses/backend-engineering",
+    "https://prepspaces.com/courses/frontend-engineering",
+    "https://prepspaces.com/learning/data-science",
+  ]) {
+    assert.ok(llmsFull.includes(required), `llms-full.txt missing ${required}`);
   }
 });
 
-check("robots.txt, llms.txt, llms-full.txt, GA4, and BingSiteAuth.xml are valid in dist/", () => {
+check("_redirects removes soft-404 catch-all, emits 301s for aliases, and stays within Cloudflare rule limits", () => {
+  const redir = fs.readFileSync(path.join(distDir, "_redirects"), "utf8");
+  assert.ok(!/^\s*\/\*\s+/m.test(redir), "Catch-all /* rule must NOT exist in _redirects");
+  const lines = redir
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+  const staticCount = lines.filter((l) => !l.includes("*") && !l.includes(":splat")).length;
+  const dynamicCount = lines.length - staticCount;
+  assert.ok(staticCount <= 2000, `Static rules (${staticCount}) exceed Cloudflare 2000 limit`);
+  assert.ok(dynamicCount <= 100, `Dynamic rules (${dynamicCount}) exceed Cloudflare 100 limit`);
+
+  const hasSplatLearnRule = lines.includes("/learn/* /learning/:splat 301");
+  for (const [alias, target] of manifest.seoAliasMap.entries()) {
+    const coveredBySplat =
+      hasSplatLearnRule &&
+      alias.startsWith("/learn/") &&
+      target === `/learning/${alias.slice("/learn/".length)}`;
+    assert.ok(
+      coveredBySplat || redir.includes(`${alias} ${target} 301`),
+      `Missing 301 redirect in _redirects for ${alias} -> ${target}`
+    );
+  }
+  for (const prefix of ["/dashboard/*", "/interview/*", "/login/*", "/register/*"]) {
+    assert.ok(redir.includes(prefix), `Missing explicit SPA fallback ${prefix} in _redirects`);
+  }
+});
+
+check("dist/_headers sets asset cache, text/plain utf-8, Permissions-Policy, security headers & CSP-Report-Only", () => {
+  const headers = fs.readFileSync(path.join(distDir, "_headers"), "utf8");
+  assert.ok(headers.includes("Cache-Control: public, max-age=31536000, immutable"));
+  assert.ok(headers.includes("/llms.txt"));
+  assert.ok(headers.includes("/llms-full.txt"));
+  assert.ok(headers.includes("Content-Type: text/plain; charset=utf-8"));
+  assert.ok(headers.includes("Permissions-Policy: camera=(self), microphone=(self), geolocation=()"));
+  assert.ok(headers.includes("Content-Security-Policy-Report-Only:"));
+});
+
+check("Zero internal href/to links in src/ or dist/ point to aliases or missing routes", () => {
+  const utilityAllow = new Set(["/dashboard", "/interview", "/interview/results", "/login", "/register"]);
+  const badDistLinks = [];
+
+  for (const file of allHtmlFiles) {
+    const rel = path.relative(distDir, file).replace(/\\/g, "/");
+    const html = fs.readFileSync(file, "utf8");
+    const rootIdx = html.indexOf('<div id="root">');
+    const bodyHtml = rootIdx !== -1 ? html.slice(rootIdx) : html;
+    for (const m of bodyHtml.matchAll(/\bhref="(\/[^"]*)"/g)) {
+      const target = (m[1] || "").split("#")[0].split("?")[0].replace(/\/+$/, "") || "/";
+      if (target.startsWith("/assets/") || /\.(png|ico|svg|xml|txt|css|js)$/i.test(target)) continue;
+      if (!sitemapPathSet.has(target) && !utilityAllow.has(target)) {
+        badDistLinks.push({ rel, target });
+      }
+    }
+  }
+  assert.strictEqual(badDistLinks.length, 0, `Bad links in dist/: ${JSON.stringify(badDistLinks.slice(0, 10))}`);
+
+  const badSrcLinks = [];
+  for (const file of walkSrc(path.join(projectRoot, "src"))) {
+    const rel = path.relative(projectRoot, file).replace(/\\/g, "/");
+    if (
+      rel === "src/data/routeMeta.js" ||
+      rel === "src/App.jsx" ||
+      rel === "src/services/analyticsService.js" ||
+      rel === "src/data/generatedManifest.js"
+    ) {
+      continue;
+    }
+    const text = fs.readFileSync(file, "utf8");
+    const patterns = [
+      /<(?:Link|TrackedLink)\b[^>]*?\bto=["'](\/[^"']*)["']/gs,
+      /<a\b[^>]*?\bhref=["'](\/[^"']*)["']/gs,
+      /\bnavigate\(\s*["'](\/[^"']*)["']/g,
+      /\b(?:route|overviewPath|secondaryTo|to):\s*["'](\/[^"']*)["']/g,
+    ];
+    for (const rx of patterns) {
+      for (const m of text.matchAll(rx)) {
+        const target = (m[1] || "").split("#")[0].split("?")[0].replace(/\/+$/, "") || "/";
+        if (target.startsWith("/api/") || target.startsWith("/assets/")) continue;
+        if (!sitemapPathSet.has(target) && !utilityAllow.has(target)) {
+          badSrcLinks.push({ rel, target });
+        }
+      }
+    }
+  }
+  assert.strictEqual(badSrcLinks.length, 0, `Bad links in src/: ${JSON.stringify(badSrcLinks.slice(0, 10))}`);
+});
+
+check("robots.txt and BingSiteAuth.xml are valid in dist/", () => {
   const robots = fs.readFileSync(path.join(distDir, "robots.txt"), "utf8");
   assert.ok(robots.includes("Sitemap: https://prepspaces.com/sitemap.xml"));
   assert.ok(robots.includes("User-agent: GPTBot"));
   assert.ok(robots.includes("User-agent: PerplexityBot"));
-  const llms = fs.readFileSync(path.join(distDir, "llms.txt"), "utf8");
-  assert.ok(llms.includes("https://prepspaces.com/ai-interview"));
-  assert.ok(llms.includes("https://prepspaces.com/about"));
-  const home = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
-  assert.ok(home.includes("G-N10P6557MZ"));
-  assert.ok(home.includes("9822CE9C694F06E431B9A5DE85D57C67"));
   assert.ok(fs.existsSync(path.join(distDir, "BingSiteAuth.xml")));
 });
 

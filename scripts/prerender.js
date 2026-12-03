@@ -6,6 +6,7 @@ import {
   AI_INTERVIEW_COURSE_LINKS,
   ABOUT_PAGE,
   AUTHORITATIVE_CITATIONS,
+  HOME_PAGE,
   INTERVIEW_GUIDES,
   BRAND_INFO,
   getGuideBySlug,
@@ -18,6 +19,9 @@ import {
   getConceptsByCategory,
   resolveRelatedConcepts,
 } from "../src/data/conceptsIndex.js";
+import { buildSiteManifest } from "./lib/routeManifest.mjs";
+import { writeGeneratedManifest } from "./sync_manifest.mjs";
+import { generateLlmsFiles } from "./lib/llmsGenerator.mjs";
 
 function escapeHtml(str) {
   return String(str || "")
@@ -43,70 +47,9 @@ if (!fs.existsSync(templatePath)) {
 
 const template = fs.readFileSync(templatePath, "utf8");
 
-// Extract routeMeta from SeoManager.jsx
-const seoPath = path.resolve(projectRoot, "src/Componets/SeoManager.jsx");
-const seoContent = fs.readFileSync(seoPath, "utf8");
-
-const routeMeta = {};
-const routeBlockMatch = seoContent.match(/const routeMeta = \{([\s\S]*?)\n\};/);
-
-if (!routeBlockMatch) {
-  console.error("Error: Could not locate routeMeta block in SeoManager.jsx");
-  process.exit(1);
-}
-
-const block = routeBlockMatch[1];
-const routeEntryRegex = /"([^"]+)":\s*\{([\s\S]*?)\n\s*\},/g;
-let match;
-while ((match = routeEntryRegex.exec(block)) !== null) {
-  const route = match[1];
-  const body = match[2];
-  const titleMatch = body.match(/title:\s*"([^"]+)"/);
-  const descMatch = body.match(/description:\s*"([^"]+)"/);
-  const kwMatch = body.match(/keywords:\s*"([^"]+)"/);
-  const canMatch = body.match(/canonical:\s*`\$\{BASE_URL\}([^\`]*)`/);
-  const robMatch = body.match(/robots:\s*"([^"]+)"/);
-
-  if (titleMatch && descMatch) {
-    routeMeta[route] = {
-      title: titleMatch[1],
-      description: descMatch[1],
-      keywords: kwMatch ? kwMatch[1] : null,
-      canonical: canMatch ? `${BASE_URL}${canMatch[1]}` : `${BASE_URL}${route}`,
-      robots: robMatch ? robMatch[1] : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-    };
-  }
-}
-
-// Register Concept Knowledge Library hubs and lesson pages cleanly from single data index
-routeMeta["/concepts"] = {
-  title: "Concept Knowledge Library — Computer Science & Engineering Topics | PrepSpaces",
-  description:
-    "Browse 40+ standalone technical concept lessons across Java, Operating Systems, Computer Networks, Cybersecurity, AI Engineering, Cloud, DevOps, and System Design.",
-  keywords: "PrepSpaces Concepts, computer science concepts, software engineering library, JVM, TCP vs UDP, RAG, SQL injection, Raft",
-  canonical: `${BASE_URL}/concepts`,
-  robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-};
-
-for (const cat of CONCEPT_CATEGORIES) {
-  routeMeta[cat.route] = {
-    title: cat.metaTitle,
-    description: cat.description,
-    keywords: cat.keywords,
-    canonical: `${BASE_URL}${cat.route}`,
-    robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-  };
-}
-
-for (const concept of ALL_CONCEPTS) {
-  routeMeta[concept.route] = {
-    title: concept.metaTitle,
-    description: concept.description,
-    keywords: concept.keywords,
-    canonical: `${BASE_URL}${concept.route}`,
-    robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-  };
-}
+const manifest = buildSiteManifest();
+writeGeneratedManifest(manifest);
+const routeMeta = manifest.allRouteMeta;
 
 console.log(`Loaded ${Object.keys(routeMeta).length} route definitions for prerendering.`);
 
@@ -119,11 +62,13 @@ function getTrackNameFromPath(subPath) {
   if (subPath.startsWith("/learning/networks")) return "Computer Networks";
   if (subPath.startsWith("/learning/cybersecurity")) return "Cybersecurity";
   if (subPath.startsWith("/courses/generative-ai") || subPath.startsWith("/learning/ai/generative-ai")) return "Generative AI";
-  if (subPath.startsWith("/courses/artificial-intelligence")) return "Artificial Intelligence";
-  if (subPath.startsWith("/learning/data-engineering") || subPath.startsWith("/courses/data-engineering")) return "Data Engineering";
-  if (subPath.startsWith("/learning/backend-engineering") || subPath.startsWith("/courses/backend-engineering") || subPath.startsWith("/learning/backend")) return "Backend Engineering";
-  if (subPath.startsWith("/learning/machine-learning") || subPath.startsWith("/courses/machine-learning") || subPath.startsWith("/learning/ml")) return "Machine Learning";
-  if (subPath.startsWith("/learning/blockchain") || subPath.startsWith("/courses/blockchain")) return "Blockchain Technology";
+  if (subPath.startsWith("/courses/data-engineering") || subPath.startsWith("/learning/data-engineering")) return "Data Engineering";
+  if (subPath.startsWith("/courses/backend-engineering") || subPath.startsWith("/learning/backend-engineering")) return "Backend Engineering";
+  if (subPath.startsWith("/courses/frontend-engineering") || subPath.startsWith("/learning/frontend-engineering")) return "Frontend Engineering";
+  if (subPath.startsWith("/courses/machine-learning") || subPath.startsWith("/learning/machine-learning")) return "Machine Learning";
+  if (subPath.startsWith("/courses/blockchain") || subPath.startsWith("/learning/blockchain")) return "Blockchain Technology";
+  if (subPath.startsWith("/learning/data-analytics")) return "Data Analytics & BI";
+  if (subPath.startsWith("/learning/data-science")) return "Data Science & Statistics";
   if (subPath.startsWith("/learning/ai")) return "Artificial Intelligence";
   return "Engineering Curriculum";
 }
@@ -148,18 +93,20 @@ removeSubfolderIndexHtml(distDir);
 
 let generatedCount = 0;
 
-for (const [route, meta] of Object.entries(routeMeta)) {
-  // Skip root '/' since dist/index.html is already the root
-  if (route === "/" || route === "") continue;
+for (const [rawRoute, meta] of Object.entries(routeMeta)) {
+  const route = rawRoute || "/";
+  if (route === "" || route === "/interview/results") continue;
 
   // Skip non-canonical aliases to avoid duplicate content & "Alternate page with proper canonical tag" issues
   if (meta.canonical && meta.canonical !== `${BASE_URL}${route}`) {
     continue;
   }
 
-  const cleanRoute = route.replace(/^\/+/, "");
-  // Output flat .html files so Cloudflare Pages serves them directly with 200 OK without trailing-slash 308 redirects
-  const targetFile = path.resolve(distDir, `${cleanRoute}.html`);
+  const cleanRoute = route === "/" ? "" : route.replace(/^\/+/, "");
+  // Output flat .html files (plus root index.html) so Cloudflare Pages serves them directly with 200 OK without trailing-slash 308 redirects
+  const targetFile = route === "/"
+    ? path.resolve(distDir, "index.html")
+    : path.resolve(distDir, `${cleanRoute}.html`);
   const targetDir = path.dirname(targetFile);
   fs.mkdirSync(targetDir, { recursive: true });
 
@@ -509,14 +456,27 @@ for (const [route, meta] of Object.entries(routeMeta)) {
   html = html.replace(/<meta\s+name="twitter:image:alt"\s+content="[\s\S]*?"\s*\/>/, `<meta name="twitter:image:alt" content="${meta.title.replace(/"/g, '&quot;')} — PrepSpaces" />`);
 
   // 6b. Remove WebSite structured data from subpages (Google requires WebSite schema ONLY on the homepage)
-  html = html.replace(/<script\s+type="application\/ld\+json"\s+id="schema-website">[\s\S]*?<\/script>\s*/, '');
+  if (route !== "/") {
+    html = html.replace(/<script\s+type="application\/ld\+json"\s+id="schema-website">[\s\S]*?<\/script>\s*/, '');
+  }
 
   // 7. Inject Structured Data JSON-LD strictly matched to page type
-  const extraSchemaScripts = [
-    `<script type="application/ld+json" id="jsonld-breadcrumbs">${breadcrumbsJsonLd}</script>`,
-  ];
+  const extraSchemaScripts = route === "/"
+    ? []
+    : [`<script type="application/ld+json" id="jsonld-breadcrumbs">${breadcrumbsJsonLd}</script>`];
 
-  if (route === "/ai-interview") {
+  if (route === "/") {
+    const homeFaqJsonLd = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": HOME_PAGE.faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
+      })),
+    });
+    extraSchemaScripts.push(`<script type="application/ld+json" id="jsonld-faq">${homeFaqJsonLd}</script>`);
+  } else if (route === "/ai-interview") {
     const webPageJsonLd = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -684,7 +644,64 @@ for (const [route, meta] of Object.entries(routeMeta)) {
   const isMachineLearningCourse = route === "/courses/machine-learning" || route === "/learning/machine-learning";
   let semanticContent = "";
 
-  if (isDataEngineeringCourse) {
+  if (route === "/") {
+    const trackLinksHtml = manifest.tracks
+      .map(
+        (t) =>
+          `<article style="background: #ffffff; border: 1px solid #e7e3da; border-radius: 1rem; padding: 1.15rem;"><h3 style="font-size: 1.05rem; font-weight: 700; margin: 0 0 0.35rem;"><a href="${t.route}" style="color: #ea580c; text-decoration: none;">${escapeHtml(t.title)}</a></h3><p style="font-size: 0.875rem; color: #57534e; margin: 0 0 0.5rem;">${escapeHtml(t.tagline)}</p><span style="font-size: 0.8rem; font-weight: 700; color: #18181b;">${t.moduleCount} modules</span></article>`
+      )
+      .join("");
+    const homeFaqHtml = HOME_PAGE.faqs
+      .map(
+        (faq) =>
+          `<article style="background: #faf8f4; border: 1px solid #e7e3da; border-radius: 1rem; padding: 1rem;"><h3 style="font-size: 1rem; font-weight: 700; color: #18181b; margin: 0 0 0.35rem;">${escapeHtml(faq.question)}</h3><p style="font-size: 0.92rem; color: #44403c; line-height: 1.6; margin: 0;">${escapeHtml(faq.answer)}</p></article>`
+      )
+      .join("");
+
+    semanticContent = `<div id="root">
+      <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 78rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
+        <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e3da; margin-bottom: 1.75rem;">
+          <a href="/" style="font-weight: 800; font-size: 1.25rem; color: #18181b; text-decoration: none;">PrepSpaces</a>
+          <nav aria-label="Primary Navigation" style="display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; font-weight: 600;">
+            <a href="/ai-interview" style="color: #ea580c; text-decoration: none;">AI Interviews</a>
+            <a href="/learning" style="color: #44403c; text-decoration: none;">Courses (${manifest.counts.trackCount})</a>
+            <a href="/concepts" style="color: #44403c; text-decoration: none;">Concepts (${manifest.counts.conceptCount})</a>
+            <a href="/guides" style="color: #44403c; text-decoration: none;">Guides (${manifest.counts.guideCount})</a>
+            <a href="/about" style="color: #44403c; text-decoration: none;">About</a>
+          </nav>
+        </header>
+        <main>
+          <section style="background: #18181b; color: #ffffff; border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem;">
+            <p style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fdba74; margin: 0 0 0.65rem;">${manifest.counts.trackCount} Tracks &bull; ${manifest.counts.moduleCount} Modules &bull; Free AI Interviews</p>
+            <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.2; margin: 0 0 0.85rem; color: #ffffff;">${escapeHtml(HOME_PAGE.h1)}</h1>
+            <p style="font-size: 1rem; line-height: 1.65; color: #d6d3d1; max-width: 48rem; margin: 0 0 1.25rem;">${escapeHtml(HOME_PAGE.whatIsPrepSpaces)}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+              <a href="/ai-interview" style="display: inline-flex; align-items: center; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Start a Free Mock Interview &rarr;</a>
+              <a href="/learning" style="display: inline-flex; align-items: center; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; text-decoration: none;">Explore ${manifest.counts.trackCount} Engineering Tracks</a>
+            </div>
+          </section>
+          <section style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: #18181b; margin: 0 0 0.75rem;">All ${manifest.counts.trackCount} Engineering Tracks (${manifest.counts.moduleCount} Modules)</h2>
+            <p style="font-size: 0.95rem; color: #44403c; margin: 0 0 1rem;">Browse our full computer science, systems, data, and AI curriculum alongside the <a href="/concepts" style="color: #ea580c; font-weight: 700;">Concept Knowledge Library (${manifest.counts.conceptCount} lessons)</a> and <a href="/guides" style="color: #ea580c; font-weight: 700;">Interview Prep Guides (${manifest.counts.guideCount} articles)</a>.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">${trackLinksHtml}</div>
+          </section>
+          <section style="background: #ffffff; border: 1px solid #e7e3da; border-radius: 1.5rem; padding: 1.75rem; margin-bottom: 2rem;">
+            <h2 style="font-size: 1.4rem; font-weight: 800; color: #18181b; margin: 0 0 1rem;">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">${homeFaqHtml}</div>
+          </section>
+        </main>
+        <footer style="border-top: 1px solid #e7e3da; padding-top: 1.25rem; font-size: 0.85rem; color: #57534e; display: flex; flex-wrap: wrap; gap: 1rem;">
+          <a href="/ai-interview" style="color: #44403c;">AI Interview Practice</a>
+          <a href="/learning" style="color: #44403c;">Curriculum Hub</a>
+          <a href="/concepts" style="color: #44403c;">Concepts Library</a>
+          <a href="/guides" style="color: #44403c;">Interview Guides</a>
+          <a href="/about" style="color: #44403c;">About</a>
+          <a href="/privacy-policy" style="color: #44403c;">Privacy Policy</a>
+          <a href="/terms-of-service" style="color: #44403c;">Terms of Service</a>
+        </footer>
+      </div>
+    </div>`;
+  } else if (isDataEngineeringCourse) {
     semanticContent = `<div id="root">
         <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
           <nav aria-label="Breadcrumbs" style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #78716c;">
@@ -745,7 +762,7 @@ for (const [route, meta] of Object.entries(routeMeta)) {
                 <li><a href="/learning/system-design" style="color: #ea580c; text-decoration: none; font-weight: 600;">System Design Masterclass (24 Modules)</a> &mdash; Distributed consensus, database replication, caching, and message queues.</li>
                 <li><a href="/learning/cloud" style="color: #ea580c; text-decoration: none; font-weight: 600;">Cloud Computing Architecture (13 Modules)</a> &mdash; AWS S3, Google Cloud Storage, Redshift, and cloud networking.</li>
                 <li><a href="/learning/devops/linux" style="color: #ea580c; text-decoration: none; font-weight: 600;">DevOps &amp; SRE Track (12 Modules)</a> &mdash; Production infrastructure, Docker, Kubernetes, and CI/CD automation.</li>
-                <li><a href="/courses/artificial-intelligence" style="color: #ea580c; text-decoration: none; font-weight: 600;">AI Engineering Masterclass (24 Modules)</a> &mdash; Data pipelines for AI, NumPy vectorization, and model serving.</li>
+                <li><a href="/learning/ai" style="color: #ea580c; text-decoration: none; font-weight: 600;">AI Engineering Masterclass (24 Modules)</a> &mdash; Data pipelines for AI, NumPy vectorization, and model serving.</li>
               </ul>
             </article>
 
@@ -816,7 +833,7 @@ for (const [route, meta] of Object.entries(routeMeta)) {
                 <li><a href="/learning/system-design" style="color: #ea580c; text-decoration: none; font-weight: 600;">System Design Masterclass (24 Modules)</a> &mdash; Distributed consensus, replication, microservices, and high-availability architecture.</li>
                 <li><a href="/learning/cybersecurity" style="color: #ea580c; text-decoration: none; font-weight: 600;">Cybersecurity &amp; Ethical Hacking (24 Modules)</a> &mdash; Applied cryptography, network penetration testing, and secure code review.</li>
                 <li><a href="/learning/cloud" style="color: #ea580c; text-decoration: none; font-weight: 600;">Cloud Computing Architecture (13 Modules)</a> &mdash; AWS, Azure, GCP infrastructure, VPC networks, and serverless compute.</li>
-                <li><a href="/courses/artificial-intelligence" style="color: #ea580c; text-decoration: none; font-weight: 600;">Artificial Intelligence Course (24 Modules)</a> &mdash; AI engineering, deep learning, LLMs, and agentic workflows.</li>
+                <li><a href="/learning/ai" style="color: #ea580c; text-decoration: none; font-weight: 600;">Artificial Intelligence Course (24 Modules)</a> &mdash; AI engineering, deep learning, LLMs, and agentic workflows.</li>
               </ul>
             </article>
 
@@ -872,7 +889,7 @@ for (const [route, meta] of Object.entries(routeMeta)) {
               </ul>
               <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: #18181b;">Related Systems Engineering Masterclasses</h3>
               <ul style="line-height: 1.8; color: #44403c; padding-left: 1.5rem; margin-bottom: 1.5rem;">
-                <li><a href="/courses/artificial-intelligence" style="color: #ea580c; text-decoration: none; font-weight: 600;">AI Engineering Masterclass (24 Modules)</a> &mdash; Deep learning, LLMs, transformers, and autonomous agents.</li>
+                <li><a href="/learning/ai" style="color: #ea580c; text-decoration: none; font-weight: 600;">AI Engineering Masterclass (24 Modules)</a> &mdash; Deep learning, LLMs, transformers, and autonomous agents.</li>
                 <li><a href="/courses/data-engineering" style="color: #ea580c; text-decoration: none; font-weight: 600;">Data Engineering Masterclass (23 Modules)</a> &mdash; Data pipelines, lakehouses, Delta Lake, and Apache Iceberg.</li>
                 <li><a href="/learning/system-design" style="color: #ea580c; text-decoration: none; font-weight: 600;">System Design Masterclass (24 Modules)</a> &mdash; Scalable distributed systems, caching, and database sharding.</li>
               </ul>
@@ -986,13 +1003,24 @@ for (const [route, meta] of Object.entries(routeMeta)) {
 
             <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
               <a href="/learning/ai/transformers" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #f97316; border-radius: 0.75rem; text-decoration: none;">Start Generative AI &rarr;</a>
-              <a href="/courses/artificial-intelligence" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: #44403c; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Artificial Intelligence Course &rarr;</a>
+              <a href="/learning/ai" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: #44403c; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Artificial Intelligence Course &rarr;</a>
               <a href="/learning" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: #44403c; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">All Courses</a>
             </nav>
           </main>
         </div>
       </div>`;
   } else if (isCurriculumHub) {
+    const curriculumCardsHtml = manifest.tracks
+      .map(
+        (t) =>
+          `<div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
+                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="${t.route}" style="color: #ea580c; text-decoration: none;">${escapeHtml(t.title)}</a></h2>
+                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">${t.moduleCount} Modules: ${escapeHtml(t.tagline)}</p>
+                <a href="${t.route}" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore ${t.moduleCount} Modules &rarr;</a>
+              </div>`
+      )
+      .join("\n              ");
+
     semanticContent = `<div id="root">
         <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 80rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
           <nav aria-label="Breadcrumbs" style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #78716c;">
@@ -1000,71 +1028,27 @@ for (const [route, meta] of Object.entries(routeMeta)) {
             <span style="color: #1c1917; font-weight: 600;">Technical Curriculum</span>
           </nav>
           <header style="margin-bottom: 2rem;">
-            <span style="display: inline-block; padding: 0.35rem 0.85rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c2410c; background-color: #ffedd5; border: 1px solid #fed7aa; border-radius: 9999px; margin-bottom: 1rem;">Open University-Informed Engineering</span>
-            <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 1rem; color: #18181b;">Systems Engineering Curriculum & Masterclasses</h1>
-            <p style="font-size: 1.125rem; line-height: 1.6; color: #44403c; max-width: 56rem;">${meta.description}</p>
+            <span style="display: inline-block; padding: 0.35rem 0.85rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c2410c; background-color: #ffedd5; border: 1px solid #fed7aa; border-radius: 9999px; margin-bottom: 1rem;">Open University-Informed Engineering &bull; ${manifest.counts.trackCount} Tracks &bull; ${manifest.counts.moduleCount} Modules</span>
+            <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 1rem; color: #18181b;">Systems Engineering Curriculum &amp; Masterclasses</h1>
+            <p style="font-size: 1.125rem; line-height: 1.6; color: #44403c; max-width: 56rem;">${escapeHtml(meta.description)}</p>
           </header>
           <main>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/courses/machine-learning" style="color: #ea580c; text-decoration: none;">Machine Learning Master Course</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: Environment setup, NumPy, Pandas, EDA, regression, trees, boosting (XGBoost/LightGBM), SVM, clustering, PCA, time series, Bayesian ML, Optuna, SHAP, and capstone.</p>
-                <a href="/courses/machine-learning" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/courses/data-engineering" style="color: #ea580c; text-decoration: none;">Data Engineering Master Course</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: Data pipelines, OLTP vs OLAP, batch & stream processing, ETL/ELT, data warehouses, data lakes, modern lakehouses (Iceberg/Delta Lake), and data quality.</p>
-                <a href="/courses/data-engineering" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
+              ${curriculumCardsHtml}
               <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
                 <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/ai-interview" style="color: #ea580c; text-decoration: none;">AI Interview Practice Platform</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">Live voice-based 7-question AI mock interviews across all 10 tracks and 216 modules with speech transcription and 1–10 rubric reports.</p>
+                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">Live voice-based 7-question AI mock interviews across ${manifest.counts.interviewTrackCount} tracks and ${manifest.counts.interviewModuleCount} modules with speech transcription and 1–10 rubric reports.</p>
                 <a href="/ai-interview" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore AI Interviews &rarr;</a>
               </div>
               <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/courses/blockchain" style="color: #ea580c; text-decoration: none;">Blockchain Development & Web3 Engineering</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: Cryptography, Bitcoin, Ethereum EVM, Solidity, smart contract security, DeFi protocols, Layer 2 rollups, Chainlink oracles, Hyperledger Fabric, and Solana Rust.</p>
-                <a href="/courses/blockchain" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/ai" style="color: #ea580c; text-decoration: none;">AI Engineering & Generative AI</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: Artificial intelligence foundations, Python for AI, NumPy vectorization, Pandas, deep learning, LLMs, RAG, and production agents.</p>
-                <a href="/learning/ai" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/system-design" style="color: #ea580c; text-decoration: none;">System Design Masterclass</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: Large-scale distributed systems, high availability, database replication, microservices, consensus, traffic control, and architectural trade-offs.</p>
-                <a href="/learning/system-design" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/cloud" style="color: #ea580c; text-decoration: none;">Cloud Computing Architecture</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">13 Modules: Enterprise public cloud architecture across AWS, Azure, and Google Cloud, covering VPC networking, serverless compute, storage, and databases.</p>
-                <a href="/learning/cloud" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 13 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/devops/linux" style="color: #ea580c; text-decoration: none;">DevOps & SRE Track</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">12 Modules: Production infrastructure, Linux administration, Docker containers, Kubernetes cluster management, Terraform IaC, and CI/CD pipelines.</p>
-                <a href="/learning/devops/linux" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 12 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/os" style="color: #ea580c; text-decoration: none;">Operating Systems Master Course</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: University-informed systems engineering (MIT, Stanford, CMU). Kernel architecture, CPU scheduling, virtual memory, concurrency, and file systems.</p>
-                <a href="/learning/os" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/networks" style="color: #ea580c; text-decoration: none;">Computer Networks & Internet</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: University-level networking (MIT, Stanford, Berkeley). Physical transmission, Ethernet, IPv4/IPv6, BGP routing, TCP/UDP sockets, and DNS.</p>
-                <a href="/learning/networks" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
-              </div>
-              <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
-                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/learning/cybersecurity" style="color: #ea580c; text-decoration: none;">Cybersecurity Masterclass</a></h2>
-                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">24 Modules: Offensive and defensive cybersecurity engineering. Threat modeling (STRIDE), scoping, vulnerability assessment, OWASP Top 10, SIEM, and defense.</p>
-                <a href="/learning/cybersecurity" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore 24 Modules &rarr;</a>
+                <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/concepts" style="color: #ea580c; text-decoration: none;">Concept Knowledge Library</a></h2>
+                <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">${manifest.counts.conceptCount} focused engineering concept guides across ${manifest.counts.conceptCategoryCount} technical hubs.</p>
+                <a href="/concepts" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore Concepts &rarr;</a>
               </div>
             </div>
             <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
               <a href="/" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: #44403c; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">PrepSpaces Home</a>
-              <a href="https://www.instagram.com/prepspaces/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: #c2410c; background-color: #fff7ed; border: 1px solid #fed7aa; border-radius: 0.75rem; text-decoration: none;">Follow @prepspaces on Instagram</a>
+              <a href="/guides" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: #44403c; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Interview Prep Guides</a>
             </nav>
           </main>
         </div>
@@ -1126,7 +1110,7 @@ for (const [route, meta] of Object.entries(routeMeta)) {
         </article>
         <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
           <a href="/ai-interview" style="color: #ea580c; font-weight: 700;">AI Interview Practice</a>
-          <a href="/learning" style="color: #ea580c; font-weight: 700;">10 Engineering Tracks</a>
+          <a href="/learning" style="color: #ea580c; font-weight: 700;">${manifest.counts.trackCount} Engineering Tracks</a>
           <a href="/guides" style="color: #ea580c; font-weight: 700;">Interview Guides</a>
         </nav>
       </div>
@@ -1310,81 +1294,56 @@ for (const [route, meta] of Object.entries(routeMeta)) {
     </div>`;
   }
 
-  html = html.replace('<div id="root"></div>', semanticContent);
+  html = html.replace(/<div id="root"><\/div>/, semanticContent);
 
   fs.writeFileSync(targetFile, html, "utf8");
   generatedCount++;
 }
 
-// Clean up any subfolder index.html files again after writing flat files
+// Clean up any subfolder index.html files again after writing flat files (excluding root dist/index.html)
 removeSubfolderIndexHtml(distDir);
 
-// 9. Sync llms.txt and llms-full.txt to dist/
+// 9. Ensure non-generated static assets in public/ exist cleanly in dist/ and sync generated _redirects
 const publicDir = path.resolve(projectRoot, "public");
-['llms.txt', 'llms-full.txt', 'robots.txt', 'BingSiteAuth.xml'].forEach(file => {
+["robots.txt", "BingSiteAuth.xml", "_headers", "404.html"].forEach((file) => {
   const src = path.resolve(publicDir, file);
   const dest = path.resolve(distDir, file);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, dest);
-    console.log(`Synced ${file} to dist/`);
   }
 });
 
-// 10. Auto-generate canonical, indexable XML sitemap for both public/ and dist/
-const today = new Date().toISOString().slice(0, 10);
-const indexableUrls = [];
-const seenLocs = new Set();
-
-for (const [route, meta] of Object.entries(routeMeta)) {
-  if (meta.robots && meta.robots.includes("noindex")) continue;
-  const canonicalUrl = meta.canonical || `${BASE_URL}${route}`;
-  if (canonicalUrl !== `${BASE_URL}${route === "/" ? "/" : route}`) continue;
-  if (seenLocs.has(canonicalUrl)) continue;
-  seenLocs.add(canonicalUrl);
-
-  let priority = "0.85";
-  let changefreq = "weekly";
-  if (route === "/") {
-    priority = "1.0";
-    changefreq = "daily";
-  } else if (route === "/ai-interview" || route === "/learning") {
-    priority = "0.95";
-  } else if (route === "/about" || route === "/guides" || route === "/concepts" || /^\/concepts\/[^/]+$/.test(route)) {
-    priority = "0.9";
-  } else if (route.startsWith("/guides/") || route.startsWith("/concepts/")) {
-    priority = "0.85";
-    changefreq = "monthly";
-  } else if (route === "/privacy-policy" || route === "/terms-of-service") {
-    priority = "0.4";
-    changefreq = "yearly";
-  } else if (
-    route === "/learning/system-design" ||
-    route === "/learning/cloud" ||
-    route === "/learning/devops/linux" ||
-    route === "/learning/os" ||
-    route === "/learning/networks" ||
-    route === "/learning/cybersecurity" ||
-    route === "/learning/ai" ||
-    route === "/courses/generative-ai" ||
-    route === "/courses/machine-learning" ||
-    route === "/courses/data-engineering" ||
-    route === "/courses/blockchain"
-  ) {
-    priority = "0.9";
+// Remove any stale hand-edited sitemap / llms copies from public/ if present (build generates dist/ copies cleanly)
+for (const stalePublicFile of ["sitemap.xml", "llms.txt", "llms-full.txt"]) {
+  const p = path.resolve(publicDir, stalePublicFile);
+  if (fs.existsSync(p)) {
+    fs.unlinkSync(p);
+    console.log(`Removed stale hand-edited public/${stalePublicFile}`);
   }
-
-  indexableUrls.push({ loc: canonicalUrl, lastmod: today, changefreq, priority });
 }
 
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexableUrls
+// Write build-generated Cloudflare _redirects into both public/ and dist/
+fs.writeFileSync(path.resolve(publicDir, "_redirects"), manifest.redirectsContent, "utf8");
+fs.writeFileSync(path.resolve(distDir, "_redirects"), manifest.redirectsContent, "utf8");
+console.log(
+  `Generated Cloudflare _redirects (${manifest.redirectStats.staticRuleCount} static, ${manifest.redirectStats.dynamicRuleCount} dynamic).`
+);
+
+// Generate manifest-driven llms.txt & llms-full.txt directly in dist/
+const { llmsTxt, llmsFullTxt } = generateLlmsFiles(manifest);
+fs.writeFileSync(path.resolve(distDir, "llms.txt"), llmsTxt, "utf8");
+fs.writeFileSync(path.resolve(distDir, "llms-full.txt"), llmsFullTxt, "utf8");
+console.log("Generated canonical llms.txt and llms-full.txt in dist/.");
+
+// 10. Auto-generate canonical, indexable XML sitemap ONLY in dist/ with real git lastmod dates
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${manifest.sitemapEntries
   .map(
     (u) =>
       `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
   )
   .join("\n")}\n</urlset>\n`;
 
-fs.writeFileSync(path.resolve(publicDir, "sitemap.xml"), sitemapXml, "utf8");
 fs.writeFileSync(path.resolve(distDir, "sitemap.xml"), sitemapXml, "utf8");
-console.log(`Generated canonical sitemap.xml (${indexableUrls.length} indexable URLs) in public/ and dist/.`);
+console.log(`Generated canonical sitemap.xml (${manifest.sitemapEntries.length} indexable URLs) in dist/ only.`);
 
 console.log(`Successfully prerendered ${generatedCount} static pages with unique metadata, AEO blocks, and semantic HTML into dist/.`);

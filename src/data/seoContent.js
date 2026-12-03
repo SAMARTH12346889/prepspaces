@@ -25,6 +25,34 @@ export const BRAND_INFO = {
   questionsPerSession: 7,
 };
 
+export const HOME_PAGE = {
+  title: "AI Mock Interview Practice for Engineers | PrepSpaces",
+  description:
+    "Practice voice AI mock interviews for software, system design and data roles. Get instant feedback, then learn with free courses and concept guides.",
+  h1: "Free AI Mock Interview Practice and Engineering Courses",
+  whatIsPrepSpaces: `PrepSpaces is a technical career preparation platform for software, data, cloud, and AI engineers. Practice timed voice-based AI mock interviews across ${generatedManifest.counts.interviewTrackCount} tracks with automated 1-10 rubric feedback, then strengthen weak areas using ${generatedManifest.counts.trackCount} structured courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides, and ${generatedManifest.counts.guideCount} interview playbooks.`,
+  faqs: [
+    {
+      question: "What is PrepSpaces?",
+      answer: `PrepSpaces is an open technical learning and AI mock interview platform offering ${generatedManifest.counts.trackCount} engineering courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} focused concept lessons across ${generatedManifest.counts.conceptCategoryCount} topic hubs, and timed voice AI mock interviews.`,
+    },
+    {
+      question: "Are AI mock interviews and engineering courses free?",
+      answer:
+        "All public learning modules, technical concept lessons, and interview preparation guides are free to read without login. Signing in with a free student account unlocks live voice AI mock interviews and cross-device progress tracking.",
+    },
+    {
+      question: "How does the voice AI mock interview work?",
+      answer:
+        "Choose a track or specific module, complete the camera and microphone check, and answer 7 non-repeating technical questions by voice or text before reviewing your 1-10 rubric report and ideal answers.",
+    },
+    {
+      question: "Which engineering tracks are included on PrepSpaces?",
+      answer: `You can study AI & Generative AI, System Design, Operating Systems, Computer Networks, Cybersecurity, Cloud Computing, DevOps & SRE, Backend Engineering, Frontend Engineering, Data Engineering, Machine Learning, Data Analytics, Data Science, and Blockchain across ${generatedManifest.counts.trackCount} full tracks.`,
+    },
+  ],
+};
+
 export const AUTHORITATIVE_CITATIONS = [
   {
     title: "NIST Cybersecurity Framework (CSF) 2.0 & SP 800 Series",

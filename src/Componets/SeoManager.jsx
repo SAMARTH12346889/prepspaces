@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { recordRouteNavigation } from "../services/analyticsService";
 import {
   AI_INTERVIEW_PAGE,
+  HOME_PAGE,
   INTERVIEW_GUIDES,
   BRAND_INFO,
   getGuideBySlug,
@@ -199,6 +200,22 @@ function updatePageSchemas(pathname, meta, conceptsMod = null) {
     },
     "sameAs": [BRAND_INFO.instagram],
   };
+
+  if (pathname === "/") {
+    setJsonLd("jsonld-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": HOME_PAGE.faqs.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer,
+        },
+      })),
+    });
+    return;
+  }
 
   if (pathname === "/ai-interview") {
     setJsonLd("jsonld-webpage", {
