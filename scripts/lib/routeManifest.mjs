@@ -509,11 +509,29 @@ export function buildSiteManifest() {
   const dynamicRules = [];
   const staticRules = [];
 
-  // Exceptions where /learn/<track> -> /courses/<track> MUST come before /learn/* -> /learning/:splat
-  const learnCourseExceptions = [...aliasMap.entries()]
-    .filter(([alias, target]) => alias.startsWith("/learn/") && target.startsWith("/courses/"))
-    .sort(([a], [b]) => a.localeCompare(b));
-  for (const [alias, target] of learnCourseExceptions) {
+  // Exceptions where /learn/<track> -> /courses/<track> or module canonical MUST come before /learn/* -> /learning/:splat (1-hop 301)
+  const directLearnOverrides = new Map([
+    ["/learn/blockchain", "/courses/blockchain"],
+    ["/learn/blockchain-technology", "/courses/blockchain"],
+    ["/learn/data-engineering", "/courses/data-engineering"],
+    ["/learn/machine-learning", "/courses/machine-learning"],
+    ["/learn/backend-engineering", "/courses/backend-engineering"],
+    ["/learn/frontend-engineering", "/courses/frontend-engineering"],
+    ["/learn/devops", "/learning/devops/linux"],
+    ["/learn/ai-engineering", "/learning/ai"],
+    ["/learn/operating-systems", "/learning/os"],
+    ["/learn/computer-networks", "/learning/networks"],
+    ["/learn/os/intro", "/learning/os"],
+    ["/learn/networks/intro", "/learning/networks"],
+    ["/learn/system-design/intro", "/learning/system-design"],
+    ["/learn/cybersecurity/intro", "/learning/cybersecurity"],
+  ]);
+  for (const [alias, target] of aliasMap.entries()) {
+    if (alias.startsWith("/learn/") && target.startsWith("/courses/")) {
+      directLearnOverrides.set(alias, target);
+    }
+  }
+  for (const [alias, target] of [...directLearnOverrides.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     staticRules.push(`${alias} ${target} 301`);
   }
 
@@ -544,16 +562,8 @@ export function buildSiteManifest() {
     staticRules.push(`${alias} ${target} 301`);
   }
 
-  // Explicit SPA fallbacks (noindex app shells ONLY - NO catch-all /* /index.html 200!)
-  const spaFallbacks = [
-    "/dashboard /dashboard.html 200",
-    "/login /login.html 200",
-    "/register /register.html 200",
-    "/interview /interview.html 200",
-  ];
-  for (const r of spaFallbacks) {
-    staticRules.push(r);
-  }
+  // Explicit SPA fallbacks (noindex app sub-routes ONLY - NO catch-all /* /index.html 200!)
+  // Note: /dashboard, /login, /register, and /interview have direct prerendered .html files.
   for (const prefix of NOINDEX_SPA_PREFIXES) {
     const htmlTarget = `${prefix}.html`;
     dynamicRules.push(`${prefix}/* ${htmlTarget} 200`);
