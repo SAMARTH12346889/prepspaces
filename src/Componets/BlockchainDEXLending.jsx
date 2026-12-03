@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainDEXLending.jsx
 import React, { useState, useEffect, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { Link } from "react-router-dom";
@@ -3644,7 +3645,7 @@ contract CollateralManager {
                   />
                 </button>
 
-                {isExpanded && (
+                <AccordionPanel isOpen={Boolean(isExpanded)}>
                   <div className="p-4 pt-0 border-t border-[#e7e3da] bg-[#f6f4ee]/30 space-y-3">
                     <div className="text-xs text-neutral-700 leading-relaxed whitespace-pre-line font-sans mt-3">
                       {iq.answer}
@@ -3653,7 +3654,7 @@ contract CollateralManager {
                       <strong>Architectural Takeaway:</strong> {iq.takeaway}
                     </div>
                   </div>
-                )}
+                </AccordionPanel>
                 <div className="px-4 pb-3">
                   <PracticeCTA
                     topic="blockchain"

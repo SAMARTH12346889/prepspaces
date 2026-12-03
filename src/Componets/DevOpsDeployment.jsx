@@ -1,4 +1,5 @@
 import useModuleContent from "../hooks/useModuleContent";
+import AccordionPanel from "./AccordionPanel";
 import ModuleLoadingSkeleton from "./ModuleLoadingSkeleton";
 import ModuleErrorState from "./ModuleErrorState";
 import React, { useState, useMemo } from "react";
@@ -1564,7 +1565,7 @@ Post-Deployment Verification & Database Contract (Phase 4)`}
                       </div>
                     </button>
 
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-6 pt-0 border-t border-stone-100 space-y-4 mt-2">
                         <div className="space-y-2">
                           {mq.options.map((opt, oIdx) => (
@@ -1597,7 +1598,7 @@ Post-Deployment Verification & Database Contract (Phase 4)`}
                           {mq.a}
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}

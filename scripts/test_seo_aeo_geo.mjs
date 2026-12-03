@@ -189,14 +189,14 @@ check("/about contains AboutPage and authoritative external citations", () => {
   assert.ok(aboutHtml.includes("https://owasp.org"));
 });
 
-check("/guides hub and all 6 guide articles emit CollectionPage / Article + og:type=article", () => {
+check(`/guides hub and all ${manifest.counts.guideCount} guide articles emit CollectionPage / Article + og:type=article`, () => {
   const hubHtml = fs.readFileSync(path.join(distDir, "guides.html"), "utf8");
   const hubSchemas = [...hubHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
     JSON.parse(m[1])
   );
   const coll = hubSchemas.find((s) => s["@type"] === "CollectionPage");
   assert.ok(coll);
-  assert.strictEqual(coll.mainEntity.itemListElement.length, 6);
+  assert.strictEqual(coll.mainEntity.itemListElement.length, manifest.counts.guideCount);
 
   for (const item of coll.mainEntity.itemListElement) {
     const slugPath = item.url.replace("https://prepspaces.com/", "") + ".html";
@@ -647,6 +647,105 @@ check("Phase 4.3 & 4.4: All 285 modules have real bundled HTML, dedicated legal/
   }
   const guidesHtml = fs.readFileSync(path.join(distDir, "guides/technical-interview-preparation-roadmap.html"), "utf8");
   assert.ok(!guidesHtml.includes("Browse All 10 Masterclasses"), "Guide still says 10 Masterclasses");
+});
+
+check("Phase 5.1: All FAQ and Q&A accordion answers stay in React DOM (AccordionPanel) & prerendered HTML", () => {
+  const aiPageSrc = fs.readFileSync(path.join(projectRoot, "src/Pages/AIInterviewLanding.jsx"), "utf8");
+  const conceptPageSrc = fs.readFileSync(path.join(projectRoot, "src/Pages/ConceptDetail.jsx"), "utf8");
+  const accordionPanelSrc = fs.readFileSync(path.join(projectRoot, "src/Componets/AccordionPanel.jsx"), "utf8");
+
+  assert.ok(accordionPanelSrc.includes('isOpen ? undefined : "until-found"'), "AccordionPanel must use hidden=\"until-found\"");
+  assert.ok(accordionPanelSrc.includes("beforematch"), "AccordionPanel must listen for beforematch");
+  assert.ok(aiPageSrc.includes("<AccordionPanel"), "AIInterviewLanding must render FAQ answers via AccordionPanel");
+  assert.ok(!/\{isOpen\s*&&\s*\(\s*<p/.test(aiPageSrc), "AIInterviewLanding must not unmount closed FAQ answers");
+  assert.ok(conceptPageSrc.includes("<AccordionPanel"), "ConceptDetail must render Q&A answers via AccordionPanel");
+  assert.ok(!/\{isOpen\s*&&\s*\(\s*<p/.test(conceptPageSrc), "ConceptDetail must not unmount closed Q&A answers");
+
+  // Verify no module Q&A accordions unmount answers cleanly
+  const unmountedQaFiles = [];
+  for (const file of walkSrc(path.join(projectRoot, "src/Componets"))) {
+    const src = fs.readFileSync(file, "utf8");
+    if (
+      /\{(?:isOpen|isExpanded|expandedQA\[[^\]]+\]|expandedQa\[[^\]]+\]|openMasteryIndex\s*===|expandedInterviewQuestion\s*===|expandedInterviewId\s*===|openInterviewId\s*===)\s*&&\s*\(/.test(
+        src
+      )
+    ) {
+      unmountedQaFiles.push(path.relative(projectRoot, file));
+    }
+  }
+  assert.strictEqual(unmountedQaFiles.length, 0, `Conditional Q&A unmounting remains in: ${unmountedQaFiles.join(", ")}`);
+
+  // Verify prerendered HTML contains ALL AI FAQ answers and module Q&A answers directly
+  const aiHtml = fs.readFileSync(path.join(distDir, "ai-interview.html"), "utf8");
+  assert.ok(aiHtml.includes("Question 1 free"), "Prerendered /ai-interview missing FAQ text");
+  assert.ok(aiHtml.includes("All 10 flagship engineering interview tracks"), "Prerendered /ai-interview missing last FAQ answer");
+
+  const modAiSystemsHtml = fs.readFileSync(path.join(distDir, "learning/system-design/ai-systems.html"), "utf8");
+  assert.ok(modAiSystemsHtml.includes("KV-cache"), "Prerendered AI Systems module missing Q&A content");
+  assert.ok(modAiSystemsHtml.length > 8000, "Prerendered AI Systems module should contain extracted Q&A answers");
+});
+
+check("Phase 5.2 – 5.6: Answer-first, accessible tables, freshness/reviewer + TODO, 2-way clusters, AEO guides & 15 Concept Hubs", () => {
+  assert.strictEqual(manifest.counts.conceptCategoryCount, 15, `Expected 15 concept hubs, got ${manifest.counts.conceptCategoryCount}`);
+  assert.strictEqual(manifest.counts.conceptCount, 82, `Expected 82 concepts, got ${manifest.counts.conceptCount}`);
+  assert.strictEqual(manifest.counts.guideCount, 8, `Expected 8 guides, got ${manifest.counts.guideCount}`);
+
+  // 1. New AEO guide pages & /about entity page
+  for (const rel of [
+    "about.html",
+    "ai-interview.html",
+    "guides/ai-mock-interview-scoring-rubric.html",
+    "guides/prepspaces-vs-traditional-mock-interviews.html",
+  ]) {
+    const html = fs.readFileSync(path.join(distDir, rel), "utf8");
+    assert.ok(html.includes("Last updated:"), `Missing Last updated on ${rel}`);
+    assert.ok(html.includes("Reviewed by PrepSpaces Engineering Team"), `Missing reviewer attribution on ${rel}`);
+    assert.ok(html.includes("<table") && html.includes('tabindex="0"') && html.includes('scope="col"'), `Missing accessible table on ${rel}`);
+    assert.ok(html.includes("<ol"), `Missing ordered <ol> steps on ${rel}`);
+    assert.ok(!html.includes("AggregateRating"), `No fake AggregateRating allowed on ${rel}`);
+  }
+
+  const aboutHtml = fs.readFileSync(path.join(distDir, "about.html"), "utf8");
+  assert.ok(aboutHtml.includes("What Is PrepSpaces?"), "/about missing What Is PrepSpaces entity section");
+
+  const rubricHtml = fs.readFileSync(path.join(distDir, "guides/ai-mock-interview-scoring-rubric.html"), "utf8");
+  for (const crit of ["Relevance", "Technical Correctness", "Depth", "Clarity", "Communication"]) {
+    assert.ok(rubricHtml.includes(crit), `Scoring rubric guide missing criterion ${crit}`);
+  }
+
+  // 2. Data Science & Data Analytics Concept Hubs & Lessons in dist/, sitemap.xml, llms.txt
+  const sitemapXml = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
+  const llmsTxt = fs.readFileSync(path.join(distDir, "llms.txt"), "utf8");
+  for (const pathUrl of [
+    "/concepts/data-science",
+    "/concepts/data-science/ab-testing-statistical-power",
+    "/concepts/data-analytics",
+    "/concepts/data-analytics/sql-window-functions",
+    "/guides/ai-mock-interview-scoring-rubric",
+    "/guides/prepspaces-vs-traditional-mock-interviews",
+  ]) {
+    assert.ok(sitemapXml.includes(`https://prepspaces.com${pathUrl}`), `Missing ${pathUrl} in sitemap.xml`);
+    const file = path.join(distDir, `${pathUrl.slice(1)}.html`);
+    assert.ok(fs.existsSync(file), `Missing prerendered HTML for ${pathUrl}`);
+  }
+  assert.ok(llmsTxt.includes("/concepts/data-science"), "Missing Data Science hub in llms.txt");
+  assert.ok(llmsTxt.includes("/concepts/data-analytics"), "Missing Data Analytics hub in llms.txt");
+
+  // 3. Two-way clusters & TODO editorial marker
+  const dsConceptHtml = fs.readFileSync(
+    path.join(distDir, "concepts/data-science/ab-testing-statistical-power.html"),
+    "utf8"
+  );
+  assert.ok(dsConceptHtml.includes("/learning/data-science/experimental-design-ab-testing"), "Concept missing link to module");
+  assert.ok(dsConceptHtml.includes("/guides/ai-mock-interview-scoring-rubric"), "Concept missing link to guide");
+  assert.ok(dsConceptHtml.includes("Reviewed by PrepSpaces Engineering Team"), "Concept missing reviewer attribution");
+
+  const contentShellSrc = fs.readFileSync(path.join(projectRoot, "src/Componets/ContentExperienceShell.jsx"), "utf8");
+  assert.ok(contentShellSrc.includes('"data-analytics": "data-analytics"'), "ContentExperienceShell missing data-analytics cluster mapping");
+  assert.ok(contentShellSrc.includes('"data-science": "data-science"'), "ContentExperienceShell missing data-science cluster mapping");
+
+  const seoContentSrc = fs.readFileSync(path.join(projectRoot, "src/data/seoContent.js"), "utf8");
+  assert.ok(seoContentSrc.includes("TODO(editorial)"), "Missing Rule 4 editorial TODO marker for founder/reviewer bio");
 });
 
 console.log(`\n==============================================`);

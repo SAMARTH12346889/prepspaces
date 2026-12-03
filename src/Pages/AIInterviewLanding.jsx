@@ -5,6 +5,7 @@ import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
 import PracticeCTA from "../Componets/PracticeCTA";
 import SampleInterviewReport from "../Componets/SampleInterviewReport";
+import AccordionPanel from "../Componets/AccordionPanel";
 import { buildInterviewUrl, parseInterviewPrefillParams } from "../utils/interviewParams";
 import {
   AI_INTERVIEW_PAGE,
@@ -19,6 +20,7 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  Clock,
   ShieldCheck,
   BarChart3,
   Volume2,
@@ -187,9 +189,16 @@ export default function AIInterviewLanding() {
           aria-labelledby="what-is-ai-interview"
           className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs"
         >
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
-            Platform Overview
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              Platform Overview
+            </span>
+            {/* TODO(editorial): Add named engineering reviewer bio and profile link once provided. */}
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+              <Clock size={12} />
+              <span>Last updated: {BRAND_INFO.lastUpdated} &bull; {BRAND_INFO.reviewerAttribution}</span>
+            </p>
+          </div>
           <h2 id="what-is-ai-interview" className="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#18181b]">
             What Is PrepSpaces AI Interview Practice?
           </h2>
@@ -256,13 +265,13 @@ export default function AIInterviewLanding() {
               5-Step Workflow
             </span>
             <h2 id="how-ai-works" className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#18181b]">
-              How Online AI Mock Interviews Work on PrepSpaces
+              How Do Online AI Mock Interviews Work on PrepSpaces?
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 list-none p-0 m-0">
             {AI_INTERVIEW_PAGE.howItWorksSteps.map((item) => (
-              <article
+              <li
                 key={item.step}
                 className="rounded-2xl border border-[#e7e3da] bg-white p-5 shadow-2xs flex flex-col"
               >
@@ -271,9 +280,9 @@ export default function AIInterviewLanding() {
                 </span>
                 <h3 className="mt-3 text-base font-bold text-[#18181b]">{item.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-stone-600 flex-1">{item.detail}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         {/* Who It Is For & Why PrepSpaces */}
@@ -371,7 +380,94 @@ export default function AIInterviewLanding() {
           </div>
         </section>
 
-        {/* Frequently Asked Questions (AEO Section) */}
+        {/* 1-10 Scoring Rubric & Traditional Mock Comparison (AEO Structured Tables) */}
+        <section aria-labelledby="rubric-and-comparison" className="space-y-6">
+          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                  Transparent Evaluation
+                </span>
+                <h2 id="rubric-and-comparison" className="mt-1 text-xl sm:text-2xl font-extrabold text-[#18181b]">
+                  How Are Answers Scored on the 1–10 Rubric?
+                </h2>
+              </div>
+              <Link
+                to="/guides/ai-mock-interview-scoring-rubric"
+                className="text-xs font-bold text-[#ea580c] hover:underline shrink-0"
+              >
+                Read full scoring rubric guide &rarr;
+              </Link>
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Every response with 3 or more words is evaluated across 5 criteria from 1 to 10 (skipped or blank answers under 3 words record 0/10 locally). Voice mode audio is processed in-session for transcription and not stored persistently on PrepSpaces servers.
+            </p>
+            <div className="overflow-x-auto rounded-2xl border border-stone-200" tabIndex={0}>
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <caption className="sr-only">PrepSpaces 5-Criteria 1–10 Interview Scoring Rubric</caption>
+                <thead className="bg-[#faf8f4] border-b border-stone-200 text-stone-800">
+                  <tr>
+                    <th scope="col" className="p-3.5 font-bold">Criterion</th>
+                    <th scope="col" className="p-3.5 font-bold">Scale</th>
+                    <th scope="col" className="p-3.5 font-bold">What Evaluators Check</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100 bg-white">
+                  {AI_INTERVIEW_PAGE.rubricCriteria.map((row) => (
+                    <tr key={row.criterion}>
+                      <th scope="row" className="p-3.5 font-bold text-[#18181b] whitespace-nowrap">{row.criterion}</th>
+                      <td className="p-3.5 font-mono text-[#ea580c] font-bold whitespace-nowrap">{row.scale}</td>
+                      <td className="p-3.5 text-stone-600 leading-relaxed">{row.whatIsChecked}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                  Format Comparison
+                </span>
+                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#18181b]">
+                  How Does PrepSpaces Compare to Traditional Mock Interviews?
+                </h2>
+              </div>
+              <Link
+                to="/guides/prepspaces-vs-traditional-mock-interviews"
+                className="text-xs font-bold text-[#ea580c] hover:underline shrink-0"
+              >
+                Read full comparison guide &rarr;
+              </Link>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-stone-200" tabIndex={0}>
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <caption className="sr-only">{AI_INTERVIEW_PAGE.comparisonTable.caption}</caption>
+                <thead className="bg-[#faf8f4] border-b border-stone-200 text-stone-800">
+                  <tr>
+                    {AI_INTERVIEW_PAGE.comparisonTable.headers.map((h) => (
+                      <th key={h} scope="col" className="p-3.5 font-bold whitespace-nowrap">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-100 bg-white">
+                  {AI_INTERVIEW_PAGE.comparisonTable.rows.map((cells) => (
+                    <tr key={cells[0]}>
+                      <th scope="row" className="p-3.5 font-bold text-[#18181b]">{cells[0]}</th>
+                      {cells.slice(1).map((cell, cIdx) => (
+                        <td key={cIdx} className="p-3.5 text-stone-600 leading-relaxed">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Frequently Asked Questions (AEO Section - Always in DOM via AccordionPanel) */}
         <section
           aria-labelledby="ai-interview-faq"
           className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs"
@@ -386,29 +482,35 @@ export default function AIInterviewLanding() {
           <div className="mt-6 divide-y divide-stone-200/80 border-t border-stone-200/80">
             {AI_INTERVIEW_PAGE.faqs.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
+              const panelId = `ai-interview-faq-panel-${idx}`;
               return (
                 <div key={faq.question} className="py-4">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer text-sm sm:text-base font-bold text-[#18181b]"
+                    >
+                      <span>{faq.question}</span>
+                      <ChevronDown
+                        size={18}
+                        aria-hidden="true"
+                        className={`shrink-0 text-stone-500 transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-[#ea580c]" : ""
+                        }`}
+                      />
+                    </button>
+                  </h3>
+                  <AccordionPanel
+                    id={panelId}
+                    isOpen={isOpen}
+                    onMatch={() => setOpenFaqIndex(idx)}
+                    className="mt-2.5 text-xs sm:text-sm leading-relaxed text-stone-600 pr-6"
                   >
-                    <h3 className="text-sm sm:text-base font-bold text-[#18181b]">
-                      {faq.question}
-                    </h3>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-stone-500 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#ea580c]" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-stone-600 pr-6">
-                      {faq.answer}
-                    </p>
-                  )}
+                    <p>{faq.answer}</p>
+                  </AccordionPanel>
                 </div>
               );
             })}
@@ -426,7 +528,7 @@ export default function AIInterviewLanding() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <Link
               to="/guides/ai-interview-preparation-guide"
               className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 hover:border-orange-300 transition"
@@ -437,21 +539,30 @@ export default function AIInterviewLanding() {
               </p>
             </Link>
             <Link
+              to="/guides/ai-mock-interview-scoring-rubric"
+              className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 hover:border-orange-300 transition"
+            >
+              <h3 className="text-xs font-bold text-[#18181b]">1–10 Scoring Rubric</h3>
+              <p className="mt-1 text-[11px] text-stone-600">
+                Inspect all 5 evaluation dimensions, grade bands, and local fallback checks.
+              </p>
+            </Link>
+            <Link
+              to="/guides/prepspaces-vs-traditional-mock-interviews"
+              className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 hover:border-orange-300 transition"
+            >
+              <h3 className="text-xs font-bold text-[#18181b]">PrepSpaces vs Peer/Coach</h3>
+              <p className="mt-1 text-[11px] text-stone-600">
+                When AI sprints accelerate prep vs when live human mocks add value.
+              </p>
+            </Link>
+            <Link
               to="/guides/interview-questions-for-freshers"
               className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 hover:border-orange-300 transition"
             >
               <h3 className="text-xs font-bold text-[#18181b]">Questions for Freshers</h3>
               <p className="mt-1 text-[11px] text-stone-600">
                 Essential OS, Networking, SQL, and project architecture basics for graduates.
-              </p>
-            </Link>
-            <Link
-              to="/guides/hr-and-behavioral-interview-questions"
-              className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 hover:border-orange-300 transition"
-            >
-              <h3 className="text-xs font-bold text-[#18181b]">HR &amp; Behavioral STAR Guide</h3>
-              <p className="mt-1 text-[11px] text-stone-600">
-                Deliver high-trust behavioral answers within 90–120 seconds.
               </p>
             </Link>
           </div>

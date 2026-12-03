@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -839,7 +840,7 @@ export default function BackendCurriculumRenderer({ data }) {
             </div>
 
             {/* Section Body */}
-            {isExpanded && (
+            <AccordionPanel isOpen={Boolean(isExpanded)}>
               <div className="px-5 sm:px-7 pb-6 sm:pb-8 pt-1 border-t border-stone-100 space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed">
                 {section.groupedBlocks.map((block, idx) => renderBlock(block, idx))}
 
@@ -892,7 +893,7 @@ export default function BackendCurriculumRenderer({ data }) {
                   </div>
                 </div>
               </div>
-            )}
+            </AccordionPanel>
           </section>
         );
       })}

@@ -6,6 +6,7 @@ import PracticeCTA from "../Componets/PracticeCTA";
 import NotFound from "./NotFound";
 import { buildInterviewUrl } from "../utils/interviewParams";
 import { getGuideBySlug, INTERVIEW_GUIDES, BRAND_INFO } from "../data/seoContent";
+import { ALL_CONCEPTS } from "../data/conceptsIndex";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ExternalLink, Mic } from "lucide-react";
 
 export default function GuideArticle() {
@@ -17,6 +18,10 @@ export default function GuideArticle() {
   }
 
   const relatedGuides = INTERVIEW_GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const relatedConcepts = (guide.relatedConcepts || [])
+    .map((route) => ALL_CONCEPTS.find((c) => c.route === route))
+    .filter(Boolean);
+  const relatedModules = guide.relatedModules || [];
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#1c1917] flex flex-col antialiased font-sans selection:bg-[#f97316] selection:text-white overflow-x-clip">
@@ -66,7 +71,10 @@ export default function GuideArticle() {
                 <Clock size={13} />
                 <span>{guide.readTime}</span>
               </span>
-              <span className="text-xs font-mono text-stone-400">Updated {guide.publishedDate}</span>
+              {/* TODO(editorial): Replace generic engineering-team attribution with named reviewer credentials when supplied. */}
+              <span className="text-xs font-mono text-stone-500">
+                Last updated: {guide.updatedDate || guide.publishedDate} &bull; {guide.reviewedBy || BRAND_INFO.reviewerAttribution}
+              </span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#18181b] leading-tight">
@@ -110,6 +118,53 @@ export default function GuideArticle() {
             />
           </section>
 
+          {/* Step-by-Step Workflow (Ordered List for AEO) */}
+          {guide.steps?.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-xl font-extrabold text-[#18181b]">Step-by-Step Action Checklist</h2>
+              <ol className="list-decimal list-inside space-y-2 rounded-2xl border border-stone-200/80 bg-[#faf8f4] p-5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                {guide.steps.map((stepText) => (
+                  <li key={stepText}>{stepText}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {/* Accessible Structured Comparison / Rubric Tables */}
+          {guide.tables?.length > 0 && (
+            <div className="space-y-6">
+              {guide.tables.map((tbl) => (
+                <section key={tbl.heading} className="space-y-2.5">
+                  <h2 className="text-xl font-extrabold text-[#18181b]">{tbl.heading}</h2>
+                  <div className="overflow-x-auto rounded-2xl border border-stone-200" tabIndex={0}>
+                    <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                      {tbl.caption && <caption className="sr-only">{tbl.caption}</caption>}
+                      <thead className="bg-[#faf8f4] border-b border-stone-200 text-stone-800">
+                        <tr>
+                          {tbl.headers.map((header) => (
+                            <th key={header} scope="col" className="p-3.5 font-bold whitespace-nowrap">
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-stone-100 bg-white">
+                        {tbl.rows.map((cells) => (
+                          <tr key={cells[0]}>
+                            <th scope="row" className="p-3.5 font-bold text-[#18181b]">{cells[0]}</th>
+                            {cells.slice(1).map((cell, cIdx) => (
+                              <td key={cIdx} className="p-3.5 text-stone-600 leading-relaxed">{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+
           {/* Main Article Sections */}
           <div className="space-y-6">
             {guide.sections.map((sec) => (
@@ -123,6 +178,51 @@ export default function GuideArticle() {
               </section>
             ))}
           </div>
+
+          {/* Bidirectional Concept & Module Topic Cluster Links */}
+          {(relatedConcepts.length > 0 || relatedModules.length > 0) && (
+            <section className="pt-5 border-t border-stone-100 space-y-4">
+              <h2 className="text-lg font-extrabold text-[#18181b]">
+                Connected Concept Deep Dives &amp; Course Modules
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {relatedConcepts.length > 0 && (
+                  <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 space-y-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                      Related Concept Lessons
+                    </h3>
+                    <ul className="space-y-1.5 text-xs">
+                      {relatedConcepts.map((c) => (
+                        <li key={c.route}>
+                          <Link to={c.route} className="font-semibold text-stone-800 hover:text-[#ea580c] inline-flex items-center gap-1">
+                            <span>{c.title}</span>
+                            <ArrowRight size={12} />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {relatedModules.length > 0 && (
+                  <div className="rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 space-y-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                      Related Course Modules
+                    </h3>
+                    <ul className="space-y-1.5 text-xs">
+                      {relatedModules.map((m) => (
+                        <li key={m.route}>
+                          <Link to={m.route} className="font-semibold text-stone-800 hover:text-[#ea580c] inline-flex items-center gap-1">
+                            <span>{m.title}</span>
+                            <ArrowRight size={12} />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* Authoritative References */}
           {guide.citations?.length > 0 && (
@@ -153,7 +253,7 @@ export default function GuideArticle() {
             <div>
               <h2 className="text-base sm:text-lg font-extrabold">Put This Strategy Into Live Practice</h2>
               <p className="mt-1 text-xs text-stone-300">
-                Run a 7-question spoken AI mock interview on PrepSpaces across 10 engineering courses.
+                Run a free 3-question voice or text AI mock interview (Keep going up to 7) across {BRAND_INFO.courseCount} engineering tracks.
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5 shrink-0">

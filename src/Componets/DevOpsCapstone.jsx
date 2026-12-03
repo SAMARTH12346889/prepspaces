@@ -1,4 +1,5 @@
 import useModuleContent from "../hooks/useModuleContent";
+import AccordionPanel from "./AccordionPanel";
 import ModuleLoadingSkeleton from "./ModuleLoadingSkeleton";
 import ModuleErrorState from "./ModuleErrorState";
 import React, { useState, useMemo } from "react";
@@ -1450,7 +1451,7 @@ return (
                       </div>
                     </div>
 
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="mt-5 pt-4 border-t border-stone-100 space-y-4">
                         <div className="space-y-2">
                           {mq.options.map((opt, oIdx) => (
@@ -1483,7 +1484,7 @@ return (
                           {mq.a}
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Layers,
@@ -2806,12 +2807,12 @@ contract StudentRegistryTest is Test {
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
                       </button>
 
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-[#fbfaf7] border-t border-[#ece8de] text-xs text-neutral-700 leading-relaxed space-y-1">
                           <strong className="text-neutral-900 block font-sans">Model Answer:</strong>
                           <p>{sq.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}
@@ -2841,12 +2842,12 @@ contract StudentRegistryTest is Test {
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
                       </button>
 
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-[#fbfaf7] border-t border-[#ece8de] text-xs text-neutral-700 leading-relaxed space-y-1">
                           <strong className="text-neutral-900 block font-sans">Technical Analysis:</strong>
                           <p>{tq.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}

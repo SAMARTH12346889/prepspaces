@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Coins,
@@ -2816,13 +2817,13 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                           </span>
                         </button>
 
-                        {isOpen && (
+                        <AccordionPanel isOpen={Boolean(isOpen)}>
                           <div className="p-4 sm:p-6 bg-white border-t border-stone-200 text-xs text-stone-700 space-y-3 leading-relaxed">
                             <div className="whitespace-pre-line font-sans">
                               {iq.answer}
                             </div>
                           </div>
-                        )}
+                        </AccordionPanel>
                         <div className="px-4 pb-3 sm:px-5">
                           <PracticeCTA
                             topic="blockchain"

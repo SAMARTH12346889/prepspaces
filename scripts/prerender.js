@@ -24,6 +24,7 @@ import { buildSiteManifest } from "./lib/routeManifest.mjs";
 import { writeGeneratedManifest } from "./sync_manifest.mjs";
 import { generateLlmsFiles } from "./lib/llmsGenerator.mjs";
 import { createModuleContentRenderer } from "./lib/moduleContentRenderer.mjs";
+import { getRelatedGuidesForTopic } from "../src/utils/interviewParams.js";
 
 const {
   CONCEPT_CATEGORIES,
@@ -405,6 +406,24 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     const coursesHtml = AI_INTERVIEW_COURSE_LINKS
       .map((c) => `<li><a href="${c.route}" style="color: #ea580c; font-weight: 600;">${escapeHtml(c.title)} (${c.modules} Modules)</a> — ${escapeHtml(c.summary)}</li>`)
       .join("");
+    const rubricRowsHtml = AI_INTERVIEW_PAGE.rubricCriteria
+      .map(
+        (r) =>
+          `<tr><th scope="row" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left;">${escapeHtml(r.criterion)}</th><td style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; font-weight: 700; color: #ea580c;">${escapeHtml(r.scale)}</td><td style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; color: #44403c;">${escapeHtml(r.whatIsChecked)}</td></tr>`
+      )
+      .join("");
+    const compHeadersHtml = AI_INTERVIEW_PAGE.comparisonTable.headers
+      .map((h) => `<th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">${escapeHtml(h)}</th>`)
+      .join("");
+    const compRowsHtml = AI_INTERVIEW_PAGE.comparisonTable.rows
+      .map(
+        (row) =>
+          `<tr><th scope="row" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left;">${escapeHtml(row[0])}</th>${row
+            .slice(1)
+            .map((c) => `<td style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; color: #44403c;">${escapeHtml(c)}</td>`)
+            .join("")}</tr>`
+      )
+      .join("");
     const faqHtml = AI_INTERVIEW_PAGE.faqs
       .map((f) => `<section style="margin-bottom: 1rem;"><h3 style="font-size: 1rem; font-weight: 700; color: #18181b;">${escapeHtml(f.question)}</h3><p style="font-size: 0.95rem; line-height: 1.6; color: #44403c;">${escapeHtml(f.answer)}</p></section>`)
       .join("");
@@ -414,6 +433,8 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         ${breadcrumbHtml}
         <header style="margin-bottom: 2rem;">
           <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">AI Interview Practice Across ${manifest.counts.interviewTrackCount} Engineering Interview Tracks</h1>
+          <!-- TODO(editorial): Add named reviewer bio & LinkedIn URL once supplied -->
+          <p style="font-size: 0.8rem; color: #78716c; margin-bottom: 0.65rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <p style="font-size: 1.05rem; line-height: 1.6; color: #44403c; margin-bottom: 1rem;">${escapeHtml(AI_INTERVIEW_PAGE.directDefinition)}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.65rem;">
             <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min) &rarr;</a>
@@ -430,22 +451,37 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
             <p style="font-size: 0.9rem; color: #92400e; margin: 0;"><strong>What to improve:</strong> State stale-read behavior after writes and write-through latency trade-offs.</p>
           </section>
           <article style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How AI Mock Interviews Work on PrepSpaces</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Do Online AI Mock Interviews Work on PrepSpaces?</h2>
             <ol style="line-height: 1.75; color: #44403c; padding-left: 1.25rem; margin-bottom: 1.5rem;">${stepsHtml}</ol>
             <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">${manifest.counts.interviewTrackCount} Unlocked Technical Interview Tracks (${manifest.counts.interviewModuleCount} Interview Modules)</h2>
             <ul style="line-height: 1.75; color: #44403c; padding-left: 1.25rem; margin-bottom: 1.5rem;">${coursesHtml}</ul>
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Are Answers Scored on the 1–10 Rubric?</h2>
+            <div style="overflow-x: auto; margin-bottom: 1.5rem;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">Criterion</th><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">Scale</th><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">What Evaluators Check</th></tr></thead><tbody>${rubricRowsHtml}</tbody></table></div>
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Does PrepSpaces Compare to Traditional Mock Interviews?</h2>
+            <div style="overflow-x: auto; margin-bottom: 1.5rem;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr>${compHeadersHtml}</tr></thead><tbody>${compRowsHtml}</tbody></table></div>
             <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">Frequently Asked Questions About AI Interviews</h2>
             ${faqHtml}
           </article>
           <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min)</a>
             <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse free courses</a>
-            <a href="/guides" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Interview Prep Guides</a>
+            <a href="/guides/ai-mock-interview-scoring-rubric" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">1–10 Scoring Rubric</a>
+            <a href="/guides/prepspaces-vs-traditional-mock-interviews" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">PrepSpaces vs Traditional Mocks</a>
+            <a href="/guides" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">All Interview Guides</a>
           </nav>
         </main>
       </div>
     </div>`;
   } else if (route === "/about") {
+    const workflowHtml = ABOUT_PAGE.whatIsPrepSpacesEntity.workflowSteps
+      .map((s) => `<li>${escapeHtml(s)}</li>`)
+      .join("");
+    const factsRowsHtml = ABOUT_PAGE.platformFacts
+      .map(
+        (f) =>
+          `<tr><th scope="row" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left;">${escapeHtml(f.label)}</th><td style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; color: #44403c;">${escapeHtml(f.value)}</td></tr>`
+      )
+      .join("");
     const pillarsHtml = ABOUT_PAGE.pillars
       .map((p) => `<section style="margin-bottom: 1rem;"><h2 style="font-size: 1.25rem; font-weight: 700; color: #18181b;">${escapeHtml(p.title)}</h2><p style="font-size: 0.95rem; line-height: 1.6; color: #44403c;">${escapeHtml(p.detail)}</p></section>`)
       .join("");
@@ -456,16 +492,26 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     semanticContent = `<div id="root">
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 68rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
         ${breadcrumbHtml}
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">About PrepSpaces: AI Interview Practice &amp; Systems Engineering Education</h1>
-        <p style="font-size: 1.05rem; line-height: 1.6; color: #44403c; margin-bottom: 1.5rem;">${escapeHtml(ABOUT_PAGE.missionSummary)}</p>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.5rem;">About PrepSpaces: AI Interview Practice &amp; Systems Engineering Education</h1>
+        <!-- TODO(editorial): Add named founder bio, credentials & LinkedIn URL once supplied -->
+        <p style="font-size: 0.82rem; color: #78716c; margin-bottom: 0.85rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
+        <p style="font-size: 1.05rem; line-height: 1.6; color: #44403c; margin-bottom: 1.25rem;">${escapeHtml(ABOUT_PAGE.missionSummary)}</p>
+        <section style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #18181b; margin-bottom: 0.5rem;">${escapeHtml(ABOUT_PAGE.whatIsPrepSpacesEntity.heading)}</h2>
+          <p style="font-size: 0.95rem; line-height: 1.6; color: #44403c; margin-bottom: 0.75rem;">${escapeHtml(ABOUT_PAGE.whatIsPrepSpacesEntity.summary)}</p>
+          <ol style="line-height: 1.75; color: #44403c; padding-left: 1.25rem;">${workflowHtml}</ol>
+        </section>
         <article style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.5rem;">
           ${pillarsHtml}
+          <h2 style="font-size: 1.25rem; font-weight: 700; margin-top: 1.25rem; margin-bottom: 0.65rem;">Verified Platform Specifications</h2>
+          <div style="overflow-x: auto; margin-bottom: 1.25rem;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">Attribute</th><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">Verified Specification</th></tr></thead><tbody>${factsRowsHtml}</tbody></table></div>
           <h2 style="font-size: 1.25rem; font-weight: 700; margin-top: 1.25rem;">Curriculum Standards &amp; References</h2>
           <ul style="line-height: 1.75; color: #44403c; padding-left: 1.25rem;">${citesHtml}</ul>
         </article>
         <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
           <a href="/ai-interview" style="color: #ea580c; font-weight: 700;">AI Interview Practice</a>
           <a href="/learning" style="color: #ea580c; font-weight: 700;">${manifest.counts.trackCount} Engineering Tracks</a>
+          <a href="/concepts" style="color: #ea580c; font-weight: 700;">${manifest.counts.conceptCount} Concept Guides</a>
           <a href="/guides" style="color: #ea580c; font-weight: 700;">Interview Guides</a>
         </nav>
       </div>
@@ -483,20 +529,56 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       </div>
     </div>`;
   } else if (matchedGuide) {
+    const stepsHtml = matchedGuide.steps?.length
+      ? `<section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.2rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;">Step-by-Step Action Checklist</h2><ol style="line-height: 1.75; color: #44403c; padding-left: 1.35rem;">${matchedGuide.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol></section>`
+      : "";
+    const tablesHtml = matchedGuide.tables?.length
+      ? matchedGuide.tables
+          .map(
+            (tbl) =>
+              `<section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.2rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;">${escapeHtml(tbl.heading)}</h2><div style="overflow-x: auto;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr>${tbl.headers
+                .map((h) => `<th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">${escapeHtml(h)}</th>`)
+                .join("")}</tr></thead><tbody>${tbl.rows
+                .map(
+                  (row) =>
+                    `<tr><th scope="row" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left;">${escapeHtml(row[0])}</th>${row
+                      .slice(1)
+                      .map((c) => `<td style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; color: #44403c;">${escapeHtml(c)}</td>`)
+                      .join("")}</tr>`
+                )
+                .join("")}</tbody></table></div></section>`
+          )
+          .join("")
+      : "";
     const sectionsHtml = matchedGuide.sections
       .map((sec) => `<section style="margin-bottom: 1.25rem;"><h2 style="font-size: 1.25rem; font-weight: 700; color: #18181b;">${escapeHtml(sec.heading)}</h2>${sec.paragraphs.map((p) => `<p style="font-size: 0.95rem; line-height: 1.65; color: #44403c;">${escapeHtml(p)}</p>`).join("")}</section>`)
       .join("");
     const takeawaysHtml = matchedGuide.keyTakeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+    const relConcepts = (matchedGuide.relatedConcepts || [])
+      .map((r) => ALL_CONCEPTS.find((c) => c.route === r))
+      .filter(Boolean);
+    const relClusterHtml =
+      relConcepts.length > 0 || matchedGuide.relatedModules?.length
+        ? `<section style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e7e3da;"><h2 style="font-size: 1.15rem; font-weight: 700;">Connected Concept Deep Dives &amp; Course Modules</h2><ul style="line-height: 1.75; padding-left: 1.25rem;">${relConcepts
+            .map((c) => `<li><a href="${escapeHtml(c.route)}" style="color: #ea580c; font-weight: 600;">${escapeHtml(c.title)}</a></li>`)
+            .join("")}${(matchedGuide.relatedModules || [])
+            .map((m) => `<li><a href="${escapeHtml(m.route)}" style="color: #44403c; font-weight: 600;">${escapeHtml(m.title)}</a></li>`)
+            .join("")}</ul></section>`
+        : "";
     semanticContent = `<div id="root">
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 64rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
         ${breadcrumbHtml}
         <article style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 2rem;">
+          <p style="font-size: 0.8rem; color: #78716c; margin-bottom: 0.5rem;">Last updated: ${escapeHtml(matchedGuide.updatedDate || matchedGuide.publishedDate)} &bull; ${escapeHtml(matchedGuide.reviewedBy || BRAND_INFO.reviewerAttribution)}</p>
           <h1 style="font-size: 2rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">${escapeHtml(matchedGuide.title)}</h1>
           <p style="font-size: 1rem; color: #44403c; margin-bottom: 1.25rem;">${escapeHtml(matchedGuide.directAnswer)}</p>
           <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Key Takeaways</h2>
           <ul style="line-height: 1.7; color: #44403c; padding-left: 1.25rem; margin-bottom: 1rem;">${takeawaysHtml}</ul>
           <p style="margin-bottom: 1.5rem;"><a href="/interview?topic=${escapeHtml(matchedGuide.slug)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Practice Free (2 min) &rarr;</a></p>
+          ${stepsHtml}
+          ${tablesHtml}
           ${sectionsHtml}
+          ${relClusterHtml}
           <nav style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="/ai-interview" style="color: #ea580c; font-weight: 700;">Explore AI Interview Practice</a>
             <a href="/guides" style="color: #ea580c; font-weight: 700;">All Interview Guides</a>
@@ -526,22 +608,37 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     </div>`;
   } else if (matchedConceptCategory) {
     const catConcepts = getConceptsByCategory(matchedConceptCategory.id);
+    const catGuides = getRelatedGuidesForTopic(matchedConceptCategory.id);
     const itemsHtml = catConcepts
       .map(
         (c) => `<article style="margin-bottom: 1.25rem;"><h2 style="font-size: 1.2rem; font-weight: 700;"><a href="${c.route}" style="color: #ea580c;">${escapeHtml(c.title)}</a></h2><p style="font-size: 0.95rem; color: #44403c;">${escapeHtml(c.description)}</p></article>`
       )
       .join("");
+    const catGuidesHtml = catGuides
+      .map((g) => `<li><a href="${escapeHtml(g.route)}" style="color: #ea580c; font-weight: 600;">${escapeHtml(g.title)}</a></li>`)
+      .join("");
     semanticContent = `<div id="root">
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 68rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
         ${breadcrumbHtml}
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">${escapeHtml(matchedConceptCategory.title)}</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.5rem;">${escapeHtml(matchedConceptCategory.title)}</h1>
+        <!-- TODO(editorial): Add named engineering reviewer bio once supplied -->
+        <p style="font-size: 0.8rem; color: #78716c; margin-bottom: 0.75rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
         <p style="font-size: 1.05rem; color: #44403c; margin-bottom: 1.5rem;">${escapeHtml(matchedConceptCategory.description)}</p>
-        <main style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem;">${itemsHtml}</main>
-        <nav style="margin-top: 1.5rem; display: flex; gap: 1rem;"><a href="${matchedConceptCategory.companionCourse.route}">${escapeHtml(matchedConceptCategory.companionCourse.title)}</a> <a href="/ai-interview">AI Interview Practice</a></nav>
+        <main style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.5rem;">${itemsHtml}</main>
+        <section style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 1.5rem;"><h2 style="font-size: 1.15rem; font-weight: 700;">Recommended Interview Guides</h2><ul style="line-height: 1.75; padding-left: 1.25rem;">${catGuidesHtml}</ul></section>
+        <nav style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;"><a href="${matchedConceptCategory.companionCourse.route}">${escapeHtml(matchedConceptCategory.companionCourse.title)}</a> <a href="/ai-interview">AI Interview Practice</a></nav>
       </div>
     </div>`;
   } else if (matchedConcept) {
     const catObj = getConceptCategory(matchedConcept.category);
+    const conceptGuides = (matchedConcept.relatedGuides || [])
+      .map((r) => INTERVIEW_GUIDES.find((g) => g.route === r))
+      .filter(Boolean);
+    const resolvedConceptGuides =
+      conceptGuides.length > 0 ? conceptGuides : getRelatedGuidesForTopic(matchedConcept.category);
+    const relatedGuidesHtml = resolvedConceptGuides
+      .map((g) => `<li><a href="${escapeHtml(g.route)}" style="color: #ea580c; font-weight: 600;">${escapeHtml(g.title)}</a></li>`)
+      .join("");
     const sectionsHtml = matchedConcept.sections
       .map(
         (sec) =>
@@ -576,7 +673,8 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 68rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
         ${breadcrumbHtml}
         <article style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 2rem;">
-          <p style="font-size: 0.8rem; color: #78716c;">Category: ${escapeHtml(catObj.title)} &bull; Subcategory: ${escapeHtml(matchedConcept.subcategory)} &bull; Published: ${matchedConcept.publishedAt} &bull; Updated: ${matchedConcept.updatedAt}</p>
+          <!-- TODO(editorial): Add named reviewer credentials once supplied -->
+          <p style="font-size: 0.8rem; color: #78716c;">Category: ${escapeHtml(catObj.title)} &bull; Subcategory: ${escapeHtml(matchedConcept.subcategory)} &bull; Published: ${matchedConcept.publishedAt} &bull; Last updated: ${matchedConcept.updatedAt} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <h1 style="font-size: 2rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">${escapeHtml(matchedConcept.title)}</h1>
           <p style="font-size: 1rem; color: #44403c; margin-bottom: 1rem;">${escapeHtml(matchedConcept.directAnswer)}</p>
           <p style="margin-bottom: 1.25rem;"><a href="${escapeHtml(matchedConcept.practiceAction.to)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Practice Free (2 min) &rarr;</a></p>
@@ -584,11 +682,13 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           ${codeHtml}
           <section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.25rem; font-weight: 700;">Common Mistakes</h2><ul style="line-height: 1.7; color: #44403c; padding-left: 1.25rem;">${mistakesHtml}</ul></section>
           <section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.25rem; font-weight: 700;">Interview Questions</h2>${qaHtml}</section>
-          <section><h2 style="font-size: 1.2rem; font-weight: 700;">Connected Course, Modules &amp; Concepts</h2>
+          <section><h2 style="font-size: 1.2rem; font-weight: 700;">Connected Course, Modules, Guides &amp; Concepts</h2>
             <p><a href="${matchedConcept.relatedCourse.route}" style="color: #ea580c; font-weight: 700;">Course: ${escapeHtml(matchedConcept.relatedCourse.title)}</a> | <a href="${matchedConcept.practiceAction.to}" style="color: #ea580c; font-weight: 700;">${escapeHtml(matchedConcept.practiceAction.label)}</a></p>
             <ul>${relatedModulesHtml}</ul>
             <h3 style="font-size: 1rem; font-weight: 700;">Related Technical Concepts</h3>
             <ul>${relatedConceptsHtml}</ul>
+            <h3 style="font-size: 1rem; font-weight: 700;">Matching Interview Guides</h3>
+            <ul>${relatedGuidesHtml}</ul>
           </section>
         </article>
       </div>

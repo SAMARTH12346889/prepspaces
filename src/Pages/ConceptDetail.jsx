@@ -3,13 +3,15 @@ import { Link, useParams } from "react-router-dom";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
 import PracticeCTA from "../Componets/PracticeCTA";
+import AccordionPanel from "../Componets/AccordionPanel";
 import NotFound from "./NotFound";
 import {
   getConceptByPath,
   getConceptCategory,
   resolveRelatedConcepts,
 } from "../data/conceptsIndex";
-import { BRAND_INFO } from "../data/seoContent";
+import { BRAND_INFO, INTERVIEW_GUIDES } from "../data/seoContent";
+import { getRelatedGuidesForTopic } from "../utils/interviewParams";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -37,6 +39,11 @@ export default function ConceptDetail() {
   }
 
   const relatedConcepts = resolveRelatedConcepts(concept);
+  const explicitGuides = (concept.relatedGuides || [])
+    .map((route) => INTERVIEW_GUIDES.find((g) => g.route === route))
+    .filter(Boolean);
+  const relatedGuides =
+    explicitGuides.length > 0 ? explicitGuides : getRelatedGuidesForTopic(concept.category);
 
   const handleCopyCode = () => {
     if (!concept.codeExample?.code || typeof navigator === "undefined" || !navigator.clipboard) return;
@@ -127,8 +134,9 @@ export default function ConceptDetail() {
                 {concept.description}
               </p>
 
-              <p className="text-[11px] font-mono text-stone-400">
-                Published: {concept.publishedAt} • Last Updated: {concept.updatedAt}
+              {/* TODO(editorial): Replace generic engineering-team attribution with named reviewer credentials when supplied. */}
+              <p className="text-[11px] font-mono text-stone-500">
+                Published: {concept.publishedAt} &bull; Last updated: {concept.updatedAt} &bull; {BRAND_INFO.reviewerAttribution}
               </p>
             </header>
 
@@ -238,27 +246,33 @@ export default function ConceptDetail() {
                 <div className="divide-y divide-stone-200/80 border-t border-b border-stone-200/80">
                   {concept.interviewQuestions.map((qa, idx) => {
                     const isOpen = openQaIndex === idx;
+                    const panelId = `concept-qa-panel-${idx}`;
                     return (
                       <div key={qa.question} className="py-3.5">
-                        <button
-                          type="button"
-                          onClick={() => setOpenQaIndex(isOpen ? -1 : idx)}
-                          aria-expanded={isOpen}
-                          className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
+                        <h3 className="m-0">
+                          <button
+                            type="button"
+                            onClick={() => setOpenQaIndex(isOpen ? -1 : idx)}
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            className="w-full flex items-center justify-between gap-4 text-left cursor-pointer text-sm sm:text-base font-bold text-[#18181b]"
+                          >
+                            <span>{qa.question}</span>
+                            <ChevronDown
+                              size={17}
+                              aria-hidden="true"
+                              className={`shrink-0 text-stone-500 transition-transform ${isOpen ? "rotate-180 text-[#ea580c]" : ""}`}
+                            />
+                          </button>
+                        </h3>
+                        <AccordionPanel
+                          id={panelId}
+                          isOpen={isOpen}
+                          onMatch={() => setOpenQaIndex(idx)}
+                          className="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600 pr-4"
                         >
-                          <h3 className="text-sm sm:text-base font-bold text-[#18181b]">
-                            {qa.question}
-                          </h3>
-                          <ChevronDown
-                            size={17}
-                            className={`shrink-0 text-stone-500 transition-transform ${isOpen ? "rotate-180 text-[#ea580c]" : ""}`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-stone-600 pr-4">
-                            {qa.answer}
-                          </p>
-                        )}
+                          <p>{qa.answer}</p>
+                        </AccordionPanel>
                         <PracticeCTA
                           topic={concept.category}
                           role={concept.title}
@@ -362,6 +376,29 @@ export default function ConceptDetail() {
                   </li>
                 ))}
               </ul>
+              <div className="pt-3 border-t border-stone-100 space-y-2">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                    Matching Interview Guides
+                  </h3>
+                  <Link to="/guides" className="text-xs font-bold text-[#ea580c] hover:underline">
+                    All Guides &rarr;
+                  </Link>
+                </div>
+                <ul className="space-y-1.5 text-xs">
+                  {relatedGuides.map((g) => (
+                    <li key={g.slug}>
+                      <Link
+                        to={g.route}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-stone-200/80 bg-[#faf8f4] hover:border-orange-300 px-3 py-2 font-semibold text-stone-800 transition"
+                      >
+                        <span>{g.title}</span>
+                        <ArrowRight size={12} className="shrink-0 text-[#ea580c]" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </aside>
         </div>

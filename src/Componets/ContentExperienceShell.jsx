@@ -9,6 +9,7 @@ import {
   getTrackOverviewInfo,
   resolveTrackIdFromPathname,
 } from "../utils/interviewParams";
+import { BRAND_INFO } from "../data/seoContent";
 import { inferPageType } from "../services/analyticsService";
 
 const TRACK_TO_CONCEPT_CATEGORY = {
@@ -22,6 +23,8 @@ const TRACK_TO_CONCEPT_CATEGORY = {
   "frontend-engineering": "frontend",
   "backend-engineering": "backend",
   "data-engineering": "data-engineering",
+  "data-analytics": "data-analytics",
+  "data-science": "data-science",
   "machine-learning": "machine-learning",
   blockchain: "blockchain",
 };
@@ -127,7 +130,7 @@ export default function ContentExperienceShell() {
                   </ul>
                 ) : (
                   <p className="text-xs text-stone-600 leading-relaxed">
-                    Reinforce core fundamentals across 72 focused concept lessons.
+                    Reinforce core fundamentals across {BRAND_INFO.conceptCount} focused concept lessons.
                   </p>
                 )}
                 <Link

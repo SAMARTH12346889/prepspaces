@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Layers,
@@ -2527,12 +2528,12 @@ Shared AppStorage (Unified Storage Slots)`}</code></pre>
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
                       </button>
 
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-[#fbfaf7] border-t border-[#ece8de] text-xs text-neutral-700 leading-relaxed space-y-1">
                           <strong className="text-neutral-900 block font-sans">Authoritative Model Answer:</strong>
                           <p>{iq.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}

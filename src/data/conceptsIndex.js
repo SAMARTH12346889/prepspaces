@@ -9,6 +9,7 @@ import { CONCEPTS_DEVOPS_SYSDESIGN } from "./concepts/conceptsDevopsSysDesign.js
 import { CONCEPTS_FRONTEND } from "./concepts/conceptsFrontend.js";
 import { CONCEPTS_BACKEND_DATA } from "./concepts/conceptsBackendData.js";
 import { CONCEPTS_ML_BLOCKCHAIN } from "./concepts/conceptsMlBlockchain.js";
+import { CONCEPTS_DATA_SCIENCE_ANALYTICS } from "./concepts/conceptsDataScienceAnalytics.js";
 import generatedManifest from "./generatedManifest.js";
 
 const trackCountById = new Map(
@@ -173,6 +174,30 @@ export const CONCEPT_CATEGORIES = [
       "Decentralized protocol internals spanning consensus, EVM execution, smart contract security, Layer 2 scaling, and DeFi primitives.",
     companionCourse: { title: `Blockchain Development (${modsLabel("blockchain", 24)})`, route: "/courses/blockchain" },
   },
+  {
+    id: "data-analytics",
+    route: "/concepts/data-analytics",
+    title: "Data Analytics & BI Concepts",
+    shortTitle: "Data Analytics",
+    metaTitle: "Data Analytics & BI Concepts | PrepSpaces",
+    description:
+      "Learn Data Analytics & BI concepts: SQL window functions, KPI cohort retention, DAX row vs filter context, star schemas, and Pandas EDA.",
+    overview:
+      "Decision intelligence and analytics engineering fundamentals bridging SQL windowing, Power BI VertiPaq star modeling, DAX, and executive KPIs.",
+    companionCourse: { title: `Data Analytics Master Course (${modsLabel("data-analytics", 24)})`, route: "/learning/data-analytics" },
+  },
+  {
+    id: "data-science",
+    route: "/concepts/data-science",
+    title: "Data Science & Statistics Concepts",
+    shortTitle: "Data Science",
+    metaTitle: "Data Science & Statistics Concepts | PrepSpaces",
+    description:
+      "Master Data Science & Statistics concepts: A/B statistical power, Bayesian posteriors, causal inference DAGs, p-values, and ARIMA time series.",
+    overview:
+      "Applied statistical inference and experimentation fundamentals from frequentist testing and causal identification to Bayesian and time series modeling.",
+    companionCourse: { title: `Data Science & Statistics (${modsLabel("data-science", 15)})`, route: "/learning/data-science" },
+  },
 ];
 
 export const ALL_CONCEPTS = [
@@ -183,6 +208,7 @@ export const ALL_CONCEPTS = [
   ...CONCEPTS_FRONTEND,
   ...CONCEPTS_BACKEND_DATA,
   ...CONCEPTS_ML_BLOCKCHAIN,
+  ...CONCEPTS_DATA_SCIENCE_ANALYTICS,
 ].map((c) => ({
   ...c,
   route: `/concepts/${c.category}/${c.slug}`,

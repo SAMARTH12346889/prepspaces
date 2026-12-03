@@ -8,11 +8,11 @@ export const GENERATED_MANIFEST = {
     "moduleCount": 285,
     "interviewTrackCount": 10,
     "interviewModuleCount": 216,
-    "conceptCategoryCount": 13,
-    "conceptCount": 72,
-    "guideCount": 6,
-    "indexablePageCount": 390,
-    "prerenderedPageCount": 394
+    "conceptCategoryCount": 15,
+    "conceptCount": 82,
+    "guideCount": 8,
+    "indexablePageCount": 404,
+    "prerenderedPageCount": 408
   },
   "tracks": [
     {
@@ -261,6 +261,8 @@ export const GENERATED_MANIFEST = {
     "/guides",
     "/guides/ai-interview-preparation-guide",
     "/guides/how-ai-mock-interviews-work",
+    "/guides/ai-mock-interview-scoring-rubric",
+    "/guides/prepspaces-vs-traditional-mock-interviews",
     "/guides/technical-interview-preparation-roadmap",
     "/guides/hr-and-behavioral-interview-questions",
     "/guides/interview-questions-for-freshers",
@@ -573,6 +575,8 @@ export const GENERATED_MANIFEST = {
     "/concepts/data-engineering",
     "/concepts/machine-learning",
     "/concepts/blockchain",
+    "/concepts/data-analytics",
+    "/concepts/data-science",
     "/concepts/java/jvm",
     "/concepts/java/garbage-collection",
     "/concepts/java/hashmap-internals",
@@ -644,7 +648,17 @@ export const GENERATED_MANIFEST = {
     "/concepts/blockchain/ethereum-evm-gas",
     "/concepts/blockchain/smart-contracts-solidity",
     "/concepts/blockchain/layer-2-rollups",
-    "/concepts/blockchain/defi-amm-oracles"
+    "/concepts/blockchain/defi-amm-oracles",
+    "/concepts/data-science/ab-testing-statistical-power",
+    "/concepts/data-science/bayesian-inference-priors",
+    "/concepts/data-science/causal-inference-confounding",
+    "/concepts/data-science/p-values-confidence-intervals",
+    "/concepts/data-science/time-series-stationarity-arima",
+    "/concepts/data-analytics/sql-window-functions",
+    "/concepts/data-analytics/kpi-trees-cohort-retention",
+    "/concepts/data-analytics/dax-evaluation-context",
+    "/concepts/data-analytics/star-schema-bi-modeling",
+    "/concepts/data-analytics/exploratory-data-analysis-pandas"
   ],
   "noindexPaths": [
     "/interview",

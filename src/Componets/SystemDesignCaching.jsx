@@ -2,6 +2,7 @@ import useModuleContent from "../hooks/useModuleContent";
 import ModuleLoadingSkeleton from "./ModuleLoadingSkeleton";
 import ModuleErrorState from "./ModuleErrorState";
 import React, { useState, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -1023,12 +1024,12 @@ return (
                     </div>
                   </button>
 
-                  {isOpen && (
+                  <AccordionPanel isOpen={Boolean(isOpen)}>
                     <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed bg-[#faf8f4] p-4 rounded-xl border border-stone-200">
                       <span className="font-bold text-stone-900 block mb-1">Architectural Defense &amp; Resolution:</span>
                       {item.answer}
                     </div>
-                  )}
+                  </AccordionPanel>
                 </div>
               );
             })}

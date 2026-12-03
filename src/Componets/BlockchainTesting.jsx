@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Shield,
@@ -2594,14 +2595,14 @@ jobs:
                         {isOpen ? <ChevronUp size={16} className="text-stone-500 shrink-0" /> : <ChevronDown size={16} className="text-stone-500 shrink-0" />}
                       </button>
 
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-white border-t border-stone-200 text-xs text-stone-700 leading-relaxed space-y-2">
                           <span className="text-[10px] font-mono font-bold uppercase text-emerald-700 block mb-1">
                             Model Technical Response:
                           </span>
                           <p>{item.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import AccordionPanel from "./AccordionPanel";
 import {
   ShieldCheck,
   Award,
@@ -503,7 +504,7 @@ export default function AIScratchLlm() {
                       {expandedTaskSol[task.id] ? "Hide Solution" : "Reveal Solution"}
                     </button>
 
-                    {expandedTaskSol[task.id] && (
+                    <AccordionPanel isOpen={Boolean(expandedTaskSol[task.id])}>
                       <div className="relative mt-2 rounded-xl border border-emerald-800 bg-[#0f291e] p-4 font-mono text-xs text-emerald-300">
                         <button
                           onClick={() => handleCopyCode(task.solutionCode, `sol-${task.id}`)}
@@ -513,7 +514,7 @@ export default function AIScratchLlm() {
                         </button>
                         <pre className="overflow-x-auto pt-2">{task.solutionCode}</pre>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 </div>
               ))}

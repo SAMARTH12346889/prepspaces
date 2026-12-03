@@ -54,9 +54,23 @@ function vdomToHtml(node, depth = 0) {
 
   if (typeof type !== "string") return "";
 
+  if (type === "button") {
+    const btnText = vdomToHtml(props?.children, depth + 1)
+      .replace(/<\/?(?:span|div|strong|b|em|p)[^>]*>/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const cleaned = btnText.replace(/\b(?:Expand|Collapse)\s*$/i, "").trim();
+    const looksLikeAccordionQuestion =
+      props?.["aria-expanded"] !== undefined ||
+      /<h[2-6]\b/i.test(vdomToHtml(props?.children, depth + 1)) ||
+      (cleaned.length >= 24 && (cleaned.includes("?") || /^(?:Q\d+|\d+\.)\s+/i.test(cleaned)));
+    if (!looksLikeAccordionQuestion || !cleaned) return "";
+    if (/<h[2-6]\b/i.test(cleaned)) return cleaned + "\n";
+    return `<h3 style="font-size:1.05rem; font-weight:700; color:#18181b; margin:0.9rem 0 0.35rem;">${cleaned}</h3>\n`;
+  }
+
   if (
     type === "svg" ||
-    type === "button" ||
     type === "input" ||
     type === "textarea" ||
     type === "select" ||

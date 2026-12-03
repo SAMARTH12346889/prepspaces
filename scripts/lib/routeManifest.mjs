@@ -383,9 +383,11 @@ export function buildSiteManifest() {
     "src/data/concepts/conceptsJavaOs.js",
     "src/data/concepts/conceptsNetSec.js",
     "src/data/concepts/conceptsAiCloud.js",
+    "src/data/concepts/conceptsDevopsSysDesign.js",
     "src/data/concepts/conceptsFrontend.js",
     "src/data/concepts/conceptsBackendData.js",
     "src/data/concepts/conceptsMlBlockchain.js",
+    "src/data/concepts/conceptsDataScienceAnalytics.js",
   ];
   const conceptUpdatedMap = new Map(ALL_CONCEPTS.map((c) => [c.route, c.updatedAt]));
 

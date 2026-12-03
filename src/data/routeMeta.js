@@ -27,9 +27,19 @@ export const routeMeta = {
     canonical: `${BASE_URL}/guides/ai-interview-preparation-guide`,
   },
   "/guides/how-ai-mock-interviews-work": {
-    title: "How AI Mock Interviews Work End to End | PrepSpaces",
-    description: "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and grade responses on a 1–10 rubric.",
+    title: "How AI Mock Interviews Work & Are Scored | PrepSpaces",
+    description: "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and score answers on a 5-part rubric.",
     canonical: `${BASE_URL}/guides/how-ai-mock-interviews-work`,
+  },
+  "/guides/ai-mock-interview-scoring-rubric": {
+    title: "AI Interview Scoring Rubric (1–10 Scale) | PrepSpaces",
+    description: "Understand how PrepSpaces grades mock interview answers from 1–10 across Relevance, Technical Correctness, Depth, Clarity, and Communication.",
+    canonical: `${BASE_URL}/guides/ai-mock-interview-scoring-rubric`,
+  },
+  "/guides/prepspaces-vs-traditional-mock-interviews": {
+    title: "PrepSpaces vs Traditional Mock Interviews | PrepSpaces",
+    description: "Compare PrepSpaces free AI mock interviews with peer practice and paid human coaches across cost, scheduling, feedback rubric, and study links.",
+    canonical: `${BASE_URL}/guides/prepspaces-vs-traditional-mock-interviews`,
   },
   "/guides/technical-interview-preparation-roadmap": {
     title: "6-Week Technical Interview Prep Roadmap | PrepSpaces",

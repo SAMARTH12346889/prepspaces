@@ -1,5 +1,5 @@
-import { PREPSPACES_COURSES, getCourseById, getModuleById } from "../config/courseInterviewConfig";
-import { INTERVIEW_GUIDES } from "../data/seoContent";
+import { PREPSPACES_COURSES, getCourseById, getModuleById } from "../config/courseInterviewConfig.js";
+import { INTERVIEW_GUIDES } from "../data/seoContent.js";
 import generatedManifest from "../data/generatedManifest.js";
 
 const ROLE_TO_COURSE = {
@@ -70,8 +70,11 @@ const ROLE_LABELS = {
 const TOPIC_TO_GUIDE_SLUG = {
   "system-design": "software-engineering-interview-guide",
   "operating-systems": "technical-interview-preparation-roadmap",
+  os: "technical-interview-preparation-roadmap",
   "computer-networks": "technical-interview-preparation-roadmap",
+  networks: "technical-interview-preparation-roadmap",
   "ai-engineering": "ai-interview-preparation-guide",
+  ai: "ai-interview-preparation-guide",
   "machine-learning": "ai-interview-preparation-guide",
   cybersecurity: "technical-interview-preparation-roadmap",
   devops: "software-engineering-interview-guide",
@@ -79,9 +82,12 @@ const TOPIC_TO_GUIDE_SLUG = {
   "data-engineering": "software-engineering-interview-guide",
   blockchain: "software-engineering-interview-guide",
   "backend-engineering": "software-engineering-interview-guide",
+  backend: "software-engineering-interview-guide",
   "frontend-engineering": "software-engineering-interview-guide",
+  frontend: "software-engineering-interview-guide",
+  java: "interview-questions-for-freshers",
   "data-analytics": "interview-questions-for-freshers",
-  "data-science": "technical-interview-preparation-roadmap",
+  "data-science": "ai-mock-interview-scoring-rubric",
 };
 
 const TRACK_ROUTE_META = (generatedManifest.tracks || []).reduce((acc, track) => {

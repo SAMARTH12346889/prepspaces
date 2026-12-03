@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Wallet,
@@ -2230,11 +2231,11 @@ function App() {
                         )}
                       </button>
 
-                      {isExpanded && (
+                      <AccordionPanel isOpen={Boolean(isExpanded)}>
                         <div className="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-700 leading-relaxed space-y-2">
                           <p>{item.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}
