@@ -324,7 +324,7 @@ export default function BlockchainEthereum() {
               </span>
             </div>
             <button
-              onClick={() => navigate("/learning/blockchain")}
+              onClick={() => navigate("/courses/blockchain")}
               className="text-xs font-medium text-neutral-600 hover:text-orange-600 transition flex items-center gap-1"
             >
               Curriculum Overview <ChevronRight size={14} />

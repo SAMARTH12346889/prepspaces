@@ -9,6 +9,12 @@ import { CONCEPTS_DEVOPS_SYSDESIGN } from "./concepts/conceptsDevopsSysDesign.js
 import { CONCEPTS_FRONTEND } from "./concepts/conceptsFrontend.js";
 import { CONCEPTS_BACKEND_DATA } from "./concepts/conceptsBackendData.js";
 import { CONCEPTS_ML_BLOCKCHAIN } from "./concepts/conceptsMlBlockchain.js";
+import generatedManifest from "./generatedManifest.js";
+
+const trackCountById = new Map(
+  (generatedManifest.tracks || []).map((t) => [t.id, t.moduleCount])
+);
+const modsLabel = (id, fallback) => `${trackCountById.get(id) || fallback} Modules`;
 
 export const CONCEPT_CATEGORIES = [
   {
@@ -126,7 +132,7 @@ export const CONCEPT_CATEGORIES = [
     keywords: "Frontend engineering concepts, Critical Rendering Path, React reconciliation, TypeScript, Next.js App Router, Core Web Vitals, TanStack Query",
     overview:
       "Deep-dive web platform and React architecture concepts covering browser rendering, type safety, state management, and production performance.",
-    companionCourse: { title: "Modern Web & Frontend Engineering (14 Modules)", route: "/learning/frontend-engineering" },
+    companionCourse: { title: `Modern Web & Frontend Engineering (${modsLabel("frontend-engineering", 14)})`, route: "/courses/frontend-engineering" },
   },
   {
     id: "backend",
@@ -139,7 +145,7 @@ export const CONCEPT_CATEGORIES = [
     keywords: "Backend engineering concepts, REST API design, Clean Architecture, ACID transactions, B-Tree indexing, Redis caching, OpenTelemetry",
     overview:
       "Production server engineering concepts covering HTTP semantics, database internals, caching strategies, resilience patterns, and distributed tracing.",
-    companionCourse: { title: "Backend Engineering (10 Modules)", route: "/learning/backend-engineering" },
+    companionCourse: { title: `Backend Engineering (${modsLabel("backend-engineering", 11)})`, route: "/courses/backend-engineering" },
   },
   {
     id: "data-engineering",
@@ -152,7 +158,7 @@ export const CONCEPT_CATEGORIES = [
     keywords: "Data engineering concepts, ETL vs ELT, Apache Kafka, Apache Spark, dimensional modeling, Data Lakehouse, Apache Airflow, dbt",
     overview:
       "Modern batch and streaming data platform fundamentals from event ingestion and distributed compute to warehouse modeling and orchestration.",
-    companionCourse: { title: "Data Engineering (15 Modules)", route: "/learning/data-engineering" },
+    companionCourse: { title: `Data Engineering (${modsLabel("data-engineering", 23)})`, route: "/courses/data-engineering" },
   },
   {
     id: "machine-learning",
@@ -165,7 +171,7 @@ export const CONCEPT_CATEGORIES = [
     keywords: "Machine learning concepts, linear regression, Ridge Lasso regularization, precision recall ROC AUC, gradient boosted trees, Scikit-Learn pipelines",
     overview:
       "Core supervised learning algorithms, bias-variance tradeoffs, evaluation metrics, and leakage-free production ML workflows.",
-    companionCourse: { title: "Machine Learning (14 Modules)", route: "/learning/machine-learning" },
+    companionCourse: { title: `Machine Learning (${modsLabel("machine-learning", 24)})`, route: "/courses/machine-learning" },
   },
   {
     id: "blockchain",
@@ -178,7 +184,7 @@ export const CONCEPT_CATEGORIES = [
     keywords: "Blockchain concepts, Proof of Work vs Proof of Stake, Ethereum EVM gas, Solidity security, Layer 2 rollups, DeFi AMM oracles",
     overview:
       "Decentralized protocol internals spanning consensus, EVM execution, smart contract security, Layer 2 scaling, and DeFi primitives.",
-    companionCourse: { title: "Blockchain Development (14 Modules)", route: "/learning/blockchain" },
+    companionCourse: { title: `Blockchain Development (${modsLabel("blockchain", 24)})`, route: "/courses/blockchain" },
   },
 ];
 

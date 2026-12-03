@@ -92,7 +92,7 @@ Content-Type: application/json
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Master HTTP, REST API design, Spring Boot, databases, security, caching, and observability.",
     },
     relatedModules: [
@@ -190,11 +190,11 @@ public class EnrollmentService {
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Design maintainable Java/Spring Boot backends with clean architecture and testing.",
     },
     relatedModules: [
-      { title: "Backend Module 1: Backend Engineering Foundations", route: "/learning/backend-engineering" },
+      { title: "Backend Module 1: Backend Engineering Foundations", route: "/courses/backend-engineering" },
       { title: "Backend Module 3: Java Backend with Spring Boot", route: "/learning/backend-engineering/spring-boot" },
     ],
     practiceAction: { label: "Practice Backend Architecture Interview", to: "/ai-interview" },
@@ -278,7 +278,7 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Master database engineering, indexing, transactions, and persistence optimization.",
     },
     relatedModules: [
@@ -369,7 +369,7 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Implement Redis caching, background workers, and event-driven messaging.",
     },
     relatedModules: [
@@ -465,7 +465,7 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Build fault-tolerant APIs with validation, rate limiting, and reliability patterns.",
     },
     relatedModules: [
@@ -555,12 +555,12 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Deploy, monitor, and debug production backend services.",
     },
     relatedModules: [
       { title: "Backend Module 10: Production Backend & Observability", route: "/learning/backend-engineering/production-observability" },
-      { title: "DevOps Module 9: Monitoring, Logging & Observability", route: "/learning/devops" },
+      { title: "DevOps Module 9: Monitoring, Logging & Observability", route: "/learning/devops/reliability" },
     ],
     practiceAction: { label: "Practice Observability Interview", to: "/ai-interview" },
   },
@@ -651,11 +651,11 @@ COMMIT;`,
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Master data pipelines, SQL, Spark, Kafka, Airflow, dbt, and Lakehouse architectures.",
     },
     relatedModules: [
-      { title: "Data Engineering Module 1: Intro to Data Engineering", route: "/learning/data-engineering" },
+      { title: "Data Engineering Module 1: Intro to Data Engineering", route: "/courses/data-engineering" },
       { title: "Data Engineering Module 10: ETL, ELT & Batch Processing", route: "/learning/data-engineering/etl-batch" },
     ],
     practiceAction: { label: "Practice Data Engineering Interview", to: "/ai-interview" },
@@ -741,12 +741,12 @@ for msg in consumer:
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Build real-time ingestion and streaming pipelines with Kafka and CDC.",
     },
     relatedModules: [
       { title: "Data Engineering Module 9: Ingestion & CDC", route: "/learning/data-engineering/ingestion-cdc" },
-      { title: "Data Engineering Module 16: Apache Kafka & Streaming", route: "/learning/data-engineering/kafka-streaming" },
+      { title: "Data Engineering Module 16: Apache Kafka & Streaming", route: "/learning/data-engineering/kafka-event-driven" },
     ],
     practiceAction: { label: "Practice Streaming & Kafka Interview", to: "/ai-interview" },
   },
@@ -830,7 +830,7 @@ result = (
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Process terabyte-scale datasets with PySpark, Catalyst, and Lakehouse formats.",
     },
     relatedModules: [
@@ -919,7 +919,7 @@ GROUP BY c.category;`,
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Design analytical Star Schemas, warehouses, and dbt models.",
     },
     relatedModules: [
@@ -1006,7 +1006,7 @@ ADD COLUMN device_type STRING;`,
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Architect modern Lakehouse tables with Parquet, Iceberg, Delta Lake, and Spark.",
     },
     relatedModules: [
@@ -1098,7 +1098,7 @@ FROM {{ ref('stg_lesson_completions') }}
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Orchestrate production pipelines with Airflow, dbt, and automated data quality.",
     },
     relatedModules: [

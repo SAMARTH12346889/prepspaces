@@ -1595,7 +1595,7 @@ GROUP BY customer_id;`}</code></pre>
           </button>
 
           <button
-            onClick={() => navigate("/learning/data-engineering")}
+            onClick={() => navigate("/courses/data-engineering")}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
           >
             <span>Next: Module 14 · Real-Time Data Streaming with Apache Kafka</span>

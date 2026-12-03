@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getCoursesCatalog, getSynchronousCachedCatalog } from "../services/courseContentService";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import generatedManifest from "../data/generatedManifest.js";
 import {
   ArrowRight,
   ArrowLeft,
@@ -197,7 +198,7 @@ const learningTracks = [
     description:
       "Master blockchain engineering, distributed ledgers, cryptographic primitives, SHA-256 linking, peer-to-peer network consensus, smart contracts, and decentralized application architecture based on Stanford, MIT, and UC Berkeley curricula.",
     icon: Blocks,
-    route: "/learning/blockchain",
+    route: "/courses/blockchain",
     tag: "Decentralized Systems",
     modulesCount: "24 Comprehensive Modules",
     color: "from-zinc-900 via-stone-900 to-amber-700",
@@ -217,9 +218,9 @@ const learningTracks = [
     description:
       "Master data engineering principles, pipeline architecture, OLTP vs OLAP, batch and stream processing, ETL/ELT workflows, data warehouses, data lakes, modern lakehouses (Apache Iceberg, Delta Lake), data quality, and end-to-end data systems.",
     icon: Database,
-    route: "/learning/data-engineering",
+    route: "/courses/data-engineering",
     tag: "Data Systems & Infrastructure",
-    modulesCount: "24 Comprehensive Modules",
+    modulesCount: "23 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
     badgeColor: "text-orange-700 bg-orange-50 border-orange-200",
     highlights: [
@@ -237,7 +238,7 @@ const learningTracks = [
     description:
       "Master machine learning from environment configuration, data preparation, NumPy, Pandas, EDA, regression, classification, ensembles (XGBoost, LightGBM), SVM, clustering, PCA, time series, Bayesian ML, Optuna, SHAP, and real-world capstone interview defense.",
     icon: Sparkles,
-    route: "/learning/machine-learning",
+    route: "/courses/machine-learning",
     tag: "Machine Learning & Data Science",
     modulesCount: "24 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
@@ -257,7 +258,7 @@ const learningTracks = [
     description:
       "Master backend engineering from server-side foundations, client-server communication, HTTP request lifecycles, and application runtimes to monolithic vs distributed architectures, clean architecture patterns, and end-to-end backend system design.",
     icon: Server,
-    route: "/learning/backend-engineering",
+    route: "/courses/backend-engineering",
     tag: "Backend & Architecture",
     modulesCount: "11 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
@@ -277,7 +278,7 @@ const learningTracks = [
     description:
       "Master frontend engineering from web architecture, HTTP/HTTPS, DNS, and browser rendering pipelines (DOM, CSSOM, Render Tree, Layout, Paint) to developer tools, Git workflows, and modern web application development.",
     icon: Globe,
-    route: "/learning/frontend-engineering",
+    route: "/courses/frontend-engineering",
     tag: "Web & Frontend Engineering",
     modulesCount: "14 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
@@ -464,16 +465,16 @@ export default function Learning() {
         {/* Metric Badges Banner */}
         <div className="mb-5 sm:mb-10 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-xl sm:rounded-2xl bg-white/70 border border-[#e7e3da] backdrop-blur-md shadow-2xs">
           <div className="p-3 text-center">
-            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">{courses.length || 7}</div>
+            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">{courses.length || generatedManifest.counts.trackCount}</div>
             <div className="text-[11px] text-stone-500 font-medium mt-0.5">Comprehensive Tracks</div>
           </div>
           <div className="p-3 text-center border-l border-stone-200/70">
-            <div className="text-xl sm:text-2xl font-black text-orange-600 font-mono">100+</div>
+            <div className="text-xl sm:text-2xl font-black text-orange-600 font-mono">{generatedManifest.counts.moduleCount}</div>
             <div className="text-[11px] text-stone-500 font-medium mt-0.5">In-Depth Modules</div>
           </div>
           <div className="p-3 text-center border-l border-stone-200/70">
-            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">100+</div>
-            <div className="text-[11px] text-stone-500 font-medium mt-0.5">Interactive Simulators</div>
+            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">{generatedManifest.counts.conceptCount}</div>
+            <div className="text-[11px] text-stone-500 font-medium mt-0.5">Concept Lessons</div>
           </div>
           <div className="p-3 text-center border-l border-stone-200/70">
             <div className="text-xl sm:text-2xl font-black text-emerald-600 font-mono">100%</div>

@@ -105,7 +105,7 @@ export default function About() {
               className="inline-flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-white hover:border-orange-300 px-5 py-2.5 text-xs font-bold text-stone-800 transition"
             >
               <BookOpen size={15} />
-              <span>View All 10 Engineering Tracks</span>
+              <span>View All {BRAND_INFO.trackCount} Engineering Tracks</span>
             </Link>
           </div>
         </section>

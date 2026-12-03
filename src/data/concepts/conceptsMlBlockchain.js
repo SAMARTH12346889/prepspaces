@@ -84,7 +84,7 @@ print("R2:", r2_score(y_test, preds))`,
     ],
     relatedCourse: {
       title: "Machine Learning Master Course",
-      route: "/learning/machine-learning",
+      route: "/courses/machine-learning",
       description: "Master regression, regularization, classification, boosting, and ML pipelines.",
     },
     relatedModules: [
@@ -171,7 +171,7 @@ lasso.fit(X_train, y_train)`,
     ],
     relatedCourse: {
       title: "Machine Learning Master Course",
-      route: "/learning/machine-learning",
+      route: "/courses/machine-learning",
       description: "Control overfitting and tune regularized models using Scikit-learn.",
     },
     relatedModules: [
@@ -262,7 +262,7 @@ print("PR-AUC:", average_precision_score(y_test, probs))`,
     ],
     relatedCourse: {
       title: "Machine Learning Master Course",
-      route: "/learning/machine-learning",
+      route: "/courses/machine-learning",
       description: "Master Logistic Regression, SVMs, ensembles, and rigorous model evaluation.",
     },
     relatedModules: [
@@ -358,7 +358,7 @@ model.fit(
     ],
     relatedCourse: {
       title: "Machine Learning Master Course",
-      route: "/learning/machine-learning",
+      route: "/courses/machine-learning",
       description: "Master decision trees, Random Forests, XGBoost, LightGBM, and hyperparameter tuning.",
     },
     relatedModules: [
@@ -450,7 +450,7 @@ scores = cross_val_score(pipe, X_train, y_train, cv=5, scoring="roc_auc")`,
     ],
     relatedCourse: {
       title: "Machine Learning Master Course",
-      route: "/learning/machine-learning",
+      route: "/courses/machine-learning",
       description: "Build reproducible, leak-free ML workflows with Scikit-learn Pipelines.",
     },
     relatedModules: [
@@ -548,7 +548,7 @@ function merkleRoot(leaves) {
     ],
     relatedCourse: {
       title: "Blockchain Technology & Decentralized Systems",
-      route: "/learning/blockchain",
+      route: "/courses/blockchain",
       description: "Master cryptography, consensus, EVM, Solidity, Layer 2 scaling, and DeFi.",
     },
     relatedModules: [
@@ -634,7 +634,7 @@ function merkleRoot(leaves) {
     ],
     relatedCourse: {
       title: "Blockchain Technology & Decentralized Systems",
-      route: "/learning/blockchain",
+      route: "/courses/blockchain",
       description: "Master EVM internals, Solidity, gas optimization, and Web3 libraries.",
     },
     relatedModules: [
@@ -728,7 +728,7 @@ contract SafeVault {
     ],
     relatedCourse: {
       title: "Blockchain Technology & Decentralized Systems",
-      route: "/learning/blockchain",
+      route: "/courses/blockchain",
       description: "Build, test, and audit Solidity smart contracts with Foundry and Hardhat.",
     },
     relatedModules: [
@@ -815,7 +815,7 @@ Optimistic Rollup              ZK-Rollup
     ],
     relatedCourse: {
       title: "Blockchain Technology & Decentralized Systems",
-      route: "/learning/blockchain",
+      route: "/courses/blockchain",
       description: "Explore Layer 2 rollups, IPFS, DeFi protocols, and scalable Web3 systems.",
     },
     relatedModules: [
@@ -903,7 +903,7 @@ Optimistic Rollup              ZK-Rollup
     ],
     relatedCourse: {
       title: "Blockchain Technology & Decentralized Systems",
-      route: "/learning/blockchain",
+      route: "/courses/blockchain",
       description: "Build DeFi protocols, token standards, and oracle-integrated smart contracts.",
     },
     relatedModules: [

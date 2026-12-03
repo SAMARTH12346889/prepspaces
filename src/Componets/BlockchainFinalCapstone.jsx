@@ -3364,7 +3364,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
           <span>Previous: Module 23 — Solana Development with Rust</span>
         </Link>
         <Link
-          to="/learning/blockchain"
+          to="/courses/blockchain"
           className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition font-bold"
         >
           <span className="text-orange-600 font-bold">Curriculum Complete: Master Overview</span>

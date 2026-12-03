@@ -102,7 +102,7 @@ export const CONCEPTS_FRONTEND = [
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master browser internals, HTML5, CSS layout systems, React, Next.js, and production optimization.",
     },
     relatedModules: [
@@ -199,7 +199,7 @@ export const CONCEPTS_FRONTEND = [
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Build accessible, semantic, standards-compliant web documents and UI systems.",
     },
     relatedModules: [
@@ -290,7 +290,7 @@ export const CONCEPTS_FRONTEND = [
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Engineer responsive, maintainable CSS architectures and design systems.",
     },
     relatedModules: [
@@ -386,7 +386,7 @@ Promise.resolve().then(() => console.log("microtask"));
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master modern ECMAScript, asynchronous JavaScript, Browser APIs, and React.",
     },
     relatedModules: [
@@ -490,7 +490,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Build strictly typed, runtime-validated React and Next.js applications.",
     },
     relatedModules: [
@@ -585,7 +585,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master React component engineering, reconciliation, Context, reducers, and performance.",
     },
     relatedModules: [
@@ -676,7 +676,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Design scalable multi-page React applications with routing, layouts, and auth.",
     },
     relatedModules: [
@@ -774,7 +774,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master REST API service layers, TanStack Query, Zod, React Hook Form, and WebSockets.",
     },
     relatedModules: [
@@ -884,7 +884,7 @@ export default async function CoursePage({
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Build production Next.js App Router platforms with SSR, SSG, ISR, streaming, and SEO.",
     },
     relatedModules: [
@@ -975,7 +975,7 @@ onCLS(sendMetric);`,
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Measure and optimize bundle size, caching, Core Web Vitals, security, and technical SEO.",
     },
     relatedModules: [

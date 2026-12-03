@@ -394,7 +394,7 @@ export default function MachineLearningProbabilisticML() {
           </button>
           <span>/</span>
           <button
-            onClick={() => navigate("/learning/machine-learning")}
+            onClick={() => navigate("/courses/machine-learning")}
             className="hover:text-stone-900 transition-colors"
           >
             Machine Learning

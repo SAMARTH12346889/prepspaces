@@ -4,6 +4,8 @@
  * SeoManager.jsx, and scripts/prerender.js so visible copy and JSON-LD stay synchronized.
  */
 
+import generatedManifest from "./generatedManifest.js";
+
 export const BASE_URL = "https://prepspaces.com";
 
 export const BRAND_INFO = {
@@ -13,8 +15,13 @@ export const BRAND_INFO = {
   email: "support@prepspaces.com",
   instagram: "https://www.instagram.com/prepspaces/",
   tagline: "AI Interview Practice & Technical Systems Learning Platform",
-  courseCount: 10,
-  moduleCount: 216,
+  trackCount: generatedManifest.counts.trackCount,
+  totalModuleCount: generatedManifest.counts.moduleCount,
+  courseCount: generatedManifest.counts.interviewTrackCount,
+  moduleCount: generatedManifest.counts.interviewModuleCount,
+  conceptCount: generatedManifest.counts.conceptCount,
+  conceptCategoryCount: generatedManifest.counts.conceptCategoryCount,
+  guideCount: generatedManifest.counts.guideCount,
   questionsPerSession: 7,
 };
 
@@ -65,9 +72,9 @@ export const AI_INTERVIEW_COURSE_LINKS = [
   { id: "cybersecurity", title: "Cybersecurity Masterclass", modules: 24, route: "/learning/cybersecurity", summary: "STRIDE threat modeling, OWASP Top 10, IAM, PKI cryptography, SIEM, and defense." },
   { id: "devops", title: "DevOps & SRE Track", modules: 12, route: "/learning/devops/linux", summary: "Linux administration, Git workflows, Docker, Kubernetes, Terraform, CI/CD, and SLOs." },
   { id: "cloud", title: "Cloud Computing Track", modules: 13, route: "/learning/cloud", summary: "AWS, Azure, GCP networking, compute, S3/EBS storage, IAM, and FinOps architecture." },
-  { id: "machine-learning", title: "Machine Learning Master Course", modules: 24, route: "/learning/machine-learning/intro", summary: "Regression, XGBoost/LightGBM, SVM, validation, clustering, Optuna, SHAP, and ML ops." },
-  { id: "data-engineering", title: "Data Engineering Master Course", modules: 23, route: "/learning/data-engineering/intro", summary: "SQL internals, ETL/ELT, Spark, Kafka, Airflow, dbt, Iceberg/Delta lakehouses, and CDC." },
-  { id: "blockchain", title: "Blockchain & Decentralized Systems", modules: 24, route: "/learning/blockchain", summary: "SHA-256 cryptography, EVM, Solidity, DeFi, Layer 2 rollups, security audits, and Solana." },
+  { id: "machine-learning", title: "Machine Learning Master Course", modules: 24, route: "/courses/machine-learning", summary: "Regression, XGBoost/LightGBM, SVM, validation, clustering, Optuna, SHAP, and ML ops." },
+  { id: "data-engineering", title: "Data Engineering Master Course", modules: 23, route: "/courses/data-engineering", summary: "SQL internals, ETL/ELT, Spark, Kafka, Airflow, dbt, Iceberg/Delta lakehouses, and CDC." },
+  { id: "blockchain", title: "Blockchain & Decentralized Systems", modules: 24, route: "/courses/blockchain", summary: "SHA-256 cryptography, EVM, Solidity, DeFi, Layer 2 rollups, security audits, and Solana." },
 ];
 
 export const AI_INTERVIEW_PAGE = {
@@ -212,7 +219,7 @@ export const ABOUT_PAGE = {
     {
       title: "Depth-First Technical Curricula",
       detail:
-        "PrepSpaces publishes 10 structured engineering masterclasses spanning 216 modules across System Design, Operating Systems, Computer Networks, AI/GenAI, Machine Learning, Data Engineering, Cloud, DevOps & SRE, Cybersecurity, and Blockchain.",
+        `PrepSpaces publishes ${BRAND_INFO.trackCount} structured engineering tracks spanning ${BRAND_INFO.totalModuleCount} modules across System Design, Operating Systems, Computer Networks, AI/GenAI, Machine Learning, Data Engineering, Backend, Frontend, Data Analytics, Data Science, Cloud, DevOps & SRE, Cybersecurity, and Blockchain.`,
     },
     {
       title: "Voice-Driven AI Mock Interviews",

@@ -105,7 +105,7 @@ export default function ConceptsHub() {
         {/* Topic Clusters Grid */}
         <section aria-labelledby="topic-clusters-heading" className="space-y-4">
           <h2 id="topic-clusters-heading" className="text-xl sm:text-2xl font-extrabold text-[#18181b]">
-            Explore 8 Engineering Topic Hubs
+            Explore {CONCEPT_CATEGORIES.length} Engineering Topic Hubs
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONCEPT_CATEGORIES.map((cat) => {

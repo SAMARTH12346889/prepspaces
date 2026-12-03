@@ -334,7 +334,7 @@ export default function MachineLearningRecommendationSystems() {
             Curriculum
           </button>
           <span>/</span>
-          <button onClick={() => navigate("/learning/machine-learning")} className="hover:text-stone-900 transition-colors">
+          <button onClick={() => navigate("/courses/machine-learning")} className="hover:text-stone-900 transition-colors">
             Machine Learning
           </button>
           <span>/</span>

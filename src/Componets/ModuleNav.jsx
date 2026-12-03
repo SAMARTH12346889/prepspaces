@@ -56,7 +56,7 @@ export const DEVOPS_MODULES = [
   { id: "deployment", name: "Deployment Strategies", route: "/learning/devops/deployment" },
   { id: "sre", name: "Site Reliability (SRE)", route: "/learning/devops/sre" },
   { id: "reliability", name: "Production Reliability", route: "/learning/devops/reliability" },
-  { id: "secops", name: "DevSecOps", route: "/learning/devops/secops" },
+  { id: "secops", name: "DevSecOps", route: "/learning/devops/devsecops" },
   { id: "platform", name: "Platform Engineering", route: "/learning/devops/platform" },
   { id: "capstone", name: "Capstone Project", route: "/learning/devops/capstone" },
 ];
@@ -197,7 +197,7 @@ export const CYBERSECURITY_MODULES = [
 ];
 
 export const DATA_ENGINEERING_MODULES = [
-  { id: "intro", name: "1. Intro to Data Engineering & Data Systems", route: "/learning/data-engineering" },
+  { id: "intro", name: "1. Intro to Data Engineering & Data Systems", route: "/courses/data-engineering" },
   { id: "python", name: "2. Python Programming for Data Engineering", route: "/learning/data-engineering/python" },
   { id: "sql", name: "3. Advanced SQL & Relational Databases", route: "/learning/data-engineering/sql" },
   { id: "data-modeling", name: "4. Data Modeling & Database Design", route: "/learning/data-engineering/data-modeling" },
@@ -223,7 +223,7 @@ export const DATA_ENGINEERING_MODULES = [
 ];
 
 export const BLOCKCHAIN_MODULES = [
-  { id: "intro", name: "1. Intro to Blockchain Technology", route: "/learning/blockchain" },
+  { id: "intro", name: "1. Intro to Blockchain Technology", route: "/courses/blockchain" },
   { id: "cryptography", name: "2. Cryptography Fundamentals", route: "/learning/blockchain/cryptography" },
   { id: "consensus", name: "3. Distributed Systems & Consensus", route: "/learning/blockchain/consensus" },
   { id: "bitcoin-utxo", name: "4. Bitcoin Mechanics & UTXO", route: "/learning/blockchain/bitcoin-utxo" },
@@ -240,7 +240,7 @@ export const BLOCKCHAIN_MODULES = [
   { id: "ipfs-storage", name: "15. IPFS & Decentralized Storage", route: "/learning/blockchain/ipfs-storage" },
   { id: "defi-protocols", name: "16. Decentralized Finance (DeFi) Protocol Architecture", route: "/learning/blockchain/defi-protocols" },
   { id: "dex-lending", name: "17. Decentralized Exchanges & Lending Protocols", route: "/learning/blockchain/dex-lending" },
-  { id: "security-auditing", name: "18. Blockchain Security & Smart Contract Auditing", route: "/learning/blockchain/security-auditing" },
+  { id: "security-auditing", name: "18. Blockchain Security & Smart Contract Auditing", route: "/learning/blockchain/security-vulnerabilities" },
   { id: "layer-2-scaling", name: "19. Layer 2 & Blockchain Scaling", route: "/learning/blockchain/layer-2-scaling" },
   { id: "oracles-chainlink", name: "20. Oracles & Chainlink", route: "/learning/blockchain/oracles-chainlink" },
   { id: "daos-governance", name: "21. DAOs & Blockchain Governance", route: "/learning/blockchain/daos-governance" },
@@ -250,7 +250,7 @@ export const BLOCKCHAIN_MODULES = [
 ];
 
 export const MACHINE_LEARNING_MODULES = [
-  { id: "environment-workflow", name: "1. ML Environment & Workflow", route: "/learning/machine-learning" },
+  { id: "environment-workflow", name: "1. ML Environment & Workflow", route: "/courses/machine-learning" },
   { id: "numpy", name: "2. Numerical Computing with NumPy", route: "/learning/machine-learning/numpy" },
   { id: "pandas", name: "3. Data Analysis & Manipulation with Pandas", route: "/learning/machine-learning/pandas" },
   { id: "eda", name: "4. Exploratory Data Analysis & Visualization", route: "/learning/machine-learning/eda" },
@@ -277,7 +277,7 @@ export const MACHINE_LEARNING_MODULES = [
 ];
 
 export const BACKEND_ENGINEERING_MODULES = [
-  { id: "foundations", name: "1. Backend Engineering Foundations", route: "/learning/backend-engineering" },
+  { id: "foundations", name: "1. Backend Engineering Foundations", route: "/courses/backend-engineering" },
   { id: "http-api-design", name: "2. HTTP Protocol and API Design", route: "/learning/backend-engineering/http-api-design" },
   { id: "spring-boot", name: "3. Java Backend Development with Spring Boot", route: "/learning/backend-engineering/spring-boot" },
   { id: "database-persistence", name: "4. Database Engineering and Backend Persistence", route: "/learning/backend-engineering/database-persistence" },
@@ -291,7 +291,7 @@ export const BACKEND_ENGINEERING_MODULES = [
 ];
 
 export const FRONTEND_ENGINEERING_MODULES = [
-  { id: "web-architecture-foundations", name: "1. Web Architecture and Frontend Engineering Foundations", route: "/learning/frontend-engineering" },
+  { id: "web-architecture-foundations", name: "1. Web Architecture and Frontend Engineering Foundations", route: "/courses/frontend-engineering" },
   { id: "semantic-html", name: "2. Semantic HTML and Modern Document Engineering", route: "/learning/frontend-engineering/semantic-html" },
   { id: "css-engineering-layout", name: "3. CSS Engineering and Modern Layout Systems", route: "/learning/frontend-engineering/css-engineering-layout" },
   { id: "responsive-accessibility-ui", name: "4. Responsive Design, Accessibility and UI Engineering", route: "/learning/frontend-engineering/responsive-accessibility-ui" },
@@ -691,9 +691,9 @@ export default function ModuleNav({
     )
       ? "/learning"
       : track === "backend-engineering" || track === "backend"
-      ? "/learning/backend-engineering"
+      ? "/courses/backend-engineering"
       : track === "frontend-engineering" || track === "frontend"
-      ? "/learning/frontend-engineering"
+      ? "/courses/frontend-engineering"
       : track === "data-analytics" || track === "da"
       ? "/learning/data-analytics"
       : track === "data-science" || track === "ds"
@@ -709,13 +709,13 @@ export default function ModuleNav({
       : track === "cybersecurity"
       ? "/learning/cybersecurity"
       : track === "blockchain"
-      ? "/learning/blockchain"
+      ? "/courses/blockchain"
       : track === "ai" || track === "ai-engineering"
       ? "/learning/ai"
       : track === "data-engineering"
-      ? "/learning/data-engineering"
+      ? "/courses/data-engineering"
       : track === "machine-learning" || track === "ml"
-      ? "/learning/machine-learning"
+      ? "/courses/machine-learning"
       : "/learning";
 
   const { goBack } = useSafeBack(defaultFallback);
