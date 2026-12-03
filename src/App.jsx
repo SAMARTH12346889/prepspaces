@@ -313,6 +313,7 @@ import { NavigationProvider } from "./utils/navigation";
 import { SHOW_NOVA_AI } from "./config/features";
 import AppErrorBoundary from "./Componets/AppErrorBoundary";
 import SeoManager from "./Componets/SeoManager";
+import CookieConsentBanner from "./Componets/CookieConsentBanner";
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
 
@@ -332,6 +333,7 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <SeoManager />
+        <CookieConsentBanner />
         <AuthProvider>
         <NavigationProvider>
           <VoiceProvider>

@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
+import { openConsentPreferences } from "../services/consentService";
 import {
   Home,
   BookOpen,
@@ -716,6 +717,14 @@ export default function Landingpage() {
                 <Link to="/terms-of-service" className="hover:text-[#ea580c] transition">
                   Terms of Service
                 </Link>
+                <span className="text-stone-300">•</span>
+                <button
+                  type="button"
+                  onClick={openConsentPreferences}
+                  className="hover:text-[#ea580c] transition cursor-pointer"
+                >
+                  Cookie Preferences
+                </button>
                 <span className="text-stone-300">•</span>
                 <a href="mailto:support@prepspaces.com" className="hover:text-[#ea580c] transition">
                   Contact Us
