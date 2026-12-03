@@ -41,6 +41,7 @@ import {
   getModuleById,
 } from "../config/courseInterviewConfig";
 import { API_BASE_URL } from "../config/auth";
+import { trackEvent } from "../services/analyticsService";
 
 const isLocalDevHost =
   typeof window !== "undefined" &&
@@ -389,6 +390,53 @@ function InterviewRoomInner() {
   const [activeTab, setActiveTab] = useState("interview"); // 'preflight', 'interview', 'report'
   const [expandedQuestion, setExpandedQuestion] = useState(null);
 
+  // Analytics deduplication refs & course ref (avoids re-binding startCamera)
+  const selectedCourseRef = useRef(selectedCourse);
+  selectedCourseRef.current = selectedCourse;
+  const selectedModuleRef = useRef(selectedModule);
+  selectedModuleRef.current = selectedModule;
+  const setupTrackedRef = useRef(false);
+  const lastMicPermOutcomeRef = useRef(null);
+  const textModeTrackedSessionRef = useRef(null);
+  const startedSessionTrackedRef = useRef(null);
+  const completedSessionTrackedRef = useRef(null);
+  const feedbackTrackedReportRef = useRef(null);
+
+  const trackTextModeSelected = useCallback((inputSource = "typed_input") => {
+    const sessKey = activeSessionRef.current?.id || "local";
+    if (textModeTrackedSessionRef.current === sessKey) return;
+    textModeTrackedSessionRef.current = sessKey;
+    trackEvent("text_mode_selected", {
+      topic: activeSessionRef.current?.courseId || selectedCourseRef.current,
+      module_id: activeSessionRef.current?.moduleId || selectedModuleRef.current,
+      input_source: inputSource,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === "preflight" && session?.id && !setupTrackedRef.current) {
+      setupTrackedRef.current = true;
+      trackEvent("interview_setup_started", {
+        topic: session.courseId || selectedCourse,
+        role: currentCourse?.title,
+        module_id: session.moduleId || selectedModule,
+      });
+    }
+  }, [activeTab, session?.id, session?.courseId, session?.moduleId, selectedCourse, selectedModule, currentCourse?.title]);
+
+  useEffect(() => {
+    if (activeTab === "report" && finalReport) {
+      const reportKey = `${session?.id || "report"}:${finalReport.overall_rating ?? finalReport.overallScore ?? "ready"}`;
+      if (feedbackTrackedReportRef.current !== reportKey) {
+        feedbackTrackedReportRef.current = reportKey;
+        trackEvent("feedback_viewed", {
+          topic: session?.courseId || selectedCourse,
+          role: currentCourse?.title,
+        });
+      }
+    }
+  }, [activeTab, finalReport, session?.id, session?.courseId, selectedCourse, currentCourse?.title]);
+
   // Centralized Slot Allocation, FIFO Waiting Queue & Cooldown Notification state
   const [queueState, setQueueState] = useState({
     isQueued: false,
@@ -530,8 +578,23 @@ function InterviewRoomInner() {
       setMicReady(hasAudio);
       if (!hasAudio) {
         setMicError("No active microphone audio input detected.");
+        if (lastMicPermOutcomeRef.current !== "denied") {
+          lastMicPermOutcomeRef.current = "denied";
+          trackEvent("mic_permission_denied", {
+            topic: selectedCourseRef.current,
+            module_id: selectedModuleRef.current,
+            reason: "no_audio_track",
+          });
+        }
       } else {
         setMicError("");
+        if (lastMicPermOutcomeRef.current !== "granted") {
+          lastMicPermOutcomeRef.current = "granted";
+          trackEvent("mic_permission_granted", {
+            topic: selectedCourseRef.current,
+            module_id: selectedModuleRef.current,
+          });
+        }
       }
 
       return hasVideo && hasAudio;
@@ -543,6 +606,14 @@ function InterviewRoomInner() {
       setMicError("Microphone access denied or not available.");
       setCameraReady(false);
       setMicReady(false);
+      if (lastMicPermOutcomeRef.current !== "denied") {
+        lastMicPermOutcomeRef.current = "denied";
+        trackEvent("mic_permission_denied", {
+          topic: selectedCourseRef.current,
+          module_id: selectedModuleRef.current,
+          reason: err?.name || "permission_error",
+        });
+      }
       return false;
     }
   }, []);
@@ -1336,11 +1407,12 @@ function InterviewRoomInner() {
       } else {
         updateTurnState("MUTED");
         stopListening(true);
+        trackTextModeSelected("mic_muted");
       }
 
       return next;
     });
-  }, [engine, startListening, stopListening, updateTurnState]);
+  }, [engine, startListening, stopListening, trackTextModeSelected, updateTurnState]);
 
   const playQuestionAudio = useCallback(
     async (textToPlay = null) => {
@@ -2267,6 +2339,17 @@ function InterviewRoomInner() {
           }
         }
 
+        const completionTrackKey = currentSessionId || `local_${reason}`;
+        if (completedSessionTrackedRef.current !== completionTrackKey) {
+          completedSessionTrackedRef.current = completionTrackKey;
+          trackEvent("interview_completed", {
+            topic: session?.courseId || selectedCourseRef.current,
+            module_id: session?.moduleId || selectedModuleRef.current,
+            completion_reason: reason,
+            answered_count: accumulatedAnswers.length,
+          });
+        }
+
         if (currentSessionId && !currentSessionId.startsWith("local_")) {
           try {
             const res = await fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
@@ -2484,6 +2567,14 @@ function InterviewRoomInner() {
       setCurrentQuestion(questionData || session?.questions?.[0] || FALLBACK_AI_QUESTION);
       setActiveTab("interview");
 
+      if (startedSessionTrackedRef.current !== active.id) {
+        startedSessionTrackedRef.current = active.id;
+        trackEvent("interview_started", {
+          topic: active.courseId || selectedCourseRef.current,
+          module_id: active.moduleId || selectedModuleRef.current,
+        });
+      }
+
       updateTurnState("AI_SPEAKING");
       stopListening(false);
     },
@@ -2645,8 +2736,16 @@ function InterviewRoomInner() {
       inputMode,
     };
 
+    const isFirstAnswer = answersRef.current.length === 0;
     const accumulatedAnswers = [...answersRef.current, newAnswer];
     answersRef.current = accumulatedAnswers;
+    if (isFirstAnswer) {
+      trackEvent("first_answer_submitted", {
+        topic: session.courseId || selectedCourse,
+        module_id: session.moduleId || selectedModule,
+        input_mode: inputMode,
+      });
+    }
 
     // Invalidate question token so in-flight Whisper/VAD chunks from this question are discarded
     currentQuestionTokenRef.current += 1;
@@ -3769,6 +3868,9 @@ function InterviewRoomInner() {
                     onChange={(e) => {
                       setTranscript(e.target.value);
                       finalTranscriptRef.current = e.target.value;
+                      if (!micEnabledRef.current && e.target.value.trim().length > 0) {
+                        trackTextModeSelected("typed_input");
+                      }
                     }}
                     placeholder={
                       isPlayingQuestion || turnState === "AI_SPEAKING"

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Logo from "../Componets/Logo";
+import TrackedLink from "../Componets/TrackedLink";
 import NotFound from "./NotFound";
 import {
   getConceptByPath,
@@ -308,13 +309,16 @@ export default function ConceptDetail() {
               <p className="text-xs text-stone-300 leading-relaxed">
                 {concept.practiceAction.summary}
               </p>
-              <Link
+              <TrackedLink
+                ctaId="concept_detail_practice_cta"
+                ctaTopic={concept.category}
+                ctaRole={concept.title}
                 to={concept.practiceAction.to}
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2.5 text-xs font-bold text-white transition"
               >
                 <Mic size={14} />
                 <span>Start Free Practice</span>
-              </Link>
+              </TrackedLink>
             </div>
 
             {/* Related Concepts Cluster */}

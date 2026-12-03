@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import Logo from "../Componets/Logo";
+import TrackedLink from "../Componets/TrackedLink";
 import NotFound from "./NotFound";
 import { getGuideBySlug, INTERVIEW_GUIDES, BRAND_INFO } from "../data/seoContent";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ExternalLink, Mic } from "lucide-react";
@@ -32,13 +33,15 @@ export default function GuideArticle() {
             </Link>
           </div>
 
-          <Link
+          <TrackedLink
+            ctaId="guide_article_ai_interview"
+            ctaTopic={slug}
             to="/ai-interview"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white transition"
           >
             <Mic size={14} />
             <span>AI Interview Practice</span>
-          </Link>
+          </TrackedLink>
         </div>
       </header>
 

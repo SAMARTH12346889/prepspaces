@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { recordRouteNavigation } from "../services/analyticsService";
 import {
   AI_INTERVIEW_PAGE,
   INTERVIEW_GUIDES,
@@ -2901,6 +2902,7 @@ function applySeoToDocument(pathname, meta, isArticle, conceptsMod = null) {
   updateCourseSchema(pathname, meta);
   updatePageSchemas(pathname, meta, conceptsMod);
 
+  recordRouteNavigation(pathname);
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
     window.gtag("config", "G-N10P6557MZ", {
       page_path: pathname,

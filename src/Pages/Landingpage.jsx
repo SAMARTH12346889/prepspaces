@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 
 import { useNavigate, Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
+import TrackedLink from "../Componets/TrackedLink";
 import {
   Home,
   BookOpen,
@@ -220,14 +221,15 @@ export default function Landingpage() {
             </Link>
 
             {/* Interviews */}
-            <Link
+            <TrackedLink
+              ctaId="home_sidebar_interview"
               to="/interview"
               onClick={() => setSidebarOpen(false)}
               className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/50 hover:text-stone-900 transition-all cursor-pointer group touch-manipulation select-none"
             >
               <Mic size={18} className="text-stone-400 group-hover:text-stone-600 transition-colors" />
               <span>Interviews</span>
-            </Link>
+            </TrackedLink>
           </nav>
         </div>
       </aside>
@@ -349,14 +351,15 @@ export default function Landingpage() {
               </p>
 
               <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-                <Link
+                <TrackedLink
+                  ctaId="home_hero_explore_tracks"
                   to="/learning"
                   className="flex items-center gap-2 rounded-xl bg-[#f97316] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-[#ea580c] active:scale-95 cursor-pointer"
                 >
                   <BookOpen size={15} />
                   <span>Explore Learning Tracks</span>
                   <ChevronRight size={15} />
-                </Link>
+                </TrackedLink>
               </div>
             </div>
           </section>
@@ -506,14 +509,15 @@ export default function Landingpage() {
                 </p>
               </div>
 
-              <Link
+              <TrackedLink
+                ctaId="home_bottom_study_cta"
                 to="/learning"
                 className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#f97316] to-[#ea580c] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-[0_4px_16px_rgba(249,115,22,0.3)] transition-all hover:scale-105 active:scale-95 cursor-pointer self-start md:self-auto"
               >
                 <BookOpen size={15} />
                 <span>Go to Study Curriculum</span>
                 <ChevronRight size={15} />
-              </Link>
+              </TrackedLink>
             </div>
           </section>
 

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Logo from "../Componets/Logo";
+import TrackedLink from "../Componets/TrackedLink";
 import {
   AI_INTERVIEW_PAGE,
   AI_INTERVIEW_COURSE_LINKS,
@@ -112,14 +113,15 @@ export default function AIInterviewLanding() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <Link
+              <TrackedLink
+                ctaId="ai_interview_hero_start"
                 to="/interview"
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_22px_rgba(249,115,22,0.35)] transition active:scale-95"
               >
                 <Mic size={17} />
                 <span>Start Free AI Interview</span>
                 <ArrowRight size={16} />
-              </Link>
+              </TrackedLink>
               <a
                 href="#how-it-works"
                 className="inline-flex items-center gap-2 rounded-2xl border border-stone-700 bg-stone-800/80 hover:bg-stone-800 px-5 py-3.5 text-sm font-semibold text-stone-100 transition"
@@ -278,13 +280,14 @@ export default function AIInterviewLanding() {
                 10 Technical Interview Tracks Unlocked
               </h2>
             </div>
-            <Link
+            <TrackedLink
+              ctaId="ai_interview_course_selector"
               to="/interview"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ea580c] hover:underline"
             >
               <span>Open Interview Course Selector</span>
               <ArrowRight size={14} />
-            </Link>
+            </TrackedLink>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

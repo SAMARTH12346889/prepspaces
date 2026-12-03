@@ -1,6 +1,7 @@
 import { API_BASE_URL } from "../config/auth";
 import { getStoredToken } from "./authService";
 import { getCoursesCatalog } from "./courseContentService";
+import { trackEvent } from "./analyticsService";
 
 const GUEST_PROGRESS_KEY = "prepspaces_guest_progress";
 export const PROGRESS_UPDATED_EVENT = "prepspaces_progress_updated";
@@ -402,6 +403,21 @@ export async function recordModuleProgress(
   const prevModId = currentCourse.currentModuleId;
   const isModuleChanged = moduleId && prevModId !== moduleId;
   const isCompletionChanged = completed !== undefined;
+  const prevCompletedIds = Array.isArray(currentCourse.completedModuleIds)
+    ? currentCourse.completedModuleIds
+    : [];
+  const wasNewCourse = !prevModId && prevCompletedIds.length === 0;
+  const wasAlreadyCompleted = Boolean(moduleId && prevCompletedIds.includes(moduleId));
+
+  if (wasNewCourse) {
+    trackEvent("course_started", { topic: courseId });
+  }
+  if (isModuleChanged) {
+    trackEvent("module_started", { topic: courseId, module_id: moduleId });
+  }
+  if (completed === true && !wasAlreadyCompleted) {
+    trackEvent("module_completed", { topic: courseId, module_id: moduleId });
+  }
 
   const completedList = Array.from(completedSet);
   currentCourse.completedModuleIds = completedList;

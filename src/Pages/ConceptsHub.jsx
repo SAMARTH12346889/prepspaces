@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
+import TrackedLink from "../Componets/TrackedLink";
 import { CONCEPT_CATEGORIES, ALL_CONCEPTS, getConceptsByCategory } from "../data/conceptsIndex";
 import { BRAND_INFO } from "../data/seoContent";
 import { ArrowLeft, ArrowRight, BookOpen, Layers, Mic, Search } from "lucide-react";
@@ -48,13 +49,14 @@ export default function ConceptsHub() {
             <Link to="/guides" className="hidden md:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
               Guides
             </Link>
-            <Link
+            <TrackedLink
+              ctaId="concepts_hub_ai_interview"
               to="/ai-interview"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 font-bold text-white transition shrink-0"
             >
               <Mic size={14} />
               <span>AI Interview</span>
-            </Link>
+            </TrackedLink>
           </nav>
         </div>
       </header>

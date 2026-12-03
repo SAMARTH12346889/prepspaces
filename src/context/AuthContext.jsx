@@ -12,6 +12,7 @@ import {
 import { syncLocalProgressToServer } from "../services/progressService";
 import { migrateGuestProgress } from "../services/unlockingService";
 import { GOOGLE_CLIENT_ID, API_BASE_URL } from "../config/auth";
+import { trackEvent } from "../services/analyticsService";
 
 const AuthContext = createContext(null);
 
@@ -89,6 +90,10 @@ export function AuthProvider({ children }) {
       const data = await apiLoginWithGoogle(response.credential);
       setToken(data.token);
       setUser(data.user);
+      trackEvent(data.isNewUser ? "sign_up" : "login", {
+        method: "google",
+        is_guest: false,
+      });
       await syncLocalProgressToServer(data.token);
       await migrateGuestProgress(data.token);
       return data;
@@ -102,6 +107,10 @@ export function AuthProvider({ children }) {
       const data = await apiLoginWithGoogle(credential);
       setToken(data.token);
       setUser(data.user);
+      trackEvent(data.isNewUser ? "sign_up" : "login", {
+        method: "google",
+        is_guest: false,
+      });
       await syncLocalProgressToServer(data.token);
       await migrateGuestProgress(data.token);
       return data;
@@ -114,6 +123,10 @@ export function AuthProvider({ children }) {
     const data = await apiLoginWithEmail(email, password);
     setToken(data.token);
     setUser(data.user);
+    trackEvent("login", {
+      method: "email",
+      is_guest: false,
+    });
     await syncLocalProgressToServer(data.token);
       await migrateGuestProgress(data.token);
     return data;
@@ -124,6 +137,10 @@ export function AuthProvider({ children }) {
     const data = await apiRegisterWithEmail(name, email, password);
     setToken(data.token);
     setUser(data.user);
+    trackEvent("sign_up", {
+      method: "email",
+      is_guest: false,
+    });
     await syncLocalProgressToServer(data.token);
       await migrateGuestProgress(data.token);
     return data;
