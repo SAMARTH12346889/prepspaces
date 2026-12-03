@@ -1,5 +1,10 @@
 import { Hono } from "hono";
-import { getSession as getAuthSession } from "../services/storageService.js";
+import {
+  getSession as getAuthSession,
+  hashIdentifier,
+  checkAndIncrementGuestInterviewQuota,
+  getUserInterviewReports,
+} from "../services/storageService.js";
 import {
   createSession,
   getSession,
@@ -7,7 +12,10 @@ import {
   submitAnswer,
   endSession,
   recordViolation,
+  extendSessionQuestions,
+  mergeGuestInterviewSession,
 } from "../services/interviewService.js";
+import { markFirstInterviewStartedForReengagement } from "../services/reengagementService.js";
 import {
   isValidCourseId,
   isValidModuleId,
@@ -67,6 +75,69 @@ interviewRouter.get("/system-status", handleSystemStatus);
 interviewRouter.get("/admin/metrics", handleSystemStatus);
 
 /**
+ * Authenticated Candidate Report History
+ * GET /api/interviews/my/reports
+ */
+interviewRouter.get("/my/reports", async (c) => {
+  const userContext = await resolveInterviewUser(c);
+  if (userContext.isGuest || !userContext.userId) {
+    return c.json({ error: "Unauthorized", message: "Sign in required to view saved reports." }, 401);
+  }
+  const reports = await getUserInterviewReports(userContext.userId, c.env);
+  return c.json({ success: true, reports });
+});
+
+/**
+ * Merge Guest Trial Interview Session into Signed-In Account
+ * POST /api/interviews/merge-guest
+ */
+interviewRouter.post("/merge-guest", async (c) => {
+  const userContext = await resolveInterviewUser(c);
+  if (userContext.isGuest || !userContext.userId) {
+    return c.json({ error: "Unauthorized", message: "Authentication required to merge session." }, 401);
+  }
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const {
+      sessionId,
+      guestId = c.req.header("x-guest-session-id") || null,
+      clientAnswers = [],
+      targetMaxQuestions = 3,
+    } = body;
+
+    if (!sessionId) {
+      return c.json({ error: "Bad Request", message: "sessionId is required." }, 400);
+    }
+
+    const merged = await mergeGuestInterviewSession({
+      sessionId,
+      guestId,
+      userId: userContext.userId,
+      user: userContext.user,
+      clientAnswers,
+      targetMaxQuestions,
+      env: c.env,
+    });
+
+    if (!merged) {
+      return c.json({ error: "Not Found", message: "Guest interview session not found." }, 404);
+    }
+    if (merged.forbidden) {
+      return c.json({ error: "Forbidden", message: "Session belongs to another account." }, 403);
+    }
+
+    return c.json({
+      success: true,
+      session: merged.session,
+      nextQuestion: merged.nextQuestion,
+    });
+  } catch (error) {
+    console.error("[InterviewRoutes] Merge guest error:", error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
  * 1. Create a new Interview Session
  * POST /api/interviews
  */
@@ -79,6 +150,11 @@ interviewRouter.post("/", async (c) => {
       topicId = null,
       role,
       candidateId,
+      level = "mid",
+      maxQuestions = 7,
+      durationSeconds = 180,
+      focusQuestion = null,
+      guestMode = null,
     } = body;
     const requestedModule = moduleId || topicId || "all";
 
@@ -104,6 +180,29 @@ interviewRouter.post("/", async (c) => {
 
     const courseObj = getCourseById(courseId);
     const userContext = await resolveInterviewUser(c);
+    const deviceId = String(c.req.header("x-device-id") || body.deviceId || "").trim().slice(0, 64) || null;
+    const rawIp =
+      c.req.header("cf-connecting-ip") ||
+      (c.req.header("x-forwarded-for") || "").split(",")[0].trim() ||
+      "unknown";
+    const ipHash = await hashIdentifier(`${rawIp}`);
+    const enforceGuestGate = userContext.isGuest && (c.env?.ENVIRONMENT !== "test" || guestMode === "trial");
+
+    if (enforceGuestGate) {
+      const quota = await checkAndIncrementGuestInterviewQuota({ ipHash, deviceId }, c.env);
+      if (!quota.allowed) {
+        return c.json(
+          {
+            error: "Too Many Requests",
+            requiresAuth: true,
+            reason: quota.reason,
+            retryAfterSeconds: quota.retryAfterSeconds,
+            message: quota.message,
+          },
+          429
+        );
+      }
+    }
 
     const session = await createSession({
       userId: candidateId || userContext.userId,
@@ -111,14 +210,26 @@ interviewRouter.post("/", async (c) => {
       courseId: courseObj.id,
       moduleId: requestedModule,
       role: role || `${courseObj.title} Mock Interview`,
+      level,
+      maxQuestions,
+      durationSeconds,
+      isGuest: enforceGuestGate,
+      deviceId,
+      ipHash,
+      focusQuestion,
       env: c.env,
     });
+
+    if (!userContext.isGuest && userContext.userId) {
+      markFirstInterviewStartedForReengagement(userContext.userId, c.env).catch(() => {});
+    }
 
     return c.json(
       {
         success: true,
         session,
         currentQuestion: session.questions[0] || null,
+        isGuest: Boolean(session.isGuest),
       },
       201
     );
@@ -319,6 +430,7 @@ interviewRouter.post("/:id/answers", async (c) => {
     } = body;
 
     const twoPhaseFallback = c.req.header("x-prepspaces-twophase-fallback") === "1" || Boolean(body.twoPhaseFallback);
+    const userContext = await resolveInterviewUser(c);
 
     const coordinator = getCoordinatorClient(c.env);
     await coordinator.heartbeat({ sessionId });
@@ -333,11 +445,24 @@ interviewRouter.post("/:id/answers", async (c) => {
       assignedKeyIndex,
       twoPhaseFallback,
       allowBackupFallback: Boolean(allowBackupFallback),
+      bypassGuestCap: !userContext.isGuest,
       env: c.env,
     });
 
     if (!result) {
       return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
+    }
+
+    if (result.authRequired) {
+      return c.json(
+        {
+          success: false,
+          error: "AUTH_REQUIRED_TO_CONTINUE",
+          requiresAuth: true,
+          message: result.message || "Sign in with Google to save the full report and continue.",
+        },
+        403
+      );
     }
 
     if (result.fallbackPending) {
@@ -358,12 +483,46 @@ interviewRouter.post("/:id/answers", async (c) => {
       session: result.session,
       nextQuestion: result.nextQuestion,
       evaluation: result.evaluation,
+      guestAuthRequired: Boolean(result.guestAuthRequired),
       notificationMessage: result.evaluation?.notificationMessage || null,
     });
   } catch (error) {
     console.error(`[InterviewRoutes] Submit answer '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: error.message }, 500);
   }
+});
+
+/**
+ * Extend session capacity ("Keep going" after Question 3 sprint)
+ * POST /api/interviews/:id/extend
+ */
+interviewRouter.post("/:id/extend", async (c) => {
+  const sessionId = c.req.param("id");
+  const userContext = await resolveInterviewUser(c);
+  if (userContext.isGuest) {
+    return c.json(
+      {
+        error: "Unauthorized",
+        requiresAuth: true,
+        message: "Sign in with Google to save the full report and continue.",
+      },
+      401
+    );
+  }
+  const body = await c.req.json().catch(() => ({}));
+  const extended = await extendSessionQuestions({
+    sessionId,
+    extraQuestions: body.extraQuestions || 2,
+    env: c.env,
+  });
+  if (!extended) {
+    return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
+  }
+  return c.json({
+    success: true,
+    session: extended.session,
+    nextQuestion: extended.nextQuestion,
+  });
 });
 
 /**

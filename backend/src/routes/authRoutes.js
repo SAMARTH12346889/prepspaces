@@ -8,6 +8,7 @@ import {
   deleteSession,
   normalizeEmail,
 } from "../services/storageService.js";
+import { scheduleConsentedReengagement } from "../services/reengagementService.js";
 
 export const authRouter = new Hono();
 
@@ -50,6 +51,7 @@ authRouter.post("/google", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
     const credential = body.credential || body.idToken;
+    const emailConsent = Boolean(body.emailConsent);
 
     if (!credential || typeof credential !== "string") {
       return c.json(
@@ -106,6 +108,10 @@ authRouter.post("/google", async (c) => {
       user.googleId = googleId;
       if (picture && !user.picture) user.picture = picture;
       if (!user.name || user.name === "Student") user.name = name;
+      if (emailConsent && !user.emailConsent) {
+        user.emailConsent = true;
+        user.emailConsentAt = new Date().toISOString();
+      }
       user.lastLoginAt = new Date().toISOString();
       await saveUser(user, c.env);
     } else {
@@ -118,10 +124,17 @@ authRouter.post("/google", async (c) => {
         picture,
         authProvider: "google",
         googleId,
+        emailConsent,
+        emailConsentAt: emailConsent ? new Date().toISOString() : null,
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString(),
       };
       await saveUser(user, c.env);
+    }
+    if (user.emailConsent) {
+      scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
+        console.warn("[Auth Google] Reengagement notice:", e?.message || e)
+      );
     }
 
     // Create session token
@@ -144,6 +157,7 @@ authRouter.post("/google", async (c) => {
       name: user.name,
       picture: user.picture,
       authProvider: user.authProvider,
+      emailConsent: Boolean(user.emailConsent),
       createdAt: user.createdAt,
     };
 
@@ -170,7 +184,7 @@ authRouter.post("/google", async (c) => {
 authRouter.post("/register", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
-    const { name, email, password } = body;
+    const { name, email, password, emailConsent = false } = body;
 
     const normEmail = normalizeEmail(email);
 
@@ -210,11 +224,18 @@ authRouter.post("/register", async (c) => {
       authProvider: "email",
       passwordHash: hash,
       passwordSalt: salt,
+      emailConsent: Boolean(emailConsent),
+      emailConsentAt: emailConsent ? new Date().toISOString() : null,
       createdAt: new Date().toISOString(),
       lastLoginAt: new Date().toISOString(),
     };
 
     await saveUser(user, c.env);
+    if (user.emailConsent) {
+      scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
+        console.warn("[Auth Register] Reengagement notice:", e?.message || e)
+      );
+    }
 
     const token = generateToken();
     await saveSession(
@@ -234,6 +255,7 @@ authRouter.post("/register", async (c) => {
       name: user.name,
       picture: user.picture,
       authProvider: user.authProvider,
+      emailConsent: Boolean(user.emailConsent),
       createdAt: user.createdAt,
     };
 
@@ -319,6 +341,7 @@ authRouter.post("/login", async (c) => {
       name: user.name,
       picture: user.picture,
       authProvider: user.authProvider,
+      emailConsent: Boolean(user.emailConsent),
       createdAt: user.createdAt,
     };
 

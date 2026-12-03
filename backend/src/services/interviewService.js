@@ -21,6 +21,7 @@ import {
 } from "../config/courseInterviewConfig.js";
 import { COURSE_INTERVIEW_BANK } from "../data/courseInterviewBank.js";
 import { evaluateAnswer, buildFinalReport } from "./aiEvaluationService.js";
+import { saveUserInterviewReport } from "./storageService.js";
 
 // In-memory session store when KV is not attached in local tests
 const interviewMemoryStore = new Map();
@@ -615,6 +616,7 @@ export function selectDiverseQuestions({
   courseId = "ai-engineering",
   moduleId = "all",
   count = 7,
+  level = "mid",
   recentFingerprints = [],
   recentModules = [],
   excludeQuestions = [],
@@ -625,14 +627,33 @@ export function selectDiverseQuestions({
   const recentFpSet = new Set(Array.isArray(recentFingerprints) ? recentFingerprints : []);
   const recentModSet = new Set(Array.isArray(recentModules) ? recentModules : []);
 
+  const difficultyForSlot = (i) => {
+    if (level === "entry") return i < 2 ? "easy" : "medium";
+    if (level === "senior") return i === 0 ? "medium" : "hard";
+    return i < 2 ? "easy" : i < 5 ? "medium" : "hard";
+  };
+
   const allCourseModules = (courseObj.modules || []).filter((m) => m.id !== "all");
   const chosen = [];
   const priorAndChosen = [...excludeQuestions];
 
-  const pickBestCandidate = (pool, targetType, preferUnseen = true) => {
+  const pickBestCandidate = (pool, targetType, preferUnseen = true, preferredDiff = null) => {
     const unseen = pool.filter((c) => !recentFpSet.has(c.fingerprint));
     const orderedPools = preferUnseen ? [unseen, pool] : [pool];
     for (const candidatePool of orderedPools) {
+      if (preferredDiff) {
+        const diffTypeMatches = candidatePool.filter(
+          (c) =>
+            c.difficulty === preferredDiff &&
+            c.questionType === targetType &&
+            !isSemanticallySimilar(c, priorAndChosen)
+        );
+        if (diffTypeMatches.length > 0) return diffTypeMatches[0];
+        const diffMatches = candidatePool.filter(
+          (c) => c.difficulty === preferredDiff && !isSemanticallySimilar(c, priorAndChosen)
+        );
+        if (diffMatches.length > 0) return diffMatches[0];
+      }
       // Pass 1: match targetType & not semantically similar
       const typeMatches = candidatePool.filter(
         (c) => c.questionType === targetType && !isSemanticallySimilar(c, priorAndChosen)
@@ -653,7 +674,7 @@ export function selectDiverseQuestions({
 
     for (let i = 0; i < count; i++) {
       const slotType = SLOT_QUESTION_TYPES[i % SLOT_QUESTION_TYPES.length];
-      const difficulty = i < 2 ? "easy" : i < 5 ? "medium" : "hard";
+      const difficulty = difficultyForSlot(i);
       let picked = null;
       let pickedModObj = null;
 
@@ -664,7 +685,7 @@ export function selectDiverseQuestions({
 
       for (const modObj of moduleSearchOrder) {
         const pool = cryptoShuffle(getModuleQuestionPool(resolvedCourseId, modObj.id));
-        const cand = pickBestCandidate(pool, slotType, true);
+        const cand = pickBestCandidate(pool, slotType, true, difficulty);
         if (cand) {
           picked = cand;
           pickedModObj = modObj;
@@ -735,12 +756,12 @@ export function selectDiverseQuestions({
 
   for (let i = 0; i < count; i++) {
     const slotType = SLOT_QUESTION_TYPES[i % SLOT_QUESTION_TYPES.length];
-    const difficulty = i === 0 ? "easy" : i < 4 ? "medium" : "hard";
+    const difficulty = difficultyForSlot(i);
 
-    let picked = pickBestCandidate(expandedModulePool, slotType, true);
+    let picked = pickBestCandidate(expandedModulePool, slotType, true, difficulty);
     if (!picked) {
       // Draw a distinct, non-similar question from the same course rather than repeating
-      picked = pickBestCandidate(adjacentCoursePool, slotType, true);
+      picked = pickBestCandidate(adjacentCoursePool, slotType, true, difficulty);
     }
 
     if (picked) {
@@ -889,6 +910,13 @@ export async function createSession({
   courseId = "ai-engineering",
   moduleId = "all",
   role = null,
+  level = "mid",
+  maxQuestions = 7,
+  durationSeconds = 180,
+  isGuest = false,
+  deviceId = null,
+  ipHash = null,
+  focusQuestion = null,
   env,
 }) {
   const store = await getStore(env);
@@ -897,6 +925,9 @@ export async function createSession({
   const resolvedCourseId = isValidCourseId(courseId) ? courseObj.id : PREPSPACES_COURSES[0].id;
   const normMod = normalizeModuleId(moduleId, resolvedCourseId);
   const resolvedRole = role || `${courseObj.title} Mock Interview`;
+  const normalizedLevel = level === "entry" || level === "senior" ? level : "mid";
+  const resolvedMaxQuestions = Math.max(1, Math.min(7, Number(maxQuestions) || 7));
+  const resolvedDurationSeconds = Math.max(60, Math.min(900, Number(durationSeconds) || 180));
 
   // Load recent question history for this candidate + course to prevent cross-session repeats
   const historyKey = `interview:history:${resolvedCourseId}:${userId || "anonymous"}`;
@@ -905,15 +936,27 @@ export async function createSession({
     recentModules: [],
   };
 
-  // Generate 7 fresh, non-duplicate, semantically varied questions tailored to course & module
-  const count = 7;
+  // Pre-allocate up to 7 fresh, non-duplicate questions so users can choose "Keep going" after Q3
   const questions = selectDiverseQuestions({
     courseId: resolvedCourseId,
     moduleId: normMod,
-    count,
+    count: 7,
+    level: normalizedLevel,
     recentFingerprints: history.recentFingerprints || [],
     recentModules: history.recentModules || [],
   });
+
+  if (focusQuestion && typeof focusQuestion === "string" && focusQuestion.trim().length >= 8 && questions.length > 0) {
+    const firstModObj = getModuleById(resolvedCourseId, normMod);
+    questions[0] = {
+      ...questions[0],
+      id: `dyn_focus_${resolvedCourseId}_${Date.now().toString(36)}`,
+      topic: firstModObj?.title || courseObj.title,
+      question: focusQuestion.trim().slice(0, 400),
+      questionText: focusQuestion.trim().slice(0, 400),
+      difficulty: normalizedLevel === "senior" ? "hard" : normalizedLevel === "entry" ? "easy" : "medium",
+    };
+  }
 
   // Persist asked question fingerprints & visited modules in recent candidate history (rolling 49 questions)
   const newFingerprints = questions.map((q) => q.fingerprint).filter(Boolean);
@@ -930,7 +973,13 @@ export async function createSession({
     candidateId: userId,
     candidateName: user?.name || "Candidate",
     candidateEmail: user?.email || "",
+    isGuest: Boolean(isGuest),
+    guestQuestionLimit: isGuest ? 1 : null,
+    guestStageCompleted: false,
+    deviceId: deviceId || null,
+    ipHash: ipHash || null,
     role: resolvedRole,
+    level: normalizedLevel,
     courseId: resolvedCourseId,
     courseTitle: courseObj.title,
     moduleId: normMod,
@@ -938,10 +987,10 @@ export async function createSession({
     createdAt: Date.now(),
     startedAt: null,
     completedAt: null,
-    durationSeconds: 180, // strict 3-minute session
-    timerDurationSeconds: 180,
+    durationSeconds: resolvedDurationSeconds,
+    timerDurationSeconds: resolvedDurationSeconds,
     currentQuestionIndex: 0,
-    maxQuestions: 7,
+    maxQuestions: resolvedMaxQuestions,
     questions,
     currentQuestion: questions[0] || null,
     answers: [],
@@ -1004,6 +1053,7 @@ export async function submitAnswer({
   assignedKeyIndex = null,
   twoPhaseFallback = false,
   allowBackupFallback = false,
+  bypassGuestCap = false,
   onBeforeFallback = null,
   fetchFn = null,
   env,
@@ -1011,6 +1061,18 @@ export async function submitAnswer({
   const store = await getStore(env);
   const session = await store.get(`interview:session:${sessionId}`, "json");
   if (!session) return null;
+
+  if (session.isGuest && !bypassGuestCap) {
+    const guestLimit = Number(session.guestQuestionLimit || 1);
+    const submittedCount = (session.answers || []).length;
+    if (submittedCount >= guestLimit) {
+      return {
+        authRequired: true,
+        message: "Sign in with Google to save the full report and continue.",
+        session,
+      };
+    }
+  }
 
   const sessionQuestions = Array.isArray(session.questions) ? session.questions : [];
   const matchedIdx = questionId ? sessionQuestions.findIndex((q) => q.id === questionId) : -1;
@@ -1105,13 +1167,20 @@ export async function submitAnswer({
   session.currentQuestionIndex = nextIdx;
 
   let nextQuestion = null;
+  let guestAuthRequired = false;
 
-  // 4. Check if max questions reached or session finished
-  if (nextIdx >= session.maxQuestions) {
+  // 4. Check guest 1-question cap OR if max questions reached
+  if (session.isGuest && !bypassGuestCap && nextIdx >= (session.guestQuestionLimit || 1)) {
+    session.guestStageCompleted = true;
+    guestAuthRequired = true;
+  } else if (nextIdx >= session.maxQuestions) {
     session.status = "COMPLETED";
     session.completedAt = Date.now();
     const finalReport = buildFinalReport(session.answers, session.role);
     session.report = finalReport;
+    if (!session.isGuest && String(session.candidateId || "").startsWith("usr_")) {
+      await persistAccountReportSummary(session, finalReport, env);
+    }
   } else {
     // Preserve pre-allocated session question so client and server question IDs stay synchronized
     nextQuestion = session.questions[nextIdx] || buildDynamicQuestion({
@@ -1139,7 +1208,39 @@ export async function submitAnswer({
     session,
     nextQuestion,
     evaluation,
+    guestAuthRequired,
   };
+}
+
+async function persistAccountReportSummary(session, report, env) {
+  if (!session?.id || !session?.candidateId) return;
+  const answers = Array.isArray(session.answers) ? session.answers : [];
+  const weakest = [...answers]
+    .filter((a) => typeof (a.rating ?? a.score ?? a.overallScore) === "number")
+    .sort((a, b) => (a.rating ?? a.score ?? a.overallScore) - (b.rating ?? b.score ?? b.overallScore))[0];
+
+  const overallScore100 = Number(report?.overallScore ?? 0);
+  const overallRating10 = Number((overallScore100 / 10).toFixed(1));
+  const summary = {
+    id: session.id,
+    courseId: session.courseId,
+    moduleId: session.moduleId || "all",
+    topic: session.courseTitle || session.role || "Technical Mock Interview",
+    level: session.level || "mid",
+    date: new Date(session.completedAt || Date.now()).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }),
+    completedAt: session.completedAt || Date.now(),
+    answeredCount: answers.length,
+    overallScore: overallScore100,
+    overallRating: overallRating10,
+    grade: report?.grade || "B",
+    weakestTopic: weakest?.questionType || weakest?.topic || session.courseId,
+    weakestScore: weakest ? Number(weakest.rating ?? weakest.score ?? weakest.overallScore) : overallRating10,
+  };
+  await saveUserInterviewReport(session.candidateId, summary, env);
 }
 
 /**
@@ -1209,11 +1310,99 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
   session.report = report;
 
   await store.put(`interview:session:${sessionId}`, session);
+  if (!session.isGuest && String(session.candidateId || "").startsWith("usr_")) {
+    await persistAccountReportSummary(session, report, env);
+  }
 
   return {
     session,
     report,
   };
+}
+
+/**
+ * Extends session maxQuestions (e.g., from 3 to 5/7 when user clicks "Keep going")
+ */
+export async function extendSessionQuestions({ sessionId, extraQuestions = 2, env }) {
+  const store = await getStore(env);
+  const session = await store.get(`interview:session:${sessionId}`, "json");
+  if (!session) return null;
+
+  const poolLen = Array.isArray(session.questions) && session.questions.length > 0 ? session.questions.length : 7;
+  const currentMax = Number(session.maxQuestions || 3);
+  const nextMax = Math.min(7, poolLen, currentMax + Math.max(1, Number(extraQuestions) || 2));
+  session.maxQuestions = nextMax;
+  session.status = "ACTIVE";
+  const nextIdx = session.currentQuestionIndex || 0;
+  const nextQuestion = session.questions?.[nextIdx] || null;
+  await store.put(`interview:session:${sessionId}`, session);
+  return { session, nextQuestion };
+}
+
+/**
+ * Links an in-progress or post-Q1 guest interview session to a newly signed-in student account
+ * and unlocks Question 2+ seamlessly.
+ */
+export async function mergeGuestInterviewSession({
+  sessionId,
+  guestId,
+  userId,
+  user,
+  clientAnswers = [],
+  targetMaxQuestions = 3,
+  env,
+}) {
+  if (!sessionId || !userId) return null;
+  const store = await getStore(env);
+  const session = await store.get(`interview:session:${sessionId}`, "json");
+  if (!session) return null;
+
+  const belongsToGuest =
+    session.isGuest ||
+    !session.candidateId ||
+    String(session.candidateId) === String(guestId) ||
+    !String(session.candidateId).startsWith("usr_");
+  const alreadyOwnedBySameUser = String(session.candidateId) === String(userId);
+  if (!belongsToGuest && !alreadyOwnedBySameUser) {
+    return { forbidden: true };
+  }
+
+  session.candidateId = userId;
+  session.candidateName = user?.name || session.candidateName || "Candidate";
+  session.candidateEmail = user?.email || session.candidateEmail || "";
+  session.isGuest = false;
+  session.guestQuestionLimit = null;
+  session.guestStageCompleted = false;
+  session.maxQuestions = Math.max(
+    Number(session.maxQuestions || 3),
+    Math.min(7, Number(targetMaxQuestions) || 3)
+  );
+
+  session.answers = session.answers || [];
+  if (Array.isArray(clientAnswers) && clientAnswers.length > 0 && session.answers.length === 0) {
+    session.answers.push(...clientAnswers.slice(0, 1));
+    session.currentQuestionIndex = Math.max(1, session.currentQuestionIndex || 0);
+  }
+
+  const nextIdx = session.currentQuestionIndex || 0;
+  const nextQuestion = nextIdx < session.maxQuestions ? session.questions?.[nextIdx] || null : null;
+  session.status = nextQuestion ? "ACTIVE" : session.status;
+
+  if (nextQuestion && Array.isArray(session.conversationHistory)) {
+    const alreadyInHistory = session.conversationHistory.some((h) => h.questionId === nextQuestion.id);
+    if (!alreadyInHistory) {
+      session.conversationHistory.push({
+        turn: nextIdx + 1,
+        role: "interviewer",
+        text: nextQuestion.questionText,
+        questionId: nextQuestion.id,
+        timestamp: Date.now(),
+      });
+    }
+  }
+
+  await store.put(`interview:session:${sessionId}`, session);
+  return { session, nextQuestion };
 }
 
 /**

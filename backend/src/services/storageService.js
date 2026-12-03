@@ -322,3 +322,100 @@ export async function migrateGuestToUser(guestId, userId, env) {
     courses: mergedResults,
   };
 }
+
+/**
+ * One-way SHA-256 hex digest helper so client IPs are never stored raw in KV or sessions.
+ */
+export async function hashIdentifier(rawValue = "") {
+  const input = String(rawValue || "unknown");
+  const bytes = new TextEncoder().encode(`pps_v1:${input}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+
+/**
+ * Enforces server-side IP and device quotas on guest trial interview sessions.
+ * Caps: 3 guest sessions/hour per IP, 6/day per IP, and 4/day per device.
+ */
+export async function checkAndIncrementGuestInterviewQuota({ ipHash, deviceId }, env) {
+  const store = await getStore(env);
+  const now = Date.now();
+  const hourBucket = Math.floor(now / 3600000);
+  const dayBucket = new Date(now).toISOString().slice(0, 10);
+
+  const ipHourKey = `guest_quota:ip:${ipHash || "anon"}:h:${hourBucket}`;
+  const ipDayKey = `guest_quota:ip:${ipHash || "anon"}:d:${dayBucket}`;
+  const devDayKey = deviceId ? `guest_quota:dev:${deviceId}:d:${dayBucket}` : null;
+
+  const [ipHourRaw, ipDayRaw, devDayRaw] = await Promise.all([
+    store.get(ipHourKey, "json"),
+    store.get(ipDayKey, "json"),
+    devDayKey ? store.get(devDayKey, "json") : Promise.resolve(0),
+  ]);
+
+  const ipHourCount = Number(ipHourRaw?.count ?? ipHourRaw ?? 0) || 0;
+  const ipDayCount = Number(ipDayRaw?.count ?? ipDayRaw ?? 0) || 0;
+  const devDayCount = Number(devDayRaw?.count ?? devDayRaw ?? 0) || 0;
+
+  if (ipHourCount >= 3) {
+    return {
+      allowed: false,
+      reason: "ip_hourly_limit",
+      retryAfterSeconds: 3600,
+      message: "Guest trial limit reached for this network (max 3 per hour). Sign in with Google for unlimited practice.",
+    };
+  }
+  if (ipDayCount >= 6) {
+    return {
+      allowed: false,
+      reason: "ip_daily_limit",
+      retryAfterSeconds: 86400,
+      message: "Daily guest trial limit reached for this network. Sign in with Google to save your progress and continue.",
+    };
+  }
+  if (devDayKey && devDayCount >= 4) {
+    return {
+      allowed: false,
+      reason: "device_daily_limit",
+      retryAfterSeconds: 86400,
+      message: "Daily guest trial limit reached on this device. Sign in with Google to continue free mock interviews.",
+    };
+  }
+
+  const putOptsHour = store.type === "kv" ? { expirationTtl: 7200 } : {};
+  const putOptsDay = store.type === "kv" ? { expirationTtl: 90000 } : {};
+  await Promise.all([
+    store.put(ipHourKey, { count: ipHourCount + 1, updatedAt: now }, putOptsHour),
+    store.put(ipDayKey, { count: ipDayCount + 1, updatedAt: now }, putOptsDay),
+    devDayKey ? store.put(devDayKey, { count: devDayCount + 1, updatedAt: now }, putOptsDay) : Promise.resolve(),
+  ]);
+
+  return { allowed: true, ipHourCount: ipHourCount + 1, ipDayCount: ipDayCount + 1, devDayCount: devDayCount + 1 };
+}
+
+/**
+ * Persists a candidate's real completed interview report summary on their account record.
+ */
+export async function saveUserInterviewReport(userId, summary, env) {
+  if (!userId || !summary?.id) return [];
+  const store = await getStore(env);
+  const key = `interview:user:${userId}:reports`;
+  const existing = (await store.get(key, "json")) || [];
+  const list = Array.isArray(existing) ? existing : [];
+  const filtered = list.filter((item) => item && item.id !== summary.id);
+  const updated = [summary, ...filtered].slice(0, 25);
+  await store.put(key, updated);
+  return updated;
+}
+
+export async function getUserInterviewReports(userId, env) {
+  if (!userId) return [];
+  const store = await getStore(env);
+  const list = await store.get(`interview:user:${userId}:reports`, "json");
+  return Array.isArray(list) ? list : [];
+}
+
+/**
+ * Exposes underlying store helper for lightweight decoupled services.
+ */
+export { getStore as getKvOrMemoryStore };
