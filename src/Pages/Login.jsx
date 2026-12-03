@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Logo from "../Componets/Logo";
+import { resolvePostAuthDestination, saveAuthReturnTarget } from "../utils/authRedirect";
 import { ArrowLeft, Lock, Mail, AlertCircle, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 
 export default function Login() {
@@ -15,13 +16,19 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false);
   const googleBtnContainerRef = useRef(null);
 
-  // If already logged in, redirect to dashboard or intended route
+  // Persist incoming return target across OAuth reloads / cross-links
+  useEffect(() => {
+    if (location.state?.from) {
+      saveAuthReturnTarget(location.state.from);
+    }
+  }, [location.state]);
+
+  // If already logged in, redirect cleanly to original page or dashboard
   useEffect(() => {
     if (isAuthenticated) {
-      const target = location.state?.from || "/dashboard";
-      navigate(target, { replace: true });
+      navigate(resolvePostAuthDestination(location), { replace: true });
     }
-  }, [isAuthenticated, navigate, location.state]);
+  }, [isAuthenticated, navigate, location]);
 
   // Render Google button once GSI is ready
   useEffect(() => {
@@ -29,16 +36,18 @@ export default function Login() {
       const containerWidth = googleBtnContainerRef.current.clientWidth || 340;
       renderGoogleButton(googleBtnContainerRef.current, {
         width: Math.min(340, Math.max(220, containerWidth)),
-        onSuccess: () => {
-          const target = location.state?.from || "/dashboard";
-          navigate(target, { replace: true });
+        onSuccess: (authData) => {
+          navigate(
+            resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
+            { replace: true }
+          );
         },
         onError: (err) => {
           setError(err.message || "Google sign in failed. Please try again.");
         },
       });
     }
-  }, [gsiLoaded, renderGoogleButton, navigate, location.state]);
+  }, [gsiLoaded, renderGoogleButton, navigate, location]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -51,9 +60,11 @@ export default function Login() {
 
     setSubmitting(true);
     try {
-      await loginWithEmail(email, password);
-      const target = location.state?.from || "/dashboard";
-      navigate(target, { replace: true });
+      const authData = await loginWithEmail(email, password);
+      navigate(
+        resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
+        { replace: true }
+      );
     } catch (err) {
       setError(err.message || "Failed to sign in. Please verify your credentials.");
     } finally {
@@ -212,6 +223,7 @@ export default function Login() {
                 Don't have an account yet?{" "}
                 <Link
                   to="/register"
+                  state={location.state}
                   className="font-bold text-[#ea580c] hover:underline"
                 >
                   Create Student Account

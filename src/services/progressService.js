@@ -2,120 +2,43 @@ import { API_BASE_URL } from "../config/auth";
 import { getStoredToken } from "./authService";
 import { getCoursesCatalog } from "./courseContentService";
 import { trackEvent } from "./analyticsService";
+import generatedManifest from "../data/generatedManifest.js";
 
 const GUEST_PROGRESS_KEY = "prepspaces_guest_progress";
 export const PROGRESS_UPDATED_EVENT = "prepspaces_progress_updated";
 
-const DEFAULT_CATALOG = [
-  {
-    id: "ai-engineering",
-    title: "AI Engineering & Generative AI",
-    tagline: "Foundations, LLMs, Neural Networks & Production Systems",
-    description: "Master Artificial Intelligence, machine learning principles, deep learning, LLMs, RAG architectures, autonomous agents, and production AI engineering.",
-    icon: "Brain",
-    route: "/learning/ai",
-    tag: "Artificial Intelligence",
-    color: "from-stone-900 to-orange-600",
-    badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20",
-    totalModules: 24,
-  },
-  {
-    id: "system-design",
-    title: "System Design Masterclass",
-    tagline: "Scalability, Distributed Systems & Trade-offs",
-    description: "Master distributed systems, caching, replication, fault tolerance, and trade-offs for high-scale tech interviews.",
-    icon: "Network",
-    route: "/learning/system-design",
-    tag: "Architecture",
-    color: "from-zinc-900 to-orange-600",
-    badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20",
-    totalModules: 24,
-  },
-  {
-    id: "operating-systems",
-    title: "Operating Systems Master Course",
-    tagline: "Kernel Internals, Memory & Low-Level Systems",
-    description: "Deep dive into kernel architecture, virtual memory, process scheduling, synchronization, and POSIX system calls.",
-    icon: "Cpu",
-    route: "/learning/os",
-    tag: "Core Systems",
-    color: "from-zinc-900 to-amber-600",
-    badgeColor: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-    totalModules: 24,
-  },
-  {
-    id: "computer-networks",
-    title: "Computer Networks & Internet",
-    tagline: "Protocols, Architecture, Sockets & Performance",
-    description: "TCP/IP stack internals, socket programming, HTTP/3, QUIC, routing algorithms, DNS, and modern network resilience.",
-    icon: "Globe",
-    route: "/learning/networks",
-    tag: "Networking",
-    color: "from-zinc-900 to-emerald-600",
-    badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-    totalModules: 24,
-  },
-  {
-    id: "cybersecurity",
-    title: "Cybersecurity & Defense",
-    tagline: "Security Principles, Cryptography & Threat Modeling",
-    description: "Practical security engineering: cryptographic primitives, authentication, zero trust architectures, and vulnerability defense.",
-    icon: "Shield",
-    route: "/learning/cybersecurity",
-    tag: "Security",
-    color: "from-zinc-900 to-rose-600",
-    badgeColor: "bg-rose-500/10 text-rose-600 border-rose-500/20",
-    totalModules: 15,
-  },
-  {
-    id: "devops",
-    title: "DevOps & SRE Track",
-    tagline: "Linux, Docker, Kubernetes & CI/CD",
-    description: "Production infrastructure engineering: Linux administration, containerization, orchestration, observability, and automated pipelines.",
-    icon: "Terminal",
-    route: "/learning/devops/linux",
-    tag: "Infrastructure",
-    color: "from-zinc-900 to-orange-600",
-    badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20",
-    totalModules: 19,
-  },
-  {
-    id: "cloud",
-    title: "Cloud Computing",
-    tagline: "AWS, Azure, GCP & Multi-Cloud Architecture",
-    description: "Cloud-native system design, compute abstraction, serverless patterns, managed storage, and multi-region resilience.",
-    icon: "Cloud",
-    route: "/learning/cloud",
-    tag: "Cloud Systems",
-    color: "from-zinc-900 to-amber-600",
-    badgeColor: "bg-amber-500/10 text-amber-600 border-amber-500/20",
-    totalModules: 15,
-  },
-  {
-    id: "blockchain",
-    title: "Blockchain Technology & Decentralized Systems",
-    tagline: "Cryptography, Distributed Ledgers, Consensus & Smart Contracts",
-    description: "Master blockchain engineering, distributed ledgers, cryptographic primitives, SHA-256 linking, peer-to-peer network consensus, smart contracts, and decentralized application architecture.",
-    icon: "Blocks",
-    route: "/courses/blockchain",
-    tag: "Decentralized Systems",
-    color: "from-zinc-900 via-stone-900 to-amber-700",
-    badgeColor: "bg-amber-500/10 text-amber-700 border-amber-500/20",
-    totalModules: 24,
-  },
-  {
-    id: "data-engineering",
-    title: "Data Engineering Master Course",
-    tagline: "Pipelines, Distributed Systems, Lakehouses & Modern Data Systems",
-    description: "Master data engineering principles, pipeline architecture, OLTP vs OLAP, batch and stream processing, ETL/ELT workflows, data warehouses, data lakes, and modern lakehouses.",
-    icon: "Database",
-    route: "/courses/data-engineering",
-    tag: "Data Systems",
-    color: "from-stone-900 via-orange-950 to-orange-600",
-    badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20",
-    totalModules: 23,
-  },
-];
+const TRACK_STYLE_MAP = {
+  "ai-engineering": { icon: "Brain", tag: "Artificial Intelligence", color: "from-stone-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "system-design": { icon: "Network", tag: "Architecture", color: "from-zinc-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "operating-systems": { icon: "Cpu", tag: "Core Systems", color: "from-zinc-900 to-amber-600", badgeColor: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
+  "computer-networks": { icon: "Globe", tag: "Networking", color: "from-zinc-900 to-emerald-600", badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
+  cybersecurity: { icon: "Shield", tag: "Security", color: "from-zinc-900 to-rose-600", badgeColor: "bg-rose-500/10 text-rose-600 border-rose-500/20" },
+  devops: { icon: "Terminal", tag: "Infrastructure", color: "from-zinc-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  cloud: { icon: "Cloud", tag: "Cloud Systems", color: "from-zinc-900 to-amber-600", badgeColor: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
+  blockchain: { icon: "Blocks", tag: "Decentralized Systems", color: "from-zinc-900 via-stone-900 to-amber-700", badgeColor: "bg-amber-500/10 text-amber-700 border-amber-500/20" },
+  "data-engineering": { icon: "Database", tag: "Data Systems", color: "from-stone-900 via-orange-950 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "machine-learning": { icon: "Sparkles", tag: "Machine Learning", color: "from-stone-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "backend-engineering": { icon: "Server", tag: "Backend Systems", color: "from-stone-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "frontend-engineering": { icon: "Globe", tag: "Frontend Systems", color: "from-stone-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "data-analytics": { icon: "BarChart3", tag: "Data Analytics & BI", color: "from-stone-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+  "data-science": { icon: "LineChart", tag: "Data Science", color: "from-stone-900 to-orange-600", badgeColor: "bg-orange-500/10 text-orange-600 border-orange-500/20" },
+};
+
+const DEFAULT_CATALOG = (generatedManifest.tracks || []).map((t) => {
+  const style = TRACK_STYLE_MAP[t.id] || TRACK_STYLE_MAP["ai-engineering"];
+  return {
+    id: t.id,
+    title: t.title,
+    tagline: t.tagline,
+    description: t.tagline,
+    icon: style.icon,
+    route: t.route,
+    tag: style.tag,
+    color: style.color,
+    badgeColor: style.badgeColor,
+    totalModules: t.moduleCount || 24,
+  };
+});
 
 /**
  * Read local/guest progress from localStorage

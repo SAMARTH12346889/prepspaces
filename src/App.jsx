@@ -314,6 +314,7 @@ import { SHOW_NOVA_AI } from "./config/features";
 import AppErrorBoundary from "./Componets/AppErrorBoundary";
 import SeoManager from "./Componets/SeoManager";
 import CookieConsentBanner from "./Componets/CookieConsentBanner";
+import ContentExperienceShell from "./Componets/ContentExperienceShell";
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
 
@@ -2360,23 +2361,9 @@ function App() {
             <Route path="/courses/system-design" element={<Navigate to="/learning/system-design" replace />} />
             <Route path="/courses/cloud" element={<Navigate to="/learning/cloud" replace />} />
             <Route path="/courses/devops" element={<Navigate to="/learning/devops/linux" replace />} />
-            {/* INTERVIEW PAGE */}
-            <Route
-              path="/interview"
-              element={
-                <ProtectedRoute>
-                  <InterviewRoom />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/interview/results"
-              element={
-                <ProtectedRoute>
-                  <InterviewRoom />
-                </ProtectedRoute>
-              }
-            />
+            {/* INTERVIEW PAGE (PUBLIC GUEST Q1 TRIAL + AUTHENTICATED FULL SESSION) */}
+            <Route path="/interview" element={<InterviewRoom />} />
+            <Route path="/interview/results" element={<InterviewRoom />} />
 
             {/* SEO / AEO / GEO PUBLIC PAGES */}
             <Route path="/ai-interview" element={<AIInterviewLanding />} />
@@ -2390,6 +2377,7 @@ function App() {
             {/* NOT FOUND ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <ContentExperienceShell />
           </React.Suspense>
           {SHOW_NOVA_AI && (
             <React.Suspense fallback={null}>

@@ -43,7 +43,10 @@ function isBrowser() {
 function getIsGuest() {
   if (!isBrowser()) return true;
   try {
-    return !window.localStorage.getItem("prepspaces_token");
+    return !(
+      window.localStorage.getItem("prepspaces_auth_token") ||
+      window.localStorage.getItem("prepspaces_token")
+    );
   } catch {
     return true;
   }

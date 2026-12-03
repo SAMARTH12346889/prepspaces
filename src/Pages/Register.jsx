@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Logo from "../Componets/Logo";
+import { resolvePostAuthDestination, saveAuthReturnTarget } from "../utils/authRedirect";
 import { ArrowLeft, Lock, Mail, User, AlertCircle, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 
 export default function Register() {
@@ -12,31 +13,40 @@ export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailConsent, setEmailConsent] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const googleBtnContainerRef = useRef(null);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      const target = location.state?.from || "/dashboard";
-      navigate(target, { replace: true });
+    if (location.state?.from) {
+      saveAuthReturnTarget(location.state.from);
     }
-  }, [isAuthenticated, navigate, location.state]);
+  }, [location.state]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate(resolvePostAuthDestination(location), { replace: true });
+    }
+  }, [isAuthenticated, navigate, location]);
 
   useEffect(() => {
     if (gsiLoaded && googleBtnContainerRef.current) {
       renderGoogleButton(googleBtnContainerRef.current, {
         width: 340,
-        onSuccess: () => {
-          const target = location.state?.from || "/dashboard";
-          navigate(target, { replace: true });
+        emailConsent,
+        onSuccess: (authData) => {
+          navigate(
+            resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser) }),
+            { replace: true }
+          );
         },
         onError: (err) => {
           setError(err.message || "Google sign in failed. Please try again.");
         },
       });
     }
-  }, [gsiLoaded, renderGoogleButton, navigate, location.state]);
+  }, [gsiLoaded, renderGoogleButton, navigate, location, emailConsent]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,9 +64,11 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      await registerWithEmail(name, email, password);
-      const target = location.state?.from || "/dashboard";
-      navigate(target, { replace: true });
+      const authData = await registerWithEmail(name, email, password, { emailConsent });
+      navigate(
+        resolvePostAuthDestination(location, { isNewUser: Boolean(authData?.isNewUser ?? true) }),
+        { replace: true }
+      );
     } catch (err) {
       setError(err.message || "Registration failed. Please try again.");
     } finally {
@@ -215,6 +227,18 @@ export default function Register() {
                 </div>
               </div>
 
+              <label className="flex items-start gap-2.5 text-[11px] text-stone-600 leading-relaxed cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={emailConsent}
+                  onChange={(e) => setEmailConsent(e.target.checked)}
+                  className="mt-0.5 rounded border-stone-300 text-[#f97316] focus:ring-[#f97316]"
+                />
+                <span>
+                  Send me a welcome email with a direct link to Question 1 and a single 2-day practice reminder (optional).
+                </span>
+              </label>
+
               <button
                 type="submit"
                 disabled={submitting}
@@ -230,6 +254,7 @@ export default function Register() {
                 Already have an account?{" "}
                 <Link
                   to="/login"
+                  state={location.state}
                   className="font-bold text-[#ea580c] hover:underline"
                 >
                   Sign In

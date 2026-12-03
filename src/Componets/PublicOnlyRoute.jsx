@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { resolvePostAuthDestination } from "../utils/authRedirect";
 
 /**
  * PublicOnlyRoute:
@@ -23,7 +24,7 @@ export default function PublicOnlyRoute({ children }) {
   }
 
   if (isAuthenticated) {
-    const destination = location.state?.from || "/dashboard";
+    const destination = resolvePostAuthDestination(location);
     return <Navigate to={destination} replace />;
   }
 
