@@ -1462,7 +1462,7 @@ result = (
                             topic="data-engineering"
                             role="data-engineering"
                             question={q.question}
-                            ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${q.id}`}
+                            ctaId={`module_q_dataengineeringpython_${q.id}`}
                             variant="inline-question"
                             label="Practice this question out loud with AI"
                           />

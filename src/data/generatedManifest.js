@@ -19,6 +19,7 @@ export const GENERATED_MANIFEST = {
       "id": "ai-engineering",
       "title": "AI Engineering & Generative AI",
       "route": "/learning/ai",
+      "modulePrefix": "/learning/ai/",
       "tagline": "Foundations, Python, LLMs, Transformers, LoRA, RAG & Autonomous Agents",
       "featuredRoutes": [
         "/courses/generative-ai"
@@ -29,6 +30,7 @@ export const GENERATED_MANIFEST = {
       "id": "system-design",
       "title": "System Design Masterclass",
       "route": "/learning/system-design",
+      "modulePrefix": "/learning/system-design/",
       "tagline": "Capacity Estimation, Caching, Sharding, Raft Consensus, Kafka & Scale",
       "featuredRoutes": [],
       "moduleCount": 24
@@ -37,6 +39,7 @@ export const GENERATED_MANIFEST = {
       "id": "operating-systems",
       "title": "Operating Systems Master Course",
       "route": "/learning/os",
+      "modulePrefix": "/learning/os/",
       "tagline": "Kernel Internals, Processes, CPU Scheduling, Virtual Memory & Filesystems",
       "featuredRoutes": [],
       "moduleCount": 24
@@ -45,6 +48,7 @@ export const GENERATED_MANIFEST = {
       "id": "computer-networks",
       "title": "Computer Networks & Internet",
       "route": "/learning/networks",
+      "modulePrefix": "/learning/networks/",
       "tagline": "OSI/TCP-IP, IPv4/IPv6, BGP Routing, TCP Congestion, QUIC, DNS & TLS 1.3",
       "featuredRoutes": [],
       "moduleCount": 24
@@ -53,6 +57,7 @@ export const GENERATED_MANIFEST = {
       "id": "cybersecurity",
       "title": "Cybersecurity Masterclass",
       "route": "/learning/cybersecurity",
+      "modulePrefix": "/learning/cybersecurity/",
       "tagline": "STRIDE Threat Modeling, OWASP Top 10, IAM, PKI Cryptography & Defense",
       "featuredRoutes": [],
       "moduleCount": 24
@@ -61,6 +66,7 @@ export const GENERATED_MANIFEST = {
       "id": "cloud",
       "title": "Cloud Computing & Systems",
       "route": "/learning/cloud",
+      "modulePrefix": "/learning/cloud/",
       "tagline": "Enterprise Architecture Across AWS, Azure, GCP, VPCs, IAM & FinOps",
       "featuredRoutes": [],
       "moduleCount": 13
@@ -69,6 +75,7 @@ export const GENERATED_MANIFEST = {
       "id": "devops",
       "title": "DevOps & SRE Track",
       "route": "/learning/devops/linux",
+      "modulePrefix": "/learning/devops/",
       "tagline": "Linux, Git, Docker, Kubernetes, Terraform, CI/CD, GitOps & SRE SLOs",
       "featuredRoutes": [],
       "moduleCount": 12
@@ -77,6 +84,7 @@ export const GENERATED_MANIFEST = {
       "id": "blockchain",
       "title": "Blockchain & Web3 Engineering",
       "route": "/courses/blockchain",
+      "modulePrefix": "/learning/blockchain/",
       "tagline": "Cryptography, Bitcoin, Ethereum EVM, Solidity, DeFi, Layer 2 & Solana",
       "featuredRoutes": [],
       "moduleCount": 24
@@ -85,6 +93,7 @@ export const GENERATED_MANIFEST = {
       "id": "data-engineering",
       "title": "Data Engineering Master Course",
       "route": "/courses/data-engineering",
+      "modulePrefix": "/learning/data-engineering/",
       "tagline": "Pipelines, SQL, ETL/ELT, CDC, Spark, Kafka, Airflow, dbt & Lakehouses",
       "featuredRoutes": [],
       "moduleCount": 23
@@ -93,6 +102,7 @@ export const GENERATED_MANIFEST = {
       "id": "machine-learning",
       "title": "Machine Learning Master Course",
       "route": "/courses/machine-learning",
+      "modulePrefix": "/learning/machine-learning/",
       "tagline": "NumPy, Pandas, Regression, Ensembles, XGBoost, Optuna, SHAP & Capstone",
       "featuredRoutes": [],
       "moduleCount": 24
@@ -101,6 +111,7 @@ export const GENERATED_MANIFEST = {
       "id": "backend-engineering",
       "title": "Backend Engineering Master Course",
       "route": "/courses/backend-engineering",
+      "modulePrefix": "/learning/backend-engineering/",
       "tagline": "HTTP/APIs, Spring Boot, Persistence, Auth, Caching, Testing & Observability",
       "featuredRoutes": [],
       "moduleCount": 11
@@ -109,6 +120,7 @@ export const GENERATED_MANIFEST = {
       "id": "frontend-engineering",
       "title": "Frontend Engineering Master Course",
       "route": "/courses/frontend-engineering",
+      "modulePrefix": "/learning/frontend-engineering/",
       "tagline": "Web Architecture, Semantic HTML, CSS, TypeScript, React, Next.js & SEO",
       "featuredRoutes": [],
       "moduleCount": 14
@@ -117,6 +129,7 @@ export const GENERATED_MANIFEST = {
       "id": "data-analytics",
       "title": "Data Analytics & Business Intelligence",
       "route": "/learning/data-analytics",
+      "modulePrefix": "/learning/data-analytics/",
       "tagline": "Excel, Power Query, SQL, Python, Power BI, DAX, Tableau & Decision Intelligence",
       "featuredRoutes": [],
       "moduleCount": 28
@@ -125,6 +138,7 @@ export const GENERATED_MANIFEST = {
       "id": "data-science",
       "title": "Data Science & Statistical Computing",
       "route": "/learning/data-science",
+      "modulePrefix": "/learning/data-science/",
       "tagline": "Statistical Reasoning, Probability, Hypothesis Testing, Causal Inference & Bayesian ML",
       "featuredRoutes": [],
       "moduleCount": 16

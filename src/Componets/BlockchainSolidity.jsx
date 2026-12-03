@@ -861,7 +861,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.5.2 &amp; 7.5.3 Integer Data Types and Ranges</h3>
                   <p>
-                    Solidity provides signed (<code>int8</code> to <code>int256</code>) and unsigned (<code>uint8</code> to <code>uint256</code>) integers in increments of 8 bits. Unsigned integers range from \(0\) to \(2^N - 1\). Signed integers range from \(-2^{N-1}\) to \(2^{N-1} - 1\).
+                    Solidity provides signed (<code>int8</code> to <code>int256</code>) and unsigned (<code>uint8</code> to <code>uint256</code>) integers in increments of 8 bits. Unsigned integers range from <code>0</code> to <code>2<sup>N</sup> &minus; 1</code>. Signed integers range from <code>&minus;2<sup>N&minus;1</sup></code> to <code>2<sup>N&minus;1</sup> &minus; 1</code>.
                   </p>
                   
                   <div className="overflow-x-auto mt-3">

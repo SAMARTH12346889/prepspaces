@@ -1276,7 +1276,7 @@ return (
                         topic="system-design"
                         role="backend"
                         question={item.q}
-                        ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${idx}`}
+                        ctaId={`module_q_systemdesignintro_${idx}`}
                         variant="inline-question"
                         label="Practice this question out loud with AI"
                       />

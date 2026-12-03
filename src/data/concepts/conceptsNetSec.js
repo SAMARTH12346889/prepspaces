@@ -13,10 +13,9 @@ export const CONCEPTS_NET_SEC = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "TCP vs UDP: Connection Handshake, Reliability, Flow Control & Use Cases",
-    metaTitle: "TCP vs UDP Explained: Architecture, Latency & Use Cases | PrepSpaces Concepts",
+    metaTitle: "TCP vs UDP: Latency & Use Cases | PrepSpaces",
     description:
-      "Compare TCP and UDP transport protocols: 3-way handshake, sequence/ACK reliability, flow vs congestion control, Head-of-Line blocking, QUIC/HTTP-3, and real-world use cases.",
-    keywords: "TCP vs UDP, 3-way handshake, congestion control, Head of Line blocking, QUIC HTTP/3, transport layer protocols",
+      "Compare TCP and UDP transport protocols: 3-way handshake, sequence/ACK reliability, flow vs congestion control, Head-of-Line blocking, and QUIC/HTTP-3.",
     directAnswer:
       "TCP (Transmission Control Protocol) is a connection-oriented, reliable byte-stream protocol with a 3-way handshake, retransmissions, in-order delivery, flow control (`rwnd`), and congestion control (`cwnd`). UDP (User Datagram Protocol) is a lightweight, connectionless datagram protocol with an 8-byte header that delivers packets best-effort with minimal latency.",
     sections: [
@@ -123,10 +122,9 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp_sock:
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "How DNS Works: Recursive Resolvers, Root/TLD Servers & Caching",
-    metaTitle: "How DNS Works: Recursive Resolution, Records & DNSSEC | PrepSpaces Concepts",
+    metaTitle: "How DNS Works: Resolution & DNSSEC | PrepSpaces",
     description:
-      "Trace DNS resolution end-to-end: browser/OS cache, recursive resolvers, Root (.) servers, TLD nameservers, authoritative A/AAAA/CNAME records, TTL negative caching, and DoH/DNSSEC.",
-    keywords: "DNS resolution, recursive vs iterative DNS, A vs CNAME record, DNS TTL caching, DNSSEC DoH DoT",
+      "Trace DNS resolution end-to-end: browser/OS cache, recursive resolvers, Root (.) servers, TLD nameservers, and authoritative A/AAAA/CNAME records.",
     directAnswer:
       "Domain Name System (DNS) translates human hostnames like `prepspaces.com` into IP addresses. When caches miss, your stub resolver sends a recursive query to an ISP or public resolver, which performs iterative lookups across Root (`.`), TLD (`.com`), and Authoritative nameservers, caching responses for their TTL duration.",
     sections: [
@@ -231,10 +229,9 @@ dig prepspaces.com TXT +short`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "HTTP vs HTTPS: TLS 1.3 Handshake, Certificates & Forward Secrecy",
-    metaTitle: "HTTP vs HTTPS & TLS 1.3 Handshake Explained | PrepSpaces Concepts",
+    metaTitle: "HTTP vs HTTPS & TLS 1.3 Handshake Explained | PrepSpaces",
     description:
-      "Understand how HTTPS protects web traffic over HTTP: asymmetric key exchange vs symmetric AEAD encryption, TLS 1.3 1-RTT handshake, X.509 certificate chains, and Perfect Forward Secrecy.",
-    keywords: "HTTP vs HTTPS, TLS 1.3 handshake, X.509 certificate chain, Perfect Forward Secrecy, ECDHE AES-GCM",
+      "Understand how HTTPS protects web traffic over HTTP: asymmetric key exchange vs symmetric AEAD encryption and TLS 1.3 1-RTT handshake.",
     directAnswer:
       "HTTP transfers requests and responses in plaintext over TCP, allowing passive eavesdropping or MITM tampering. HTTPS wraps HTTP inside TLS (Transport Layer Security), combining X.509 certificates to verify server identity, ephemeral Elliptic-Curve Diffie-Hellman (ECDHE) for 1-RTT key agreement with Perfect Forward Secrecy, and fast symmetric AEAD encryption (`AES-GCM` / `ChaCha20-Poly1305`).",
     sections: [
@@ -330,10 +327,9 @@ openssl s_client -connect prepspaces.com:443 -servername prepspaces.com -tls1_3 
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "OSI 7-Layer Model vs TCP/IP 4-Layer Architecture Explained",
-    metaTitle: "OSI 7-Layer Model vs TCP/IP Model Explained | PrepSpaces Concepts",
+    metaTitle: "OSI 7-Layer Model vs TCP/IP Model Explained | PrepSpaces",
     description:
-      "Compare the 7-layer OSI reference model against the practical 4-layer TCP/IP stack: encapsulation (frame, packet, segment), routers vs switches, and layered troubleshooting.",
-    keywords: "OSI model 7 layers, TCP/IP 4 layers, OSI vs TCP IP, network encapsulation, Layer 2 switch vs Layer 3 router",
+      "Compare the 7-layer OSI reference model against the practical 4-layer TCP/IP stack: encapsulation, routers vs switches, and layered troubleshooting.",
     directAnswer:
       "The OSI Model is a 7-layer conceptual reference framework (Physical, Data Link, Network, Transport, Session, Presentation, Application) used universally for teaching and fault isolation, while the TCP/IP Model is the practical 4-layer internet stack (Link, Internet, Transport, Application) implemented by modern operating systems.",
     sections: [
@@ -433,10 +429,9 @@ curl -I -s -o /dev/null -w "DNS:%{time_namelookup}s TCP:%{time_connect}s TLS:%{t
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "CIDR Notation & IPv4 Subnetting Math Explained Step by Step",
-    metaTitle: "CIDR Notation & IPv4 Subnetting Explained | PrepSpaces Concepts",
+    metaTitle: "CIDR Notation & IPv4 Subnetting Explained | PrepSpaces",
     description:
-      "Master CIDR notation (/16, /24, /26, /28), calculating host capacity (2^n - 2), network vs broadcast addresses, VLSM, RFC 1918 private IPs, and cloud VPC subnet design.",
-    keywords: "CIDR notation, IPv4 subnetting, subnet mask, RFC 1918 private IP, Longest Prefix Match, VPC CIDR planning",
+      "Master CIDR notation, calculating host capacity (2^n - 2), network vs broadcast addresses, VLSM, RFC 1918 private IPs, and cloud VPC subnet design.",
     directAnswer:
       "Classless Inter-Domain Routing (CIDR) writes an IPv4 address with a prefix length (`/N`, e.g., `10.0.1.0/24`) specifying how many of the 32 bits identify the network. The remaining `32 - N` host bits yield `2^(32 - N)` total addresses (with `2^(32 - N) - 2` usable host IPs in standard LANs after excluding network and broadcast addresses).",
     sections: [
@@ -540,10 +535,9 @@ print("Usable Hosts:", f"{hosts[0]} .. {hosts[-1]} ({len(hosts)} total)")`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "SQL Injection (SQLi): Attack Mechanics, UNION/Blind Vectors & Prepared Statements",
-    metaTitle: "SQL Injection (SQLi) & Parameterized Queries Explained | PrepSpaces Concepts",
+    metaTitle: "SQL Injection (SQLi) & Parameterized Queries | PrepSpaces",
     description:
-      "Learn how SQL Injection works (In-band UNION, Error-based, Blind Boolean/Time), why string concatenation fails, and how Parameterized Queries prevent SQLi completely.",
-    keywords: "SQL injection, SQLi prevention, parameterized queries, prepared statements, OWASP Top 10 injection, blind SQLi",
+      "Learn how SQL Injection works, why string concatenation fails, and how Parameterized Queries prevent SQLi completely.",
     directAnswer:
       "SQL Injection (SQLi) occurs when untrusted user input is concatenated directly into a database query string, allowing an attacker to alter query syntax, bypass authentication, dump tables (`UNION`), or infer secrets via boolean/time-delay probes. Defend decisively using parameterized queries (prepared statements), separating SQL code structure from bound data.",
     sections: [
@@ -652,10 +646,9 @@ const sortCol = ALLOWED_SORT.has(req.query.sort) ? req.query.sort : "created_at"
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Cross-Site Scripting (XSS): Stored, Reflected, DOM XSS & CSP Defense",
-    metaTitle: "Cross-Site Scripting (XSS) Types & Prevention | PrepSpaces Concepts",
+    metaTitle: "Cross-Site Scripting (XSS) Types & Prevention | PrepSpaces",
     description:
-      "Learn Stored, Reflected, and DOM-based Cross-Site Scripting (XSS), why `innerHTML` is dangerous, context-aware output encoding, HttpOnly cookies, and Content Security Policy (CSP).",
-    keywords: "XSS cross site scripting, stored vs reflected XSS, DOM XSS, Content Security Policy CSP, HttpOnly cookies",
+      "Learn Stored, Reflected, and DOM-based Cross-Site Scripting (XSS), why `innerHTML` is dangerous, context-aware output encoding, and HttpOnly cookies.",
     directAnswer:
       "Cross-Site Scripting (XSS) happens when a web application renders untrusted input inside an active HTML/JavaScript execution context without proper encoding or sanitization, letting attackers execute arbitrary scripts in victims' browsers. Prevent XSS with context-aware escaping (`textContent` / JSX), sanitized HTML (`DOMPurify`), `HttpOnly` session cookies, and strict Content Security Policy (CSP).",
     sections: [
@@ -764,10 +757,9 @@ function isSafeHttpUrl(raw) {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "JWT & OAuth 2.0 Authentication Security: Signing, Claims & Pitfalls",
-    metaTitle: "JWT Security & OAuth 2.0 Explained | PrepSpaces Concepts",
+    metaTitle: "JWT Security & OAuth 2.0 Explained | PrepSpaces",
     description:
-      "Learn how JSON Web Tokens (JWT) and OAuth 2.0 / OIDC work securely: Header.Payload.Signature, HS256 vs RS256/EdDSA, `alg` validation, PKCE, and safe token revocation.",
-    keywords: "JWT security, JSON Web Token, OAuth 2.0 PKCE, OpenID Connect OIDC, JWT vulnerabilities alg none",
+      "Learn how JSON Web Tokens (JWT) and OAuth 2.0 / OIDC work securely: Header.Payload.Signature, HS256 vs RS256/EdDSA, `alg` validation, and PKCE.",
     directAnswer:
       "A JSON Web Token (JWT) is a compact signed token (`header.payload.signature`) carrying verifiable identity claims for stateless API authorization, whereas OAuth 2.0 (paired with OpenID Connect) is an authorization/delegation protocol using Authorization Code + PKCE flows to issue tokens safely without exposing user passwords to third-party apps.",
     sections: [
@@ -876,10 +868,9 @@ export async function verifyAccessToken(token, publicKey) {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "STRIDE Threat Modeling Framework for Software & Cloud Architectures",
-    metaTitle: "STRIDE Threat Modeling Explained with Examples | PrepSpaces Concepts",
+    metaTitle: "STRIDE Threat Modeling Explained with Examples | PrepSpaces",
     description:
-      "Learn Microsoft's STRIDE threat modeling framework (Spoofing, Tampering, Repudiation, Info Disclosure, Denial of Service, Elevation of Privilege) on Data Flow Diagrams.",
-    keywords: "STRIDE threat modeling, trust boundaries, Data Flow Diagram DFD, security architecture, OWASP threat modeling",
+      "Learn Microsoft's STRIDE threat modeling framework on Data Flow Diagrams.",
     directAnswer:
       "STRIDE is a structured threat-modeling methodology created at Microsoft to identify security flaws during system design before code ships. By mapping Data Flow Diagrams (DFDs) and trust boundaries, engineers systematically evaluate six threat classes: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege.",
     sections: [
@@ -982,10 +973,9 @@ controls:
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "CSRF vs SSRF Vulnerabilities: Attack Targets & Defenses Explained",
-    metaTitle: "CSRF vs SSRF Explained: Mechanisms & Defenses | PrepSpaces Concepts",
+    metaTitle: "CSRF vs SSRF Explained: Mechanisms & Defenses | PrepSpaces",
     description:
-      "Compare Cross-Site Request Forgery (CSRF) and Server-Side Request Forgery (SSRF): who executes the forged request, SameSite cookies & anti-CSRF tokens vs cloud metadata IMDSv2 blocks.",
-    keywords: "CSRF vs SSRF, Cross-Site Request Forgery, Server-Side Request Forgery, SameSite cookie, AWS IMDSv2 SSRF",
+      "Compare Cross-Site Request Forgery (CSRF) and Server-Side Request Forgery (SSRF): who executes the forged request, SameSite cookies & anti-CSRF tokens vs.",
     directAnswer:
       "CSRF (Cross-Site Request Forgery) tricks a victim's **browser** into sending an unintended state-changing request accompanied by ambient cookies; SSRF (Server-Side Request Forgery) tricks a **backend server** into fetching attacker-supplied URLs targeting internal networks or cloud metadata IPs (`169.254.169.254`).",
     sections: [

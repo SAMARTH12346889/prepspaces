@@ -1093,7 +1093,7 @@ WHERE read_at IS NULL;`}</pre>
                       topic="system-design"
                       role="backend"
                       question={qa.question}
-                      ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${qa.id}`}
+                      ctaId={`module_q_systemdesignrealtime_${qa.id}`}
                       variant="inline-question"
                       label="Practice this question out loud with AI"
                     />

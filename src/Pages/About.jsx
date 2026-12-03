@@ -139,7 +139,7 @@ export default function About() {
 
           <div className="mt-6 pt-5 border-t border-stone-100">
             <h3 className="text-sm font-bold text-[#18181b] mb-3">
-              Complete List of Supported Tracks ({AI_INTERVIEW_COURSE_LINKS.length} Tracks / {BRAND_INFO.moduleCount} Modules)
+              Supported AI Mock Interview Tracks ({BRAND_INFO.courseCount} Tracks / {BRAND_INFO.moduleCount} Interview Modules — {BRAND_INFO.trackCount} Total Courses)
             </h3>
             <div className="flex flex-wrap gap-2">
               {AI_INTERVIEW_COURSE_LINKS.map((track) => (

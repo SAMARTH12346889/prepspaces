@@ -300,7 +300,6 @@ return (
                 {cloudTopics.map((topic, index) => {
                   const Icon = getLucideIcon(topic.icon, Globe);
                   const active = selectedTopic === index;
-                  const { isUnlocked, requiresAuth, requiredTopicName } = getTopicLockStatus(index);
                   const isDone = completedTopicIds.includes(topic.id);
 
                   return (
@@ -536,7 +535,7 @@ return (
                           topic="cloud"
                           role="cloud"
                           question={qa.q}
-                          ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${index}`}
+                          ctaId={`module_q_cloudcomputing_${index}`}
                           variant="inline-question"
                           label="Practice this question out loud with AI"
                         />

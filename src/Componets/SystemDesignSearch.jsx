@@ -1114,7 +1114,7 @@ LIMIT 20;
                       topic="system-design"
                       role="backend"
                       question={qa.question}
-                      ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${qa.id}`}
+                      ctaId={`module_q_systemdesignsearch_${qa.id}`}
                       variant="inline-question"
                       label="Practice this question out loud with AI"
                     />

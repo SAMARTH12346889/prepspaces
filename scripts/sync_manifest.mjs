@@ -7,10 +7,11 @@ export function writeGeneratedManifest(manifest = buildSiteManifest()) {
   const output = {
     counts: manifest.counts,
     tracks: manifest.tracks.map(
-      ({ id, title, route, tagline, featuredRoutes, moduleCount }) => ({
+      ({ id, title, route, modulePrefix, tagline, featuredRoutes, moduleCount }) => ({
         id,
         title,
         route,
+        modulePrefix,
         tagline,
         featuredRoutes,
         moduleCount,

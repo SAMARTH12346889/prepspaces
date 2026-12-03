@@ -15,10 +15,9 @@ export const CONCEPTS_ML_BLOCKCHAIN = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Linear Regression (OLS), Gradient Descent & Residual Analysis",
-    metaTitle: "Linear Regression, OLS & Gradient Descent | PrepSpaces Concepts",
+    metaTitle: "Linear Regression, OLS & Gradient Descent | PrepSpaces",
     description:
       "Master Ordinary Least Squares (OLS) linear regression, Mean Squared Error, Gradient Descent optimization, R-squared, and regression assumptions.",
-    keywords: "Linear Regression, Ordinary Least Squares, Gradient Descent, MSE, R-squared, scikit-learn",
     directAnswer:
       "Linear Regression models a continuous target y as a weighted linear combination of input features (y = Xw + b), fitting weights by minimizing Mean Squared Error either analytically via Ordinary Least Squares (OLS) or iteratively via Gradient Descent.",
     sections: [
@@ -102,10 +101,9 @@ print("R2:", r2_score(y_test, preds))`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Regularization: Ridge (L2), Lasso (L1), Elastic Net & Bias-Variance",
-    metaTitle: "Ridge (L2), Lasso (L1) & Elastic Net Regularization | PrepSpaces Concepts",
+    metaTitle: "Ridge, Lasso & Elastic Net Penalties | PrepSpaces",
     description:
       "Understand the Bias-Variance tradeoff and how L2 Ridge, L1 Lasso, and Elastic Net penalties prevent overfitting and perform feature selection.",
-    keywords: "Ridge regression, Lasso regression, L1 vs L2 regularization, Elastic Net, Bias-Variance tradeoff",
     directAnswer:
       "Regularization prevents overfitting by adding a complexity penalty to the loss function: Ridge (L2) shrinks correlated weights smoothly toward zero, Lasso (L1) drives unimportant weights to exact zero for feature selection, and Elastic Net combines both.",
     sections: [
@@ -189,10 +187,9 @@ lasso.fit(X_train, y_train)`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Classification Metrics: Precision, Recall, F1, ROC-AUC & PR-AUC",
-    metaTitle: "Precision, Recall, F1 & ROC-AUC Explained | PrepSpaces Concepts",
+    metaTitle: "Precision, Recall, F1 & ROC-AUC Explained | PrepSpaces",
     description:
       "Master binary classification evaluation beyond accuracy: confusion matrix, Precision vs Recall tradeoffs, F1 score, ROC-AUC, and imbalanced PR-AUC.",
-    keywords: "Precision vs Recall, F1 Score, ROC-AUC, PR-AUC, Confusion Matrix, imbalanced classification",
     directAnswer:
       "Accuracy misleads on imbalanced datasets; Precision (TP / (TP + FP)) measures how many predicted positives are correct, Recall (TP / (TP + FN)) measures how many actual positives were caught, F1 is their harmonic mean, and ROC-AUC / PR-AUC evaluate ranking across thresholds.",
     sections: [
@@ -280,10 +277,9 @@ print("PR-AUC:", average_precision_score(y_test, probs))`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Gradient Boosted Trees: XGBoost, LightGBM & Bagging vs Boosting",
-    metaTitle: "Gradient Boosted Trees (XGBoost & LightGBM) | PrepSpaces Concepts",
+    metaTitle: "Gradient Boosted Trees (XGBoost & LightGBM) | PrepSpaces",
     description:
       "Understand Bagging (Random Forest) vs Sequential Gradient Boosting (XGBoost, LightGBM), learning rate shrinkage, and early stopping.",
-    keywords: "Gradient Boosting, XGBoost, LightGBM, Random Forest, Bagging vs Boosting, tabular ML",
     directAnswer:
       "Gradient Boosted Decision Trees (XGBoost, LightGBM) train shallow trees sequentially where each new tree fits the negative gradient (pseudo-residuals) of prior errors—delivering state-of-the-art accuracy on tabular data when regularized with learning rate shrinkage and early stopping.",
     sections: [
@@ -376,10 +372,9 @@ model.fit(
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Scikit-learn Pipelines, ColumnTransformer & Data Leakage Prevention",
-    metaTitle: "Scikit-learn Pipelines & Data Leakage Prevention | PrepSpaces Concepts",
+    metaTitle: "Scikit-learn Pipelines & Data Leakage | PrepSpaces",
     description:
       "Prevent data leakage in ML workflows using Scikit-learn Pipeline, ColumnTransformer, cross-validation, and reproducible model serialization.",
-    keywords: "Scikit-learn Pipeline, ColumnTransformer, Data Leakage, Cross-Validation, ML preprocessing",
     directAnswer:
       "Scikit-learn `Pipeline` and `ColumnTransformer` chain numeric/categorical preprocessing and estimators into a single object so `fit` statistics (means, imputations, encodings) are learned strictly from training folds—completely preventing data leakage.",
     sections: [
@@ -470,10 +465,9 @@ scores = cross_val_score(pipe, X_train, y_train, cv=5, scoring="roc_auc")`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Blockchain Consensus: Proof of Work, Proof of Stake & Merkle Trees",
-    metaTitle: "Blockchain Consensus (PoW, PoS & Merkle Trees) | PrepSpaces Concepts",
+    metaTitle: "Blockchain Consensus (PoW, PoS & Merkle Trees) | PrepSpaces",
     description:
-      "Understand how decentralized blockchains achieve Byzantine fault tolerance without central coordinators using cryptographic hashes, Merkle trees, PoW, and PoS.",
-    keywords: "Blockchain consensus, Proof of Work, Proof of Stake, Merkle Tree, Byzantine Fault Tolerance",
+      "Understand how decentralized blockchains achieve Byzantine fault tolerance without central coordinators using cryptographic hashes, Merkle trees, and PoW.",
     directAnswer:
       "Blockchain consensus protocols coordinate untrusted nodes to agree on one canonical append-only ledger—using cryptographic hashes and Merkle trees for tamper detection alongside Sybil-resistance mechanisms like Proof of Work (hash computation) or Proof of Stake (economic stake + slashing).",
     sections: [
@@ -566,10 +560,9 @@ function merkleRoot(leaves) {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Ethereum Virtual Machine (EVM), State Trie & Gas Mechanics",
-    metaTitle: "Ethereum EVM Architecture & Gas Mechanics | PrepSpaces Concepts",
+    metaTitle: "Ethereum EVM Architecture & Gas Mechanics | PrepSpaces",
     description:
       "Learn how the Ethereum Virtual Machine (EVM) executes deterministic bytecode, meters computation with EIP-1559 gas, and manages world state.",
-    keywords: "Ethereum Virtual Machine, EVM, EIP-1559 gas, Smart Contract State, Keccak-256, JSON-RPC",
     directAnswer:
       "The Ethereum Virtual Machine (EVM) is a deterministic, stack-based sandboxed runtime across all nodes that executes compiled smart contract bytecode, metering every opcode and storage write with EIP-1559 gas to prevent infinite loops and state bloat.",
     sections: [
@@ -652,10 +645,9 @@ function merkleRoot(leaves) {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Solidity Smart Contracts: Checks-Effects-Interactions & Reentrancy Defense",
-    metaTitle: "Solidity Smart Contracts & Reentrancy Defense | PrepSpaces Concepts",
+    metaTitle: "Solidity Smart Contracts & Reentrancy Defense | PrepSpaces",
     description:
       "Write secure Solidity smart contracts using the Checks-Effects-Interactions pattern, ReentrancyGuard, ERC-20/ERC-721 standards, and Foundry testing.",
-    keywords: "Solidity smart contracts, Reentrancy attack, Checks-Effects-Interactions, ERC-20, ERC-721",
     directAnswer:
       "Solidity smart contracts manage immutable on-chain state and value transfers; preventing critical exploits like reentrancy requires following the Checks-Effects-Interactions (CEI) pattern—validating conditions and updating state *before* making external calls—paired with `ReentrancyGuard`.",
     sections: [
@@ -746,10 +738,9 @@ contract SafeVault {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Layer 2 Scaling: Optimistic Rollups vs ZK-Rollups & Data Availability",
-    metaTitle: "Layer 2 Scaling: Optimistic vs ZK-Rollups | PrepSpaces Concepts",
+    metaTitle: "Layer 2 Scaling: Optimistic vs ZK-Rollups | PrepSpaces",
     description:
       "Understand how Ethereum Layer 2 rollups scale throughput by executing off-chain and posting compressed calldata/blobs to L1 with fraud or validity proofs.",
-    keywords: "Layer 2 Rollups, Optimistic Rollups, ZK-Rollups, Fraud Proofs, Validity Proofs, EIP-4844 Blobs",
     directAnswer:
       "Layer 2 rollups scale blockchain throughput by executing transactions off-chain, compressing batches onto Layer 1 (using EIP-4844 blobs) for data availability, and proving correctness via either challenge-window fraud proofs (Optimistic Rollups) or cryptographic validity proofs (ZK-Rollups).",
     sections: [
@@ -833,10 +824,9 @@ Optimistic Rollup              ZK-Rollup
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "DeFi Automated Market Makers (AMM x*y=k) & Decentralized Oracles",
-    metaTitle: "DeFi AMMs (x*y=k) & Chainlink Oracles | PrepSpaces Concepts",
+    metaTitle: "DeFi AMMs (x*y=k) & Chainlink Oracles | PrepSpaces",
     description:
       "Understand constant-product Automated Market Makers (x*y=k), slippage, impermanent loss, flash loans, and tamper-resistant Chainlink price oracles.",
-    keywords: "DeFi AMM, Constant Product x*y=k, Impermanent Loss, Flash Loans, Chainlink Oracles, Oracle Manipulation",
     directAnswer:
       "Automated Market Makers (AMMs) replace order books with on-chain liquidity pools governed by pricing curves like `x * y = k`, while decentralized oracles (such as Chainlink) aggregate off-chain market prices securely on-chain to prevent single-block spot-price manipulation.",
     sections: [

@@ -32,7 +32,7 @@ export default function GuidesHub() {
 
           <nav aria-label="Guides navigation" className="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
             <Link to="/learning" className="hidden sm:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
-              10 Courses
+              {BRAND_INFO.trackCount} Courses
             </Link>
             <Link to="/about" className="hidden sm:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
               About

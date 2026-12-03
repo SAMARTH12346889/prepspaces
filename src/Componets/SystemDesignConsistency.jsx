@@ -29,6 +29,8 @@ import {
   ShieldCheck,
   ExternalLink,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
 import {

@@ -220,14 +220,14 @@ check("Utility routes (/login, /register, /dashboard, /interview) are noindex an
   assert.ok(!intHtml.includes("Coming soon"), "/interview prerender must not claim Coming soon");
 });
 
-check("Concept Library hub, 13 category hubs, and 72 concept lessons emit valid crawlable HTML & Article schemas", () => {
+check(`Concept Library hub, ${manifest.counts.conceptCategoryCount} category hubs, and ${manifest.counts.conceptCount} concept lessons emit valid crawlable HTML & Article schemas`, () => {
   const hubHtml = fs.readFileSync(path.join(distDir, "concepts.html"), "utf8");
   const hubSchemas = [...hubHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
     JSON.parse(m[1])
   );
   const coll = hubSchemas.find((s) => s["@type"] === "CollectionPage");
   assert.ok(coll);
-  assert.strictEqual(coll.mainEntity.itemListElement.length, 13);
+  assert.strictEqual(coll.mainEntity.itemListElement.length, manifest.counts.conceptCategoryCount);
 
   let checkedConcepts = 0;
   for (const catItem of coll.mainEntity.itemListElement) {
@@ -249,13 +249,16 @@ check("Concept Library hub, 13 category hubs, and 72 concept lessons emit valid 
       const cSchemas = [...cHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
         JSON.parse(m[1])
       );
-      assert.ok(cSchemas.some((s) => s["@type"] === "Article"), `Missing Article schema on ${cFile}`);
+      const art = cSchemas.find((s) => s["@type"] === "Article");
+      assert.ok(art, `Missing Article schema on ${cFile}`);
+      assert.strictEqual(art.image, "https://prepspaces.com/og-cover.png", `Concept Article missing image on ${cFile}`);
+      assert.ok(art.dateModified, `Concept Article missing dateModified on ${cFile}`);
       assert.ok(cSchemas.some((s) => s["@type"] === "BreadcrumbList"), `Missing BreadcrumbList on ${cFile}`);
       assert.ok(!cSchemas.some((s) => s["@type"] === "Course"), `Unexpected Course schema on ${cFile}`);
       checkedConcepts++;
     }
   }
-  assert.strictEqual(checkedConcepts, 72);
+  assert.strictEqual(checkedConcepts, manifest.counts.conceptCount);
 });
 
 const sitemapLocs = (() => {
@@ -483,6 +486,167 @@ check("Phase 2 SXO: AdSense omitted from utility routes, /interview open for gue
   const seoContent = fs.readFileSync(path.join(projectRoot, "src/data/seoContent.js"), "utf8");
   assert.ok(!seoContent.includes("7-question voice interview"), "seoContent.js should reflect 3-question default sprint + guest Q1 access");
   assert.ok(!seoContent.includes("camera and microphone check"), "seoContent.js should not claim mandatory camera check");
+});
+
+check("Phase 4.1: All titles <=60 chars, descriptions <=155 chars, zero keywords meta, 1200x630 og-cover.png, non-duplicated alt", () => {
+  const ogPublic = path.join(publicDir, "og-cover.png");
+  const ogDist = path.join(distDir, "og-cover.png");
+  assert.ok(fs.existsSync(ogPublic), "Missing public/og-cover.png");
+  assert.ok(fs.existsSync(ogDist), "Missing dist/og-cover.png");
+  const pngBuf = fs.readFileSync(ogPublic);
+  assert.strictEqual(pngBuf.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Invalid PNG header on og-cover.png");
+  assert.strictEqual(pngBuf.readUInt32BE(16), 1200, "og-cover.png must be 1200px wide");
+  assert.strictEqual(pngBuf.readUInt32BE(20), 630, "og-cover.png must be 630px high");
+
+  const decodeEntities = (s) =>
+    s
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">");
+
+  const overTitle = [];
+  const overDesc = [];
+  const withKeywords = [];
+  const dupSuffixAlt = [];
+  const wrongOgImg = [];
+
+  for (const file of routeHtmlFiles) {
+    const rel = path.relative(distDir, file).replace(/\\/g, "/");
+    const html = fs.readFileSync(file, "utf8");
+    const t = decodeEntities(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "");
+    const d = decodeEntities(html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/>/)?.[1] || "");
+    if (t.length > 60) overTitle.push({ rel, len: t.length, t });
+    if (d.length > 155) overDesc.push({ rel, len: d.length, d });
+    if (/<meta\s+name="keywords"/i.test(html)) withKeywords.push(rel);
+    const ogAlt = html.match(/<meta\s+property="og:image:alt"\s+content="([^"]*)"\s*\/>/)?.[1] || "";
+    const twAlt = html.match(/<meta\s+name="twitter:image:alt"\s+content="([^"]*)"\s*\/>/)?.[1] || "";
+    if (/(—|\|)\s*PrepSpaces\s*(—|\|)\s*PrepSpaces/i.test(ogAlt) || /(—|\|)\s*PrepSpaces\s*(—|\|)\s*PrepSpaces/i.test(twAlt)) {
+      dupSuffixAlt.push(rel);
+    }
+    const ogImg = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"\s*\/>/)?.[1] || "";
+    const twImg = html.match(/<meta\s+name="twitter:image"\s+content="([^"]*)"\s*\/>/)?.[1] || "";
+    if (ogImg !== "https://prepspaces.com/og-cover.png" || twImg !== "https://prepspaces.com/og-cover.png") {
+      wrongOgImg.push({ rel, ogImg, twImg });
+    }
+  }
+
+  assert.strictEqual(overTitle.length, 0, `Titles > 60 chars: ${JSON.stringify(overTitle.slice(0, 10))}`);
+  assert.strictEqual(overDesc.length, 0, `Descriptions > 155 chars: ${JSON.stringify(overDesc.slice(0, 10))}`);
+  assert.strictEqual(withKeywords.length, 0, `<meta name="keywords"> present in: ${withKeywords.slice(0, 10)}`);
+  assert.strictEqual(dupSuffixAlt.length, 0, `Duplicate PrepSpaces alt suffix in: ${dupSuffixAlt.slice(0, 10)}`);
+  assert.strictEqual(wrongOgImg.length, 0, `Non og-cover.png image in: ${JSON.stringify(wrongOgImg.slice(0, 5))}`);
+});
+
+check("Phase 4.2: Track hubs emit Course+Offer, module subpages emit TechArticle isPartOf, canonical breadcrumbs, valid FAQPage & sameAs", () => {
+  const trackHubRoutes = new Set(manifest.tracks.map((t) => t.route));
+
+  for (const t of manifest.tracks) {
+    const hubFile = `${t.route.replace(/^\/+/, "")}.html`;
+    const html = fs.readFileSync(path.join(distDir, hubFile), "utf8");
+    const schemas = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
+      JSON.parse(m[1])
+    );
+    const course = schemas.find((s) => s["@type"] === "Course");
+    assert.ok(course, `Track hub ${t.route} missing Course schema`);
+    assert.strictEqual(course.offers?.price, "0", `Track hub ${t.route} Course missing free price Offer`);
+    assert.strictEqual(course.offers?.priceCurrency, "USD", `Track hub ${t.route} Course missing USD currency`);
+    assert.strictEqual(course.offers?.category, "Free", `Track hub ${t.route} Course missing Free category`);
+    assert.strictEqual(course.provider?.name, "PrepSpaces", `Track hub ${t.route} missing provider`);
+  }
+
+  let checkedModuleSchemas = 0;
+  for (const t of manifest.tracks) {
+    for (const mod of t.modules) {
+      if (trackHubRoutes.has(mod.path)) continue;
+      const modFile = `${mod.path.replace(/^\/+/, "")}.html`;
+      const html = fs.readFileSync(path.join(distDir, modFile), "utf8");
+      const schemas = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
+        JSON.parse(m[1])
+      );
+      assert.ok(!schemas.some((s) => s["@type"] === "Course"), `Module page ${mod.path} must NOT repeat Course schema`);
+      const tech = schemas.find((s) => s["@type"] === "TechArticle");
+      assert.ok(tech, `Module page ${mod.path} missing TechArticle schema`);
+      assert.strictEqual(tech.isPartOf?.["@type"], "Course", `Module ${mod.path} TechArticle missing isPartOf Course`);
+      assert.strictEqual(tech.isPartOf?.url, `https://prepspaces.com${t.route}`, `Module ${mod.path} isPartOf must point to track hub ${t.route}`);
+      assert.ok(tech.author && tech.datePublished && tech.dateModified && tech.image, `Module ${mod.path} TechArticle incomplete`);
+      checkedModuleSchemas++;
+    }
+  }
+  assert.ok(checkedModuleSchemas > 200, `Expected >200 module subpage TechArticles, got ${checkedModuleSchemas}`);
+
+  // Data Analytics must not emit mismatched FAQPage unless matching Q&As are visible on the page
+  const daHtml = fs.readFileSync(path.join(distDir, "learning/data-analytics.html"), "utf8");
+  const daSchemas = [...daHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1])
+  );
+  assert.ok(!daSchemas.some((s) => s["@type"] === "FAQPage"), "Data Analytics must not emit mismatched FAQPage JSON-LD");
+
+  // Validate ALL BreadcrumbList item URLs are canonical indexable URLs and sameAs is strictly official Instagram
+  for (const file of routeHtmlFiles) {
+    const rel = path.relative(distDir, file).replace(/\\/g, "/");
+    const html = fs.readFileSync(file, "utf8");
+    const schemas = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
+      JSON.parse(m[1])
+    );
+    for (const s of schemas) {
+      if (s["@type"] === "BreadcrumbList") {
+        for (const item of s.itemListElement || []) {
+          const p = item.item.replace("https://prepspaces.com", "") || "/";
+          assert.ok(sitemapPathSet.has(p), `Non-canonical breadcrumb item ${item.item} in ${rel}`);
+        }
+      }
+      if (Array.isArray(s.sameAs)) {
+        assert.deepStrictEqual(s.sameAs, ["https://www.instagram.com/prepspaces/"], `Unexpected sameAs in ${rel}`);
+      }
+      if (s["@type"] === "Article") {
+        assert.strictEqual(s.image, "https://prepspaces.com/og-cover.png", `Article schema missing image in ${rel}`);
+        assert.ok(s.dateModified, `Article schema missing dateModified in ${rel}`);
+      }
+    }
+  }
+});
+
+check("Phase 4.3 & 4.4: All 285 modules have real bundled HTML, dedicated legal/utility templates, and manifest-driven counts", () => {
+  const genericModules = [];
+  for (const t of manifest.tracks) {
+    for (const mod of t.modules) {
+      const modFile = `${mod.path.replace(/^\/+/, "")}.html`;
+      const html = fs.readFileSync(path.join(distDir, modFile), "utf8");
+      if (
+        html.includes("Theoretical Foundations: University-informed") ||
+        html.includes("Core Engineering Competencies") ||
+        html.includes("Direct Definition:")
+      ) {
+        genericModules.push(mod.path);
+      }
+      const words = extractVisibleWords(html);
+      assert.ok(words.length >= 120, `Module ${mod.path} appears thin (${words.length} visible words)`);
+    }
+  }
+  assert.strictEqual(genericModules.length, 0, `Generic boilerplate detected in: ${genericModules.slice(0, 10)}`);
+
+  for (const legalFile of ["privacy-policy.html", "terms-of-service.html"]) {
+    const html = fs.readFileSync(path.join(distDir, legalFile), "utf8");
+    assert.ok(!html.includes("Engineering Curriculum"), `${legalFile} must not include Engineering Curriculum badge`);
+    assert.ok(!html.includes("Interactive Module"), `${legalFile} must not include Interactive Module badge`);
+    assert.ok(extractVisibleWords(html).length >= 300, `${legalFile} missing real legal copy`);
+  }
+
+  for (const utilFile of ["login.html", "register.html", "dashboard.html", "interview.html"]) {
+    const html = fs.readFileSync(path.join(distDir, utilFile), "utf8");
+    assert.ok(!html.includes("Engineering Curriculum"), `${utilFile} must not include Engineering Curriculum badge`);
+    assert.ok(!html.includes("Interactive Module"), `${utilFile} must not include Interactive Module badge`);
+  }
+
+  // Verify no outdated hardcoded navigation labels or contradictory course counts remain
+  for (const rel of ["ai-interview.html", "concepts.html", "guides.html"]) {
+    const html = fs.readFileSync(path.join(distDir, rel), "utf8");
+    assert.ok(!/>10 Courses</.test(html), `${rel} still contains hardcoded 10 Courses nav link`);
+  }
+  const guidesHtml = fs.readFileSync(path.join(distDir, "guides/technical-interview-preparation-roadmap.html"), "utf8");
+  assert.ok(!guidesHtml.includes("Browse All 10 Masterclasses"), "Guide still says 10 Masterclasses");
 });
 
 console.log(`\n==============================================`);

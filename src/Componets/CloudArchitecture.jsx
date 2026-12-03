@@ -667,7 +667,7 @@ return (
                       topic="cloud"
                       role="cloud"
                       question={qa.q}
-                      ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${idx}`}
+                      ctaId={`module_q_cloudarchitecture_${idx}`}
                       variant="inline-question"
                       label="Practice this question out loud with AI"
                     />

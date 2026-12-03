@@ -154,10 +154,8 @@ function buildCombinedRouteMeta() {
   const merged = { ...staticRouteMeta };
 
   merged["/concepts"] = {
-    title: `Concept Knowledge Library — ${CONCEPT_CATEGORIES.length} Hubs & ${ALL_CONCEPTS.length} Topics | PrepSpaces`,
-    description: `Browse ${ALL_CONCEPTS.length} standalone technical concept lessons across ${CONCEPT_CATEGORIES.length} engineering topic hubs including Java, Operating Systems, Networks, Security, AI, Cloud, DevOps, Frontend, Backend, Data Engineering, Machine Learning, and Blockchain.`,
-    keywords:
-      "PrepSpaces Concepts, computer science concepts, software engineering library, JVM, TCP vs UDP, RAG, SQL injection, Raft",
+    title: `Concept Library (${CONCEPT_CATEGORIES.length} Hubs, ${ALL_CONCEPTS.length} Guides) | PrepSpaces`,
+    description: `Browse ${ALL_CONCEPTS.length} concise engineering concept lessons across ${CONCEPT_CATEGORIES.length} hubs covering Java, OS, Networks, Security, AI, Cloud, Data, and ML.`,
     canonical: `${BASE_URL}/concepts`,
     robots:
       "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -167,7 +165,6 @@ function buildCombinedRouteMeta() {
     merged[cat.route] = {
       title: cat.metaTitle,
       description: cat.description,
-      keywords: cat.keywords,
       canonical: `${BASE_URL}${cat.route}`,
       robots:
         "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -178,7 +175,6 @@ function buildCombinedRouteMeta() {
     merged[concept.route] = {
       title: concept.metaTitle,
       description: concept.description,
-      keywords: concept.keywords,
       canonical: `${BASE_URL}${concept.route}`,
       robots:
         "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -384,8 +380,8 @@ export function buildSiteManifest() {
   // 3. Assign real git lastmod + priority/changefreq to every canonical indexable route
   const conceptSources = [
     "src/data/conceptsIndex.js",
-    "src/data/concepts/conceptsCoreSys.js",
-    "src/data/concepts/conceptsCyber.js",
+    "src/data/concepts/conceptsJavaOs.js",
+    "src/data/concepts/conceptsNetSec.js",
     "src/data/concepts/conceptsAiCloud.js",
     "src/data/concepts/conceptsFrontend.js",
     "src/data/concepts/conceptsBackendData.js",
@@ -476,6 +472,7 @@ export function buildSiteManifest() {
       id: t.id,
       title: t.title,
       route: t.route,
+      modulePrefix: t.modulePrefix,
       tagline: t.tagline,
       featuredRoutes: t.featuredRoutes,
       moduleCount: modules.length,
@@ -587,6 +584,7 @@ export function buildSiteManifest() {
       [...seoAliasSet].map((a) => [a, aliasMap.get(a)])
     ),
     sitemapEntries,
+    routeToComponentFile,
     tracks,
     counts,
     redirectStats: {

@@ -19,8 +19,9 @@ export default function ConceptsHub() {
       return (
         c.title.toLowerCase().includes(q) ||
         c.description.toLowerCase().includes(q) ||
+        (c.directAnswer || "").toLowerCase().includes(q) ||
         c.subcategory.toLowerCase().includes(q) ||
-        c.keywords.toLowerCase().includes(q)
+        (c.keywords || "").toLowerCase().includes(q)
       );
     });
   }, [selectedCategory, query]);
@@ -44,7 +45,7 @@ export default function ConceptsHub() {
 
           <nav aria-label="Concepts header navigation" className="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
             <Link to="/learning" className="hidden md:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
-              10 Courses
+              {BRAND_INFO.trackCount} Courses
             </Link>
             <Link to="/guides" className="hidden md:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
               Guides
@@ -79,7 +80,7 @@ export default function ConceptsHub() {
               PrepSpaces Concept Knowledge Library
             </h1>
             <p className="mt-3 max-w-3xl text-sm sm:text-base text-stone-600 leading-relaxed">
-              Direct, example-driven engineering lessons covering Java, Operating Systems, Computer Networks, Cybersecurity, AI Engineering, Cloud, DevOps &amp; SRE, and System Design—publicly accessible without login and linked directly to full courses, modules, and AI mock interviews.
+              Direct, example-driven engineering lessons across {CONCEPT_CATEGORIES.length} technical hubs—Java, Operating Systems, Networks, Security, AI, Cloud, DevOps &amp; SRE, System Design, Backend, Frontend, Data Engineering, Machine Learning, and Blockchain—open without login and connected to full courses and AI mock interviews.
             </p>
           </div>
 

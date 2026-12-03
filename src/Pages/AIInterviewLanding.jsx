@@ -86,7 +86,7 @@ export default function AIInterviewLanding() {
               className="hidden md:inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-600 hover:text-[#ea580c] transition"
             >
               <BookOpen size={14} />
-              <span>10 Courses</span>
+              <span>{BRAND_INFO.trackCount} Courses</span>
             </Link>
             <Link
               to="/guides"
