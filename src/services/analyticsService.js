@@ -7,6 +7,8 @@
  * Never transmits user PII (emails, names, raw transcripts).
  */
 
+import { getHeroCtaMetadata } from "./ctaVariantService";
+
 const GA_MEASUREMENT_ID = "G-N10P6557MZ";
 const PREVIOUS_PATH_KEY = "prepspaces_analytics_prev_path";
 const CURRENT_PATH_KEY = "prepspaces_analytics_curr_path";
@@ -145,12 +147,16 @@ export function trackEvent(eventName, params = {}) {
   const pathname = window.location.pathname || "/";
   const { topic: inferredTopic, role: inferredRole } = inferTopicAndRole(pathname, params);
 
+  const { experiment_id, cta_variant } = getHeroCtaMetadata();
+
   const eventPayload = {
     page_type: params.page_type || inferPageType(pathname),
     topic: params.topic || inferredTopic,
     role: params.role || inferredRole,
     source_page: params.source_page || getSourcePage(pathname),
     is_guest: typeof params.is_guest === "boolean" ? params.is_guest : getIsGuest(),
+    experiment_id,
+    cta_variant,
     send_to: GA_MEASUREMENT_ID,
   };
 
