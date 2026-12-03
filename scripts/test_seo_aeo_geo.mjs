@@ -417,6 +417,74 @@ check("robots.txt and BingSiteAuth.xml are valid in dist/", () => {
   assert.ok(fs.existsSync(path.join(distDir, "BingSiteAuth.xml")));
 });
 
+check("Phase 2 SXO: entry pages, track pages, concepts, guides & modules expose mock CTAs and Sample report", () => {
+  const entryPages = [
+    "index.html",
+    "ai-interview.html",
+    "learning.html",
+    "learning/system-design.html",
+    "courses/data-engineering.html",
+  ];
+  for (const rel of entryPages) {
+    const html = fs.readFileSync(path.join(distDir, rel), "utf8");
+    assert.ok(html.includes("Start a free mock interview (2 min)"), `Missing hero mock CTA on ${rel}`);
+    assert.ok(html.includes("Browse free courses"), `Missing secondary browse courses CTA on ${rel}`);
+  }
+
+  for (const rel of ["index.html", "ai-interview.html"]) {
+    const html = fs.readFileSync(path.join(distDir, rel), "utf8");
+    assert.ok(html.includes("Sample report"), `Missing Sample report preview on ${rel}`);
+    assert.ok(html.includes("Free, no card needed"), `Missing verified trust copy on ${rel}`);
+  }
+
+  const conceptHtml = fs.readFileSync(
+    path.join(distDir, "concepts/system-design/cache-aside-vs-write-through.html"),
+    "utf8"
+  );
+  assert.ok(conceptHtml.includes("Practice Free (2 min)"), "Missing PracticeCTA under Direct Definition");
+  assert.ok(conceptHtml.includes("Practice this question out loud with AI"), "Missing inline question PracticeCTA");
+
+  const guideHtml = fs.readFileSync(
+    path.join(distDir, "guides/ai-interview-preparation-guide.html"),
+    "utf8"
+  );
+  assert.ok(guideHtml.includes("Practice Free (2 min)"), "Missing PracticeCTA next to Key Takeaways on guide");
+
+  const moduleHtml = fs.readFileSync(path.join(distDir, "learning/cloud/compute.html"), "utf8");
+  assert.ok(moduleHtml.includes("Take a mock interview on this module"), "Missing module-end mock CTA");
+  assert.ok(moduleHtml.includes("Practice this question out loud with AI"), "Missing inline module question PracticeCTA");
+});
+
+check("Phase 2 SXO: AdSense omitted from utility routes, /interview open for guest Q1 trial, zero auto-mic on mount", () => {
+  const rootHtml = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
+  assert.ok(!rootHtml.includes("pagead2.googlesyndication.com"), "Static index.html must not eagerly block head with AdSense");
+
+  for (const u of ["login.html", "register.html", "dashboard.html", "interview.html"]) {
+    const html = fs.readFileSync(path.join(distDir, u), "utf8");
+    assert.ok(!html.includes("pagead2.googlesyndication.com"), `AdSense script must not be statically present on ${u}`);
+  }
+
+  const adService = fs.readFileSync(path.join(projectRoot, "src/services/adSenseService.js"), "utf8");
+  for (const blocked of ["/login", "/register", "/dashboard", "/interview"]) {
+    assert.ok(adService.includes(`"${blocked}"`), `adSenseService must explicitly exclude ${blocked}`);
+  }
+
+  const appJsx = fs.readFileSync(path.join(projectRoot, "src/App.jsx"), "utf8");
+  assert.ok(!/<Route\s+path="\/interview"[^>]*element=\{\s*<ProtectedRoute>/.test(appJsx), "/interview must allow unauthenticated guest Q1 access");
+  assert.ok(/<Route\s+path="\/interview"\s+element=\{\s*<InterviewRoom\s*\/>\s*\}/.test(appJsx), "/interview renders InterviewRoom without ProtectedRoute wrapper");
+
+  const roomJsx = fs.readFileSync(path.join(projectRoot, "src/Pages/InterviewRoom.jsx"), "utf8");
+  assert.ok(roomJsx.includes("Use text instead"), "InterviewRoom must support zero-permission Text-Only mode");
+  assert.ok(roomJsx.includes("Before We Ask for Microphone Access"), "InterviewRoom must show pre-permission explanation");
+  assert.ok(roomJsx.includes("Sign in with Google to save the full report and continue."), "InterviewRoom must render guest Q1 gate");
+  assert.ok(roomJsx.includes("Keep going"), "InterviewRoom must allow extending past 3-question sprint");
+  assert.ok(!/useEffect\(\(\)\s*=>\s*\{\s*startCamera\(\);/s.test(roomJsx), "InterviewRoom must NOT auto-request camera/mic on mount");
+
+  const seoContent = fs.readFileSync(path.join(projectRoot, "src/data/seoContent.js"), "utf8");
+  assert.ok(!seoContent.includes("7-question voice interview"), "seoContent.js should reflect 3-question default sprint + guest Q1 access");
+  assert.ok(!seoContent.includes("camera and microphone check"), "seoContent.js should not claim mandatory camera check");
+});
+
 console.log(`\n==============================================`);
 console.log(`TOTAL: ${passed + failed} | PASSED: ${passed} | FAILED: ${failed}`);
 console.log(`==============================================`);

@@ -14,6 +14,7 @@ import {
   Award
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 
 // 26 Persistent Checklist Items
 const CHECKLIST_ITEMS = [
@@ -2822,6 +2823,16 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                             </div>
                           </div>
                         )}
+                        <div className="px-4 pb-3 sm:px-5">
+                          <PracticeCTA
+                            topic="blockchain"
+                            role="blockchain"
+                            question={iq.question}
+                            ctaId={`module_q_blockchain_tokens_${iq.id}`}
+                            variant="inline-question"
+                            label="Practice this question out loud with AI"
+                          />
+                        </div>
                       </div>
                     );
                   })}

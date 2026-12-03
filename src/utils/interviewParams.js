@@ -68,20 +68,20 @@ const ROLE_LABELS = {
 };
 
 const TOPIC_TO_GUIDE_SLUG = {
-  "system-design": "system-design-interview-framework",
-  "operating-systems": "operating-systems-interview-questions",
-  "computer-networks": "computer-networks-interview-checklist",
+  "system-design": "software-engineering-interview-guide",
+  "operating-systems": "technical-interview-preparation-roadmap",
+  "computer-networks": "technical-interview-preparation-roadmap",
   "ai-engineering": "ai-interview-preparation-guide",
   "machine-learning": "ai-interview-preparation-guide",
-  cybersecurity: "ai-interview-preparation-guide",
-  devops: "voice-vs-text-mock-interviews",
-  cloud: "system-design-interview-framework",
-  "data-engineering": "system-design-interview-framework",
-  blockchain: "system-design-interview-framework",
-  "backend-engineering": "system-design-interview-framework",
-  "frontend-engineering": "technical-mock-interview-rubric",
-  "data-analytics": "technical-mock-interview-rubric",
-  "data-science": "technical-mock-interview-rubric",
+  cybersecurity: "technical-interview-preparation-roadmap",
+  devops: "software-engineering-interview-guide",
+  cloud: "software-engineering-interview-guide",
+  "data-engineering": "software-engineering-interview-guide",
+  blockchain: "software-engineering-interview-guide",
+  "backend-engineering": "software-engineering-interview-guide",
+  "frontend-engineering": "software-engineering-interview-guide",
+  "data-analytics": "interview-questions-for-freshers",
+  "data-science": "technical-interview-preparation-roadmap",
 };
 
 const TRACK_ROUTE_META = (generatedManifest.tracks || []).reduce((acc, track) => {
@@ -255,9 +255,9 @@ export function resolveTrackIdFromPathname(pathname = "/") {
 export function getRelatedGuidesForTopic(trackId = "ai-engineering") {
   const preferredSlug = TOPIC_TO_GUIDE_SLUG[trackId] || "ai-interview-preparation-guide";
   const primary = INTERVIEW_GUIDES.find((g) => g.slug === preferredSlug);
-  const secondary = INTERVIEW_GUIDES.find((g) => g.slug === "technical-mock-interview-rubric");
-  const fallback = INTERVIEW_GUIDES.find((g) => g.slug === "voice-vs-text-mock-interviews");
-  const picks = [primary, secondary, fallback].filter(Boolean);
+  const secondary = INTERVIEW_GUIDES.find((g) => g.slug === "how-ai-mock-interviews-work");
+  const fallback = INTERVIEW_GUIDES.find((g) => g.slug === "technical-interview-preparation-roadmap");
+  const picks = [primary, secondary, fallback, ...INTERVIEW_GUIDES].filter(Boolean);
   const seen = new Set();
   return picks.filter((g) => {
     if (seen.has(g.slug)) return false;

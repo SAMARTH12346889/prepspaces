@@ -4,6 +4,10 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
+import PracticeCTA from "../Componets/PracticeCTA";
+import SampleInterviewReport from "../Componets/SampleInterviewReport";
+import { getSynchronousInitialProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
+import { getPendingGuestInterview } from "../services/interviewGuestService";
 import { openConsentPreferences } from "../services/consentService";
 import { BRAND_INFO, HOME_PAGE } from "../data/seoContent";
 import generatedManifest from "../data/generatedManifest.js";
@@ -57,6 +61,44 @@ export default function Landingpage() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, token, isAuthenticated, logout } = useAuth();
+  const [resumeBanner, setResumeBanner] = useState(null);
+
+  useEffect(() => {
+    const syncResume = () => {
+      try {
+        const pendingGuest = getPendingGuestInterview();
+        if (pendingGuest?.sessionId) {
+          setResumeBanner({
+            kind: "interview",
+            title: "Continue Where You Left Off — Mock Interview Q2",
+            subtitle: "Your Question 1 answer is saved. Resume to unlock full rubric scoring.",
+            to: "/interview?resumeGuest=1",
+            ctaLabel: "Resume Interview",
+          });
+          return;
+        }
+        const localData = getSynchronousInitialProgress();
+        const recent = localData?.summary?.recentlyStudied;
+        if (recent) {
+          setResumeBanner({
+            kind: "course",
+            title: `Continue: ${recent.currentModuleName || recent.title}`,
+            subtitle: `${recent.title} • ${recent.completedModules}/${recent.totalModules} modules completed`,
+            to: recent.currentModuleRoute || recent.route,
+            ctaLabel: "Continue Module",
+            practiceTo: `/interview?topic=${encodeURIComponent(recent.courseId || "system-design")}`,
+          });
+          return;
+        }
+        setResumeBanner(null);
+      } catch {
+        setResumeBanner(null);
+      }
+    };
+    syncResume();
+    window.addEventListener(PROGRESS_UPDATED_EVENT, syncResume);
+    return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, syncResume);
+  }, []);
   
   // Real available learning tracks
   const availableTracks = [
@@ -342,7 +384,7 @@ export default function Landingpage() {
                 <span>{BRAND_INFO.trackCount} TRACKS &bull; {BRAND_INFO.totalModuleCount} MODULES &bull; FREE AI INTERVIEWS</span>
               </div>
 
-              <h1 className="mt-3 sm:mt-4 text-xl sm:text-2xl font-extrabold tracking-tight text-white md:text-4xl leading-tight">
+              <h1 className="mt-2.5 sm:mt-4 text-xl sm:text-2xl font-extrabold tracking-tight text-white md:text-4xl leading-tight">
                 {HOME_PAGE.h1}
               </h1>
 
@@ -350,27 +392,54 @@ export default function Landingpage() {
                 {HOME_PAGE.whatIsPrepSpaces}
               </p>
 
-              <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-                <TrackedLink
+              <div className="mt-4 sm:mt-6">
+                <PracticeCTA
+                  variant="hero"
+                  topic="system-design"
+                  role="backend"
                   ctaId="home_hero_start_interview"
-                  to="/ai-interview"
-                  className="flex items-center gap-2 rounded-xl bg-[#f97316] px-4 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-[#ea580c] active:scale-95 cursor-pointer"
-                >
-                  <Mic size={15} />
-                  <span>Start a Free Mock Interview</span>
-                  <ChevronRight size={15} />
-                </TrackedLink>
-                <TrackedLink
-                  ctaId="home_hero_explore_tracks"
-                  to="/learning"
-                  className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20 active:scale-95 cursor-pointer"
-                >
-                  <BookOpen size={15} className="text-orange-400" />
-                  <span>Explore {BRAND_INFO.trackCount} Engineering Tracks</span>
-                </TrackedLink>
+                  secondaryTo="/learning"
+                  secondaryLabel="Browse free courses"
+                  showTrustCopy
+                />
               </div>
             </div>
           </section>
+
+          {resumeBanner && (
+            <section
+              aria-label="Continue where you left off"
+              className="rounded-2xl border border-orange-200 bg-white px-4 py-3.5 sm:px-6 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="min-w-0">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+                  Continue Where You Left Off
+                </span>
+                <p className="text-sm font-extrabold text-[#18181b] truncate mt-0.5">
+                  {resumeBanner.title}
+                </p>
+                <p className="text-xs text-stone-600 truncate">{resumeBanner.subtitle}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Link
+                  to={resumeBanner.to}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white shadow-2xs transition"
+                >
+                  <span>{resumeBanner.ctaLabel}</span>
+                  <ArrowRight size={14} />
+                </Link>
+                {resumeBanner.practiceTo && (
+                  <Link
+                    to={resumeBanner.practiceTo}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-[#faf8f4] hover:border-orange-300 px-3.5 py-2 text-xs font-bold text-stone-800 transition"
+                  >
+                    <Mic size={13} className="text-[#ea580c]" />
+                    <span>Mock Q1</span>
+                  </Link>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* ================= 2-COLUMN GRID (WHITE GLASS SURFACES) ================= */}
           <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2 items-stretch">
@@ -528,6 +597,14 @@ export default function Landingpage() {
               </TrackedLink>
             </div>
           </section>
+
+          {/* ================= SAMPLE FEEDBACK REPORT PREVIEW ================= */}
+          <SampleInterviewReport
+            compact
+            topic="system-design"
+            role="backend"
+            ctaId="home_sample_report_cta"
+          />
 
           {/* ================= ALL ENGINEERING TRACKS + CONCEPTS + GUIDES DIRECTORY ================= */}
           <section className="rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/85 p-4 sm:p-6 md:p-8 shadow-2xs space-y-5">

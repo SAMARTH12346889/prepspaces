@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
 import { VisualDiagramComponentModule2 } from "./SystemDesignRequirementsDiagrams";
 
@@ -1257,6 +1258,14 @@ return (
                           {item.a}
                         </p>
                       </div>
+                      <PracticeCTA
+                        topic="system-design"
+                        role="backend"
+                        question={item.q}
+                        ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${idx}`}
+                        variant="inline-question"
+                        label="Practice this question out loud with AI"
+                      />
                     </div>
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
+import PracticeCTA from "../Componets/PracticeCTA";
 import NotFound from "./NotFound";
 import {
   getConceptByPath,
@@ -141,6 +142,15 @@ export default function ConceptDetail() {
               </p>
             </section>
 
+            <PracticeCTA
+              topic={concept.category}
+              role={concept.title}
+              question={concept.interviewQuestions?.[0]?.question || ""}
+              ctaId="concept_direct_definition_cta"
+              variant="card"
+              label={`Practice explaining ${concept.title} out loud (2 min)`}
+            />
+
             {/* Deep Educational Sections */}
             <div className="space-y-7">
               {concept.sections.map((sec) => (
@@ -249,6 +259,14 @@ export default function ConceptDetail() {
                             {qa.answer}
                           </p>
                         )}
+                        <PracticeCTA
+                          topic={concept.category}
+                          role={concept.title}
+                          question={qa.question}
+                          ctaId={`concept_question_cta_${idx}`}
+                          variant="inline-question"
+                          label="Practice this question out loud with AI"
+                        />
                       </div>
                     );
                   })}

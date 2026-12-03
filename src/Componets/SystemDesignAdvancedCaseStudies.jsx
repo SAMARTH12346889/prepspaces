@@ -34,6 +34,7 @@ import {
   Database,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import {
   VideoTranscodingPipelineDiagram,
   RideHailingDispatchDiagram,
@@ -909,6 +910,14 @@ return (
                         </div>
                       </div>
                     )}
+                    <PracticeCTA
+                      topic="system-design"
+                      role="backend"
+                      question={item.q}
+                      ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${item.id}`}
+                      variant="inline-question"
+                      label="Practice this question out loud with AI"
+                    />
                   </div>
                 );
               })}

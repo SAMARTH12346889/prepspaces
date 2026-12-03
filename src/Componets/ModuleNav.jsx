@@ -15,8 +15,11 @@ import {
   Award,
   X,
   BookOpen,
+  Mic,
 } from "lucide-react";
 import { ALL_CONCEPTS } from "../data/conceptsIndex";
+import TrackedLink from "./TrackedLink";
+import { buildInterviewUrl } from "../utils/interviewParams";
 import { getLocalProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
 import {
   getCourseAccess,
@@ -901,6 +904,44 @@ export default function ModuleNav({
             />
           )}
         </div>
+      </div>
+
+      {/* Track & Module Primary CTA Bar (Visible Above the Fold on 375px + Desktop) */}
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e7e3da] bg-white/95 px-3 py-2 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <TrackedLink
+            ctaId="module_nav_mock_cta"
+            ctaTopic={currentModuleId || track}
+            ctaRole={track}
+            to={buildInterviewUrl({ target: "/interview", topic: currentModuleId || track, role: track })}
+            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition"
+          >
+            <Mic size={13} />
+            <span>Start a free mock interview (2 min)</span>
+            <ArrowRight size={13} />
+          </TrackedLink>
+
+          {modules?.[0]?.route && modules[0].id !== currentModuleId && (
+            <Link
+              to={modules[0].route}
+              className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-bold text-stone-800 transition"
+            >
+              <span>Start module 1</span>
+            </Link>
+          )}
+
+          <Link
+            to="/learning"
+            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-white hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-semibold text-stone-700 transition"
+          >
+            <BookOpen size={13} className="text-[#f97316]" />
+            <span>Browse free courses</span>
+          </Link>
+        </div>
+
+        <span className="hidden lg:inline text-[11px] font-medium text-stone-500">
+          Free, no card needed • Voice or text Q1 preview
+        </span>
       </div>
 
       {/* Module Tabs Bar with Locks & Completed Badges */}

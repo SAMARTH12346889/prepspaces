@@ -1,8 +1,11 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useMemo } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
+import PracticeCTA from "../Componets/PracticeCTA";
+import SampleInterviewReport from "../Componets/SampleInterviewReport";
+import { buildInterviewUrl, parseInterviewPrefillParams } from "../utils/interviewParams";
 import {
   AI_INTERVIEW_PAGE,
   AI_INTERVIEW_COURSE_LINKS,
@@ -28,7 +31,30 @@ import {
 
 export default function AIInterviewLanding() {
   const { isAuthenticated, user } = useAuth();
+  const location = useLocation();
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
+  const prefill = useMemo(
+    () => parseInterviewPrefillParams(location.search || ""),
+    [location.search]
+  );
+
+  const activeTopic = prefill.topic || prefill.courseId || "system-design";
+  const activeRole = prefill.role || activeTopic;
+  const interviewStartUrl = useMemo(
+    () =>
+      buildInterviewUrl({
+        target: "/interview",
+        topic: activeTopic,
+        role: activeRole,
+        course: prefill.courseId,
+        moduleId: prefill.moduleId,
+        level: prefill.level,
+        mode: prefill.mode,
+        question: prefill.promptFocusQuestion,
+      }),
+    [activeTopic, activeRole, prefill]
+  );
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#1c1917] flex flex-col antialiased font-sans selection:bg-[#f97316] selection:text-white overflow-x-clip">
@@ -74,19 +100,21 @@ export default function AIInterviewLanding() {
             >
               <span>About</span>
             </Link>
-            <Link
-              to={isAuthenticated ? "/interview" : "/login"}
-              state={isAuthenticated ? undefined : { from: "/interview" }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition shrink-0"
+            <TrackedLink
+              ctaId="ai_interview_nav_start"
+              ctaTopic={activeTopic}
+              ctaRole={activeRole}
+              to={interviewStartUrl}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition shrink-0"
             >
               <Mic size={14} />
-              <span>{isAuthenticated ? "Start Interview" : "Practice Free"}</span>
-            </Link>
+              <span>{isAuthenticated ? "Start Interview" : "Try Free (2 min)"}</span>
+            </TrackedLink>
           </nav>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10 py-8 sm:py-12 space-y-10 sm:space-y-14">
+      <main className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10 py-6 sm:py-12 space-y-10 sm:space-y-14">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-500">
           <Link to="/" className="font-semibold text-[#ea580c] hover:underline">
@@ -97,49 +125,58 @@ export default function AIInterviewLanding() {
         </nav>
 
         {/* Hero Section */}
-        <section className="relative overflow-hidden rounded-3xl bg-[#18181b] border border-stone-800 p-6 sm:p-10 md:p-12 text-white shadow-[0_14px_45px_rgba(0,0,0,0.1)]">
+        <section className="relative overflow-hidden rounded-3xl bg-[#18181b] border border-stone-800 p-5 sm:p-10 md:p-12 text-white shadow-[0_14px_45px_rgba(0,0,0,0.1)]">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-300 mb-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-orange-300 mb-4 sm:mb-5">
               <Sparkles size={13} className="text-[#f97316]" />
-              <span>Live Voice AI Mock Interview Platform</span>
+              <span>
+                {prefill.hasPrefill
+                  ? `Focused Round Ready • ${prefill.courseTitle || activeTopic}`
+                  : "Live Voice or Text AI Mock Interviews"}
+              </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
               AI Interview Practice Across 10 Engineering Tracks
             </h1>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-300 max-w-2xl">
-              Practice realistic technical mock interviews online for free with PrepSpaces. Speak answers out loud to AI-voiced questions across 216 modules, get transcribed in real time, and receive automated 1–10 rubric ratings with ideal expected answer comparisons.
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-stone-300 max-w-2xl">
+              Answer Question 1 free right now in voice or zero-permission text mode without signing in. Get an instant 1–10 rubric check, strengths, and ideal answer comparisons, then save your full report free.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <TrackedLink
+            <div className="mt-5 sm:mt-7">
+              <PracticeCTA
+                variant="hero"
+                topic={activeTopic}
+                role={activeRole}
+                moduleId={prefill.moduleId}
+                question={prefill.promptFocusQuestion}
                 ctaId="ai_interview_hero_start"
-                to="/interview"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_22px_rgba(249,115,22,0.35)] transition active:scale-95"
+                secondaryTo="/learning"
+                secondaryLabel="Browse free courses"
+                showTrustCopy
+              />
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-stone-400">
+              <a
+                href="#sample-report"
+                className="font-semibold text-orange-300 hover:text-orange-200 underline underline-offset-2"
               >
-                <Mic size={17} />
-                <span>Start Free AI Interview</span>
-                <ArrowRight size={16} />
-              </TrackedLink>
+                See sample feedback report
+              </a>
+              <span aria-hidden="true">&bull;</span>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-2xl border border-stone-700 bg-stone-800/80 hover:bg-stone-800 px-5 py-3.5 text-sm font-semibold text-stone-100 transition"
+                className="font-semibold text-stone-300 hover:text-white"
               >
-                <span>See How It Works</span>
+                How it works
               </a>
-              <Link
-                to="/learning"
-                className="inline-flex items-center gap-2 rounded-2xl border border-stone-700/70 bg-transparent hover:bg-stone-800/60 px-5 py-3.5 text-sm font-semibold text-stone-300 transition"
-              >
-                <BookOpen size={16} />
-                <span>Browse 216 Modules</span>
-              </Link>
             </div>
 
             {isAuthenticated && user?.name && (
               <p className="mt-4 text-xs text-stone-400">
-                Signed in as <strong className="text-stone-200">{user.name}</strong> — ready to launch a live 7-question mock interview immediately.
+                Signed in as <strong className="text-stone-200">{user.name}</strong> — ready to launch a live 3-question mock sprint immediately.
               </p>
             )}
           </div>
@@ -187,21 +224,30 @@ export default function AIInterviewLanding() {
                 <span>1–10 Rubric Scoring</span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Each spoken answer is graded individually against technical correctness, clarity, and expected concepts.
+                Each spoken or written answer is graded individually against technical correctness, clarity, and key concepts.
               </p>
             </div>
 
             <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-4">
               <div className="flex items-center gap-2 text-[#ea580c] font-bold text-xs mb-1.5">
                 <ShieldCheck size={15} />
-                <span>Real Exam Proctoring</span>
+                <span>Voice or Text Mode</span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Camera and mic hardware preflight plus fullscreen awareness build stamina for real hiring interviews.
+                Speak freely with optional camera preview, or pick Text-Only Mode with zero microphone or camera setup.
               </p>
             </div>
           </div>
         </section>
+
+        {/* Sample Feedback Report Preview */}
+        <div id="sample-report">
+          <SampleInterviewReport
+            topic={activeTopic}
+            role={activeRole}
+            ctaId="ai_interview_sample_report_cta"
+          />
+        </div>
 
         {/* How It Works */}
         <section id="how-it-works" aria-labelledby="how-ai-works" className="space-y-5">

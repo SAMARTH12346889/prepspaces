@@ -37,6 +37,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import {
   InvertedIndexDiagram,
   FeedFanoutDiagram,
@@ -1108,6 +1109,16 @@ LIMIT 20;
                       {qa.answer}
                     </div>
                   )}
+                  <div className="px-4 pb-3">
+                    <PracticeCTA
+                      topic="system-design"
+                      role="backend"
+                      question={qa.question}
+                      ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${qa.id}`}
+                      variant="inline-question"
+                      label="Practice this question out loud with AI"
+                    />
+                  </div>
                 </div>
               ))}
             </div>

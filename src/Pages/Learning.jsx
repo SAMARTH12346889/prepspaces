@@ -3,6 +3,11 @@ import { getCoursesCatalog, getSynchronousCachedCatalog } from "../services/cour
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import generatedManifest from "../data/generatedManifest.js";
+import { getSynchronousInitialProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
+import { getPendingGuestInterview } from "../services/interviewGuestService";
+import { getHeroCtaVariant } from "../services/ctaVariantService";
+import { buildInterviewUrl } from "../utils/interviewParams";
+import TrackedLink from "../Componets/TrackedLink";
 import {
   ArrowRight,
   ArrowLeft,
@@ -24,6 +29,8 @@ import {
   LineChart,
   User,
   LogOut,
+  Mic,
+  Play,
 } from "lucide-react";
 import { useSafeBack } from "../utils/navigation";
 import { getLucideIcon } from "../utils/iconMap";
@@ -376,6 +383,43 @@ export default function Learning() {
     };
   }, []);
 
+  const heroVariant = getHeroCtaVariant();
+  const [resumeBanner, setResumeBanner] = useState(null);
+
+  useEffect(() => {
+    const syncResume = () => {
+      try {
+        const pendingGuest = getPendingGuestInterview();
+        if (pendingGuest?.sessionId) {
+          setResumeBanner({
+            title: "Resume Mock Interview (Question 2 Ready)",
+            subtitle: "Your Question 1 answer is saved — sign in or continue where you left off.",
+            to: "/interview?resumeGuest=1",
+            ctaLabel: "Continue Interview",
+          });
+          return;
+        }
+        const localData = getSynchronousInitialProgress();
+        const recent = localData?.summary?.recentlyStudied;
+        if (recent) {
+          setResumeBanner({
+            title: `Continue: ${recent.currentModuleName || recent.title}`,
+            subtitle: `${recent.title} • ${recent.completedModules}/${recent.totalModules} modules completed`,
+            to: recent.currentModuleRoute || recent.route,
+            ctaLabel: "Continue Module",
+          });
+          return;
+        }
+        setResumeBanner(null);
+      } catch {
+        setResumeBanner(null);
+      }
+    };
+    syncResume();
+    window.addEventListener(PROGRESS_UPDATED_EVENT, syncResume);
+    return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, syncResume);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-3.5 py-4 sm:px-6 sm:py-8 md:px-12 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] antialiased selection:bg-[#f97316] selection:text-white">
       {/* Background ambient lighting */}
@@ -447,20 +491,68 @@ export default function Learning() {
         </div>
 
         {/* Hero Section */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c] backdrop-blur-sm mb-3">
+        <div className="mb-5 sm:mb-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c] backdrop-blur-sm mb-2.5">
             <BookOpen size={13} className="text-[#f97316]" />
-            <span>Curriculum & Skill Tracks</span>
+            <span>Curriculum &amp; Skill Tracks</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181b]">
             Structured Technical Learning Tracks
           </h1>
 
-          <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-stone-600">
-            Comprehensive, production-grade technical curriculums designed for real-world mastery. Explore in-depth architectural thinking, distributed systems, site reliability engineering, multi-cloud architecture, and object-oriented paradigms.
+          <p className="mt-2 sm:mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-stone-600">
+            Open engineering tracks paired directly with live AI mock interviews. Pick any track to start reading Module 1 free, or jump straight into Question 1 mock practice.
+          </p>
+
+          <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <TrackedLink
+              ctaId="learning_hero_start_interview"
+              ctaTopic="system-design"
+              ctaRole="Backend Engineer"
+              to="/interview?topic=system-design&role=backend"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-md shadow-orange-500/20 transition active:scale-95"
+            >
+              <Mic size={15} />
+              <span>{heroVariant.label}</span>
+              <ArrowRight size={15} />
+            </TrackedLink>
+            <a
+              href="#tracks-grid"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#e7e3da] bg-white hover:border-orange-300 hover:text-[#ea580c] px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold text-stone-800 shadow-2xs transition"
+            >
+              <BookOpen size={15} className="text-[#f97316]" />
+              <span>Browse free courses</span>
+            </a>
+          </div>
+          <p className="mt-2 text-[11px] sm:text-xs text-stone-500 font-medium">
+            {heroVariant.trustCopy}
           </p>
         </div>
+
+        {resumeBanner && (
+          <section
+            aria-label="Continue where you left off"
+            className="mb-5 sm:mb-7 rounded-2xl border border-orange-200 bg-white px-4 py-3.5 sm:px-6 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div className="min-w-0">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+                Continue Where You Left Off
+              </span>
+              <p className="text-sm font-extrabold text-[#18181b] truncate mt-0.5">
+                {resumeBanner.title}
+              </p>
+              <p className="text-xs text-stone-600 truncate">{resumeBanner.subtitle}</p>
+            </div>
+            <Link
+              to={resumeBanner.to}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white shadow-2xs transition shrink-0"
+            >
+              <span>{resumeBanner.ctaLabel}</span>
+              <ArrowRight size={14} />
+            </Link>
+          </section>
+        )}
 
         {/* Metric Badges Banner */}
         <div className="mb-5 sm:mb-10 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-xl sm:rounded-2xl bg-white/70 border border-[#e7e3da] backdrop-blur-md shadow-2xs">
@@ -483,17 +575,16 @@ export default function Learning() {
         </div>
 
         {/* LEARNING TRACKS GRID - Spacious, Balanced 2-Column Layout */}
-        <div className="grid grid-cols-1 gap-3.5 sm:gap-6 md:grid-cols-2 items-stretch">
+        <div id="tracks-grid" className="grid grid-cols-1 gap-3.5 sm:gap-6 md:grid-cols-2 items-stretch">
           {courses.map((card) => {
             const Icon = getLucideIcon(card.icon, Brain);
 
             return (
-              <Link
+              <div
                 key={card.id}
-                to={card.route}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/90 p-4 sm:p-7 md:p-8 shadow-xs transition-all duration-200 hover:-translate-y-1.5 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)] cursor-pointer text-inherit no-underline touch-manipulation"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/90 p-4 sm:p-7 md:p-8 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]"
               >
-                <div className="flex flex-col flex-1">
+                <Link to={card.route} className="flex flex-col flex-1 text-inherit no-underline touch-manipulation">
                   {/* Card Header with Icon, Tag and Duration */}
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className={`flex h-11 w-11 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${card.color} text-white shadow-md group-hover:scale-105 transition-transform duration-300`}>
@@ -540,20 +631,29 @@ export default function Learning() {
                       ))}
                     </div>
                   </div>
-                </div>
+                </Link>
 
-                {/* Footer Action */}
-                <div className="mt-4 sm:mt-7 flex items-center justify-end pt-3 sm:pt-4 border-t border-[#e7e3da]/80">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#ea580c] group-hover:text-[#c2410c] transition-colors">
-                      Explore Track
-                    </span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-[#ea580c] group-hover:bg-[#f97316] group-hover:text-white group-hover:translate-x-1 transition-all duration-200 shadow-2xs">
-                      <ArrowRight size={15} />
-                    </div>
-                  </div>
+                {/* Primary Course CTA + Linked Mock Interview */}
+                <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-[#e7e3da]/80">
+                  <Link
+                    to={card.route}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white shadow-2xs transition"
+                  >
+                    <Play size={13} />
+                    <span>Start module 1</span>
+                  </Link>
+                  <TrackedLink
+                    ctaId={`learning_track_mock_${card.id}`}
+                    ctaTopic={card.id}
+                    ctaRole={card.title}
+                    to={buildInterviewUrl({ target: "/interview", topic: card.id, role: card.id })}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/70 hover:bg-orange-100/80 px-3.5 py-2 text-xs font-bold text-[#ea580c] transition"
+                  >
+                    <Mic size={13} />
+                    <span>Try Mock Q1</span>
+                  </TrackedLink>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

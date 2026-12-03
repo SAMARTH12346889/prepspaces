@@ -42,6 +42,7 @@ import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import { autoCompleteModule } from "../services/unlockingService";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -531,6 +532,14 @@ return (
                           <span className="text-stone-400 font-mono">A:</span>
                           <span>{qa.a}</span>
                         </div>
+                        <PracticeCTA
+                          topic="cloud"
+                          role="cloud"
+                          question={qa.q}
+                          ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${index}`}
+                          variant="inline-question"
+                          label="Practice this question out loud with AI"
+                        />
                       </div>
                     ))}
                   </div>

@@ -37,6 +37,7 @@ import {
   Network
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import DataEngineeringSqlSections from "./DataEngineeringSqlSections";
 
 export default function DataEngineeringSql() {
@@ -1186,6 +1187,16 @@ Execution Time: 0.068 ms`,
                             <p className="mt-2">{q.answer}</p>
                           </div>
                         )}
+                        <div className="px-4 pb-3">
+                          <PracticeCTA
+                            topic="data-engineering"
+                            role="data-engineering"
+                            question={q.question}
+                            ctaId={`module_q_${file.replace('.jsx', '').toLowerCase()}_${q.id}`}
+                            variant="inline-question"
+                            label="Practice this question out loud with AI"
+                          />
+                        </div>
                       </div>
                     );
                   })}

@@ -1,6 +1,7 @@
 // projectx/src/Componets/BlockchainSecurityAuditing.jsx
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import { Link } from "react-router-dom";
 import {
   Activity,
@@ -2723,6 +2724,16 @@ contract VulnerableVaultTest is Test {
                     </div>
                   </div>
                 )}
+                <div className="px-4 pb-3">
+                  <PracticeCTA
+                    topic="blockchain"
+                    role="blockchain"
+                    question={iq.question}
+                    ctaId={`module_q_blockchain_sec_${iq.id}`}
+                    variant="inline-question"
+                    label="Practice this question out loud with AI"
+                  />
+                </div>
               </div>
             );
           })}

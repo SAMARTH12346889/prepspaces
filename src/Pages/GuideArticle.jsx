@@ -2,7 +2,9 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import Logo from "../Componets/Logo";
 import TrackedLink from "../Componets/TrackedLink";
+import PracticeCTA from "../Componets/PracticeCTA";
 import NotFound from "./NotFound";
+import { buildInterviewUrl } from "../utils/interviewParams";
 import { getGuideBySlug, INTERVIEW_GUIDES, BRAND_INFO } from "../data/seoContent";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ExternalLink, Mic } from "lucide-react";
 
@@ -36,11 +38,11 @@ export default function GuideArticle() {
           <TrackedLink
             ctaId="guide_article_ai_interview"
             ctaTopic={slug}
-            to="/ai-interview"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white transition"
+            to={buildInterviewUrl({ target: "/interview", topic: slug, role: guide.category })}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white transition"
           >
             <Mic size={14} />
-            <span>AI Interview Practice</span>
+            <span>Start Free Interview</span>
           </TrackedLink>
         </div>
       </header>
@@ -87,11 +89,11 @@ export default function GuideArticle() {
           </section>
 
           {/* Key Takeaways */}
-          <section className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5">
+          <section className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-5 space-y-4">
             <h2 className="text-sm font-bold text-[#18181b] uppercase tracking-wider">
               Key Takeaways
             </h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="space-y-2">
               {guide.keyTakeaways.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
                   <CheckCircle2 size={16} className="text-[#f97316] shrink-0 mt-0.5" />
@@ -99,6 +101,13 @@ export default function GuideArticle() {
                 </li>
               ))}
             </ul>
+            <PracticeCTA
+              topic={slug}
+              role={guide.category}
+              ctaId="guide_key_takeaways_cta"
+              variant="card"
+              label="Test these takeaways in a 2-min AI mock interview"
+            />
           </section>
 
           {/* Main Article Sections */}

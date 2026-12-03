@@ -39,12 +39,12 @@ export const HOME_PAGE = {
     {
       question: "Are AI mock interviews and engineering courses free?",
       answer:
-        "All public learning modules, technical concept lessons, and interview preparation guides are free to read without login. Signing in with a free student account unlocks live voice AI mock interviews and cross-device progress tracking.",
+        "All public learning modules, technical concept lessons, and interview preparation guides are free to read without login. You can also launch any mock interview right away without logging in to answer Question 1 free in voice or text mode before signing in with a free Google account to save your full report.",
     },
     {
       question: "How does the voice AI mock interview work?",
       answer:
-        "Choose a track or specific module, complete the camera and microphone check, and answer 7 non-repeating technical questions by voice or text before reviewing your 1-10 rubric report and ideal answers.",
+        "Pick your track and experience level in two taps, choose voice mode (with optional camera preview) or text-only mode, and complete a default 3-question sprint (~5 min, with a Keep going option) before reviewing 1-10 rubric scores and ideal answers.",
     },
     {
       question: "Which engineering tracks are included on PrepSpaces?",
@@ -107,43 +107,43 @@ export const AI_INTERVIEW_COURSE_LINKS = [
 
 export const AI_INTERVIEW_PAGE = {
   route: "/ai-interview",
-  title: "AI Interview Practice — Free Online AI Mock Interview Platform | PrepSpaces",
+  title: "AI Interview Practice — Free Mock Interviews | PrepSpaces",
   description:
-    "Practice realistic voice-based technical AI mock interviews across 10 engineering courses and 216 modules. Get instant rubric scores (1–10), expected answer breakdowns, and structured interview reports on PrepSpaces.",
+    "Try Question 1 free in voice or text mode across 10 engineering tracks. Get instant 1–10 rubric feedback and expected answers without a card.",
   keywords:
     "AI Interview Practice, Free AI Interview, AI Mock Interview, Online AI Interview Practice, AI Interview Preparation, Technical Mock Interview, AI Interview for Freshers, AI Job Interview Practice, PrepSpaces",
   directDefinition:
-    "PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering 10 computer science and software engineering tracks (216 curriculum modules). Candidates select a full track or specific module, complete a 7-question spoken interview with real-time speech transcription and proctoring checks, and receive per-question 1–10 rubric ratings alongside ideal expected answers.",
+    "PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering 10 computer science and software engineering tracks (216 curriculum modules). Candidates choose a track and level in two taps, answer Question 1 free without signing in (in voice mode with optional camera preview, or zero-permission text-only mode), complete a 3-question sprint (~5 min, with a Keep going option), and review per-question 1–10 rubric feedback alongside ideal expected answers.",
   howItWorksSteps: [
     {
       step: "01",
-      title: "Select Course & Focus Scope",
+      title: "Pick Track & Level in 2 Taps",
       detail:
-        "Choose any of the 10 unlocked engineering tracks and target either a single module (for focused revision) or All Modules (for comprehensive full-track coverage).",
+        "Choose any of the 10 engineering interview tracks (full-track or single module) and select Entry, Mid, or Senior difficulty.",
     },
     {
       step: "02",
-      title: "Complete Camera & Mic Preflight",
+      title: "Voice or Text-Only Mode",
       detail:
-        "Verify microphone input and webcam readiness directly in your browser before entering the timed session room, with fullscreen proctoring safeguards active.",
+        "Read a clear microphone privacy notice before speaking, optionally enable camera preview, or click Use text instead to type with zero permissions.",
     },
     {
       step: "03",
-      title: "Listen & Respond Using Spoken Voice",
+      title: "Try Question 1 Free Without Login",
       detail:
-        "Each of the 7 non-repeating technical questions is displayed cleanly as text and spoken aloud via AI voice synthesis, followed by live speech-to-text capture.",
+        "Answer Question 1 aloud or by text immediately as a guest to unlock an instant Q1 score summary, strengths, and improvement tips.",
     },
     {
       step: "04",
-      title: "Automated 1–10 Hiring Rubric Evaluation",
+      title: "Sign In Once to Continue Q2–Q3",
       detail:
-        "Your spoken transcript is evaluated against technical depth, architectural trade-offs, and key concept focus areas to generate an accurate 1–10 score.",
+        "Sign in with Google or email after Question 1 to save your answer seamlessly, finish your 3-question sprint (~5 min), or Keep going for more questions.",
     },
     {
       step: "05",
-      title: "Review Your Question-by-Question Report",
+      title: "Review Your 1–10 Rubric Report",
       detail:
-        "Inspect overall rating, per-question feedback, your recorded answer, and an ideal expected answer breakdown to close knowledge gaps before real hiring loops.",
+        "Inspect overall score, per-question feedback, covered points, and ideal expected answer comparisons tied directly back to PrepSpaces courses.",
     },
   ],
   audiences: [
@@ -175,70 +175,70 @@ export const AI_INTERVIEW_PAGE = {
         "Unlike generic question generators, every PrepSpaces interview question maps to structured technical modules you can immediately open and study afterward.",
     },
     {
-      title: "Non-Repeating Question Diversity",
+      title: "Fast 3-Question Sprints + Keep Going",
       detail:
-        "Each 7-question session applies semantic similarity checks and session history filtering so repeated practice loops surface fresh topics and edge cases.",
+        "Focused 3-question (~5 minute) sessions prevent interview fatigue while applying semantic checks so you can always Keep going up to 5 or 7 questions.",
     },
     {
-      title: "Audio + Always-Visible Text Accessibility",
+      title: "Voice OR Zero-Permission Text Mode",
       detail:
-        "Questions play aloud across desktop and mobile browsers (with neural TTS and browser speech fallback) while remaining readable on screen at every step.",
+        "Questions can play aloud with neural TTS + live speech-to-text, or you can practice silently anywhere in Text-Only Mode with zero microphone or camera setup.",
     },
     {
-      title: "Free Access After Simple Student Sign-In",
+      title: "Try Question 1 Before Signing In",
       detail:
-        "Create a free student account via Google or email to launch interviews, preserve progress reports, and review expected answers without paywalls.",
+        "Experience a real interview question and see instant Question 1 scoring before creating a free account with Google to save your full report.",
     },
   ],
   faqs: [
     {
       question: "What is an AI interview?",
       answer:
-        "An AI interview is an automated mock or screening interview led by artificial intelligence software that asks structured questions, listens to or transcribes a candidate's spoken responses, and evaluates clarity and technical accuracy against a scoring rubric.",
+        "An AI interview is an automated mock or screening interview led by artificial intelligence software that asks structured questions, evaluates spoken or written responses, and grades clarity and technical accuracy against a scoring rubric.",
     },
     {
       question: "How does an AI interview work on PrepSpaces?",
       answer:
-        "On PrepSpaces, you sign in with a free student account, choose one of 10 engineering tracks (or a specific module), run a quick browser camera and microphone check, and enter a 7-question voice interview. Each question is spoken aloud and shown on screen, your spoken answer is transcribed, and an automated evaluator scores each response from 1 to 10 with ideal answer feedback.",
+        "Choose a track and experience level in two taps, start in voice mode or text-only mode, and answer Question 1 free without signing in to see an instant Q1 feedback summary. Sign in free with Google to save your session and finish the 3-question sprint (with a Keep going option).",
     },
     {
       question: "How can I practice technical interviews online for free?",
       answer:
-        "You can study all 216 engineering modules across System Design, AI Engineering, Operating Systems, Networks, Cybersecurity, DevOps, Cloud, Machine Learning, Data Engineering, and Blockchain openly on PrepSpaces, and sign in with a free student account at prepspaces.com/interview to run voice-based AI mock interviews.",
+        "All learning modules, concepts, and guides are open without login, and you can jump straight into prepspaces.com/interview to practice Question 1 free right away (voice or text, no credit card needed).",
     },
     {
-      question: "What makes PrepSpaces useful as a free AI interview practice platform?",
+      question: "Do I need a webcam or microphone to start?",
       answer:
-        "PrepSpaces combines university-informed technical curricula directly with an interactive AI mock interviewer. Instead of disconnected trivia, candidates receive non-repeating 7-question sessions tied to concrete modules, instant 1–10 rubric feedback, and ideal expected answers they can verify in the companion lessons.",
+        "No. Webcam preview is optional and off by default, and if you do not have a microphone or prefer quiet environments you can click 'Use text instead' to run the full mock interview purely by typing.",
     },
     {
       question: "Can AI conduct mock interviews with spoken questions and evaluation?",
       answer:
-        "Yes. PrepSpaces delivers spoken interview prompts using text-to-speech playback across desktop and mobile browsers, captures spoken responses via microphone transcription, and produces structured rubric feedback and an overall session report.",
+        "Yes. PrepSpaces delivers spoken interview prompts using text-to-speech playback across desktop and mobile browsers, captures spoken responses via microphone transcription (audio is processed transiently in-session and not stored persistently), and produces structured rubric feedback.",
     },
     {
       question: "How can students and freshers practice job interviews with AI?",
       answer:
-        "Students and freshers can start by selecting foundational tracks such as Operating Systems, Computer Networks, Machine Learning, or Cloud Computing on a single-module scope to build confidence, then switch to All Modules for comprehensive mock interview rounds.",
+        "Students and freshers can start by selecting Entry level on foundational tracks such as Operating Systems, Computer Networks, Machine Learning, or System Design on a single-module scope to build confidence step by step.",
     },
     {
       question: "How should candidates prepare for technical interviews?",
       answer:
-        "Effective preparation combines understanding core mechanisms and trade-offs with practicing verbal explanations aloud. Studying a curriculum module first and immediately running a focused AI mock interview exposes whether you can recall assumptions, failure modes, and quantitative reasoning without notes.",
+        "Effective preparation combines understanding core mechanisms and trade-offs with practicing clear explanations out loud or in writing. Studying a curriculum module first and clicking 'Take a mock interview on this module' highlights blind spots right away.",
     },
     {
       question: "Which topics and courses are supported in PrepSpaces AI Mock Interviews?",
       answer:
-        "All 10 flagship PrepSpaces tracks are unlocked for AI interviews: AI Engineering & Generative AI, System Design, Operating Systems, Computer Networks, Cybersecurity, DevOps & SRE, Cloud Computing, Machine Learning, Data Engineering, and Blockchain Technology.",
+        "All 10 flagship engineering tracks have dedicated mock interview rooms: AI Engineering & Generative AI, System Design, Operating Systems, Computer Networks, Cybersecurity, DevOps & SRE, Cloud Computing, Machine Learning, Data Engineering, and Blockchain Technology.",
     },
   ],
 };
 
 export const ABOUT_PAGE = {
   route: "/about",
-  title: "About PrepSpaces — AI Interview Practice & Open Engineering Curriculum",
+  title: "About PrepSpaces — AI Interview Practice & Curriculum",
   description:
-    "Learn about PrepSpaces: our mission to make rigorous systems engineering education and realistic voice-based AI mock interview practice accessible to students and engineers.",
+    "Learn about PrepSpaces: our mission to make rigorous engineering education and voice or text AI mock interview practice accessible to everyone.",
   keywords:
     "About PrepSpaces, PrepSpaces AI Interview, technical interview education, computer science curriculum platform, engineering mock interviews",
   missionSummary:
@@ -250,9 +250,9 @@ export const ABOUT_PAGE = {
         `PrepSpaces publishes ${BRAND_INFO.trackCount} structured engineering tracks spanning ${BRAND_INFO.totalModuleCount} modules across System Design, Operating Systems, Computer Networks, AI/GenAI, Machine Learning, Data Engineering, Backend, Frontend, Data Analytics, Data Science, Cloud, DevOps & SRE, Cybersecurity, and Blockchain.`,
     },
     {
-      title: "Voice-Driven AI Mock Interviews",
+      title: "Voice & Text AI Mock Interviews",
       detail:
-        "Our live interview engine lets signed-in learners apply what they study under realistic speaking pressure: 7 distinct questions per loop, audio prompts, speech-to-text capture, proctoring awareness, and 1–10 rubric feedback with expected answer comparisons.",
+        "Our live interview engine lets learners test what they study right away: answer Question 1 free before signing in, speak aloud or type without a mic or webcam, and complete 3-question sprints (with Keep going option) graded on a 1–10 rubric.",
     },
     {
       title: "People-First & Grounded Standards",
@@ -263,8 +263,8 @@ export const ABOUT_PAGE = {
   platformFacts: [
     { label: "Official Domain", value: "https://prepspaces.com" },
     { label: "Unlocked Interview Courses", value: "10 Technical Tracks (216 Modules)" },
-    { label: "Interview Session Format", value: "7 Non-Repeating Questions • Spoken Voice + Text • 1–10 Rubric Report" },
-    { label: "Curriculum Access", value: "Open Public Modules • Free Student Account for Interview Practice" },
+    { label: "Interview Session Format", value: "3-Question Sprint (Keep Going up to 7) • Voice or Text • 1–10 Rubric" },
+    { label: "Guest Trial Access", value: "Open Public Modules • Question 1 Mock Interview Free Before Sign-In" },
     { label: "Contact & Community", value: "support@prepspaces.com • @prepspaces (Instagram)" },
   ],
 };
