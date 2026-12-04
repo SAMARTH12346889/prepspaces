@@ -49,7 +49,7 @@ export const HOME_PAGE = {
     {
       question: "How does the voice AI mock interview work?",
       answer:
-        "Pick your track and experience level in two taps, choose voice mode (with optional camera preview) or text-only mode, and complete a default 3-question sprint (~5 min, with a Keep going option) before reviewing 1-10 rubric scores and ideal answers.",
+        "Pick your track and experience level in two taps, choose voice mode (with optional camera preview) or text-only mode, and complete a default 3-question sprint (3 min, with a Keep going option) before reviewing 1-10 rubric scores and ideal answers.",
     },
     {
       question: "Which engineering tracks are included on PrepSpaces?",
@@ -116,7 +116,7 @@ export const AI_INTERVIEW_PAGE = {
   description:
     "Practice voice or text AI mock interviews across 10 tracks. Try Question 1 free without login and get instant 1–10 rubric feedback and model answers.",
   directDefinition:
-    `PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering ${generatedManifest.counts.interviewTrackCount} computer science and software engineering tracks (${generatedManifest.counts.interviewModuleCount} curriculum modules) backed by ${generatedManifest.counts.trackCount} full learning tracks (${generatedManifest.counts.moduleCount} total modules). Candidates choose a track and level in two taps, answer Question 1 free without signing in (in voice mode with optional camera preview, or zero-permission text-only mode), complete a 3-question sprint (~5 min, with a Keep going option), and review per-question 1–10 rubric feedback alongside ideal expected answers.`,
+    `PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering ${generatedManifest.counts.interviewTrackCount} computer science and software engineering tracks (${generatedManifest.counts.interviewModuleCount} curriculum modules) backed by ${generatedManifest.counts.trackCount} full learning tracks (${generatedManifest.counts.moduleCount} total modules). Candidates choose a track and level in two taps, answer Question 1 free without signing in (in voice mode with optional camera preview, or zero-permission text-only mode), complete a 3-question sprint (3 min, with a Keep going option), and review per-question 1–10 rubric feedback alongside ideal expected answers.`,
   howItWorksSteps: [
     {
       step: "01",
@@ -140,7 +140,7 @@ export const AI_INTERVIEW_PAGE = {
       step: "04",
       title: "Sign In Once to Continue Q2–Q3",
       detail:
-        "Sign in with Google or email after Question 1 to save your answer seamlessly, finish your 3-question sprint (~5 min), or Keep going for more questions.",
+        "Sign in with Google or email after Question 1 to save your answer seamlessly, finish your 3-question sprint (3 min), or Keep going for more questions.",
     },
     {
       step: "05",
@@ -180,7 +180,7 @@ export const AI_INTERVIEW_PAGE = {
     {
       title: "Fast 3-Question Sprints + Keep Going",
       detail:
-        "Focused 3-question (~5 minute) sessions prevent interview fatigue while applying semantic checks so you can always Keep going up to 5 or 7 questions.",
+        "Focused 3-question (3-minute) sessions prevent interview fatigue while applying semantic checks so you can always Keep going up to 5 or 7 questions.",
     },
     {
       title: "Voice OR Zero-Permission Text Mode",
@@ -267,7 +267,7 @@ export const AI_INTERVIEW_PAGE = {
     headers: ["Dimension", "PrepSpaces AI Mock Interview", "Peer / Friend Mock Interview", "Paid Human Coach / Agency"],
     rows: [
       ["Price & Trial Access", "Free ($0); open courses and Question 1 mock preview without login", "Free via mutual time-swap", "Paid per session; requires scheduling and payment"],
-      ["Availability & Session Length", "On-demand 24/7 in browser; default 3-question sprint (~5 min, Keep going up to 7)", "Scheduled around partner timezone (45–60 min)", "Booked days ahead (45–60 min)"],
+      ["Availability & Session Length", "On-demand 24/7 in browser; default 3-question sprint (3 min, Keep going up to 7)", "Scheduled around partner timezone (45–60 min)", "Booked days ahead (45–60 min)"],
       ["Mic, Webcam & Text Options", "Spoken voice mode (optional camera off by default) OR zero-permission Text-Only Mode", "Live audio/video call required", "Live audio/video call required"],
       ["Scoring & Written Recap", "Instant 1–10 scores across 5 rubric criteria, covered/missed points, and expected answer", "Subjective verbal notes depending on peer experience", "Detailed human feedback after session ends"],
       ["Connected Study Material", `Directly linked to ${generatedManifest.counts.trackCount} courses (${generatedManifest.counts.moduleCount} modules) & ${generatedManifest.counts.conceptCount} concept pages`, "External problem sheets", "Varies by coach notes"],

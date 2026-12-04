@@ -487,6 +487,9 @@ check("Phase 2 SXO: AdSense omitted from utility routes, /interview open for gue
   const seoContent = fs.readFileSync(path.join(projectRoot, "src/data/seoContent.js"), "utf8");
   assert.ok(!seoContent.includes("7-question voice interview"), "seoContent.js should reflect 3-question default sprint + guest Q1 access");
   assert.ok(!seoContent.includes("camera and microphone check"), "seoContent.js should not claim mandatory camera check");
+  assert.ok(roomJsx.includes("DEFAULT_SESSION_DURATION_SECONDS = 180"), "InterviewRoom default sprint timer must be 180 seconds (3 min)");
+  assert.ok(!roomJsx.includes("~5 min"), "InterviewRoom must not show 5 min sprint copy");
+  assert.ok(!seoContent.includes("~5 min") && !seoContent.includes("~5 minute"), "seoContent.js must not show 5 min interview sprint copy");
 });
 
 check("Phase 4.1: All titles <=60 chars, descriptions <=155 chars, zero keywords meta, 1200x630 og-cover.png, non-duplicated alt", () => {

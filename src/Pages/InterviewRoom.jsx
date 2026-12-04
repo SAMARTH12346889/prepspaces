@@ -201,8 +201,8 @@ function buildInterviewReport(answers = [], trackName = "AI Engineering & Genera
   };
 }
 
-const DEFAULT_SESSION_QUESTIONS = 3; // Default 3-question sprint (~5 mins) with "Keep going" option
-const DEFAULT_SESSION_DURATION_SECONDS = 300;
+const DEFAULT_SESSION_QUESTIONS = 3; // Default 3-question sprint (3 min) with "Keep going" option
+const DEFAULT_SESSION_DURATION_SECONDS = 180;
 const MAX_QUESTIONS = 7;
 
 function getMicEnvironmentHints() {
@@ -2743,7 +2743,7 @@ function InterviewRoomInner() {
 
   /* =========================================================
      SESSION TIMER SYNC
-     * Starts at 05:00 (300s default sprint) or session duration
+     * Starts at 03:00 (180s default sprint) or session duration
      * Counts down every second across transitions
      * Automatically ends session and redirects to Results at 00:00
   ========================================================= */
@@ -4182,7 +4182,7 @@ function InterviewRoomInner() {
               <div className="space-y-2 pt-1 text-xs font-medium text-stone-700 border-t border-stone-100">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 size={15} className="text-[#ea580c] shrink-0" />
-                  <span>Default sprint: 3 questions (~5 min) with Keep going option</span>
+                  <span>Default sprint: 3 questions (3 min) with Keep going option</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 size={15} className="text-[#ea580c] shrink-0" />

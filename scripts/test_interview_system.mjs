@@ -261,7 +261,7 @@ async function runInterviewApiTests() {
           moduleId: "caching",
           level: "senior",
           maxQuestions: 3,
-          durationSeconds: 300,
+          durationSeconds: 180,
           guestMode: "trial",
         }),
       },
