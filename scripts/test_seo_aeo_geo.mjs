@@ -477,6 +477,7 @@ check("Phase 2 SXO: AdSense omitted from utility routes, /interview open for gue
   assert.ok(/<Route\s+path="\/interview"\s+element=\{\s*<InterviewRoom\s*\/>\s*\}/.test(appJsx), "/interview renders InterviewRoom without ProtectedRoute wrapper");
 
   const roomJsx = fs.readFileSync(path.join(projectRoot, "src/Pages/InterviewRoom.jsx"), "utf8");
+  assert.ok(roomJsx.includes('useState("preflight")'), "InterviewRoom must start on Course Selection (preflight) tab, never interview tab");
   assert.ok(roomJsx.includes("Use text instead"), "InterviewRoom must support zero-permission Text-Only mode");
   assert.ok(roomJsx.includes("Before We Ask for Microphone Access"), "InterviewRoom must show pre-permission explanation");
   assert.ok(roomJsx.includes("Sign in with Google to save the full report and continue."), "InterviewRoom must render guest Q1 gate");

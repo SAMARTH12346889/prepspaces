@@ -467,6 +467,7 @@ function InterviewRoomInner() {
   // Timer state
   const [timeRemaining, setTimeRemaining] = useState(DEFAULT_SESSION_DURATION_SECONDS);
   const [activeTab, setActiveTab] = useState("preflight"); // 'preflight', 'interview', 'guest_gate', 'milestone', 'report'
+  const [resumableSession, setResumableSession] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
 
   // Analytics deduplication refs & course ref (avoids re-binding startCamera)
@@ -2197,9 +2198,12 @@ function InterviewRoomInner() {
         }
       }
 
-      // Check existing session from localStorage
+      // Check existing session from localStorage (only auto-resume when viewing results or resuming guest Q1 login;
+      // normal /interview visits ALWAYS show Course Selection first instead of jumping into a stale ACTIVE session).
       const cachedId = localStorage.getItem("prepwise_interview_session_id");
-      if (!activeSession && cachedId) {
+      const isResultsRoute = location.pathname === "/interview/results";
+      setResumableSession(null);
+      if (!activeSession && cachedId && (isResultsRoute || isResumeGuestQuery)) {
         try {
           const res = await fetch(`${API_URL}/api/interviews/${cachedId}`, {
             method: "GET",
@@ -2207,31 +2211,43 @@ function InterviewRoomInner() {
           });
           if (res.ok) {
             const data = await res.json();
-            const isResultsRoute = location.pathname === "/interview/results";
             const canResume =
               data.session &&
-              (data.session.status === "ACTIVE" ||
-                data.session.status === "PREFLIGHT" ||
-                (isResultsRoute && data.session.status === "COMPLETED"));
+              ((isResultsRoute && data.session.status === "COMPLETED") ||
+                (isResumeGuestQuery && (data.session.status === "ACTIVE" || data.session.status === "PREFLIGHT")));
             if (canResume) {
-              const sessMod = String(data.session.moduleId || "all").toUpperCase();
-              const reqMod = String(activeModuleId || "all").toUpperCase();
-              if (sessMod === reqMod && data.session.courseId === activeCourseId) {
-                const targetMax = Math.min(
-                  MAX_QUESTIONS,
-                  Math.max(1, Number(data.session.maxQuestions) || DEFAULT_SESSION_QUESTIONS)
-                );
-                data.session.maxQuestions = targetMax;
-                if ((data.session.currentQuestionIndex || 0) >= targetMax) {
-                  data.session.status = "COMPLETED";
-                }
-                activeSession = data.session;
+              const targetMax = Math.min(
+                MAX_QUESTIONS,
+                Math.max(1, Number(data.session.maxQuestions) || DEFAULT_SESSION_QUESTIONS)
+              );
+              data.session.maxQuestions = targetMax;
+              if ((data.session.currentQuestionIndex || 0) >= targetMax) {
+                data.session.status = "COMPLETED";
               }
+              activeSession = data.session;
             }
           }
         } catch (e) {
           console.warn("Could not resume previous session:", e);
         }
+      } else if (!activeSession && cachedId && courseOverride === null && moduleOverride === null && levelOverride === null) {
+        try {
+          const res = await fetch(`${API_URL}/api/interviews/${cachedId}`, {
+            method: "GET",
+            headers,
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const sess = data.session;
+            const answeredCount = Array.isArray(sess?.answers) ? sess.answers.length : 0;
+            if (sess && sess.status === "ACTIVE" && answeredCount > 0 && (sess.currentQuestionIndex || 0) < (sess.maxQuestions || DEFAULT_SESSION_QUESTIONS)) {
+              setResumableSession(sess);
+            }
+          }
+        } catch {
+          // ignore offline resume check
+        }
+        localStorage.removeItem("prepwise_interview_session_id");
       }
 
       if (!activeSession) {
@@ -2287,13 +2303,22 @@ function InterviewRoomInner() {
         localStorage.setItem("prepwise_interview_session_id", activeSession.id);
       }
 
+      if (!Array.isArray(activeSession.questions) || activeSession.questions.length === 0) {
+        const allocatedFallback = allocateInterviewQuestions({
+          count: MAX_QUESTIONS,
+          courseId: activeSession.courseId || activeCourseId,
+          moduleId: activeSession.moduleId || activeModuleId,
+        });
+        activeSession.questions = allocatedFallback.length > 0 ? allocatedFallback : [FALLBACK_AI_QUESTION];
+      }
+
       setSession(activeSession);
       answersRef.current = activeSession.answers || [];
       const qIndex = activeSession.currentQuestionIndex || 0;
       const q = (activeSession.questions && activeSession.questions[qIndex]) || activeSession.questions?.[0] || FALLBACK_AI_QUESTION;
       setCurrentQuestion(q);
 
-      if (location.pathname === "/interview/results" || activeSession.status === "COMPLETED") {
+      if (isResultsRoute || activeSession.status === "COMPLETED") {
         setActiveTab("report");
         if (activeSession.report) {
           setFinalReport(activeSession.report);
@@ -2320,7 +2345,7 @@ function InterviewRoomInner() {
         try {
           sessionStorage.removeItem("prepspaces_last_interview_report");
         } catch {}
-        if (activeSession.status === "ACTIVE") {
+        if (activeSession.status === "ACTIVE" && (isResumeGuestQuery || pendingGuest?.sessionId)) {
           setActiveTab("interview");
           updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
           stopListening(false);
@@ -2868,6 +2893,7 @@ function InterviewRoomInner() {
 
   const handleStartInterview = async ({ mode = "voice" } = {}) => {
     if (!session || guestQuotaError) return;
+    setResumableSession(null);
     setPermissionError("");
     setQueueError("");
     unlockSpeechAndAudio();
@@ -3943,6 +3969,52 @@ function InterviewRoomInner() {
             </div>
           </div>
 
+          {resumableSession && (
+            <div className="mb-6 rounded-3xl border border-orange-200 bg-orange-50/80 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                  In-Progress Session Saved
+                </p>
+                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#18181b]">
+                  Continue your {resumableSession.track || resumableSession.role || "AI Interview"} session (Question {Math.min((resumableSession.currentQuestionIndex || 0) + 1, resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS)} of {resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS})?
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const sess = resumableSession;
+                    unlockSpeechAndAudio();
+                    if (!textOnlyModeRef.current && (!micReady || !streamRef.current)) {
+                      await startCamera({ withCamera: includeCameraPreview });
+                    }
+                    const qIdx = sess.currentQuestionIndex || 0;
+                    const qList = Array.isArray(sess.questions) && sess.questions.length > 0 ? sess.questions : [FALLBACK_AI_QUESTION];
+                    const nextQ = qList[qIdx] || qList[0] || FALLBACK_AI_QUESTION;
+                    localStorage.setItem("prepwise_interview_session_id", sess.id);
+                    answersRef.current = sess.answers || [];
+                    setResumableSession(null);
+                    setSession({ ...sess, questions: qList });
+                    setCurrentQuestion(nextQ);
+                    setActiveTab("interview");
+                    updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
+                    stopListening(false);
+                  }}
+                  className="min-h-[40px] rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
+                >
+                  Resume Session
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setResumableSession(null)}
+                  className="min-h-[40px] rounded-xl border border-[#e7e3da] bg-white px-3.5 py-2 text-xs font-semibold text-stone-600 hover:text-stone-900 transition cursor-pointer"
+                >
+                  Start Fresh
+                </button>
+              </div>
+            </div>
+          )}
+
           {guestQuotaError && (
             <div className="mb-6 rounded-3xl border-2 border-amber-300 bg-white p-5 sm:p-6 shadow-sm space-y-4">
               <div className="flex items-start gap-3">
@@ -4884,8 +4956,17 @@ function InterviewRoomInner() {
                 </div>
               </>
             ) : (
-              <div className="p-8 text-center text-stone-400 text-xs font-mono">
-                Loading question...
+              <div className="p-8 text-center space-y-3">
+                <Loader2 className="h-5 w-5 animate-spin text-[#ea580c] mx-auto" />
+                <p className="text-stone-500 text-xs font-mono">Loading question...</p>
+                <button
+                  type="button"
+                  onClick={handleRetake}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-3.5 py-2 text-xs font-bold text-stone-700 hover:text-[#ea580c] transition cursor-pointer"
+                >
+                  <ArrowLeft size={13} />
+                  <span>Choose Course &amp; Restart</span>
+                </button>
               </div>
             )}
           </div>
