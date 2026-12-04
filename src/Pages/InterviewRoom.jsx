@@ -345,7 +345,7 @@ function InterviewRoomInner() {
   const location = useLocation();
   const { goBack } = useSafeBack("/");
   const auth = useAuth();
-  const logout = auth?.logout || (() => { window.location.href = "/"; });
+  const logout = auth?.logout || (() => { window.location.replace("/"); });
   const {
     engine,
     registerInterviewActions,

@@ -254,6 +254,7 @@ export default function Register() {
                 Already have an account?{" "}
                 <Link
                   to="/login"
+                  replace
                   state={location.state}
                   className="font-bold text-[#ea580c] hover:underline"
                 >

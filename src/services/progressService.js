@@ -5,6 +5,7 @@ import { trackEvent } from "./analyticsService";
 import generatedManifest from "../data/generatedManifest.js";
 
 const GUEST_PROGRESS_KEY = "prepspaces_guest_progress";
+const LAST_OPENED_MODULE_KEY = "prepspaces_last_opened_module";
 export const PROGRESS_UPDATED_EVENT = "prepspaces_progress_updated";
 
 const TRACK_STYLE_MAP = {
@@ -69,6 +70,79 @@ function setLocalProgress(progressObj) {
 function emitProgressUpdate() {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(PROGRESS_UPDATED_EVENT));
+  }
+}
+
+export function getLastOpenedModule() {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(LAST_OPENED_MODULE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.courseId && parsed?.moduleRoute) {
+        return parsed;
+      }
+    }
+  } catch {
+    // fallback below
+  }
+  const recent = getSynchronousInitialProgress()?.summary?.recentlyStudied;
+  if (recent?.courseId && recent?.currentModuleId) {
+    return {
+      courseId: recent.courseId,
+      moduleId: recent.currentModuleId,
+      moduleName: recent.currentModuleName || recent.currentModuleId,
+      moduleRoute: recent.currentModuleRoute || recent.route,
+      openedAt: recent.lastAccessedAt,
+    };
+  }
+  return null;
+}
+
+/**
+ * Synchronously persist which course & module was most recently opened so
+ * returning to /learning highlights the exact module immediately without delay.
+ */
+export function recordLastOpenedModule(courseId, { moduleId, moduleName, moduleRoute } = {}) {
+  if (typeof window === "undefined" || !courseId || !moduleId) return;
+
+  const prevSummary = getLastOpenedModule();
+  const isChanged =
+    !prevSummary ||
+    prevSummary.courseId !== courseId ||
+    prevSummary.moduleId !== moduleId ||
+    (moduleRoute && prevSummary.moduleRoute !== moduleRoute);
+
+  const nowIso = new Date().toISOString();
+  const local = getLocalProgress();
+  const currentCourse = local[courseId] || {
+    courseId,
+    completedModuleIds: [],
+  };
+  currentCourse.currentModuleId = moduleId;
+  if (moduleName) currentCourse.currentModuleName = moduleName;
+  if (moduleRoute) currentCourse.currentModuleRoute = moduleRoute;
+  currentCourse.lastAccessedAt = nowIso;
+  local[courseId] = currentCourse;
+  setLocalProgress(local);
+
+  try {
+    localStorage.setItem(
+      LAST_OPENED_MODULE_KEY,
+      JSON.stringify({
+        courseId,
+        moduleId,
+        moduleName: moduleName || currentCourse.currentModuleName || moduleId,
+        moduleRoute: moduleRoute || currentCourse.currentModuleRoute || "/",
+        openedAt: nowIso,
+      })
+    );
+  } catch {
+    // ignore storage errors
+  }
+
+  if (isChanged) {
+    emitProgressUpdate();
   }
 }
 
@@ -351,6 +425,23 @@ export async function recordModuleProgress(
 
   local[courseId] = currentCourse;
   setLocalProgress(local);
+
+  try {
+    if (moduleId && moduleRoute) {
+      localStorage.setItem(
+        LAST_OPENED_MODULE_KEY,
+        JSON.stringify({
+          courseId,
+          moduleId,
+          moduleName: moduleName || currentCourse.currentModuleName || moduleId,
+          moduleRoute,
+          openedAt: currentCourse.lastAccessedAt,
+        })
+      );
+    }
+  } catch {
+    // ignore storage errors
+  }
 
   // Guard: Only emit global progress update when completion or current module actually changes,
   // preventing cascading re-fetch loops on simple re-renders.

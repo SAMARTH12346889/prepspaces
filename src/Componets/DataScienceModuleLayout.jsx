@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -38,8 +38,6 @@ export default function DataScienceModuleLayout({
   prevNav,
   nextNav,
 }) {
-  const navigate = useNavigate();
-
   const [activeTab, setActiveTab] = useState("curriculum");
   const [activeWorkbenchTab, setActiveWorkbenchTab] = useState("explorer");
   const [selectedExplorerId, setSelectedExplorerId] = useState(
@@ -464,27 +462,27 @@ export default function DataScienceModuleLayout({
         {/* Footer Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-stone-200">
           {prevNav ? (
-            <button
-              type="button"
-              onClick={() => navigate(prevNav.route)}
+            <Link
+              to={prevNav.route}
+              replace
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold cursor-pointer text-left max-w-full"
             >
               <ArrowLeft size={16} className="shrink-0" />
               <span className="break-words">{prevNav.label}</span>
-            </button>
+            </Link>
           ) : (
             <div />
           )}
 
           {nextNav && (
-            <button
-              type="button"
-              onClick={() => navigate(nextNav.route)}
+            <Link
+              to={nextNav.route}
+              replace
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-sm font-semibold cursor-pointer shadow-xs text-left max-w-full"
             >
               <span className="break-words">{nextNav.label}</span>
               <ArrowRight size={16} className="shrink-0" />
-            </button>
+            </Link>
           )}
         </div>
       </main>

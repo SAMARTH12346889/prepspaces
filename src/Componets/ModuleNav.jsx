@@ -20,7 +20,7 @@ import {
 import { ALL_CONCEPTS } from "../data/conceptsIndex";
 import TrackedLink from "./TrackedLink";
 import { buildInterviewUrl } from "../utils/interviewParams";
-import { getLocalProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
+import { PROGRESS_UPDATED_EVENT, recordLastOpenedModule } from "../services/progressService";
 import {
   getCourseAccess,
   getCachedCourseAccess,
@@ -28,7 +28,7 @@ import {
   autoCompleteModule,
   UNLOCK_UPDATED_EVENT,
 } from "../services/unlockingService";
-import { useSafeBack } from "../utils/navigation";
+import { resolveTrackContext } from "../utils/navigation";
 import { SHOW_NOVA_AI } from "../config/features";
 import { useAuth } from "../context/AuthContext";
 import Logo from "./Logo";
@@ -675,53 +675,58 @@ export default function ModuleNav({
     return () => clearTimeout(timer);
   }, [currentModuleId, resolvedCourseId, modules, isAuthenticated, completedModuleIds]);
 
-  const defaultFallback =
-    currentModuleId === (
-      track === "devops" ? "linux" :
-      track === "system-design" ? "intro" :
-      track === "os" ? "intro" :
-      track === "networks" ? "intro" :
-      track === "cybersecurity" ? "intro" :
-      track === "blockchain" ? "intro" :
-      track === "ai" || track === "ai-engineering" ? "foundations" :
-      track === "data-engineering" ? "intro" :
-      track === "machine-learning" || track === "ml" ? "environment-workflow" :
-      track === "backend-engineering" || track === "backend" ? "foundations" :
-      track === "frontend-engineering" || track === "frontend" ? "web-architecture-foundations" :
-      track === "data-analytics" || track === "da" ? "intro-data-analytics-bi" :
-      track === "data-science" || track === "ds" ? "statistical-thinking-data-analysis" :
-      "intro"
-    )
-      ? "/learning"
-      : track === "backend-engineering" || track === "backend"
-      ? "/courses/backend-engineering"
-      : track === "frontend-engineering" || track === "frontend"
-      ? "/courses/frontend-engineering"
-      : track === "data-analytics" || track === "da"
-      ? "/learning/data-analytics"
-      : track === "data-science" || track === "ds"
-      ? "/learning/data-science"
-      : track === "devops"
-      ? "/learning/devops/linux"
-      : track === "system-design"
-      ? "/learning/system-design"
-      : track === "os"
-      ? "/learning/os"
-      : track === "networks"
-      ? "/learning/networks"
-      : track === "cybersecurity"
-      ? "/learning/cybersecurity"
-      : track === "blockchain"
-      ? "/courses/blockchain"
-      : track === "ai" || track === "ai-engineering"
-      ? "/learning/ai"
-      : track === "data-engineering"
-      ? "/courses/data-engineering"
-      : track === "machine-learning" || track === "ml"
-      ? "/courses/machine-learning"
-      : "/learning";
+  const activeModuleObj = useMemo(
+    () => modules.find((m) => m.id === currentModuleId) || modules[0] || null,
+    [modules, currentModuleId]
+  );
 
-  const { goBack } = useSafeBack(defaultFallback);
+  // Immediately record last opened module on mount / switch so Course page highlights it even on quick Back
+  useEffect(() => {
+    if (!resolvedCourseId || !currentModuleId) return;
+    recordLastOpenedModule(resolvedCourseId, {
+      moduleId: currentModuleId,
+      moduleName: activeModuleObj?.name || currentModuleId,
+      moduleRoute: activeModuleObj?.route || location.pathname,
+    });
+  }, [resolvedCourseId, currentModuleId, activeModuleObj?.name, activeModuleObj?.route, location.pathname]);
+
+  const trackContext = useMemo(
+    () => resolveTrackContext(location?.pathname || activeModuleObj?.route || "/"),
+    [location?.pathname, activeModuleObj?.route]
+  );
+
+  const canonicalCourseUrl = "/learning";
+  const canonicalTrackEntryUrl = trackContext?.canonicalTrackRoute || modules?.[0]?.route || "/learning";
+  const courseDisplayLabel =
+    track === "machine-learning" || track === "ml"
+      ? "Machine Learning"
+      : track === "data-engineering"
+      ? "Data Engineering"
+      : track === "ai" || track === "ai-engineering"
+      ? "AI Engineering"
+      : track === "devops"
+      ? "DevOps & SRE"
+      : track === "system-design"
+      ? "System Design"
+      : track === "os"
+      ? "Operating Systems"
+      : track === "networks"
+      ? "Computer Networks"
+      : track === "cybersecurity"
+      ? "Cybersecurity"
+      : track === "blockchain"
+      ? "Blockchain"
+      : track === "backend-engineering" || track === "backend"
+      ? "Backend Engineering"
+      : track === "frontend-engineering" || track === "frontend"
+      ? "Frontend Engineering"
+      : track === "data-analytics" || track === "da"
+      ? "Data Analytics"
+      : track === "data-science" || track === "ds"
+      ? "Data Science"
+      : track === "cloud"
+      ? "Cloud Computing"
+      : trackContext?.track?.title || "Course";
 
   const scroll = (direction) => {
     if (scrollRef.current) {
@@ -764,12 +769,12 @@ export default function ModuleNav({
       } else if (res.nextUnlockedModule) {
         const targetMod = modules.find((m) => m.id === res.nextUnlockedModule);
         if (targetMod && targetMod.route) {
-          navigate(targetMod.route);
+          navigate(targetMod.route, { replace: true });
         } else if (nextMod && nextMod.route) {
-          navigate(nextMod.route);
+          navigate(nextMod.route, { replace: true });
         }
       } else if (nextMod && nextMod.route) {
-        navigate(nextMod.route);
+        navigate(nextMod.route, { replace: true });
       }
     } finally {
       setAdvancing(false);
@@ -781,30 +786,51 @@ export default function ModuleNav({
   // =========================================================================
   return (
     <div className="w-full max-w-6xl mx-auto mb-4 sm:mb-8 flex flex-col gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8 pt-2 sm:pt-6">
-      {/* Top Breadcrumb & User Actions */}
+      {/* Top Breadcrumb, Back to Course & User Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[#e7e3da] pb-3 sm:pb-4">
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => goBack(defaultFallback)}
-            className="flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-3.5 py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs backdrop-blur-md cursor-pointer shrink-0 touch-manipulation select-none"
-            title="Go back to previous page"
-            aria-label="Go back"
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+          <Link
+            to={canonicalCourseUrl}
+            state={{ restoreCourseScroll: true }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs backdrop-blur-md shrink-0 touch-manipulation select-none"
+            title="Back to course"
           >
             <ArrowLeft size={15} />
-            <span>Back</span>
-          </button>
+            <span>Back to course</span>
+          </Link>
 
-          <span className="hidden sm:inline text-stone-300 select-none">/</span>
-
-          <button
-            type="button"
-            onClick={() => navigate("/learning")}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-semibold text-stone-500 hover:text-[#f97316] transition cursor-pointer shrink-0 touch-manipulation"
-            title="Jump to Curriculum Overview"
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500 min-w-0"
           >
-            <span>Curriculum Overview</span>
-          </button>
+            <Link to="/" className="font-semibold text-stone-600 hover:text-[#f97316] transition">
+              Home
+            </Link>
+            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
+            <Link
+              to={canonicalCourseUrl}
+              state={{ restoreCourseScroll: true }}
+              className="font-semibold text-stone-600 hover:text-[#f97316] transition"
+            >
+              Course
+            </Link>
+            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
+            <Link
+              to={canonicalTrackEntryUrl}
+              replace
+              className="font-semibold text-[#ea580c] hover:underline truncate max-w-[150px] sm:max-w-[200px]"
+            >
+              {courseDisplayLabel}
+            </Link>
+            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
+            <span
+              aria-current="page"
+              className="font-bold text-stone-900 truncate max-w-[180px] sm:max-w-[260px]"
+              title={activeModuleObj?.name || currentModuleId}
+            >
+              {activeModuleObj?.name || currentModuleId}
+            </span>
+          </nav>
         </div>
 
         {/* Right Header Status / Brand or User Actions */}
@@ -924,6 +950,7 @@ export default function ModuleNav({
           {modules?.[0]?.route && modules[0].id !== currentModuleId && (
             <Link
               to={modules[0].route}
+              replace
               className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-bold text-stone-800 transition"
             >
               <span>Start module 1</span>
@@ -932,6 +959,7 @@ export default function ModuleNav({
 
           <Link
             to="/learning"
+            state={{ restoreCourseScroll: true }}
             className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-white hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-semibold text-stone-700 transition"
           >
             <BookOpen size={13} className="text-[#f97316]" />
@@ -944,7 +972,7 @@ export default function ModuleNav({
         </span>
       </div>
 
-      {/* Module Tabs Bar with Locks & Completed Badges */}
+      {/* Module Tabs Bar with Real Links & Completed Badges */}
       <div className="relative flex items-center w-full min-w-0 gap-1">
         <button
           type="button"
@@ -965,11 +993,12 @@ export default function ModuleNav({
             const isCompleted = completedModuleIds.includes(mod.id);
 
             return (
-              <button
+              <Link
                 key={mod.id}
-                type="button"
+                to={mod.route}
+                replace
                 data-active={isActive ? "true" : undefined}
-                onClick={() => navigate(mod.route)}
+                aria-current={isActive ? "page" : undefined}
                 title={mod.name}
                 className={`shrink-0 whitespace-nowrap rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold transition-all duration-200 cursor-pointer min-h-[34px] sm:min-h-[38px] inline-flex items-center gap-1.5 touch-manipulation select-none ${
                   isActive
@@ -990,7 +1019,7 @@ export default function ModuleNav({
                     <span>Done</span>
                   </span>
                 )}
-              </button>
+              </Link>
             );
           })}
         </div>

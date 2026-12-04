@@ -223,6 +223,7 @@ export default function Login() {
                 Don't have an account yet?{" "}
                 <Link
                   to="/register"
+                  replace
                   state={location.state}
                   className="font-bold text-[#ea580c] hover:underline"
                 >

@@ -192,6 +192,7 @@ export default function ContentExperienceShell() {
                   {trackInfo?.route && (
                     <Link
                       to={trackInfo.route}
+                      replace={pageType === "course_module"}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700 hover:text-[#ea580c]"
                     >
                       <span>Start module 1 — {trackInfo.title}</span>

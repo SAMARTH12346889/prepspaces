@@ -1,6 +1,7 @@
 import ModuleLoadingSkeleton from "./Componets/ModuleLoadingSkeleton";
 import React from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { SmartBrowserRouter, ScrollToTop } from "./Componets/SmartBrowserRouter";
 
 const Landingpage = React.lazy(() => import("./Pages/Landingpage"));
 const Dashboard = React.lazy(() => import("./Pages/Dashboard"));
@@ -318,20 +319,10 @@ import ContentExperienceShell from "./Componets/ContentExperienceShell";
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
-
-  return null;
-}
-
 function App() {
   return (
     <AppErrorBoundary>
-      <BrowserRouter>
+      <SmartBrowserRouter>
         <ScrollToTop />
         <SeoManager />
         <CookieConsentBanner />
@@ -2388,7 +2379,7 @@ function App() {
       </VoiceProvider>
     </NavigationProvider>
   </AuthProvider>
-</BrowserRouter>
+</SmartBrowserRouter>
 </AppErrorBoundary>
   );
 }

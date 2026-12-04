@@ -1,9 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { getCoursesCatalog, getSynchronousCachedCatalog } from "../services/courseContentService";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useLocation, useNavigationType } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import generatedManifest from "../data/generatedManifest.js";
-import { getSynchronousInitialProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
+import {
+  getLastOpenedModule,
+  getLocalProgress,
+  getSynchronousInitialProgress,
+  PROGRESS_UPDATED_EVENT,
+} from "../services/progressService";
 import { getPendingGuestInterview } from "../services/interviewGuestService";
 import { getHeroCtaVariant } from "../services/ctaVariantService";
 import { buildInterviewUrl } from "../utils/interviewParams";
@@ -32,7 +37,11 @@ import {
   Mic,
   Play,
 } from "lucide-react";
-import { useSafeBack } from "../utils/navigation";
+import {
+  clearCoursePageScroll,
+  readCoursePageScroll,
+  saveCoursePageScroll,
+} from "../utils/navigation";
 import { getLucideIcon } from "../utils/iconMap";
 import Logo from "../Componets/Logo";
 
@@ -341,9 +350,10 @@ const learningTracks = [
 ];
 
 export default function Learning() {
-  const navigate = useNavigate();
-  const { goBack } = useSafeBack("/");
+  const location = useLocation();
+  const navigationType = useNavigationType();
   const { isAuthenticated, user, logout } = useAuth();
+  const isRestoringScrollRef = useRef(false);
   const [courses, setCourses] = useState(() => {
     const cached = getSynchronousCachedCatalog();
     if (cached && cached.length > 0) {
@@ -361,7 +371,7 @@ export default function Learning() {
     return learningTracks;
   });
 
-    useEffect(() => {
+  useEffect(() => {
     let isMounted = true;
     getCoursesCatalog().then((catalog) => {
       if (isMounted && catalog && catalog.length > 0) {
@@ -385,10 +395,14 @@ export default function Learning() {
 
   const heroVariant = getHeroCtaVariant();
   const [resumeBanner, setResumeBanner] = useState(null);
+  const [lastOpened, setLastOpened] = useState(() => getLastOpenedModule());
+  const [courseProgressMap, setCourseProgressMap] = useState(() => getLocalProgress());
 
   useEffect(() => {
     const syncResume = () => {
       try {
+        setLastOpened(getLastOpenedModule());
+        setCourseProgressMap(getLocalProgress());
         const pendingGuest = getPendingGuestInterview();
         if (pendingGuest?.sessionId) {
           setResumeBanner({
@@ -407,6 +421,7 @@ export default function Learning() {
             subtitle: `${recent.title} • ${recent.completedModules}/${recent.totalModules} modules completed`,
             to: recent.currentModuleRoute || recent.route,
             ctaLabel: "Continue Module",
+            moduleId: recent.currentModuleId || null,
           });
           return;
         }
@@ -420,6 +435,51 @@ export default function Learning() {
     return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, syncResume);
   }, []);
 
+  // Restore saved course-page scroll on Back/Forward (POP) or explicit return, and track user scroll
+  useEffect(() => {
+    const shouldRestore = navigationType === "POP" || location.state?.restoreCourseScroll === true;
+    const savedY = readCoursePageScroll();
+    let rafId = null;
+    let fallbackTimer = null;
+
+    if (shouldRestore && savedY > 0) {
+      isRestoringScrollRef.current = true;
+      let attempts = 0;
+      const attemptRestore = () => {
+        attempts += 1;
+        window.scrollTo({ top: savedY, left: 0, behavior: "instant" });
+        const maxScrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (
+          (Math.abs(window.scrollY - savedY) <= 4 && maxScrollable >= savedY) ||
+          attempts >= 16
+        ) {
+          isRestoringScrollRef.current = false;
+          return;
+        }
+        rafId = requestAnimationFrame(attemptRestore);
+      };
+      rafId = requestAnimationFrame(attemptRestore);
+      fallbackTimer = setTimeout(() => {
+        window.scrollTo({ top: savedY, left: 0, behavior: "instant" });
+        isRestoringScrollRef.current = false;
+      }, 250);
+    } else if (!shouldRestore) {
+      clearCoursePageScroll();
+    }
+
+    const handleScroll = () => {
+      if (isRestoringScrollRef.current) return;
+      saveCoursePageScroll(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (fallbackTimer !== null) clearTimeout(fallbackTimer);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [navigationType, location.state?.restoreCourseScroll]);
+
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-3.5 py-4 sm:px-6 sm:py-8 md:px-12 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] antialiased selection:bg-[#f97316] selection:text-white">
       {/* Background ambient lighting */}
@@ -431,15 +491,14 @@ export default function Learning() {
       <div className="relative z-10 mx-auto max-w-6xl w-full">
         {/* Top Header / Back Button - Unified design language */}
         <div className="mb-4 sm:mb-8 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => goBack("/")}
+          <Link
+            to="/"
             className="flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-white/80 px-4 py-2 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer shrink-0 touch-manipulation select-none"
             aria-label="Back to Home"
           >
             <ArrowLeft size={16} />
             <span>Back to Home</span>
-          </button>
+          </Link>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             {isAuthenticated ? (
@@ -533,7 +592,8 @@ export default function Learning() {
         {resumeBanner && (
           <section
             aria-label="Continue where you left off"
-            className="mb-5 sm:mb-7 rounded-2xl border border-orange-200 bg-white px-4 py-3.5 sm:px-6 sm:py-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            data-last-opened-module={resumeBanner.moduleId || lastOpened?.moduleId || undefined}
+            className="mb-5 sm:mb-7 rounded-2xl border-2 border-[#f97316]/60 bg-orange-50/40 px-4 py-3.5 sm:px-6 sm:py-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="min-w-0">
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
@@ -546,6 +606,7 @@ export default function Learning() {
             </div>
             <Link
               to={resumeBanner.to}
+              onClick={() => saveCoursePageScroll(window.scrollY)}
               className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white shadow-2xs transition shrink-0"
             >
               <span>{resumeBanner.ctaLabel}</span>
@@ -578,11 +639,30 @@ export default function Learning() {
         <div id="tracks-grid" className="grid grid-cols-1 gap-3.5 sm:gap-6 md:grid-cols-2 items-stretch">
           {courses.map((card) => {
             const Icon = getLucideIcon(card.icon, Brain);
+            const cardProgress = courseProgressMap[card.id];
+            const isMostRecentCourse = lastOpened?.courseId === card.id;
+            const lastModId = isMostRecentCourse
+              ? lastOpened.moduleId
+              : cardProgress?.currentModuleId || null;
+            const lastModName = isMostRecentCourse
+              ? lastOpened.moduleName
+              : cardProgress?.currentModuleName || null;
+            const lastModRoute = isMostRecentCourse
+              ? lastOpened.moduleRoute
+              : cardProgress?.currentModuleRoute || null;
 
             return (
               <div
                 key={card.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/90 p-4 sm:p-7 md:p-8 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)]"
+                data-course-id={card.id}
+                data-last-opened={isMostRecentCourse ? "true" : undefined}
+                data-last-opened-module={lastModId || undefined}
+                onClickCapture={() => saveCoursePageScroll(window.scrollY)}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-8 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)] ${
+                  isMostRecentCourse
+                    ? "border-2 border-[#f97316] bg-orange-50/30 ring-4 ring-orange-500/15"
+                    : "border border-[#e7e3da] bg-white/90"
+                }`}
               >
                 <Link to={card.route} className="flex flex-col flex-1 text-inherit no-underline touch-manipulation">
                   {/* Card Header with Icon, Tag and Duration */}
@@ -592,6 +672,11 @@ export default function Learning() {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-end gap-2">
+                      {isMostRecentCourse && (
+                        <span className="rounded-full bg-[#f97316] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-2xs">
+                          Last Studied
+                        </span>
+                      )}
                       <span className="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 font-mono text-[11px] font-bold text-stone-600">
                         {card.modulesCount}
                       </span>
@@ -632,6 +717,21 @@ export default function Learning() {
                     </div>
                   </div>
                 </Link>
+
+                {lastModName && lastModRoute && (
+                  <Link
+                    to={lastModRoute}
+                    data-testid={`last-opened-module-${card.id}`}
+                    className={`mt-4 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                      isMostRecentCourse
+                        ? "border-orange-300 bg-orange-100/90 text-orange-950 hover:bg-orange-200/80"
+                        : "border-stone-200 bg-stone-50 text-stone-800 hover:border-orange-300 hover:text-[#ea580c]"
+                    }`}
+                  >
+                    <span className="truncate">Last opened: {lastModName}</span>
+                    <ArrowRight size={13} className="shrink-0 text-[#ea580c]" />
+                  </Link>
+                )}
 
                 {/* Primary Course CTA + Linked Mock Interview */}
                 <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-[#e7e3da]/80">
