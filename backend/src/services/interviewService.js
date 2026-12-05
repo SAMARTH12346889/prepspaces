@@ -15,6 +15,8 @@ import {
   ALL_INTERVIEW_CATEGORIES,
   PREPSPACES_COURSES,
   COMPANY_PROFILES,
+  findExactCourseById,
+  buildDynamicCourseDescriptor,
   getCourseById,
   getCompanyProfileById,
   getModuleById,
@@ -28,7 +30,17 @@ import {
   getRoundsForConfig,
 } from "../config/courseInterviewConfig.js";
 import { COURSE_INTERVIEW_BANK } from "../data/courseInterviewBank.js";
-import { getModuleBankList } from "../data/expandedInterviewBank.js";
+import { EXPANDED_INTERVIEW_BANK, COMPANY_INTERVIEW_BANK, getModuleBankList } from "../data/expandedInterviewBank.js";
+import {
+  normalizeQuestionText,
+  tokenizeSemantic,
+  computeQuestionFingerprint,
+  computeQuestionSimilarity,
+  isQuestionDuplicateOrSimilar,
+  hasRealGroqCredentials,
+  generateCourseSpecificFallbackQuestions,
+  generateQuestionWithGroq,
+} from "./aiQuestionGenerator.js";
 import { evaluateAnswer, buildFinalReport } from "./aiEvaluationService.js";
 import { saveUserInterviewReport } from "./storageService.js";
 
@@ -464,64 +476,19 @@ const SLOT_QUESTION_TYPES = [
   "advanced-reasoning",
 ];
 
-const SEMANTIC_STOPWORDS = new Set([
-  "the","and","for","that","this","with","from","into","when","what","how","why","does","are","your",
-  "about","between","which","where","more","than","most","only","such","using","used","explain","describe",
-  "walk","through","difference","primary","main","best","would","should","could","their","they","them",
-  "there","these","those","have","been","being","will","make","system","systems","data","over","under",
-  "both","each","other","production","enterprise"
-]);
-
-export function tokenizeSemantic(text = "") {
-  const words = String(text)
-    .toLowerCase()
-    .replace(/[^a-z0-9+.#-]+/g, " ")
-    .split(/\s+/)
-    .filter((w) => w.length >= 3 && !SEMANTIC_STOPWORDS.has(w));
-  return new Set(words);
-}
-
-export function computeQuestionFingerprint(questionText = "", topic = "") {
-  const norm = [...tokenizeSemantic(`${questionText} ${topic}`)].sort().join("|");
-  let hash = 2166136261;
-  for (let i = 0; i < norm.length; i++) {
-    hash ^= norm.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return `fp_${(hash >>> 0).toString(16).padStart(8, "0")}_${norm.length}`;
-}
-
-export function computeQuestionSimilarity(qA, qB) {
-  const textA = typeof qA === "string" ? qA : qA?.questionText || qA?.question || "";
-  const textB = typeof qB === "string" ? qB : qB?.questionText || qB?.question || "";
-  if (!textA || !textB) return 0;
-  if (textA.trim().toLowerCase() === textB.trim().toLowerCase()) return 1;
-
-  const setA = tokenizeSemantic(textA);
-  const setB = tokenizeSemantic(textB);
-  if (setA.size === 0 || setB.size === 0) return 0;
-
-  let inter = 0;
-  for (const w of setA) {
-    if (setB.has(w)) inter++;
-  }
-  const union = setA.size + setB.size - inter;
-  const jaccard = union > 0 ? inter / union : 0;
-  const overlap = inter / Math.min(setA.size, setB.size);
-  return Math.max(jaccard, overlap * 0.85);
-}
+export { tokenizeSemantic, computeQuestionFingerprint, computeQuestionSimilarity, normalizeQuestionText };
 
 export function isSemanticallySimilar(candidate, chosenList = [], threshold = 0.48) {
-  const candText = candidate?.question || candidate?.questionText || "";
-  const candFp = candidate?.fingerprint || computeQuestionFingerprint(candText, candidate?.topic);
-  for (const ch of chosenList) {
-    const chFp = ch?.fingerprint || computeQuestionFingerprint(ch?.questionText || ch?.question, ch?.topic);
-    if (candFp === chFp) return true;
-    if (computeQuestionSimilarity(candText, ch?.questionText || ch?.question) >= threshold) {
-      return true;
-    }
+  return isQuestionDuplicateOrSimilar(candidate, chosenList, threshold);
+}
+
+function hasStaticQuestionBank(courseId, companyId = null) {
+  const normCat = String(courseId || "").toLowerCase();
+  if (normCat === "company-specific" || companyId) {
+    const cid = String(companyId || normCat.replace(/^company-/, "")).toLowerCase();
+    return Boolean(COMPANY_INTERVIEW_BANK[cid]);
   }
-  return false;
+  return Boolean(COURSE_INTERVIEW_BANK[courseId] || EXPANDED_INTERVIEW_BANK[courseId]);
 }
 
 function cryptoShuffle(arr) {
@@ -632,6 +599,8 @@ function formatQuestionObject({
     expected_points: concept.expectedPoints || [],
     keywords: concept.keywords || [],
     followUp: concept.followUp || null,
+    isFollowUp: Boolean(concept.isFollowUp),
+    generationSource: concept.generationSource || "question-bank",
     timeLimitSec: 45,
     active: true,
   };
@@ -639,11 +608,12 @@ function formatQuestionObject({
 
 /**
  * Selects up to `count` fresh, non-duplicate, semantically varied questions for any category,
- * interview mode, or company simulation, respecting experience level, difficulty, round, subtopic,
- * role, and cross-session candidate history (`recentFingerprints`, `recentModules`).
+ * newly added course, interview mode, or company simulation, respecting experience level,
+ * difficulty, round, subtopic, role, and candidate history (`recentFingerprints`, `recentModules`).
  */
 export function selectDiverseQuestions({
   courseId = "ai-engineering",
+  courseObj: providedCourseObj = null,
   companyId = null,
   moduleId = "all",
   subtopicId = null,
@@ -657,7 +627,12 @@ export function selectDiverseQuestions({
   recentModules = [],
   excludeQuestions = [],
 } = {}) {
-  const courseObj = getCourseById(courseId, companyId) || PREPSPACES_COURSES[0];
+  const courseObj =
+    providedCourseObj ||
+    findExactCourseById(courseId, companyId) ||
+    (courseId && String(courseId).trim().toLowerCase() !== "ai-engineering"
+      ? buildDynamicCourseDescriptor({ courseId })
+      : PREPSPACES_COURSES[0]);
   const resolvedCourseId = courseObj.id;
   const resolvedCompanyId = courseObj.companyId || companyId || null;
   const normMod = normalizeModuleId(moduleId, resolvedCourseId, resolvedCompanyId);
@@ -797,7 +772,7 @@ export function selectDiverseQuestions({
           courseObj,
           modObj: pickedModObj,
           modKey: pickedModObj.id,
-          concept: picked,
+          concept: { ...picked, generationSource: picked.generationSource || "question-bank" },
           index: i,
           difficulty: picked.difficulty || difficultyForThisSlot,
           slotType,
@@ -811,11 +786,50 @@ export function selectDiverseQuestions({
         priorAndChosen.push(qObj);
       }
     }
+
+    if (chosen.length < count) {
+      const dynamicFallbacks = generateCourseSpecificFallbackQuestions({
+        course: courseObj,
+        moduleObj: null,
+        count: count - chosen.length,
+        experienceLevel: resolvedExperience,
+        difficulty: requestedDiff,
+        interviewRound: requestedRound,
+        role,
+        excludeQuestions: priorAndChosen,
+        recentFingerprints,
+      });
+      for (const dynConcept of dynamicFallbacks) {
+        const idx = chosen.length;
+        const matchedMod = allCourseModules.find((m) => m.id === dynConcept.moduleId) || allCourseModules[0];
+        const qObj = formatQuestionObject({
+          courseObj,
+          modObj: matchedMod,
+          modKey: dynConcept.moduleId || matchedMod?.id || "all",
+          concept: dynConcept,
+          index: idx,
+          difficulty: dynConcept.difficulty,
+          slotType: dynConcept.questionType,
+          companyId: resolvedCompanyId,
+          companyName: courseObj.companyName || null,
+          experienceLevel: resolvedExperience,
+          interviewRound: dynConcept.interviewRound,
+          role,
+        });
+        chosen.push(qObj);
+        priorAndChosen.push(qObj);
+      }
+    }
     return chosen;
   }
 
   // Specific module selected
-  const targetModObj = getModuleById(resolvedCourseId, normMod, resolvedCompanyId) || allCourseModules[0];
+  const targetModObj =
+    courseObj.modules?.find(
+      (m) => m.id === normMod || (m.slug && m.slug === normMod)
+    ) ||
+    getModuleById(resolvedCourseId, normMod, resolvedCompanyId) ||
+    allCourseModules[0];
   const targetModKey = targetModObj?.id || normMod;
   const modulePool = cryptoShuffle(getModuleQuestionPool(resolvedCourseId, targetModKey, resolvedCompanyId));
 
@@ -823,7 +837,7 @@ export function selectDiverseQuestions({
   for (const item of modulePool) {
     if (item.followUp) {
       const fuFp = computeQuestionFingerprint(item.followUp, item.topic || item.subtopic);
-      if (!expandedModulePool.some((x) => x.fingerprint === fuFp)) {
+      if (!expandedModulePool.some((x) => x.fingerprint === fuFp) && !isQuestionDuplicateOrSimilar(item.followUp, [item], 0.45)) {
         expandedModulePool.push({
           ...item,
           question: item.followUp,
@@ -831,6 +845,7 @@ export function selectDiverseQuestions({
           difficulty: item.difficulty === "expert" ? "expert" : "hard",
           fingerprint: fuFp,
           followUp: null,
+          generationSource: "question-bank-followup",
         });
       }
     }
@@ -857,7 +872,7 @@ export function selectDiverseQuestions({
         courseObj,
         modObj: targetModObj,
         modKey: targetModKey,
-        concept: picked,
+        concept: { ...picked, generationSource: picked.generationSource || "question-bank" },
         index: i,
         difficulty: picked.difficulty || difficultyForThisSlot,
         slotType,
@@ -872,14 +887,49 @@ export function selectDiverseQuestions({
     }
   }
 
+  if (chosen.length < count) {
+    const dynamicFallbacks = generateCourseSpecificFallbackQuestions({
+      course: courseObj,
+      moduleObj: targetModObj,
+      count: count - chosen.length,
+      experienceLevel: resolvedExperience,
+      difficulty: requestedDiff,
+      interviewRound: requestedRound,
+      role,
+      excludeQuestions: priorAndChosen,
+      recentFingerprints,
+    });
+    for (const dynConcept of dynamicFallbacks) {
+      const idx = chosen.length;
+      const qObj = formatQuestionObject({
+        courseObj,
+        modObj: targetModObj,
+        modKey: targetModKey,
+        concept: dynConcept,
+        index: idx,
+        difficulty: dynConcept.difficulty,
+        slotType: dynConcept.questionType,
+        companyId: resolvedCompanyId,
+        companyName: courseObj.companyName || null,
+        experienceLevel: resolvedExperience,
+        interviewRound: dynConcept.interviewRound,
+        role,
+      });
+      chosen.push(qObj);
+      priorAndChosen.push(qObj);
+    }
+  }
+
   return chosen;
 }
 
 /**
- * Dynamically builds a voice-friendly question object across any category, mode, or company.
+ * Dynamically builds a single unique fallback question object for any course and module
+ * without reusing previously asked questions or falling back to unrelated courses.
  */
 function buildDynamicQuestion({
   courseId = "ai-engineering",
+  courseObj: providedCourseObj = null,
   companyId = null,
   moduleId = "all",
   subtopicId = null,
@@ -889,9 +939,11 @@ function buildDynamicQuestion({
   role = null,
   index = 0,
   excludeQuestions = [],
+  recentFingerprints = [],
 }) {
   const picked = selectDiverseQuestions({
     courseId,
+    courseObj: providedCourseObj,
     companyId,
     moduleId,
     subtopicId,
@@ -901,6 +953,7 @@ function buildDynamicQuestion({
     role,
     count: 1,
     excludeQuestions,
+    recentFingerprints,
   });
   if (picked.length > 0) {
     const q = picked[0];
@@ -910,8 +963,25 @@ function buildDynamicQuestion({
       difficulty: q.difficulty || difficulty,
     };
   }
-  const courseObj = getCourseById(courseId, companyId) || PREPSPACES_COURSES[0];
-  const modObj = getModuleById(courseObj.id, moduleId, companyId);
+  const courseObj =
+    providedCourseObj ||
+    findExactCourseById(courseId, companyId) ||
+    buildDynamicCourseDescriptor({ courseId });
+  const modObj =
+    courseObj.modules?.find((m) => m.id === moduleId) ||
+    getModuleById(courseObj.id, moduleId, companyId);
+  const emergencyFallbacks = generateCourseSpecificFallbackQuestions({
+    course: courseObj,
+    moduleObj: modObj,
+    count: 1,
+    experienceLevel: normalizeExperienceLevel(experienceLevel || "intermediate"),
+    difficulty: normalizeDifficulty(difficulty),
+    interviewRound: normalizeRoundId(interviewRound),
+    role,
+    excludeQuestions,
+    recentFingerprints,
+  });
+  const dynConcept = emergencyFallbacks[0];
   return formatQuestionObject({
     courseObj,
     modObj,
@@ -921,20 +991,10 @@ function buildDynamicQuestion({
     experienceLevel: normalizeExperienceLevel(experienceLevel || "intermediate"),
     interviewRound: normalizeRoundId(interviewRound),
     role,
-    concept: {
-      topic: modObj?.title || courseObj.title,
-      question: `Walk me through the most critical architectural principles and production failure modes in ${modObj?.title || courseObj.title}.`,
-      context: `Expected focus areas: Core concepts, practical trade-offs, and production scalability in ${courseObj.title}.`,
-      expectedPoints: [
-        `Explain foundational concepts of ${modObj?.title || courseObj.title}`,
-        "Analyze latency, reliability, or scaling bottlenecks",
-        "Propose concrete production mitigations and trade-offs",
-      ],
-      keywords: extractKeywordsForFallback(courseObj.title, modObj?.title),
-    },
+    concept: dynConcept,
     index,
-    difficulty: normalizeDifficulty(difficulty) === "adaptive" ? "medium" : difficulty,
-    slotType: SLOT_QUESTION_TYPES[index % SLOT_QUESTION_TYPES.length],
+    difficulty: dynConcept.difficulty || (normalizeDifficulty(difficulty) === "adaptive" ? "medium" : difficulty),
+    slotType: dynConcept.questionType || SLOT_QUESTION_TYPES[index % SLOT_QUESTION_TYPES.length],
   });
 }
 
@@ -1017,6 +1077,7 @@ export async function createSession({
   userId,
   user,
   courseId = "ai-engineering",
+  courseObj: customCourseObj = null,
   companyId = null,
   moduleId = "all",
   subtopicId = null,
@@ -1031,12 +1092,17 @@ export async function createSession({
   deviceId = null,
   ipHash = null,
   focusQuestion = null,
+  fetchFn = null,
   env,
 }) {
   const store = await getStore(env);
   const sessionId = `int_${crypto.randomUUID()}`;
-  const validCourse = isValidCourseId(courseId, companyId);
-  const courseObj = validCourse ? getCourseById(courseId, companyId) : PREPSPACES_COURSES[0];
+  const exactCourse = customCourseObj || findExactCourseById(courseId, companyId);
+  const courseObj =
+    exactCourse ||
+    (courseId && String(courseId).trim().toLowerCase() !== "ai-engineering"
+      ? buildDynamicCourseDescriptor({ courseId })
+      : PREPSPACES_COURSES[0]);
   const resolvedCourseId = courseObj.id;
   const resolvedCompanyId = courseObj.companyId || (resolvedCourseId === "company-specific" ? COMPANY_PROFILES[0].id : null);
   const normMod = normalizeModuleId(moduleId, resolvedCourseId, resolvedCompanyId);
@@ -1057,9 +1123,10 @@ export async function createSession({
     recentModules: [],
   };
 
-  // Pre-allocate up to 7 fresh, non-duplicate questions so users can choose "Keep going" after Q3
+  // Pre-allocate 7 fresh, non-duplicate course-specific questions for full session continuity
   const questions = selectDiverseQuestions({
     courseId: resolvedCourseId,
+    courseObj,
     companyId: resolvedCompanyId,
     moduleId: normMod,
     subtopicId,
@@ -1073,14 +1140,67 @@ export async function createSession({
     recentModules: history.recentModules || [],
   });
 
+  // For newly added / dynamic courses (or when Groq test mock fetchFn is provided cleanly), generate Q1 live via Groq if available
+  const staticBankPresent = hasStaticQuestionBank(resolvedCourseId, resolvedCompanyId);
+  if ((!focusQuestion || focusQuestion.trim().length < 8) && (!staticBankPresent || typeof fetchFn === "function") && (typeof fetchFn === "function" || hasRealGroqCredentials(env))) {
+    const firstModObj =
+      (courseObj.modules || []).find((m) => m.id === normMod || m.slug === normMod) ||
+      getModuleById(resolvedCourseId, normMod, resolvedCompanyId);
+    const q1Diff =
+      resolvedDifficulty !== "adaptive"
+        ? resolvedDifficulty
+        : resolvedExperience === "expert"
+        ? "expert"
+        : resolvedExperience === "advanced"
+        ? "medium"
+        : "easy";
+    const groqQ1 = await generateQuestionWithGroq({
+      course: courseObj,
+      moduleObj: firstModObj,
+      role: resolvedRole,
+      experienceLevel: resolvedExperience,
+      difficulty: q1Diff,
+      interviewRound: resolvedRound,
+      questionIndex: 0,
+      isFollowUp: false,
+      previousQuestions: history.recentFingerprints || [],
+      fetchFn,
+      env,
+    });
+    if (groqQ1.ok && groqQ1.question && !isQuestionDuplicateOrSimilar(groqQ1.question, history.recentFingerprints || [], 0.45)) {
+      const formattedQ1 = formatQuestionObject({
+        courseObj,
+        modObj: firstModObj,
+        modKey: firstModObj?.id || normMod || "all",
+        concept: groqQ1.question,
+        index: 0,
+        difficulty: groqQ1.question.difficulty || q1Diff,
+        slotType: groqQ1.question.questionType || "fundamentals",
+        companyId: resolvedCompanyId,
+        companyName: courseObj.companyName || null,
+        experienceLevel: resolvedExperience,
+        interviewRound: resolvedRound,
+        role: resolvedRole,
+      });
+      if (questions.length > 0) {
+        questions[0] = formattedQ1;
+      } else {
+        questions.push(formattedQ1);
+      }
+    }
+  }
+
   if (focusQuestion && typeof focusQuestion === "string" && focusQuestion.trim().length >= 8 && questions.length > 0) {
-    const firstModObj = getModuleById(resolvedCourseId, normMod, resolvedCompanyId);
+    const firstModObj =
+      (courseObj.modules || []).find((m) => m.id === normMod || m.slug === normMod) ||
+      getModuleById(resolvedCourseId, normMod, resolvedCompanyId);
     questions[0] = {
       ...questions[0],
       id: `dyn_focus_${resolvedCourseId}_${Date.now().toString(36)}`,
       topic: firstModObj?.title || courseObj.title,
       question: focusQuestion.trim().slice(0, 400),
       questionText: focusQuestion.trim().slice(0, 400),
+      generationSource: "focus-prompt",
       difficulty:
         resolvedDifficulty !== "adaptive"
           ? resolvedDifficulty
@@ -1092,11 +1212,16 @@ export async function createSession({
     };
   }
 
-  // Persist asked question fingerprints & visited modules in recent candidate history (rolling 49 questions)
+  const firstQuestion = questions[0];
+  console.info(
+    `[InterviewService] Created session ${sessionId} course=${resolvedCourseId} source=${firstQuestion?.generationSource || "unknown"} count=${questions.length}`
+  );
+
+  // Persist asked question fingerprints & visited modules in recent candidate history (rolling 60 questions)
   const newFingerprints = questions.map((q) => q.fingerprint).filter(Boolean);
   const newModules = questions.map((q) => q.moduleId).filter((m) => m && m !== "all");
   const updatedHistory = {
-    recentFingerprints: [...new Set([...newFingerprints, ...(history.recentFingerprints || [])])].slice(0, 49),
+    recentFingerprints: [...new Set([...newFingerprints, ...(history.recentFingerprints || [])])].slice(0, 60),
     recentModules: [...new Set([...newModules, ...(history.recentModules || [])])].slice(0, 14),
     updatedAt: Date.now(),
   };
@@ -1122,6 +1247,7 @@ export async function createSession({
     categoryId: resolvedCourseId,
     subtype: courseObj.subtype || "core-engineering",
     courseTitle: courseObj.title,
+    courseMeta: courseObj.isDynamicCourse ? courseObj : null,
     companyId: resolvedCompanyId,
     companyName: courseObj.companyName || null,
     simulationDisclaimer: courseObj.simulationDisclaimer || null,
@@ -1135,18 +1261,34 @@ export async function createSession({
     currentQuestionIndex: 0,
     maxQuestions: resolvedMaxQuestions,
     questions,
-    currentQuestion: questions[0] || null,
+    currentQuestion: firstQuestion || null,
+    askedQuestions: firstQuestion
+      ? [
+          {
+            id: firstQuestion.id,
+            fingerprint: firstQuestion.fingerprint,
+            questionText: firstQuestion.questionText,
+            moduleId: firstQuestion.moduleId,
+            generationSource: firstQuestion.generationSource || "question-bank",
+            askedAt: Date.now(),
+          },
+        ]
+      : [],
+    askedFingerprints: firstQuestion?.fingerprint ? [firstQuestion.fingerprint] : [],
     answers: [],
-    conversationHistory: [
-      {
-        turn: 1,
-        role: "interviewer",
-        text: questions[0].questionText,
-        questionId: questions[0].id,
-        context: questions[0].context,
-        timestamp: Date.now(),
-      }
-    ],
+    conversationHistory: firstQuestion
+      ? [
+          {
+            turn: 1,
+            role: "interviewer",
+            text: firstQuestion.questionText,
+            questionId: firstQuestion.id,
+            context: firstQuestion.context,
+            generationSource: firstQuestion.generationSource || "question-bank",
+            timestamp: Date.now(),
+          },
+        ]
+      : [],
     violations: [],
     violationsCount: 0,
   };
@@ -1323,6 +1465,11 @@ export async function submitAnswer({
   let nextQuestion = null;
   let guestAuthRequired = false;
 
+  const priorAsked = [
+    ...(Array.isArray(sessionQuestions) ? sessionQuestions.slice(0, currentIdx + 1) : []),
+    ...(Array.isArray(session.askedQuestions) ? session.askedQuestions : []),
+  ];
+
   // 4. Check guest 1-question cap OR if max questions reached
   if (session.isGuest && !bypassGuestCap && nextIdx >= (session.guestQuestionLimit || 1)) {
     session.guestStageCompleted = true;
@@ -1336,24 +1483,167 @@ export async function submitAnswer({
       await persistAccountReportSummary(session, finalReport, env);
     }
   } else {
-    // Preserve pre-allocated session question so client and server question IDs stay synchronized
-    nextQuestion = session.questions[nextIdx] || buildDynamicQuestion({
-      courseId: session.courseId,
-      companyId: session.companyId || null,
-      moduleId: session.moduleId,
-      subtopicId: session.subtopicId || null,
-      experienceLevel: session.experienceLevel || session.level,
-      interviewRound: session.interviewRound || null,
-      role: session.role || null,
-      index: nextIdx,
-      difficulty: session.difficulty && session.difficulty !== "adaptive"
+    const courseObjForSession =
+      session.courseMeta ||
+      findExactCourseById(session.courseId, session.companyId) ||
+      buildDynamicCourseDescriptor({ courseId: session.courseId, courseTitle: session.courseTitle });
+    const targetModObj =
+      (courseObjForSession.modules || []).find((m) => m.id === session.moduleId || m.slug === session.moduleId) ||
+      getModuleById(courseObjForSession.id, session.moduleId, session.companyId);
+
+    const wordsInLastAnswer = String(transcript || "").trim().split(/\s+/).filter(Boolean).length;
+    const shouldProbeFollowUp =
+      wordsInLastAnswer >= 10 &&
+      !currentQ.isFollowUp &&
+      nextIdx < session.maxQuestions &&
+      (currentIdx % 2 === 0 || (session.answers || []).length <= 1);
+
+    const resolvedDifficultyForTurn =
+      session.difficulty && session.difficulty !== "adaptive"
         ? session.difficulty
-        : nextIdx >= 3
+        : nextIdx >= 4
         ? "hard"
-        : "medium",
-      excludeQuestions: session.questions || [],
-    });
+        : nextIdx >= 2
+        ? "medium"
+        : "easy";
+
+    // Try live Groq adaptive question / follow-up generation when real Groq keys or mock fetchFn are active
+    const canTryGroq = typeof fetchFn === "function" || hasRealGroqCredentials(env);
+    let aiGenerated = null;
+    if (canTryGroq) {
+      const groqRes = await generateQuestionWithGroq({
+        course: courseObjForSession,
+        moduleObj: targetModObj,
+        role: session.role,
+        experienceLevel: session.experienceLevel || session.level || "intermediate",
+        difficulty: resolvedDifficultyForTurn,
+        interviewRound: session.interviewRound || "technical",
+        questionIndex: nextIdx,
+        isFollowUp: shouldProbeFollowUp,
+        previousQuestions: priorAsked,
+        conversationHistory: session.conversationHistory || [],
+        lastAnswerTranscript: transcript || "",
+        lastEvaluation: evaluation,
+        slotId: slotId || session.slotId || null,
+        assignedKeyIndex: assignedKeyIndex || session.assignedKeyIndex || null,
+        fetchFn,
+        env,
+      });
+      if (groqRes.ok && groqRes.question && !isQuestionDuplicateOrSimilar(groqRes.question, priorAsked, 0.45)) {
+        aiGenerated = formatQuestionObject({
+          courseObj: courseObjForSession,
+          modObj: targetModObj,
+          modKey: targetModObj?.id || session.moduleId || "all",
+          concept: groqRes.question,
+          index: nextIdx,
+          difficulty: groqRes.question.difficulty || resolvedDifficultyForTurn,
+          slotType: groqRes.question.questionType || "conceptual",
+          companyId: session.companyId || null,
+          companyName: session.companyName || null,
+          experienceLevel: session.experienceLevel || "intermediate",
+          interviewRound: session.interviewRound || "technical",
+          role: session.role || null,
+        });
+      } else {
+        console.info(
+          `[InterviewService] Turn ${nextIdx + 1} fell back to course bank/generator (course=${session.courseId}, reason=${groqRes.reason || "duplicate"})`
+        );
+      }
+    }
+
+    if (aiGenerated) {
+      nextQuestion = aiGenerated;
+    } else {
+      // Fallback chain: non-duplicate pre-allocated slot -> unique follow-up -> dynamic course bank/generator
+      const existingSlot = session.questions[nextIdx];
+      if (
+        existingSlot &&
+        !isQuestionDuplicateOrSimilar(existingSlot, priorAsked, 0.45) &&
+        !(shouldProbeFollowUp && !currentQ.isFollowUp && currentQ.followUp && !hasStaticQuestionBank(session.courseId, session.companyId))
+      ) {
+        nextQuestion = {
+          ...existingSlot,
+          questionNumber: nextIdx + 1,
+          generationSource: existingSlot.generationSource || (hasStaticQuestionBank(session.courseId, session.companyId) ? "question-bank" : "course-dynamic-fallback"),
+        };
+      } else if (
+        shouldProbeFollowUp &&
+        currentQ.followUp &&
+        !isQuestionDuplicateOrSimilar(currentQ.followUp, priorAsked, 0.45)
+      ) {
+        nextQuestion = formatQuestionObject({
+          courseObj: courseObjForSession,
+          modObj: targetModObj,
+          modKey: currentQ.moduleId || session.moduleId || "all",
+          concept: {
+            topic: currentQ.topic || targetModObj?.title || courseObjForSession.title,
+            subtopic: currentQ.subtopic || currentQ.topic,
+            question: currentQ.followUp,
+            difficulty: "hard",
+            questionType: "advanced-reasoning",
+            expectedPoints: currentQ.expectedPoints || [],
+            keywords: currentQ.keywords || [],
+            context: currentQ.context,
+            isFollowUp: true,
+            generationSource: "question-bank-followup",
+          },
+          index: nextIdx,
+          difficulty: "hard",
+          slotType: "advanced-reasoning",
+          companyId: session.companyId || null,
+          companyName: session.companyName || null,
+          experienceLevel: session.experienceLevel || "intermediate",
+          interviewRound: session.interviewRound || "technical",
+          role: session.role || null,
+        });
+      } else {
+        nextQuestion = buildDynamicQuestion({
+          courseId: session.courseId,
+          courseObj: courseObjForSession,
+          companyId: session.companyId || null,
+          moduleId: session.moduleId,
+          subtopicId: session.subtopicId || null,
+          experienceLevel: session.experienceLevel || session.level,
+          interviewRound: session.interviewRound || null,
+          role: session.role || null,
+          index: nextIdx,
+          difficulty: resolvedDifficultyForTurn,
+          excludeQuestions: priorAsked,
+        });
+      }
+      console.info(
+        `[InterviewService] Turn ${nextIdx + 1} allocated source=${nextQuestion.generationSource || "question-bank"} (course=${session.courseId})`
+      );
+    }
+
     session.questions[nextIdx] = nextQuestion;
+    session.askedQuestions = [
+      ...(session.askedQuestions || []),
+      {
+        id: nextQuestion.id,
+        fingerprint: nextQuestion.fingerprint,
+        questionText: nextQuestion.questionText,
+        moduleId: nextQuestion.moduleId,
+        generationSource: nextQuestion.generationSource,
+        askedAt: Date.now(),
+      },
+    ];
+    session.askedFingerprints = [
+      ...new Set([...(session.askedFingerprints || []), nextQuestion.fingerprint].filter(Boolean)),
+    ];
+
+    // Persist newly asked question into cross-session candidate history as well
+    const historyKey = `interview:history:${session.courseId}${session.companyId ? `:${session.companyId}` : ""}:${session.candidateId || "anonymous"}`;
+    const prevHist = (await store.get(historyKey, "json")) || { recentFingerprints: [], recentModules: [] };
+    await store.put(
+      historyKey,
+      {
+        recentFingerprints: [...new Set([nextQuestion.fingerprint, ...(prevHist.recentFingerprints || [])].filter(Boolean))].slice(0, 60),
+        recentModules: [...new Set([nextQuestion.moduleId, ...(prevHist.recentModules || [])].filter((m) => m && m !== "all"))].slice(0, 14),
+        updatedAt: Date.now(),
+      },
+      { expirationTtl: 60 * 60 * 24 * 30 }
+    );
 
     // Record interviewer's response in conversation history
     session.conversationHistory.push({
@@ -1361,6 +1651,7 @@ export async function submitAnswer({
       role: "interviewer",
       text: nextQuestion.questionText,
       questionId: nextQuestion.id,
+      generationSource: nextQuestion.generationSource,
       timestamp: Date.now(),
     });
   }
@@ -1491,20 +1782,84 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
 /**
  * Extends session maxQuestions (e.g., from 3 to 5/7 when user clicks "Keep going")
  */
-export async function extendSessionQuestions({ sessionId, extraQuestions = 2, env }) {
+export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fetchFn = null, env = null }) {
   const store = await getStore(env);
   const session = await store.get(`interview:session:${sessionId}`, "json");
   if (!session) return null;
 
-  const poolLen = Array.isArray(session.questions) && session.questions.length > 0 ? session.questions.length : 7;
   const currentMax = Number(session.maxQuestions || 3);
-  const nextMax = Math.min(7, poolLen, currentMax + Math.max(1, Number(extraQuestions) || 2));
+  const nextMax = Math.min(7, currentMax + Math.max(1, Number(extraQuestions) || 2));
+  session.questions = Array.isArray(session.questions) ? session.questions : [];
+  session.askedQuestions = Array.isArray(session.askedQuestions)
+    ? session.askedQuestions
+    : session.questions.map((q) => q.questionText);
+  const addedQuestions = [];
+  const courseObj =
+    session.courseMeta ||
+    findExactCourseById(session.courseId, session.companyId) ||
+    buildDynamicCourseDescriptor({ courseId: session.courseId, courseTitle: session.courseTitle });
+
+  while (session.questions.length < nextMax) {
+    const nextIdx = session.questions.length;
+    const prior = [...session.questions, ...(session.askedQuestions || [])];
+    let generated = null;
+
+    if (hasRealGroqCredentials(env) || typeof fetchFn === "function") {
+      const targetMod = (courseObj.modules || []).find((m) => m.id !== "all" && (!session.moduleId || session.moduleId === "all" || m.id === session.moduleId)) || null;
+      const aiGen = await generateQuestionWithGroq({
+        course: courseObj,
+        moduleObj: targetMod,
+        role: session.role,
+        experienceLevel: session.experienceLevel || session.level,
+        difficulty: session.difficulty || "adaptive",
+        interviewRound: session.interviewRound || "technical",
+        questionIndex: nextIdx,
+        isFollowUp: false,
+        previousQuestions: prior,
+        fetchFn,
+        env,
+        maxRetries: 1,
+      });
+      if (aiGen.ok && aiGen.question) {
+        generated = {
+          id: `EXT-${session.courseId}-${nextIdx + 1}-${crypto.randomUUID().slice(0, 6)}`,
+          courseId: session.courseId,
+          companyId: session.companyId || null,
+          moduleId: targetMod?.id || session.moduleId || "all",
+          moduleTitle: targetMod?.title || courseObj.title,
+          ...aiGen.question,
+          timeLimitSec: 45,
+        };
+      }
+    }
+
+    if (!generated) {
+      generated = buildDynamicQuestion({
+        courseId: session.courseId,
+        courseObj: session.courseMeta || null,
+        companyId: session.companyId || null,
+        moduleId: session.moduleId,
+        subtopicId: session.subtopicId || null,
+        experienceLevel: session.experienceLevel || session.level,
+        difficulty: session.difficulty || "adaptive",
+        interviewRound: session.interviewRound || null,
+        role: session.role || null,
+        index: nextIdx,
+        excludeQuestions: prior,
+      });
+    }
+
+    session.questions.push(generated);
+    session.askedQuestions.push(generated.questionText);
+    addedQuestions.push(generated);
+  }
   session.maxQuestions = nextMax;
   session.status = "ACTIVE";
   const nextIdx = session.currentQuestionIndex || 0;
   const nextQuestion = session.questions?.[nextIdx] || null;
+  const unlockedQuestions = session.questions.slice(currentMax, nextMax);
   await store.put(`interview:session:${sessionId}`, session);
-  return { session, nextQuestion };
+  return { session, nextQuestion, addedQuestions, unlockedQuestions };
 }
 
 /**

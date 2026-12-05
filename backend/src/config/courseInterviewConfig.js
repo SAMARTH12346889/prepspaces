@@ -1713,13 +1713,12 @@ export function isValidModuleId(courseId, moduleId, companyId = null) {
   );
 }
 
-/**
- * Returns category, mode, or company profile by ID with safe fallback
- */
-export function getCourseById(courseId, companyId = null) {
-  const norm = String(courseId || "").trim().toLowerCase();
+export function findExactCourseById(courseId, companyId = null) {
+  if (!courseId || typeof courseId !== "string") return null;
+  const norm = courseId.trim().toLowerCase();
   if (norm === "company-specific") {
-    const comp = getCompanyProfileById(companyId) || COMPANY_PROFILES[0];
+    const comp = companyId ? getCompanyProfileById(companyId) : COMPANY_PROFILES[0];
+    if (!comp) return null;
     return {
       ...COMPANY_SPECIFIC_CATEGORY,
       companyId: comp.id,
@@ -1751,10 +1750,85 @@ export function getCourseById(courseId, companyId = null) {
     };
   }
 
-  return (
-    ALL_INTERVIEW_CATEGORIES.find((c) => c.id === norm) ||
-    CORE_INTERVIEW_CATEGORIES[0]
-  );
+  return ALL_INTERVIEW_CATEGORIES.find((c) => c.id === norm) || null;
+}
+
+export function buildDynamicCourseDescriptor({
+  courseId = "custom-course",
+  courseName = null,
+  courseTitle = null,
+  courseDescription = null,
+  category = null,
+  modules = null,
+  role = null,
+} = {}) {
+  const cleanId = String(courseId || "custom-course")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "custom-course";
+  const humanTitle =
+    String(courseTitle || courseName || "").trim() ||
+    cleanId
+      .split("-")
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const builtModules = [{ id: "all", slug: "all", title: `All Modules (Comprehensive ${humanTitle})`, description: courseDescription || `Comprehensive interview covering ${humanTitle}.`, round: "all", subtopics: [] }];
+  if (Array.isArray(modules) && modules.length > 0) {
+    for (let i = 0; i < modules.length; i++) {
+      const m = modules[i];
+      if (!m) continue;
+      if (typeof m === "string") {
+        const cleanM = m.trim();
+        if (!cleanM || cleanM.toLowerCase() === "all") continue;
+        const slug = cleanM.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || `mod-${i + 1}`;
+        builtModules.push({ id: slug, slug, title: cleanM, description: `Assesses applied concepts and engineering trade-offs in ${cleanM} (${humanTitle}).`, round: "technical", subtopics: [] });
+      } else if (m.id !== "all") {
+        const mTitle = String(m.title || m.name || m.id || `Module ${i + 1}`).trim();
+        const mId = String(m.id || m.slug || mTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")).trim();
+        builtModules.push({
+          id: mId,
+          slug: m.slug || mId,
+          title: mTitle,
+          description: m.description || `Assesses applied concepts and engineering trade-offs in ${mTitle} (${humanTitle}).`,
+          round: m.round || "technical",
+          subtopics: Array.isArray(m.subtopics) ? m.subtopics : [],
+        });
+      }
+    }
+  }
+  if (builtModules.length === 1) {
+    builtModules.push(
+      { id: `${cleanId}-fundamentals`, slug: `${cleanId}-fundamentals`, title: `${humanTitle} Fundamentals & Core Mechanics`, description: `Core principles and mental models in ${humanTitle}.`, round: "fundamentals", subtopics: [] },
+      { id: `${cleanId}-implementation`, slug: `${cleanId}-implementation`, title: `${humanTitle} Practical Implementation & Debugging`, description: `Applied implementation, edge cases, and troubleshooting in ${humanTitle}.`, round: "technical", subtopics: [] },
+      { id: `${cleanId}-architecture`, slug: `${cleanId}-architecture`, title: `${humanTitle} Architecture, Scaling & Trade-Offs`, description: `System design and production scalability in ${humanTitle}.`, round: "system-design", subtopics: [] }
+    );
+  }
+
+  return {
+    id: cleanId,
+    title: humanTitle,
+    subtype: category || "core-engineering",
+    badge: `${humanTitle} Track`,
+    isActive: true,
+    comingSoon: false,
+    isMode: false,
+    isDynamicCourse: true,
+    description: courseDescription || `Evaluates applied conceptual depth, implementation accuracy, debugging, and architectural trade-offs in ${humanTitle}.`,
+    outcome: `Demonstrate mastery across ${humanTitle} concepts, practical trade-offs, and real-world scenarios.`,
+    roles: role ? [role, ...COMMON_JOB_ROLES.slice(0, 5)] : COMMON_JOB_ROLES.slice(0, 6),
+    rounds: ["screening", "fundamentals", "technical", "coding", "problem-solving", "system-design", "final-mock"],
+    modules: builtModules,
+  };
+}
+
+/**
+ * Returns category, mode, or company profile by ID with safe fallback
+ */
+export function getCourseById(courseId, companyId = null) {
+  return findExactCourseById(courseId, companyId) || CORE_INTERVIEW_CATEGORIES[0];
 }
 
 /**

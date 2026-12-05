@@ -2365,6 +2365,8 @@ function InterviewRoomInner() {
               role: resolvedRoleString,
               categoryId: activeCourseId,
               courseId: activeCourseId,
+              courseTitle: course.title,
+              courseDescription: course.description,
               companyId: activeCourseId === "company-specific" ? activeCompanyId : undefined,
               moduleId: activeModuleId,
               subtopicId: activeSubtopicId && activeSubtopicId !== "all" ? activeSubtopicId : undefined,
@@ -3135,7 +3137,7 @@ function InterviewRoomInner() {
         const res = await fetch(`${API_URL}/api/interviews/${session.id}/extend`, {
           method: "POST",
           headers: buildInterviewHeaders(true).headers,
-          body: JSON.stringify({ addQuestions: 2 }),
+          body: JSON.stringify({ extraQuestions: 2, addQuestions: 2 }),
         });
         if (res.ok) {
           const data = await res.json();
@@ -3291,12 +3293,20 @@ function InterviewRoomInner() {
             body: JSON.stringify({ ...baseBody, allowBackupFallback: true }),
           });
           const data2 = await res2.json().catch(() => ({}));
-          return data2.answer || null;
+          return {
+            evaluation: data2.evaluation || data2.answer || null,
+            nextQuestion: data2.nextQuestion || null,
+            session: data2.session || null,
+          };
         }
         if (data1.notificationMessage) {
           setServiceCooldownNotice(data1.notificationMessage);
         }
-        return data1.answer || null;
+        return {
+          evaluation: data1.evaluation || data1.answer || null,
+          nextQuestion: data1.nextQuestion || null,
+          session: data1.session || null,
+        };
       } catch (err) {
         console.warn("[InterviewRoom] Answer evaluation sync notice:", err);
         return null;
@@ -3305,10 +3315,11 @@ function InterviewRoomInner() {
 
     // Guest Trial Q1 Gate: show Q1 feedback + Sign in with Google before Q2
     if (isGuestUser && isFirstAnswer) {
-      const serverAnswer = await Promise.race([
+      const serverRes = await Promise.race([
         postAnswerToBackend(),
         new Promise((resolve) => setTimeout(() => resolve(null), 3500)),
       ]);
+      const serverAnswer = serverRes?.evaluation || null;
       const finalQ1 = serverAnswer ? { ...newAnswer, ...serverAnswer } : newAnswer;
       const finalList = [finalQ1];
       answersRef.current = finalList;
@@ -3363,21 +3374,41 @@ function InterviewRoomInner() {
       return;
     }
 
-    // Authenticated user background sync
-    postAnswerToBackend();
+    // Authenticated user backend sync: await boundedly before advancing so adaptive Groq Q / follow-up is used
+    const serverTurnRes = !isFinalQuestion
+      ? await Promise.race([
+          postAnswerToBackend(),
+          new Promise((resolve) => setTimeout(() => resolve(null), 4500)),
+        ])
+      : (() => {
+          postAnswerToBackend();
+          return null;
+        })();
+
+    const finalAccumulatedAnswers = serverTurnRes?.evaluation
+      ? accumulatedAnswers.map((ans, idx) =>
+          idx === accumulatedAnswers.length - 1 ? { ...ans, ...serverTurnRes.evaluation } : ans
+        )
+      : accumulatedAnswers;
+    answersRef.current = finalAccumulatedAnswers;
 
     // 3-question sprint milestone with clear "Keep going" option
+    const updatedServerQuestions = Array.isArray(serverTurnRes?.session?.questions) && serverTurnRes.session.questions.length > 0
+      ? serverTurnRes.session.questions
+      : session.questions;
+
     if (
       !isGuestUser &&
       currentIdx + 1 === DEFAULT_SESSION_QUESTIONS &&
       maxQuestions === DEFAULT_SESSION_QUESTIONS &&
-      (session.questions?.length || 0) > DEFAULT_SESSION_QUESTIONS
+      (updatedServerQuestions?.length || 0) > DEFAULT_SESSION_QUESTIONS
     ) {
       setSession((prev) =>
         prev
           ? {
               ...prev,
-              answers: accumulatedAnswers,
+              questions: updatedServerQuestions,
+              answers: finalAccumulatedAnswers,
             }
           : prev
       );
@@ -3392,29 +3423,52 @@ function InterviewRoomInner() {
     if (isFinalQuestion) {
       setSession((prev) => ({
         ...prev,
-        answers: accumulatedAnswers,
+        questions: updatedServerQuestions,
+        answers: finalAccumulatedAnswers,
       }));
-      handleEndInterview("MAX_QUESTIONS_REACHED", accumulatedAnswers);
+      handleEndInterview("MAX_QUESTIONS_REACHED", finalAccumulatedAnswers);
       return;
     }
 
-    // Otherwise, advance to next question up to maxQuestions
+    // Otherwise, advance to freshly generated adaptive backend question (or non-duplicate next slot)
     const nextIdx = currentIdx + 1;
-    const nextQ = session.questions[nextIdx];
+    const askedTextSet = new Set(
+      [...finalAccumulatedAnswers.map((a) => a.questionText), qToSubmit.questionText, qToSubmit.question]
+        .filter(Boolean)
+        .map((t) => t.toLowerCase().trim())
+    );
+    const serverNextQ =
+      serverTurnRes?.nextQuestion &&
+      !askedTextSet.has(String(serverTurnRes.nextQuestion.questionText || serverTurnRes.nextQuestion.question || "").toLowerCase().trim())
+        ? serverTurnRes.nextQuestion
+        : null;
+
+    const fallbackSlotQ =
+      updatedServerQuestions.find(
+        (q, idx) =>
+          idx >= nextIdx &&
+          !askedTextSet.has(String(q?.questionText || q?.question || "").toLowerCase().trim())
+      ) || updatedServerQuestions[nextIdx];
+
+    const nextQ = serverNextQ || fallbackSlotQ;
 
     if (!nextQ) {
       setSession((prev) => ({
         ...prev,
-        answers: accumulatedAnswers,
+        answers: finalAccumulatedAnswers,
       }));
-      handleEndInterview("MAX_QUESTIONS_REACHED", accumulatedAnswers);
+      handleEndInterview("MAX_QUESTIONS_REACHED", finalAccumulatedAnswers);
       return;
     }
 
+    const mergedQuestions = [...(updatedServerQuestions || [])];
+    mergedQuestions[nextIdx] = nextQ;
+
     setSession((prev) => ({
       ...prev,
+      questions: mergedQuestions,
       currentQuestionIndex: nextIdx,
-      answers: accumulatedAnswers,
+      answers: finalAccumulatedAnswers,
     }));
     setCurrentQuestion(nextQ);
 

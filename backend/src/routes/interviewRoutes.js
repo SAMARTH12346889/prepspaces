@@ -20,6 +20,8 @@ import { markFirstInterviewStartedForReengagement } from "../services/reengageme
 import {
   isValidCourseId,
   isValidModuleId,
+  findExactCourseById,
+  buildDynamicCourseDescriptor,
   getCourseById,
   getCompanyProfileById,
   getCatalogSummary,
@@ -27,6 +29,7 @@ import {
   getRoundsForConfig,
   COMPANY_PROFILES,
 } from "../config/courseInterviewConfig.js";
+import { getCoursesCatalog, getCourseMetadata, getCourseModules } from "../services/courseContentService.js";
 import { getExpandedBankStats } from "../data/expandedInterviewBank.js";
 import { getCoordinatorClient } from "../services/rateLimitAndKeyManager.js";
 
@@ -265,6 +268,11 @@ interviewRouter.post("/", async (c) => {
     const {
       courseId = "ai-engineering",
       categoryId = null,
+      courseName = null,
+      courseTitle = null,
+      courseDescription = null,
+      category = null,
+      modules = null,
       companyId = null,
       moduleId = null,
       topicId = null,
@@ -283,17 +291,61 @@ interviewRouter.post("/", async (c) => {
     const requestedCategory = categoryId || courseId || "ai-engineering";
     const requestedModule = moduleId || topicId || "all";
 
-    if (!isValidCourseId(requestedCategory, companyId)) {
-      return c.json(
-        {
-          error: "Bad Request",
-          message: `Unsupported interview courseId '${requestedCategory}'.`,
-        },
-        400
-      );
+    let dynamicCourseObj = null;
+    const isKnownStatic = isValidCourseId(requestedCategory, companyId);
+
+    if (!isKnownStatic) {
+      // Check Cloudflare Worker ASSETS dynamic course catalog (/api/courses/:courseId) if available
+      let assetsMeta = null;
+      let assetsModules = null;
+      if (c.env?.ASSETS) {
+        try {
+          assetsMeta = await getCourseMetadata(requestedCategory, c.env, c.req.url);
+          if (!assetsMeta) {
+            const catalog = await getCoursesCatalog(c.env, c.req.url).catch(() => null);
+            const list = Array.isArray(catalog) ? catalog : catalog?.courses || [];
+            assetsMeta = list.find((item) => item && item.id === requestedCategory) || null;
+          }
+          if (assetsMeta) {
+            assetsModules =
+              (await getCourseModules(requestedCategory, c.env, c.req.url).catch(() => null)) ||
+              assetsMeta.modules ||
+              null;
+          }
+        } catch {}
+      }
+
+      if (assetsMeta) {
+        dynamicCourseObj = buildDynamicCourseDescriptor({
+          courseId: requestedCategory,
+          courseTitle: assetsMeta.title || assetsMeta.name || courseTitle || courseName,
+          courseDescription: assetsMeta.description || courseDescription,
+          category: assetsMeta.category || category,
+          modules: assetsModules || modules,
+          role,
+        });
+      } else if (courseName || courseTitle || (Array.isArray(modules) && modules.length > 0)) {
+        dynamicCourseObj = buildDynamicCourseDescriptor({
+          courseId: requestedCategory,
+          courseName,
+          courseTitle,
+          courseDescription,
+          category,
+          modules,
+          role,
+        });
+      } else {
+        return c.json(
+          {
+            error: "Bad Request",
+            message: `Unsupported interview courseId '${requestedCategory}'.`,
+          },
+          400
+        );
+      }
     }
 
-    if (!isValidModuleId(requestedCategory, requestedModule, companyId)) {
+    if (!dynamicCourseObj && !isValidModuleId(requestedCategory, requestedModule, companyId)) {
       return c.json(
         {
           error: "Bad Request",
@@ -303,7 +355,7 @@ interviewRouter.post("/", async (c) => {
       );
     }
 
-    const courseObj = getCourseById(requestedCategory, companyId);
+    const courseObj = dynamicCourseObj || findExactCourseById(requestedCategory, companyId) || getCourseById(requestedCategory, companyId);
     const resolvedCompanyId = courseObj.companyId || companyId || null;
     const userContext = await resolveInterviewUser(c);
     const deviceId = String(c.req.header("x-device-id") || body.deviceId || "").trim().slice(0, 64) || null;
@@ -334,6 +386,7 @@ interviewRouter.post("/", async (c) => {
       userId: candidateId || userContext.userId,
       user: userContext.user,
       courseId: courseObj.id,
+      courseObj: dynamicCourseObj,
       companyId: resolvedCompanyId,
       moduleId: requestedModule,
       subtopicId,
@@ -643,7 +696,7 @@ interviewRouter.post("/:id/extend", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const extended = await extendSessionQuestions({
     sessionId,
-    extraQuestions: body.extraQuestions || 2,
+    extraQuestions: body.extraQuestions || body.addQuestions || 2,
     env: c.env,
   });
   if (!extended) {
@@ -653,6 +706,8 @@ interviewRouter.post("/:id/extend", async (c) => {
     success: true,
     session: extended.session,
     nextQuestion: extended.nextQuestion,
+    addedQuestions: extended.addedQuestions || [],
+    unlockedQuestions: extended.unlockedQuestions || [],
   });
 });
 
