@@ -18,6 +18,7 @@
  */
 
 import { fetchGroqWithFallback, getGroqApiKeys } from "./groqClient.js";
+import { getRubricForConfig } from "../config/interviewTaxonomy.js";
 
 const GROQ_EVAL_MODEL = "llama-3.3-70b-versatile";
 
@@ -129,7 +130,16 @@ export function evaluateWithLocalRubric(question, transcript, inputMode = "voice
     return false;
   });
 
-  const technicalWords = ["model", "data", "system", "architecture", "trade-off", "performance", "api", "pipeline", "scale", "latency", "layer", "training", "inference", "prompt", "vector", "embedding"];
+  const baseTechnicalWords = ["model", "data", "system", "architecture", "trade-off", "performance", "api", "pipeline", "scale", "latency", "layer", "training", "inference", "prompt", "vector", "embedding"];
+  const rubric = getRubricForConfig({
+    categoryId: question?.courseId || question?.categoryId || "",
+    subtype: question?.subtype || "",
+    interviewRound: question?.interviewRound || "",
+  });
+  const kwTokens = (keywords || [])
+    .flatMap((k) => String(k || "").toLowerCase().split(/[\s,/_-]+/))
+    .filter((w) => w.length > 2);
+  const technicalWords = [...new Set([...baseTechnicalWords, ...(rubric?.domainTerms || []), ...kwTokens])];
   const techWordHits = technicalWords.filter((tw) => lowerText.includes(tw)).length;
 
   // Gating for Off-topic / Irrelevant Answers (0 covered points and 0 domain keywords)
@@ -270,6 +280,7 @@ export async function evaluateAnswer({
   question,
   transcript,
   inputMode = "voice",
+  interviewContext = null,
   env,
   sessionId = null,
   slotId = null,
@@ -314,12 +325,35 @@ export async function evaluateAnswer({
   }
 
   // 1. Primary: Groq API (llama-3.3-70b-versatile) with 5-key fallback rotation
+  const mergedCtx = {
+    categoryId: interviewContext?.categoryId || question?.courseId || question?.categoryId || "",
+    subtype: interviewContext?.subtype || question?.subtype || "",
+    companyName: interviewContext?.companyName || question?.companyName || null,
+    moduleTitle: interviewContext?.moduleTitle || question?.moduleTitle || null,
+    subtopic: interviewContext?.subtopic || question?.subtopic || question?.topic || null,
+    role: interviewContext?.role || question?.role || null,
+    experienceLevel: interviewContext?.experienceLevel || question?.experienceLevel || null,
+    difficulty: interviewContext?.difficulty || question?.difficulty || null,
+    interviewRound: interviewContext?.interviewRound || question?.interviewRound || null,
+  };
+  const activeRubric = getRubricForConfig({
+    categoryId: mergedCtx.categoryId,
+    subtype: mergedCtx.subtype,
+    interviewRound: mergedCtx.interviewRound,
+  });
+
+  const trackDomain =
+    mergedCtx.companyName
+      ? `${mergedCtx.companyName} (${mergedCtx.role || "Engineering"} - ${mergedCtx.interviewRound || "Technical"} Simulation)`
+      : question?.courseTitle || mergedCtx.moduleTitle || "Software & AI Engineering";
+
   try {
-    const trackDomain = question?.courseTitle || question?.moduleTitle || "Software & AI Engineering";
-    const systemPrompt = `You are an expert technical interviewer evaluating a candidate's answer for a ${trackDomain} technical interview.
-Grade the response across 5 criteria from 1 to 10 (1 = poor, 10 = exceptional) and provide brief actionable feedback:
+    const systemPrompt = `You are an expert interviewer evaluating a candidate's answer for a ${trackDomain} interview (${activeRubric.name}).
+Evaluation Focus: ${activeRubric.focus}
+Context Metadata: Role="${mergedCtx.role || "Software Engineer"}", Experience="${mergedCtx.experienceLevel || "intermediate"}", Difficulty="${mergedCtx.difficulty || "medium"}", Round="${mergedCtx.interviewRound || "technical"}", Subtopic="${mergedCtx.subtopic || "core"}".
+Grade the response across 5 criteria from 1 to 10 (1 = poor, 10 = exceptional) calibrating expectations accurately for the target experience level and round, and provide brief actionable feedback:
 1. Relevance: Directly answered the question and covered expected focus areas.
-2. Technical Correctness: Accuracy of technical facts, concepts, and reasoning.
+2. Technical Correctness: Accuracy of domain facts, concepts, and reasoning (${mergedCtx.interviewRound || "technical"} standards).
 3. Depth: Concrete examples, edge cases, trade-offs vs surface-level statements.
 4. Clarity: Logical structure and ease of comprehension.
 5. Communication: Confidence and professional vocabulary (check pacing, flow, and filler words like 'um', 'uh', 'like' for voice answers).
@@ -354,6 +388,7 @@ Return strict JSON only matching this format:
       expected_points: expectedPoints,
       candidate_answer: answerText,
       input_mode: inputMode,
+      interview_context: mergedCtx,
     });
 
     const res = await fetchGroqWithFallback(
@@ -457,7 +492,7 @@ Return strict JSON only matching this format:
         },
         {
           role: "user",
-          content: `Question: "${questionText}"\nExpected Context: "${context}"\nAnswer: "${answerText}"\nInput Mode: "${inputMode}"`,
+          content: `Track: "${trackDomain}" (${activeRubric.name})\nQuestion: "${questionText}"\nExpected Context: "${context}"\nAnswer: "${answerText}"\nInput Mode: "${inputMode}"`,
         },
       ];
 

@@ -39,8 +39,17 @@ import {
 } from "../services/questionBankService";
 import {
   PREPSPACES_COURSES,
+  INTERVIEW_SUBTYPES,
+  ALL_INTERVIEW_CATEGORIES,
+  COMPANY_PROFILES,
+  EXPERIENCE_LEVELS,
+  DIFFICULTY_LEVELS,
   getCourseById,
   getModuleById,
+  getRolesForConfig,
+  getRoundsForConfig,
+  normalizeExperienceLevel,
+  toLegacyLevel,
 } from "../config/courseInterviewConfig";
 import { API_BASE_URL } from "../config/auth";
 import { getStoredToken } from "../services/authService";
@@ -247,15 +256,19 @@ function createLocalMockSession(
   moduleId = "all",
   maxQuestions = DEFAULT_SESSION_QUESTIONS,
   level = "mid",
-  focusQuestion = ""
+  focusQuestion = "",
+  meta = {}
 ) {
-  const course = getCourseById(courseId);
-  const moduleObj = getModuleById(courseId, moduleId);
+  const companyId = courseId === "company-specific" ? meta?.companyId || COMPANY_PROFILES[0]?.id || "google" : meta?.companyId || null;
+  const course = getCourseById(courseId, companyId);
+  const moduleObj = getModuleById(courseId, moduleId, companyId);
 
   const allocated = allocateInterviewQuestions({
     count: MAX_QUESTIONS,
     courseId,
+    companyId,
     moduleId,
+    subtopicId: meta?.subtopicId && meta.subtopicId !== "all" ? meta.subtopicId : null,
   });
 
   const sessionQuestions = (allocated.length > 0 ? allocated : [FALLBACK_AI_QUESTION]).slice(0, MAX_QUESTIONS);
@@ -268,13 +281,24 @@ function createLocalMockSession(
     };
   }
   const isAll = !moduleId || moduleId === "all";
-  const roleName = isAll ? `${course.title} Mock` : `${course.title} - ${moduleObj.title}`;
+  const roleName =
+    meta?.role ||
+    (isAll ? `${course.title} Mock` : `${course.title} - ${moduleObj.title}`);
 
   return {
     id: "local_session_" + Date.now(),
-    courseId,
+    courseId: course.id,
+    categoryId: course.id,
+    companyId,
+    companyName: course.companyName || null,
+    simulationDisclaimer: course.simulationDisclaimer || null,
+    subtype: course.subtype || "core-engineering",
     moduleId,
+    subtopicId: meta?.subtopicId && meta.subtopicId !== "all" ? meta.subtopicId : null,
     level,
+    experienceLevel: meta?.experienceLevel || normalizeExperienceLevel(level),
+    difficulty: meta?.difficulty || "adaptive",
+    interviewRound: meta?.interviewRound || "all",
     role: roleName,
     track: isAll ? course.title : moduleObj.title,
     badge: course.badge,
@@ -451,17 +475,45 @@ function InterviewRoomInner() {
     setTurnState(newState);
   }, []);
 
-  // Course, Module & 2-Tap Level Selection (prefilled from URL when available)
+  // Category, Mode, Company, Module & Experience Selection (prefilled from URL when available)
+  const [selectedSubtype, setSelectedSubtype] = useState(() => (prefill.hasPrefill && prefill.subtype ? prefill.subtype : "all"));
   const [selectedCourse, setSelectedCourse] = useState(() => prefill.courseId || "ai-engineering");
+  const [selectedCompany, setSelectedCompany] = useState(() => prefill.companyId || COMPANY_PROFILES[0]?.id || "google");
   const [selectedModule, setSelectedModule] = useState(() => prefill.moduleId || "all");
-  const [selectedLevel, setSelectedLevel] = useState(() => prefill.level || "mid");
+  const [selectedSubtopic, setSelectedSubtopic] = useState(() => prefill.subtopicId || "all");
+  const [selectedRole, setSelectedRole] = useState(() => (prefill.hasPrefill && prefill.roleLabel ? prefill.roleLabel : ""));
+  const [selectedRound, setSelectedRound] = useState(() => prefill.interviewRound || "all");
+  const [selectedDifficulty, setSelectedDifficulty] = useState(() => prefill.difficulty || "adaptive");
+  const [selectedExperience, setSelectedExperience] = useState(() => prefill.experienceLevel || normalizeExperienceLevel(prefill.level || "mid"));
+  const [selectedLevel, setSelectedLevel] = useState(() => prefill.level || toLegacyLevel(prefill.experienceLevel || "mid"));
+
+  const activeCompanyForConfig = selectedCourse === "company-specific" ? selectedCompany : null;
   const currentCourse = React.useMemo(
-    () => getCourseById(selectedCourse),
-    [selectedCourse]
+    () => getCourseById(selectedCourse, activeCompanyForConfig),
+    [selectedCourse, activeCompanyForConfig]
   );
   const selectedModuleObj = React.useMemo(
-    () => getModuleById(selectedCourse, selectedModule),
-    [selectedCourse, selectedModule]
+    () => getModuleById(selectedCourse, selectedModule, activeCompanyForConfig),
+    [selectedCourse, selectedModule, activeCompanyForConfig]
+  );
+  const availableCategories = React.useMemo(
+    () =>
+      selectedSubtype === "all"
+        ? ALL_INTERVIEW_CATEGORIES
+        : ALL_INTERVIEW_CATEGORIES.filter((c) => c.subtype === selectedSubtype),
+    [selectedSubtype]
+  );
+  const availableRoles = React.useMemo(
+    () => getRolesForConfig(selectedCourse, activeCompanyForConfig),
+    [selectedCourse, activeCompanyForConfig]
+  );
+  const availableRounds = React.useMemo(
+    () => getRoundsForConfig(selectedCourse, activeCompanyForConfig, selectedRole || null),
+    [selectedCourse, activeCompanyForConfig, selectedRole]
+  );
+  const availableSubtopics = React.useMemo(
+    () => selectedModuleObj?.subtopics || [],
+    [selectedModuleObj]
   );
 
   // Timer state
@@ -470,13 +522,34 @@ function InterviewRoomInner() {
   const [resumableSession, setResumableSession] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
 
-  // Analytics deduplication refs & course ref (avoids re-binding startCamera)
+  // Analytics deduplication refs & selection refs (avoids re-binding startCamera / stale closures)
   const selectedCourseRef = useRef(selectedCourse);
+  const selectedCompanyRef = useRef(selectedCompany);
   const selectedModuleRef = useRef(selectedModule);
+  const selectedSubtopicRef = useRef(selectedSubtopic);
+  const selectedRoleRef = useRef(selectedRole);
+  const selectedRoundRef = useRef(selectedRound);
+  const selectedDifficultyRef = useRef(selectedDifficulty);
+  const selectedExperienceRef = useRef(selectedExperience);
   useEffect(() => {
     selectedCourseRef.current = selectedCourse;
+    selectedCompanyRef.current = selectedCompany;
     selectedModuleRef.current = selectedModule;
-  }, [selectedCourse, selectedModule]);
+    selectedSubtopicRef.current = selectedSubtopic;
+    selectedRoleRef.current = selectedRole;
+    selectedRoundRef.current = selectedRound;
+    selectedDifficultyRef.current = selectedDifficulty;
+    selectedExperienceRef.current = selectedExperience;
+  }, [
+    selectedCourse,
+    selectedCompany,
+    selectedModule,
+    selectedSubtopic,
+    selectedRole,
+    selectedRound,
+    selectedDifficulty,
+    selectedExperience,
+  ]);
   const setupTrackedRef = useRef(false);
   const lastMicPermOutcomeRef = useRef(null);
   const textModeTrackedSessionRef = useRef(null);
@@ -2122,18 +2195,43 @@ function InterviewRoomInner() {
   /* =========================================================
      SESSION INITIALIZATION & BACKEND STATE SYNC
   ========================================================= */
-  const initializeSession = useCallback(async (courseOverride = null, moduleOverride = null, levelOverride = null) => {
+  const initializeSession = useCallback(async (
+    courseOverride = null,
+    moduleOverride = null,
+    levelOverride = null,
+    extraMeta = null
+  ) => {
     setSessionLoading(true);
     setGuestQuotaError("");
     try {
       const currentPrefill = parseInterviewPrefillParams(location.search || "");
       const activeCourseId = courseOverride !== null ? courseOverride : selectedCourseRef.current;
+      const activeCompanyId =
+        extraMeta && extraMeta.companyId !== undefined
+          ? extraMeta.companyId
+          : activeCourseId === "company-specific"
+          ? selectedCompanyRef.current
+          : null;
       const activeModuleId = moduleOverride !== null ? moduleOverride : selectedModuleRef.current;
-      const activeLevel = levelOverride !== null ? levelOverride : selectedLevelRef.current;
+      const activeSubtopicId =
+        extraMeta && extraMeta.subtopicId !== undefined ? extraMeta.subtopicId : selectedSubtopicRef.current;
+      const activeRole =
+        extraMeta && extraMeta.role !== undefined ? extraMeta.role : selectedRoleRef.current;
+      const activeRound =
+        extraMeta && extraMeta.interviewRound !== undefined ? extraMeta.interviewRound : selectedRoundRef.current;
+      const activeDifficulty =
+        extraMeta && extraMeta.difficulty !== undefined ? extraMeta.difficulty : selectedDifficultyRef.current;
+      const activeExperience =
+        extraMeta && extraMeta.experienceLevel !== undefined
+          ? extraMeta.experienceLevel
+          : levelOverride !== null
+          ? normalizeExperienceLevel(levelOverride)
+          : selectedExperienceRef.current;
+      const activeLevel = levelOverride !== null ? levelOverride : toLegacyLevel(activeExperience);
       const { headers, authToken, guestUid } = buildInterviewHeaders(true);
       const isResumeGuestQuery = new URLSearchParams(location.search || "").get("resumeGuest") === "1";
 
-      if (courseOverride !== null || moduleOverride !== null || levelOverride !== null) {
+      if (courseOverride !== null || moduleOverride !== null || levelOverride !== null || extraMeta !== null) {
         localStorage.removeItem("prepwise_interview_session_id");
       }
 
@@ -2251,9 +2349,12 @@ function InterviewRoomInner() {
       }
 
       if (!activeSession) {
-        const course = getCourseById(activeCourseId);
-        const moduleObj = getModuleById(activeCourseId, activeModuleId);
+        const course = getCourseById(activeCourseId, activeCompanyId);
+        const moduleObj = getModuleById(activeCourseId, activeModuleId, activeCompanyId);
         const candidateUid = guestUid;
+        const resolvedRoleString =
+          activeRole ||
+          (activeModuleId === "all" ? `${course.title} Mock` : `${course.title} - ${moduleObj.title}`);
 
         // Try creating new Interview Session via backend
         try {
@@ -2261,10 +2362,16 @@ function InterviewRoomInner() {
             method: "POST",
             headers,
             body: JSON.stringify({
-              role: activeModuleId === "all" ? `${course.title} Mock` : `${course.title} - ${moduleObj.title}`,
+              role: resolvedRoleString,
+              categoryId: activeCourseId,
               courseId: activeCourseId,
+              companyId: activeCourseId === "company-specific" ? activeCompanyId : undefined,
               moduleId: activeModuleId,
+              subtopicId: activeSubtopicId && activeSubtopicId !== "all" ? activeSubtopicId : undefined,
               level: activeLevel,
+              experienceLevel: activeExperience,
+              difficulty: activeDifficulty && activeDifficulty !== "adaptive" ? activeDifficulty : undefined,
+              interviewRound: activeRound && activeRound !== "all" ? activeRound : undefined,
               maxQuestions: DEFAULT_SESSION_QUESTIONS,
               durationSeconds: DEFAULT_SESSION_DURATION_SECONDS,
               candidateId: String(candidateUid),
@@ -2297,7 +2404,15 @@ function InterviewRoomInner() {
             activeModuleId,
             DEFAULT_SESSION_QUESTIONS,
             activeLevel,
-            currentPrefill.promptFocusQuestion || ""
+            currentPrefill.promptFocusQuestion || "",
+            {
+              companyId: activeCompanyId,
+              subtopicId: activeSubtopicId,
+              role: resolvedRoleString,
+              difficulty: activeDifficulty,
+              interviewRound: activeRound,
+              experienceLevel: activeExperience,
+            }
           );
         }
         localStorage.setItem("prepwise_interview_session_id", activeSession.id);
@@ -2307,7 +2422,9 @@ function InterviewRoomInner() {
         const allocatedFallback = allocateInterviewQuestions({
           count: MAX_QUESTIONS,
           courseId: activeSession.courseId || activeCourseId,
+          companyId: activeSession.companyId || activeCompanyId,
           moduleId: activeSession.moduleId || activeModuleId,
+          subtopicId: activeSession.subtopicId || activeSubtopicId,
         });
         activeSession.questions = allocatedFallback.length > 0 ? allocatedFallback : [FALLBACK_AI_QUESTION];
       }
@@ -2361,7 +2478,15 @@ function InterviewRoomInner() {
         selectedModuleRef.current,
         DEFAULT_SESSION_QUESTIONS,
         selectedLevelRef.current,
-        currentPrefill.promptFocusQuestion || ""
+        currentPrefill.promptFocusQuestion || "",
+        {
+          companyId: selectedCourseRef.current === "company-specific" ? selectedCompanyRef.current : null,
+          subtopicId: selectedSubtopicRef.current,
+          role: selectedRoleRef.current,
+          difficulty: selectedDifficultyRef.current,
+          interviewRound: selectedRoundRef.current,
+          experienceLevel: selectedExperienceRef.current,
+        }
       );
       setSession(fallback);
       setCurrentQuestion(fallback.questions[0]);
@@ -3920,11 +4045,25 @@ function InterviewRoomInner() {
      RENDER: PREFLIGHT / 2-TAP SETUP SCREEN (NO AUTO PERMISSION PROMPT)
   ========================================================= */
   if (activeTab === "preflight") {
-    const levelOptions = [
-      { id: "entry", label: "Entry", hint: "Core concepts" },
-      { id: "mid", label: "Mid", hint: "Real trade-offs" },
-      { id: "senior", label: "Senior", hint: "Scale & edge cases" },
-    ];
+    const levelOptions = EXPERIENCE_LEVELS;
+
+    const handleCategorySelect = (newCourseId, overrideCompanyId = null) => {
+      const targetCompany = newCourseId === "company-specific" ? (overrideCompanyId || selectedCompany) : null;
+      const targetCourse = getCourseById(newCourseId, targetCompany);
+      if (!targetCourse) return;
+      setSelectedCourse(newCourseId);
+      if (targetCompany) setSelectedCompany(targetCompany);
+      setSelectedModule("all");
+      setSelectedSubtopic("all");
+      setSelectedRole("");
+      setSelectedRound("all");
+      initializeSession(newCourseId, "all", selectedLevel, {
+        companyId: targetCompany,
+        subtopicId: "all",
+        role: "",
+        interviewRound: "all",
+      });
+    };
 
     return (
       <div className="min-h-screen bg-[#f6f4ee] px-3 sm:px-4 py-4 sm:py-8 text-[#18181b] md:px-12 selection:bg-[#f97316] selection:text-white">
@@ -4208,9 +4347,9 @@ function InterviewRoomInner() {
                   : selectedModuleObj?.description || currentCourse.description}
               </p>
 
-              {/* Short 2-Tap Setup */}
+              {/* Short Setup */}
               <div className="mt-5 space-y-4">
-                {/* Tap 1: Quick Role / Track Selector */}
+                {/* Tap 1: Role / Track / Category / Company Selector */}
                 <div>
                   <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 font-mono mb-2">
                     1. Pick Role or Track
@@ -4223,9 +4362,8 @@ function InterviewRoomInner() {
                           key={course.id}
                           type="button"
                           onClick={() => {
-                            setSelectedCourse(course.id);
-                            setSelectedModule("all");
-                            initializeSession(course.id, "all", selectedLevel);
+                            setSelectedSubtype("all");
+                            handleCategorySelect(course.id);
                           }}
                           className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-[11px] font-bold transition cursor-pointer ${
                             active
@@ -4239,6 +4377,65 @@ function InterviewRoomInner() {
                     })}
                   </div>
 
+                  {/* Category Group Filter (+ Company Selector when Company-Specific active) */}
+                  <div className={`grid gap-2.5 mb-2.5 ${selectedCourse === "company-specific" ? "sm:grid-cols-2" : "sm:grid-cols-1"}`}>
+                    <div>
+                      <label htmlFor="subtype-selector" className="sr-only">
+                        Interview Type
+                      </label>
+                      <select
+                        id="subtype-selector"
+                        value={selectedSubtype}
+                        onChange={(e) => {
+                          const nextSubtype = e.target.value;
+                          setSelectedSubtype(nextSubtype);
+                          if (nextSubtype !== "all") {
+                            const firstCat = ALL_INTERVIEW_CATEGORIES.find((c) => c.subtype === nextSubtype);
+                            if (firstCat && firstCat.id !== selectedCourse) {
+                              handleCategorySelect(firstCat.id);
+                            }
+                          }
+                        }}
+                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                      >
+                        <option value="all">All Interview Categories ({ALL_INTERVIEW_CATEGORIES.length})</option>
+                        {INTERVIEW_SUBTYPES.map((st) => (
+                          <option key={st.id} value={st.id}>
+                            {st.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {selectedCourse === "company-specific" && (
+                      <div>
+                        <label htmlFor="company-selector" className="sr-only">
+                          Target Company Simulation
+                        </label>
+                        <select
+                          id="company-selector"
+                          value={selectedCompany}
+                          onChange={(e) => {
+                            const nextComp = e.target.value;
+                            setSelectedCompany(nextComp);
+                            handleCategorySelect("company-specific", nextComp);
+                          }}
+                          className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                        >
+                          {["Global Tech Companies", "Indian IT Companies", "Indian Product Companies and Startups"].map((grp) => (
+                            <optgroup key={grp} label={grp}>
+                              {COMPANY_PROFILES.filter((comp) => comp.group === grp).map((comp) => (
+                                <option key={comp.id} value={comp.id}>
+                                  {comp.name} ({grp.replace(" Companies", "")})
+                                </option>
+                              ))}
+                            </optgroup>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                  </div>
+
                   <div className="grid sm:grid-cols-2 gap-2.5">
                     <div>
                       <label htmlFor="course-selector" className="sr-only">
@@ -4247,21 +4444,22 @@ function InterviewRoomInner() {
                       <select
                         id="course-selector"
                         value={selectedCourse}
-                        onChange={(e) => {
-                          const newCourseId = e.target.value;
-                          const targetCourse = getCourseById(newCourseId);
-                          if (!targetCourse) return;
-                          setSelectedCourse(newCourseId);
-                          setSelectedModule("all");
-                          initializeSession(newCourseId, "all", selectedLevel);
-                        }}
+                        onChange={(e) => handleCategorySelect(e.target.value)}
                         className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
                       >
-                        {PREPSPACES_COURSES.map((course) => (
-                          <option key={course.id} value={course.id}>
-                            {course.title}
-                          </option>
-                        ))}
+                        {INTERVIEW_SUBTYPES.map((st) => {
+                          const groupCats = availableCategories.filter((c) => c.subtype === st.id);
+                          if (groupCats.length === 0) return null;
+                          return (
+                            <optgroup key={st.id} label={st.label}>
+                              {groupCats.map((course) => (
+                                <option key={course.id} value={course.id}>
+                                  {course.title}
+                                </option>
+                              ))}
+                            </optgroup>
+                          );
+                        })}
                       </select>
                     </div>
 
@@ -4275,17 +4473,125 @@ function InterviewRoomInner() {
                         onChange={(e) => {
                           const newModuleId = e.target.value;
                           setSelectedModule(newModuleId);
-                          initializeSession(selectedCourse, newModuleId, selectedLevel);
+                          setSelectedSubtopic("all");
+                          initializeSession(selectedCourse, newModuleId, selectedLevel, { subtopicId: "all" });
                         }}
                         className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
                       >
-                        {currentCourse.modules.map((m) => (
+                        {(currentCourse.modules || []).map((m) => (
                           <option key={m.id} value={m.id}>
                             {m.title}
                           </option>
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  {/* Role, Interview Round, Difficulty & Subtopic Refinement */}
+                  <div className={`grid gap-2.5 mt-2.5 ${availableSubtopics.length > 0 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+                    <div>
+                      <label htmlFor="role-selector" className="sr-only">
+                        Target Role
+                      </label>
+                      <select
+                        id="role-selector"
+                        value={selectedRole}
+                        onChange={(e) => {
+                          const nextRole = e.target.value;
+                          setSelectedRole(nextRole);
+                          setSelectedRound("all");
+                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                            role: nextRole,
+                            interviewRound: "all",
+                          });
+                        }}
+                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                      >
+                        <option value="">Role: Auto / Default</option>
+                        {availableRoles.map((r) => (
+                          <option key={r} value={r}>
+                            {r}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="round-selector" className="sr-only">
+                        Interview Round
+                      </label>
+                      <select
+                        id="round-selector"
+                        value={selectedRound}
+                        onChange={(e) => {
+                          const nextRound = e.target.value;
+                          setSelectedRound(nextRound);
+                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                            interviewRound: nextRound,
+                          });
+                        }}
+                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                      >
+                        <option value="all">Round: All / Mixed</option>
+                        {availableRounds.map((rd) => (
+                          <option key={rd.id} value={rd.id}>
+                            {rd.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="difficulty-selector" className="sr-only">
+                        Difficulty
+                      </label>
+                      <select
+                        id="difficulty-selector"
+                        value={selectedDifficulty}
+                        onChange={(e) => {
+                          const nextDiff = e.target.value;
+                          setSelectedDifficulty(nextDiff);
+                          initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                            difficulty: nextDiff,
+                          });
+                        }}
+                        className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                      >
+                        <option value="adaptive">Difficulty: Adaptive</option>
+                        {DIFFICULTY_LEVELS.map((d) => (
+                          <option key={d.id} value={d.id}>
+                            Difficulty: {d.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {availableSubtopics.length > 0 && (
+                      <div>
+                        <label htmlFor="subtopic-selector" className="sr-only">
+                          Focus Subtopic
+                        </label>
+                        <select
+                          id="subtopic-selector"
+                          value={selectedSubtopic}
+                          onChange={(e) => {
+                            const nextSub = e.target.value;
+                            setSelectedSubtopic(nextSub);
+                            initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                              subtopicId: nextSub,
+                            });
+                          }}
+                          className="w-full min-h-[44px] rounded-xl border border-stone-200 bg-stone-50/70 px-3 py-2 text-xs font-semibold text-stone-800 outline-none transition focus:border-orange-500 focus:bg-white cursor-pointer"
+                        >
+                          <option value="all">All Subtopics ({availableSubtopics.length})</option>
+                          {availableSubtopics.map((st) => (
+                            <option key={st.id} value={st.id}>
+                              {st.title}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -4294,16 +4600,20 @@ function InterviewRoomInner() {
                   <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 font-mono mb-2">
                     2. Experience Level
                   </span>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {levelOptions.map((lvl) => {
-                      const active = selectedLevel === lvl.id;
+                      const active = selectedExperience === lvl.id;
+                      const legacyLvl = lvl.legacyId || "mid";
                       return (
                         <button
                           key={lvl.id}
                           type="button"
                           onClick={() => {
-                            setSelectedLevel(lvl.id);
-                            initializeSession(selectedCourse, selectedModule, lvl.id);
+                            setSelectedExperience(lvl.id);
+                            setSelectedLevel(legacyLvl);
+                            initializeSession(selectedCourse, selectedModule, legacyLvl, {
+                              experienceLevel: lvl.id,
+                            });
                           }}
                           className={`min-h-[44px] rounded-xl border px-2.5 py-2 text-left transition cursor-pointer ${
                             active

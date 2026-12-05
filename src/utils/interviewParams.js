@@ -1,4 +1,14 @@
-import { PREPSPACES_COURSES, getCourseById, getModuleById } from "../config/courseInterviewConfig.js";
+import {
+  PREPSPACES_COURSES,
+  ALL_INTERVIEW_CATEGORIES,
+  COMPANY_PROFILES,
+  getCourseById,
+  getModuleById,
+  normalizeExperienceLevel,
+  toLegacyLevel,
+  normalizeDifficulty,
+  normalizeRoundId,
+} from "../config/courseInterviewConfig.js";
 import { INTERVIEW_GUIDES } from "../data/seoContent.js";
 import generatedManifest from "../data/generatedManifest.js";
 
@@ -137,6 +147,11 @@ export function normalizeCourseId(rawCourse = "") {
   const norm = normalizeToken(rawCourse);
   if (!norm) return "";
   if (PREPSPACES_COURSES.some((c) => c.id === norm)) return norm;
+  if (ALL_INTERVIEW_CATEGORIES.some((c) => c.id === norm)) return norm;
+  if (norm === "company-specific") return "company-specific";
+  if (COMPANY_PROFILES.some((comp) => comp.id === norm || comp.id === norm.replace(/^company-/, ""))) {
+    return "company-specific";
+  }
   return ROLE_TO_COURSE[norm] || "";
 }
 
@@ -144,25 +159,38 @@ export function parseInterviewPrefillParams(search = "") {
   const params = new URLSearchParams(search || "");
   const rawTopic = (params.get("topic") || "").trim();
   const rawRole = (params.get("role") || "").trim();
-  const rawCourse = (params.get("course") || "").trim();
+  const rawCategory = (params.get("category") || "").trim();
+  const rawCourse = (params.get("course") || rawCategory || "").trim();
+  const rawCompany = (params.get("company") || "").trim();
   const rawModule = (params.get("module") || "").trim();
-  const rawLevel = normalizeToken(params.get("level") || "");
+  const rawSubtopic = (params.get("subtopic") || "").trim();
+  const rawLevel = normalizeToken(params.get("experience") || params.get("level") || "");
+  const rawDifficulty = normalizeDifficulty(params.get("difficulty") || "");
+  const rawRound = normalizeRoundId(params.get("round") || "");
   const rawMode = normalizeToken(params.get("mode") || "");
   const rawQuestion = (params.get("q") || params.get("question") || "").trim();
   const resumeGuest = params.get("resumeGuest") === "1";
+
+  const explicitCompNorm = normalizeToken(rawCompany || rawCourse || rawTopic).replace(/^company-/, "");
+  const matchedCompany = COMPANY_PROFILES.find(
+    (c) => c.id === explicitCompNorm || normalizeToken(c.name) === explicitCompNorm
+  );
 
   const roleCourse = normalizeCourseId(rawRole);
   const directCourse = normalizeCourseId(rawCourse);
   const topicAsCourse = normalizeCourseId(rawTopic);
 
-  let resolvedCourseId = directCourse || roleCourse || topicAsCourse || "ai-engineering";
-  let resolvedCourse = getCourseById(resolvedCourseId);
+  let resolvedCourseId = matchedCompany
+    ? "company-specific"
+    : directCourse || roleCourse || topicAsCourse || "ai-engineering";
+  let companyId = matchedCompany ? matchedCompany.id : resolvedCourseId === "company-specific" ? COMPANY_PROFILES[0].id : null;
+  let resolvedCourse = getCourseById(resolvedCourseId, companyId);
   let matchedModule = findMatchingModule(resolvedCourse, rawModule || rawTopic);
 
   // If topic mentions a specific module across another course (e.g. ?topic=caching&role=backend)
   // keep explicit course if module found inside it, else scan all courses for matching module
-  if (!matchedModule && rawTopic && !topicAsCourse) {
-    for (const course of PREPSPACES_COURSES) {
+  if (!matchedModule && rawTopic && !topicAsCourse && !matchedCompany) {
+    for (const course of ALL_INTERVIEW_CATEGORIES) {
       const candidate = findMatchingModule(course, rawTopic);
       if (candidate) {
         matchedModule = candidate;
@@ -175,16 +203,17 @@ export function parseInterviewPrefillParams(search = "") {
     }
   }
 
-  const level =
-    rawLevel === "entry" || rawLevel === "fresher" || rawLevel === "junior"
-      ? "entry"
-      : rawLevel === "senior" || rawLevel === "staff"
-      ? "senior"
-      : "mid";
+  const experienceLevel = normalizeExperienceLevel(rawLevel || "intermediate");
+  const level = toLegacyLevel(experienceLevel);
 
   const mode = rawMode === "text" || rawMode === "typed" ? "text" : rawMode === "voice" ? "voice" : null;
   const roleKey = normalizeToken(rawRole || rawCourse || resolvedCourseId);
-  const roleLabel = ROLE_LABELS[roleKey] || ROLE_LABELS[resolvedCourseId] || "Software Engineer";
+  const roleLabel =
+    rawRole ||
+    ROLE_LABELS[roleKey] ||
+    ROLE_LABELS[resolvedCourseId] ||
+    (resolvedCourse?.roles && resolvedCourse.roles[0]) ||
+    "Software Engineer";
   const topicLabel = matchedModule
     ? matchedModule.title.replace(/^M\d+:\s*/i, "")
     : rawTopic
@@ -192,12 +221,18 @@ export function parseInterviewPrefillParams(search = "") {
     : resolvedCourse.title;
 
   return {
-    hasPrefill: Boolean(rawTopic || rawRole || rawCourse || rawModule || rawQuestion || rawMode),
+    hasPrefill: Boolean(rawTopic || rawRole || rawCourse || rawCompany || rawModule || rawSubtopic || rawQuestion || rawMode),
     courseId: resolvedCourse.id,
+    subtype: resolvedCourse.subtype || "core-engineering",
+    companyId,
     courseTitle: resolvedCourse.title,
     moduleId: matchedModule?.id || "all",
-    moduleTitle: matchedModule?.title || getModuleById(resolvedCourse.id, "all").title,
+    moduleTitle: matchedModule?.title || getModuleById(resolvedCourse.id, "all", companyId)?.title || resolvedCourse.title,
+    subtopicId: rawSubtopic || null,
     level,
+    experienceLevel,
+    difficulty: rawDifficulty,
+    interviewRound: rawRound,
     mode,
     roleLabel,
     topicLabel,
@@ -212,8 +247,12 @@ export function buildInterviewUrl({
   topic = "",
   role = "",
   course = "",
+  company = "",
   moduleId = "",
+  subtopicId = "",
   level = "",
+  difficulty = "",
+  round = "",
   mode = "",
   question = "",
 } = {}) {
@@ -221,8 +260,12 @@ export function buildInterviewUrl({
   if (topic) params.set("topic", topic);
   if (role) params.set("role", role);
   if (course) params.set("course", course);
+  if (company) params.set("company", company);
   if (moduleId && moduleId !== "all") params.set("module", moduleId);
+  if (subtopicId) params.set("subtopic", subtopicId);
   if (level) params.set("level", level);
+  if (difficulty && difficulty !== "adaptive") params.set("difficulty", difficulty);
+  if (round && round !== "all") params.set("round", round);
   if (mode) params.set("mode", mode);
   if (question) params.set("q", String(question).slice(0, 220));
   const qs = params.toString();

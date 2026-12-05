@@ -14,13 +14,20 @@ import {
   recordViolation,
   extendSessionQuestions,
   mergeGuestInterviewSession,
+  selectDiverseQuestions,
 } from "../services/interviewService.js";
 import { markFirstInterviewStartedForReengagement } from "../services/reengagementService.js";
 import {
   isValidCourseId,
   isValidModuleId,
   getCourseById,
+  getCompanyProfileById,
+  getCatalogSummary,
+  getRolesForConfig,
+  getRoundsForConfig,
+  COMPANY_PROFILES,
 } from "../config/courseInterviewConfig.js";
+import { getExpandedBankStats } from "../data/expandedInterviewBank.js";
 import { getCoordinatorClient } from "../services/rateLimitAndKeyManager.js";
 
 export const interviewRouter = new Hono();
@@ -138,6 +145,117 @@ interviewRouter.post("/merge-guest", async (c) => {
 });
 
 /**
+ * Catalog & Expanded Discovery Endpoints (must sit BEFORE /:id)
+ * GET /api/interviews/catalog
+ * GET /api/interviews/categories/:categoryId
+ * GET /api/interviews/companies
+ * GET /api/interviews/questions
+ */
+interviewRouter.get("/catalog", (c) => {
+  const catalog = getCatalogSummary();
+  const bankStats = getExpandedBankStats();
+  return c.json({
+    success: true,
+    ...catalog,
+    bankStats,
+  });
+});
+
+interviewRouter.get("/companies", (c) => {
+  const group = String(c.req.query("group") || "").trim().toLowerCase();
+  const role = String(c.req.query("role") || "").trim();
+  const companies = COMPANY_PROFILES.filter((comp) => {
+    if (group && comp.group.toLowerCase() !== group) return false;
+    if (role && !(comp.supportedRoles || []).includes(role)) return false;
+    return true;
+  }).map((comp) => ({
+    id: comp.id,
+    name: comp.name,
+    title: comp.title,
+    group: comp.group,
+    hiringFocus: comp.hiringFocus,
+    simulationDisclaimer: comp.simulationDisclaimer,
+    supportedRoles: comp.supportedRoles,
+    roleRounds: comp.roleRounds,
+    modules: comp.modules,
+  }));
+
+  return c.json({
+    success: true,
+    total: companies.length,
+    disclaimer:
+      "Independent company-specific interview practice simulations. PrepSpaces is not affiliated with any listed company.",
+    companies,
+  });
+});
+
+interviewRouter.get("/categories/:categoryId", (c) => {
+  const categoryId = c.req.param("categoryId");
+  const companyId = c.req.query("companyId") || null;
+  const role = c.req.query("role") || null;
+
+  if (!isValidCourseId(categoryId, companyId)) {
+    return c.json(
+      { error: "Not Found", message: `Unknown interview category '${categoryId}'.` },
+      404
+    );
+  }
+  const category = getCourseById(categoryId, companyId);
+  return c.json({
+    success: true,
+    category,
+    roles: getRolesForConfig(category.id, companyId),
+    rounds: getRoundsForConfig(category.id, companyId, role),
+  });
+});
+
+interviewRouter.get("/questions", (c) => {
+  const categoryId = c.req.query("categoryId") || c.req.query("courseId") || "ai-engineering";
+  const companyId = c.req.query("companyId") || null;
+  const moduleId = c.req.query("moduleId") || "all";
+  const subtopicId = c.req.query("subtopicId") || null;
+  const difficulty = c.req.query("difficulty") || null;
+  const experienceLevel = c.req.query("experienceLevel") || c.req.query("level") || null;
+  const interviewRound = c.req.query("interviewRound") || c.req.query("round") || null;
+  const role = c.req.query("role") || null;
+  const count = Math.max(1, Math.min(20, Number(c.req.query("count")) || 8));
+
+  if (!isValidCourseId(categoryId, companyId)) {
+    return c.json(
+      { error: "Bad Request", message: `Unsupported interview category '${categoryId}'.` },
+      400
+    );
+  }
+  if (!isValidModuleId(categoryId, moduleId, companyId)) {
+    return c.json(
+      { error: "Bad Request", message: `Unsupported moduleId '${moduleId}' for '${categoryId}'.` },
+      400
+    );
+  }
+
+  const questions = selectDiverseQuestions({
+    courseId: categoryId,
+    companyId,
+    moduleId,
+    subtopicId,
+    difficulty,
+    experienceLevel,
+    interviewRound,
+    role,
+    count,
+  });
+
+  return c.json({
+    success: true,
+    count: questions.length,
+    categoryId,
+    companyId: companyId || (getCompanyProfileById(categoryId)?.id || null),
+    moduleId,
+    questions,
+  });
+});
+
+/**
  * 1. Create a new Interview Session
  * POST /api/interviews
  */
@@ -146,39 +264,47 @@ interviewRouter.post("/", async (c) => {
     const body = await c.req.json().catch(() => ({}));
     const {
       courseId = "ai-engineering",
+      categoryId = null,
+      companyId = null,
       moduleId = null,
       topicId = null,
+      subtopicId = null,
       role,
       candidateId,
       level = "mid",
+      experienceLevel = null,
+      difficulty = null,
+      interviewRound = null,
       maxQuestions = 7,
       durationSeconds = 180,
       focusQuestion = null,
       guestMode = null,
     } = body;
+    const requestedCategory = categoryId || courseId || "ai-engineering";
     const requestedModule = moduleId || topicId || "all";
 
-    if (!isValidCourseId(courseId)) {
+    if (!isValidCourseId(requestedCategory, companyId)) {
       return c.json(
         {
           error: "Bad Request",
-          message: `Unsupported interview courseId '${courseId}'.`,
+          message: `Unsupported interview courseId '${requestedCategory}'.`,
         },
         400
       );
     }
 
-    if (!isValidModuleId(courseId, requestedModule)) {
+    if (!isValidModuleId(requestedCategory, requestedModule, companyId)) {
       return c.json(
         {
           error: "Bad Request",
-          message: `Unsupported moduleId '${requestedModule}' for course '${courseId}'.`,
+          message: `Unsupported moduleId '${requestedModule}' for course '${requestedCategory}'.`,
         },
         400
       );
     }
 
-    const courseObj = getCourseById(courseId);
+    const courseObj = getCourseById(requestedCategory, companyId);
+    const resolvedCompanyId = courseObj.companyId || companyId || null;
     const userContext = await resolveInterviewUser(c);
     const deviceId = String(c.req.header("x-device-id") || body.deviceId || "").trim().slice(0, 64) || null;
     const rawIp =
@@ -208,9 +334,14 @@ interviewRouter.post("/", async (c) => {
       userId: candidateId || userContext.userId,
       user: userContext.user,
       courseId: courseObj.id,
+      companyId: resolvedCompanyId,
       moduleId: requestedModule,
-      role: role || `${courseObj.title} Mock Interview`,
+      subtopicId,
+      role: role || (courseObj.companyName ? `${courseObj.companyName} Mock Interview` : `${courseObj.title} Mock Interview`),
       level,
+      experienceLevel,
+      difficulty,
+      interviewRound,
       maxQuestions,
       durationSeconds,
       isGuest: enforceGuestGate,
@@ -532,13 +663,14 @@ interviewRouter.post("/:id/extend", async (c) => {
 interviewRouter.post("/evaluate", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
-    const { question, transcript, inputMode = "voice" } = body;
+    const { question, transcript, inputMode = "voice", interviewContext = null } = body;
     const { evaluateAnswer } = await import("../services/aiEvaluationService.js");
 
     const evaluation = await evaluateAnswer({
       question: question || {},
       transcript: transcript || "",
       inputMode,
+      interviewContext,
       env: c.env,
     });
 

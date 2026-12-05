@@ -650,9 +650,64 @@ export function resetAllocationHistory() {
 /**
  * Dynamically generates a single technical interview question for a given course and module
  */
+function buildDynamicCategoryFallbackQuestion({
+  courseId = "ai-engineering",
+  companyId = null,
+  moduleId = "all",
+  subtopicId = null,
+  index = 0,
+  difficulty = "medium",
+}) {
+  const courseObj = getCourseById(courseId, companyId);
+  const mods = (courseObj?.modules || []).filter((m) => m.id !== "all");
+  const modObj = moduleId && moduleId !== "all"
+    ? getModuleById(courseId, moduleId, companyId)
+    : mods[index % Math.max(1, mods.length)] || mods[0];
+  const modTitle = modObj?.title || courseObj?.title || "Engineering";
+  const subList = modObj?.subtopics || [];
+  const chosenSub = subtopicId
+    ? subList.find((s) => s.id === subtopicId) || subList[0]
+    : subList[index % Math.max(1, subList.length)];
+  const focusTopic = chosenSub?.title || modTitle;
+  const companyTag = courseObj?.companyName ? ` (${courseObj.companyName} simulation)` : "";
+  const stem = `Walk me through core principles, real-world pitfalls, and production trade-offs in ${focusTopic} within ${courseObj?.title || modTitle}${companyTag}.`;
+
+  return {
+    id: `DYN-${courseObj?.id || courseId}-${modObj?.id || "all"}-${Date.now().toString(36)}-${index + 1}`,
+    courseId: courseObj?.id || courseId,
+    companyId: courseObj?.companyId || companyId || null,
+    moduleId: modObj?.id || moduleId || "all",
+    moduleTitle: modTitle,
+    questionNumber: index + 1,
+    questionType: modTitle.toUpperCase(),
+    topic: focusTopic,
+    subtopic: focusTopic,
+    difficulty,
+    type: "concept",
+    question: stem,
+    questionText: stem,
+    context: `Expected focus areas: Core accuracy, edge cases, and practical decisions in ${focusTopic} (${courseObj?.title || modTitle}).`,
+    expectedPoints: [
+      `Explain foundational concepts in ${focusTopic}`,
+      `Identify edge cases, bottlenecks, or failure risks in ${modTitle}`,
+      "Discuss concrete trade-offs and real-world decision criteria",
+    ],
+    expected_points: [
+      `Explain foundational concepts in ${focusTopic}`,
+      `Identify edge cases, bottlenecks, or failure risks in ${modTitle}`,
+      "Discuss concrete trade-offs and real-world decision criteria",
+    ],
+    keywords: [focusTopic.toLowerCase(), modTitle.toLowerCase(), "trade-off", "architecture", "edge"],
+    timeLimitSec: 45,
+    active: true,
+  };
+}
+
 export function generateDynamicQuestion({
   courseId = "ai-engineering",
+  companyId = null,
   moduleId = "M01",
+  subtopicId = null,
   index = 0,
   difficulty = "medium",
 }) {
@@ -680,6 +735,17 @@ export function generateDynamicQuestion({
       timeLimitSec: 45,
       active: true,
     };
+  }
+
+  if (courseId !== "ai-engineering") {
+    return buildDynamicCategoryFallbackQuestion({
+      courseId,
+      companyId,
+      moduleId,
+      subtopicId,
+      index,
+      difficulty,
+    });
   }
 
   const normMod = normalizeModuleId(moduleId, courseId);
@@ -720,12 +786,30 @@ export function generateDynamicQuestion({
 export function allocateInterviewQuestions({
   count = 7,
   courseId = "ai-engineering",
+  companyId = null,
   moduleId = "all",
+  subtopicId = null,
   allowReuse = false,
 } = {}) {
-  const normMod = normalizeModuleId(moduleId, courseId);
+  const normMod = normalizeModuleId(moduleId, courseId, companyId);
   const previouslyAllocated = allowReuse ? new Set() : new Set(getAllocatedQuestionIds());
   const questions = [];
+
+  if (courseId !== "ai-engineering" && !MULTI_COURSE_FALLBACK_POOL[courseId]) {
+    for (let i = 0; i < count; i++) {
+      questions.push(
+        buildDynamicCategoryFallbackQuestion({
+          courseId,
+          companyId,
+          moduleId: normMod,
+          subtopicId,
+          index: i,
+          difficulty: i < 2 ? "easy" : i < 5 ? "medium" : "hard",
+        })
+      );
+    }
+    return questions;
+  }
 
   if (courseId !== "ai-engineering" && MULTI_COURSE_FALLBACK_POOL[courseId]) {
     const pool = MULTI_COURSE_FALLBACK_POOL[courseId];
