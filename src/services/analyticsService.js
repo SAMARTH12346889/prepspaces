@@ -56,6 +56,12 @@ export function inferPageType(pathname = "/") {
   const path = String(pathname || "/").toLowerCase();
   if (path === "/") return "home";
   if (path === "/ai-interview") return "ai_interview_landing";
+  if (path.startsWith("/ai-interview/")) {
+    const segments = path.split("/").filter(Boolean);
+    if (segments[1] === "companies") return "ai_interview_company";
+    if (segments.length >= 4) return "ai_interview_module";
+    return "ai_interview_category";
+  }
   if (path === "/interview/results") return "interview_results";
   if (path.startsWith("/interview")) return "interview_room";
   if (path === "/learning" || path === "/courses") return "learning_hub";
@@ -88,6 +94,8 @@ export function inferTopicAndRole(pathname = "/", overrides = {}) {
     topic = segments[1];
   } else if (!topic && segments[0] === "guides" && segments[1]) {
     topic = segments[1];
+  } else if (!topic && segments[0] === "ai-interview" && segments[1]) {
+    topic = segments[2] || segments[1];
   } else if (!topic) {
     topic = "general";
   }

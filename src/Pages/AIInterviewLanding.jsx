@@ -14,6 +14,11 @@ import {
   BRAND_INFO,
 } from "../data/seoContent";
 import {
+  INTERVIEW_CATEGORY_ROUTES,
+  INTERVIEW_CURATED_MODULE_ROUTES,
+  INTERVIEW_GROUP_LABELS,
+} from "../../backend/src/seo/urlRegistry.js";
+import {
   Mic,
   ArrowRight,
   ArrowLeft,
@@ -363,9 +368,15 @@ export default function AIInterviewLanding() {
                   <h3 className="text-base font-bold text-[#18181b]">{course.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-stone-600">{course.summary}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold">
+                <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                   <Link to={course.route} className="text-stone-700 hover:text-[#ea580c] transition">
                     Study Curriculum
+                  </Link>
+                  <Link
+                    to={`/ai-interview/${course.id}`}
+                    className="text-zinc-800 hover:text-[#ea580c] underline-offset-2 hover:underline"
+                  >
+                    Interview Guide
                   </Link>
                   <Link
                     to="/interview"
@@ -377,6 +388,79 @@ export default function AIInterviewLanding() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Complete SEO / AEO Directory of All 111 Interview Categories & 28 Deep Module Guides */}
+        <section
+          id="interview-directory"
+          aria-labelledby="complete-interview-directory"
+          className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs space-y-8"
+        >
+          <div>
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              Complete Category &amp; Company Practice Directory
+            </span>
+            <h2 id="complete-interview-directory" className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#18181b]">
+              Explore All 111 AI Mock Interview Categories &amp; Profiles
+            </h2>
+            <p className="mt-2 max-w-3xl text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Every specialized language, stack, database, testing, mobile, HR/behavioral role, and company
+              simulation has its own dedicated prep hub with sample questions, explanations, rounds overview, and
+              direct AI voice practice.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {Object.entries(INTERVIEW_GROUP_LABELS).map(([groupKey, groupTitle]) => {
+              const items = INTERVIEW_CATEGORY_ROUTES.filter((item) => item.group === groupKey);
+              if (items.length === 0) return null;
+              return (
+                <div key={groupKey} className="border-t border-stone-200/80 pt-5">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <h3 className="text-sm sm:text-base font-bold text-[#18181b]">{groupTitle}</h3>
+                    <span className="text-[11px] font-mono text-stone-500">{items.length} tracks</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                    {items.map((item) => (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className="group flex items-center justify-between rounded-xl border border-[#e7e3da] bg-[#faf8f4] px-3.5 py-2.5 text-xs font-semibold text-zinc-900 hover:border-[#ea580c] hover:bg-orange-50/40 transition-colors"
+                      >
+                        <span className="truncate">{item.shortTitle}</span>
+                        <span aria-hidden="true" className="text-stone-400 group-hover:text-[#ea580c] ml-2">
+                          →
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="border-t border-stone-200/80 pt-6">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h3 className="text-sm sm:text-base font-bold text-[#18181b]">
+                Deep-Dive Interview Module Guides ({INTERVIEW_CURATED_MODULE_ROUTES.length})
+              </h3>
+              <span className="text-[11px] font-mono text-stone-500">High-impact subtopics</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {INTERVIEW_CURATED_MODULE_ROUTES.map((mod) => (
+                <Link
+                  key={mod.path}
+                  to={mod.path}
+                  className="group flex items-center justify-between rounded-xl border border-[#e7e3da] bg-[#f6f4ee] px-3.5 py-2.5 text-xs font-medium text-zinc-800 hover:border-[#ea580c] hover:text-[#ea580c] transition-colors"
+                >
+                  <span className="truncate">{mod.h1}</span>
+                  <span aria-hidden="true" className="text-stone-400 group-hover:text-[#ea580c] ml-2">
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

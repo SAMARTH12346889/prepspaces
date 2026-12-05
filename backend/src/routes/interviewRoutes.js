@@ -32,6 +32,7 @@ import {
 import { getCoursesCatalog, getCourseMetadata, getCourseModules } from "../services/courseContentService.js";
 import { getExpandedBankStats } from "../data/expandedInterviewBank.js";
 import { getCoordinatorClient } from "../services/rateLimitAndKeyManager.js";
+import { getInterviewSeoManifest, getInterviewSeoPage } from "../seo/seoContentBuilder.js";
 
 export const interviewRouter = new Hono();
 
@@ -255,6 +256,52 @@ interviewRouter.get("/questions", (c) => {
     companyId: companyId || (getCompanyProfileById(categoryId)?.id || null),
     moduleId,
     questions,
+  });
+});
+
+/**
+ * Public SEO / AEO / GEO Directory Manifest
+ * GET /api/interviews/seo/manifest
+ */
+interviewRouter.get("/seo/manifest", (c) => {
+  c.header("Cache-Control", "public, max-age=3600");
+  return c.json({
+    success: true,
+    ...getInterviewSeoManifest(),
+  });
+});
+
+/**
+ * Public SEO / AEO / GEO Structured Page Content
+ * GET /api/interviews/seo/page?path=/ai-interview/programming/java
+ */
+interviewRouter.get("/seo/page", (c) => {
+  const targetPath = (c.req.query("path") || "").trim();
+  if (!targetPath) {
+    return c.json({ success: false, error: "Query parameter 'path' is required." }, 400);
+  }
+  const resolved = getInterviewSeoPage(targetPath);
+  if (!resolved) {
+    return c.json({ success: false, error: "Interview SEO page not found.", path: targetPath }, 404);
+  }
+  if (resolved.isRedirectAlias) {
+    c.header("Cache-Control", "public, max-age=3600");
+    return c.json({
+      success: true,
+      isRedirectAlias: true,
+      redirectTo: resolved.redirectTo,
+      page: null,
+    });
+  }
+  if (!resolved.page) {
+    return c.json({ success: false, error: "Interview SEO page not found.", path: targetPath }, 404);
+  }
+  c.header("Cache-Control", "public, max-age=3600");
+  return c.json({
+    success: true,
+    isRedirectAlias: false,
+    redirectTo: null,
+    page: resolved.page,
   });
 });
 

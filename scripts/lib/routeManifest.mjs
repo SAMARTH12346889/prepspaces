@@ -6,6 +6,14 @@ import { BASE_URL, routeMeta as staticRouteMeta } from "../../src/data/routeMeta
 import { CONCEPT_CATEGORIES, ALL_CONCEPTS } from "../../src/data/conceptsIndex.js";
 import { INTERVIEW_GUIDES } from "../../src/data/seoContent.js";
 import { PREPSPACES_COURSES } from "../../src/config/courseInterviewConfig.js";
+import {
+  ALL_INTERVIEW_SEO_ROUTES,
+  INTERVIEW_CATEGORY_ROUTES,
+  INTERVIEW_CURATED_MODULE_ROUTES,
+  INTERVIEW_SEO_REDIRECT_ALIASES,
+  EDITORIAL_LAST_UPDATED,
+  getAllInterviewSeoRouteMeta,
+} from "../../backend/src/seo/urlRegistry.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -181,6 +189,8 @@ function buildCombinedRouteMeta() {
     };
   }
 
+  Object.assign(merged, getAllInterviewSeoRouteMeta());
+
   return merged;
 }
 
@@ -344,7 +354,10 @@ export function buildSiteManifest() {
   }
 
   // 2. Collect legacy App.jsx aliases + utility aliases not already in aliasMap
-  for (const [alias, target] of Object.entries(UTILITY_REDIRECT_ALIASES)) {
+  for (const [alias, target] of Object.entries({
+    ...UTILITY_REDIRECT_ALIASES,
+    ...INTERVIEW_SEO_REDIRECT_ALIASES,
+  })) {
     if (!aliasMap.has(alias) && alias !== target) {
       aliasMap.set(alias, target);
     }
@@ -399,7 +412,14 @@ export function buildSiteManifest() {
     if (routePath === "/guides" || routePath.startsWith("/guides/")) {
       candidateFiles.push("src/data/seoContent.js", "src/Pages/GuideArticle.jsx", "src/Pages/GuidesHub.jsx");
     } else if (routePath === "/ai-interview" || routePath === "/about") {
-      candidateFiles.push("src/data/seoContent.js");
+      candidateFiles.push("src/data/seoContent.js", "backend/src/seo/urlRegistry.js");
+    } else if (routePath.startsWith("/ai-interview/")) {
+      candidateFiles.push(
+        "src/Componets/AIInterviewSeoView.jsx",
+        "backend/src/seo/urlRegistry.js",
+        "backend/src/seo/seoPageAssembler.js",
+        "backend/src/seo/seoContentBuilder.js"
+      );
     } else if (routePath === "/concepts" || routePath.startsWith("/concepts/")) {
       candidateFiles.push(...conceptSources, "src/Pages/ConceptsHub.jsx", "src/Pages/ConceptCategoryHub.jsx", "src/Pages/ConceptDetail.jsx");
     } else if (routePath.startsWith("/learning/data-science")) {
@@ -412,7 +432,11 @@ export function buildSiteManifest() {
       candidateFiles.push("src/Componets/FrontendCurriculumRenderer.jsx");
     }
 
-    let lastmod = findLatestDate(candidateFiles, gitDates, "2026-11-30");
+    let lastmod = findLatestDate(
+      candidateFiles,
+      gitDates,
+      routePath.startsWith("/ai-interview/") ? EDITORIAL_LAST_UPDATED : "2026-11-30"
+    );
     if (conceptUpdatedMap.has(routePath)) {
       const cDate = conceptUpdatedMap.get(routePath);
       if (cDate && cDate > lastmod) lastmod = cDate;
@@ -425,6 +449,10 @@ export function buildSiteManifest() {
       changefreq = "daily";
     } else if (routePath === "/ai-interview" || routePath === "/learning") {
       priority = "0.95";
+    } else if (routePath.startsWith("/ai-interview/")) {
+      const isDeepModule = INTERVIEW_CURATED_MODULE_ROUTES.some((m) => m.path === routePath);
+      priority = isDeepModule ? "0.85" : "0.9";
+      changefreq = isDeepModule ? "monthly" : "weekly";
     } else if (
       routePath === "/about" ||
       routePath === "/guides" ||
@@ -494,6 +522,9 @@ export function buildSiteManifest() {
     moduleCount: totalTrackModules,
     interviewTrackCount,
     interviewModuleCount,
+    interviewSeoCategoryCount: INTERVIEW_CATEGORY_ROUTES.length,
+    interviewSeoModuleCount: INTERVIEW_CURATED_MODULE_ROUTES.length,
+    interviewSeoTotalCount: ALL_INTERVIEW_SEO_ROUTES.length,
     conceptCategoryCount: CONCEPT_CATEGORIES.length,
     conceptCount: ALL_CONCEPTS.length,
     guideCount: INTERVIEW_GUIDES.length,

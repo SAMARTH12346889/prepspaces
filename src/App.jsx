@@ -12,6 +12,18 @@ const TermsOfService = React.lazy(() => import("./Pages/TermsOfService"));
 import { AuthProvider } from "./context/AuthContext";
 const Learning = React.lazy(() => import("./Pages/Learning"));
 const AIInterviewLanding = React.lazy(() => import("./Pages/AIInterviewLanding"));
+const CoreTracksSeoPage = React.lazy(() => import("./Pages/seo/CoreTracksSeoPage"));
+const ProgrammingSeoPage = React.lazy(() => import("./Pages/seo/ProgrammingSeoPage"));
+const FrontendBackendSeoPage = React.lazy(() => import("./Pages/seo/FrontendBackendSeoPage"));
+const DbQaMobileSeoPage = React.lazy(() => import("./Pages/seo/DbQaMobileSeoPage"));
+const SpecGeneralSeoPage = React.lazy(() => import("./Pages/seo/SpecGeneralSeoPage"));
+const CompaniesGlobalSeoPage = React.lazy(() => import("./Pages/seo/CompaniesGlobalSeoPage"));
+const CompaniesIndianSeoPage = React.lazy(() => import("./Pages/seo/CompaniesIndianSeoPage"));
+const CuratedModulesSeoPage = React.lazy(() => import("./Pages/seo/CuratedModulesSeoPage"));
+import {
+  INTERVIEW_CATEGORY_ROUTES,
+  INTERVIEW_CURATED_MODULE_ROUTES,
+} from "../backend/src/seo/urlRegistry.js";
 const About = React.lazy(() => import("./Pages/About"));
 const GuidesHub = React.lazy(() => import("./Pages/GuidesHub"));
 const GuideArticle = React.lazy(() => import("./Pages/GuideArticle"));
@@ -318,6 +330,43 @@ import CookieConsentBanner from "./Componets/CookieConsentBanner";
 import ContentExperienceShell from "./Componets/ContentExperienceShell";
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
+
+const GLOBAL_COMPANY_SLUGS = new Set([
+  "google",
+  "amazon",
+  "microsoft",
+  "meta",
+  "apple",
+  "netflix",
+  "nvidia",
+  "adobe",
+  "oracle",
+  "salesforce",
+  "ibm",
+  "uber",
+  "atlassian",
+  "cisco",
+  "intel",
+]);
+
+function resolveInterviewSeoElement(entry) {
+  if (entry.moduleId) return <CuratedModulesSeoPage />;
+  if (entry.group === "core") return <CoreTracksSeoPage />;
+  if (entry.group === "programming") return <ProgrammingSeoPage />;
+  if (entry.group === "frontend" || entry.group === "backend") return <FrontendBackendSeoPage />;
+  if (entry.group === "database" || entry.group === "testing" || entry.group === "mobile") {
+    return <DbQaMobileSeoPage />;
+  }
+  if (entry.group === "specializations" || entry.group === "general") return <SpecGeneralSeoPage />;
+  if (entry.group === "companies") {
+    return GLOBAL_COMPANY_SLUGS.has(entry.slug) ? (
+      <CompaniesGlobalSeoPage />
+    ) : (
+      <CompaniesIndianSeoPage />
+    );
+  }
+  return <CoreTracksSeoPage />;
+}
 
 function App() {
   return (
@@ -2358,6 +2407,17 @@ function App() {
 
             {/* SEO / AEO / GEO PUBLIC PAGES */}
             <Route path="/ai-interview" element={<AIInterviewLanding />} />
+            <Route
+              path="/ai-interview/database/sql-dmbs"
+              element={<Navigate to="/ai-interview/database/sql-dbms" replace />}
+            />
+            {[...INTERVIEW_CATEGORY_ROUTES, ...INTERVIEW_CURATED_MODULE_ROUTES].map((entry) => (
+              <Route
+                key={entry.path}
+                path={entry.path}
+                element={resolveInterviewSeoElement(entry)}
+              />
+            ))}
             <Route path="/about" element={<About />} />
             <Route path="/guides" element={<GuidesHub />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />

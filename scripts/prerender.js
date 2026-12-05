@@ -24,6 +24,11 @@ import { buildSiteManifest } from "./lib/routeManifest.mjs";
 import { writeGeneratedManifest } from "./sync_manifest.mjs";
 import { generateLlmsFiles } from "./lib/llmsGenerator.mjs";
 import { createModuleContentRenderer } from "./lib/moduleContentRenderer.mjs";
+import {
+  renderInterviewDirectoryHtml,
+  renderInterviewSeoPageHtml,
+} from "./lib/interviewSeoPrerender.mjs";
+import { getInterviewSeoPage } from "../backend/src/seo/seoContentBuilder.js";
 import { getRelatedGuidesForTopic } from "../src/utils/interviewParams.js";
 
 const {
@@ -63,15 +68,17 @@ function escapeHtml(str) {
 function renderBreadcrumbHtml(breadcrumbSchema) {
   if (!breadcrumbSchema?.itemListElement?.length) return "";
   const items = breadcrumbSchema.itemListElement;
-  return `<nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #78716c;">${items
+  const listItems = items
     .map((item, idx) => {
       const href = item.item.replace("https://prepspaces.com", "") || "/";
+      const sep = idx > 0 ? `<span aria-hidden="true" style="margin: 0 0.45rem; color: #a8a29e;">/</span>` : "";
       if (idx === items.length - 1) {
-        return `<span style="color: #1c1917; font-weight: 600;">${escapeHtml(item.name)}</span>`;
+        return `<li style="display: inline-flex; align-items: center;">${sep}<a href="${escapeHtml(href)}" aria-current="page" style="color: #1c1917; font-weight: 600; text-decoration: none;">${escapeHtml(item.name)}</a></li>`;
       }
-      return `<a href="${escapeHtml(href)}" style="color: #ea580c; text-decoration: none; font-weight: 600;">${escapeHtml(item.name)}</a>`;
+      return `<li style="display: inline-flex; align-items: center;">${sep}<a href="${escapeHtml(href)}" style="color: #ea580c; text-decoration: none; font-weight: 600;">${escapeHtml(item.name)}</a></li>`;
     })
-    .join(" &rarr; ")}</nav>`;
+    .join("");
+  return `<nav aria-label="Breadcrumb" style="margin-bottom: 1.5rem; font-size: 0.875rem; color: #78716c;"><ol style="display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0;">${listItems}</ol></nav>`;
 }
 
 function removeSubfolderIndexHtml(dir) {
@@ -159,7 +166,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     conceptParts.length === 1 ? getConceptCategory(conceptParts[0]) : null;
   const matchedConcept =
     conceptParts.length === 2 ? getConceptByPath(conceptParts[0], conceptParts[1]) : null;
-  const isArticleLike = Boolean(matchedGuide || matchedConcept);
+  const isArticleLike = Boolean(matchedGuide || matchedConcept || route.startsWith("/ai-interview/"));
 
   // Build Breadcrumbs & Schema JSON-LD from unified shared builder
   const breadcrumbSchema = isNoindex
@@ -462,6 +469,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
             <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">Frequently Asked Questions About AI Interviews</h2>
             ${faqHtml}
           </article>
+          ${renderInterviewDirectoryHtml()}
           <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min)</a>
             <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse free courses</a>
@@ -472,6 +480,11 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         </main>
       </div>
     </div>`;
+  } else if (route.startsWith("/ai-interview/")) {
+    const resolvedSeo = getInterviewSeoPage(route);
+    semanticContent = resolvedSeo?.page
+      ? renderInterviewSeoPageHtml(resolvedSeo.page, breadcrumbHtml)
+      : "";
   } else if (route === "/about") {
     const workflowHtml = ABOUT_PAGE.whatIsPrepSpacesEntity.workflowSteps
       .map((s) => `<li>${escapeHtml(s)}</li>`)

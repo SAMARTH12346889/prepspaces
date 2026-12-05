@@ -3,6 +3,12 @@ import path from "path";
 import assert from "assert";
 import { fileURLToPath } from "url";
 import { buildSiteManifest } from "./lib/routeManifest.mjs";
+import {
+  ALL_INTERVIEW_SEO_ROUTES,
+  INTERVIEW_CATEGORY_ROUTES,
+  INTERVIEW_CURATED_MODULE_ROUTES,
+} from "../backend/src/seo/urlRegistry.js";
+import { interviewRouter } from "../backend/src/routes/interviewRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,6 +56,17 @@ let failed = 0;
 function check(name, fn) {
   try {
     fn();
+    console.log(`  ✓ ${name}`);
+    passed++;
+  } catch (err) {
+    console.error(`  ✗ ${name}: ${err.message}`);
+    failed++;
+  }
+}
+
+async function checkAsync(name, fn) {
+  try {
+    await fn();
     console.log(`  ✓ ${name}`);
     passed++;
   } catch (err) {
@@ -750,6 +767,70 @@ check("Phase 5.2 – 5.6: Answer-first, accessible tables, freshness/reviewer + 
 
   const seoContentSrc = fs.readFileSync(path.join(projectRoot, "src/data/seoContent.js"), "utf8");
   assert.ok(seoContentSrc.includes("TODO(editorial)"), "Missing Rule 4 editorial TODO marker for founder/reviewer bio");
+});
+
+check("Phase 6: All 139 AI Interview category, company, and module SEO pages + redirect alias", () => {
+  assert.strictEqual(INTERVIEW_CATEGORY_ROUTES.length, 111, "Expected 111 category & company landing pages");
+  assert.strictEqual(INTERVIEW_CURATED_MODULE_ROUTES.length, 28, "Expected 28 curated deep module pages");
+  assert.strictEqual(ALL_INTERVIEW_SEO_ROUTES.length, 139, "Expected 139 total AI interview SEO routes");
+
+  const aiHubHtml = fs.readFileSync(path.join(distDir, "ai-interview.html"), "utf8");
+  const sitemapXml = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
+  const llmsTxt = fs.readFileSync(path.join(distDir, "llms.txt"), "utf8");
+  const llmsFullTxt = fs.readFileSync(path.join(distDir, "llms-full.txt"), "utf8");
+  const redirectsTxt = fs.readFileSync(path.join(distDir, "_redirects"), "utf8");
+
+  assert.ok(
+    redirectsTxt.includes("/ai-interview/database/sql-dmbs /ai-interview/database/sql-dbms 301"),
+    "Missing 301 redirect rule for /ai-interview/database/sql-dmbs"
+  );
+  assert.ok(
+    fs.existsSync(path.join(distDir, "ai-interview/database/sql-dbms.html")),
+    "Missing canonical /ai-interview/database/sql-dbms.html"
+  );
+
+  for (const entry of ALL_INTERVIEW_SEO_ROUTES) {
+    const htmlPath = path.join(distDir, `${entry.path.slice(1)}.html`);
+    assert.ok(fs.existsSync(htmlPath), `Missing prerendered HTML for ${entry.path}`);
+    assert.ok(sitemapXml.includes(`<loc>https://prepspaces.com${entry.path}</loc>`), `Missing ${entry.path} in sitemap.xml`);
+    assert.ok(aiHubHtml.includes(`href="${entry.path}"`), `/ai-interview hub missing internal link to ${entry.path}`);
+    assert.ok(llmsFullTxt.includes(`https://prepspaces.com${entry.path}`), `llms-full.txt missing ${entry.path}`);
+
+    const html = fs.readFileSync(htmlPath, "utf8");
+    assert.ok(html.includes("Quick Interview Answer"), `${entry.path} missing extractable Quick Interview Answer`);
+    assert.ok(html.includes('aria-label="Breadcrumb"'), `${entry.path} missing accessible Breadcrumb nav`);
+    assert.ok(!html.includes('"@type":"Course"'), `${entry.path} must not emit Course JSON-LD`);
+    assert.ok(!html.includes('"@type":"AggregateRating"'), `${entry.path} must not emit AggregateRating`);
+    if (entry.group === "companies") {
+      assert.ok(
+        html.includes("Independent Simulation Notice") && html.includes("not affiliated"),
+        `Company page ${entry.path} missing non-affiliation simulation notice`
+      );
+    }
+  }
+
+  for (const catEntry of INTERVIEW_CATEGORY_ROUTES) {
+    assert.ok(llmsTxt.includes(`https://prepspaces.com${catEntry.path}`), `llms.txt missing ${catEntry.path}`);
+  }
+});
+
+await checkAsync("Phase 6 API: Backend GET /seo/manifest and GET /seo/page return 200 & valid payloads", async () => {
+  const mRes = await interviewRouter.request("http://localhost/seo/manifest");
+  assert.strictEqual(mRes.status, 200);
+  const mJson = await mRes.json();
+  assert.strictEqual(mJson.totalSeoPages, 139);
+
+  const pRes = await interviewRouter.request("http://localhost/seo/page?path=/ai-interview/companies/google");
+  assert.strictEqual(pRes.status, 200);
+  const pJson = await pRes.json();
+  assert.strictEqual(pJson.page.companyId, "google");
+  assert.ok(pJson.page.questions.length >= 6);
+
+  const aRes = await interviewRouter.request("http://localhost/seo/page?path=/ai-interview/database/sql-dmbs");
+  assert.strictEqual(aRes.status, 200);
+  const aJson = await aRes.json();
+  assert.strictEqual(aJson.isRedirectAlias, true);
+  assert.strictEqual(aJson.redirectTo, "/ai-interview/database/sql-dbms");
 });
 
 console.log(`\n==============================================`);

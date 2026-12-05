@@ -10,6 +10,11 @@ import {
   CONCEPT_CATEGORIES,
   getConceptsByCategory,
 } from "../../src/data/conceptsIndex.js";
+import {
+  INTERVIEW_CATEGORY_ROUTES,
+  INTERVIEW_CURATED_MODULE_ROUTES,
+  INTERVIEW_GROUP_LABELS,
+} from "../../backend/src/seo/urlRegistry.js";
 
 /**
  * Generates clean UTF-8 `llms.txt` and `llms-full.txt` strictly from the verified manifest.
@@ -34,9 +39,19 @@ export function generateLlmsFiles(manifest) {
     return `- [${cat.title}](${BASE_URL}${cat.route}) (${count} concepts) — ${cat.overview}`;
   }).join("\n");
 
+  const interviewDirectoryShort = Object.entries(INTERVIEW_GROUP_LABELS)
+    .map(([groupKey, groupTitle]) => {
+      const items = INTERVIEW_CATEGORY_ROUTES.filter((r) => r.group === groupKey);
+      if (items.length === 0) return "";
+      const links = items.map((i) => `[${i.shortTitle}](${BASE_URL}${i.path})`).join(", ");
+      return `- **${groupTitle} (${items.length})**: ${links}`;
+    })
+    .filter(Boolean)
+    .join("\n");
+
   const llmsTxt = `# PrepSpaces — AI Mock Interview Practice & Engineering Curriculum
 
-> PrepSpaces (${BASE_URL}/) is an engineering interview preparation and open technical learning platform. Learners can practice voice-based AI mock interviews across ${counts.interviewTrackCount} unlocked tracks (${counts.interviewModuleCount} modules) with automated 1–10 rubric reports, and study ${counts.trackCount} free engineering tracks (${counts.moduleCount} total modules), ${counts.conceptCount} technical concept guides across ${counts.conceptCategoryCount} topic hubs, and ${counts.guideCount} interview playbooks.
+> PrepSpaces (${BASE_URL}/) is an engineering interview preparation and open technical learning platform. Learners can practice voice-based AI mock interviews across ${counts.interviewSeoCategoryCount} specialized interview categories & company simulations and ${counts.interviewSeoModuleCount} deep module guides with automated 1–10 rubric reports, plus study ${counts.trackCount} free engineering tracks (${counts.moduleCount} total modules), ${counts.conceptCount} technical concept guides across ${counts.conceptCategoryCount} topic hubs, and ${counts.guideCount} interview playbooks.
 
 ## Core Pages
 - [PrepSpaces Home](${BASE_URL}/) — ${HOME_PAGE.description}
@@ -48,6 +63,9 @@ export function generateLlmsFiles(manifest) {
 
 ## Engineering Masterclass Tracks (${counts.trackCount} Courses, ${counts.moduleCount} Modules)
 ${trackLinesShort}
+
+## Dedicated AI Mock Interview Categories & Company Tracks (${counts.interviewSeoCategoryCount} Categories + ${counts.interviewSeoModuleCount} Deep Modules)
+${interviewDirectoryShort}
 
 ## Technical Concept Library (${counts.conceptCategoryCount} Hubs, ${counts.conceptCount} Concepts)
 ${conceptHubLines}
@@ -88,9 +106,25 @@ ${guideLines}
     (c) => `- [${c.title}](${BASE_URL}${c.route}) (${c.modules} modules) — ${c.summary}`
   ).join("\n");
 
+  const interviewCategoryFullSections = Object.entries(INTERVIEW_GROUP_LABELS)
+    .map(([groupKey, groupTitle]) => {
+      const items = INTERVIEW_CATEGORY_ROUTES.filter((r) => r.group === groupKey);
+      if (items.length === 0) return "";
+      const lines = items
+        .map((i) => `- [${i.h1}](${BASE_URL}${i.path}) — ${i.metaDescription}`)
+        .join("\n");
+      return `#### ${groupTitle} (${items.length})\n${lines}`;
+    })
+    .filter(Boolean)
+    .join("\n\n");
+
+  const interviewModuleFullLines = INTERVIEW_CURATED_MODULE_ROUTES.map(
+    (m) => `- [${m.h1}](${BASE_URL}${m.path}) — ${m.metaDescription}`
+  ).join("\n");
+
   const llmsFullTxt = `# PrepSpaces — Complete Platform Knowledge & Curriculum Map
 
-> Official canonical content map for PrepSpaces (${BASE_URL}/). Generated from the single route manifest: ${counts.indexablePageCount} indexable URLs spanning ${counts.trackCount} engineering courses (${counts.moduleCount} modules), ${counts.conceptCount} technical concept guides (${counts.conceptCategoryCount} topic hubs), ${counts.guideCount} interview guides, and the voice AI mock interview platform.
+> Official canonical content map for PrepSpaces (${BASE_URL}/). Generated from the single route manifest: ${counts.indexablePageCount} indexable URLs spanning ${counts.interviewSeoCategoryCount} AI interview category & company pages, ${counts.interviewSeoModuleCount} deep interview module guides, ${counts.trackCount} engineering courses (${counts.moduleCount} modules), ${counts.conceptCount} technical concept guides (${counts.conceptCategoryCount} topic hubs), ${counts.guideCount} interview guides, and the voice AI mock interview platform.
 
 ## Core Platform & AI Interview Overview
 - [Home](${BASE_URL}/) — ${HOME_PAGE.whatIsPrepSpaces}
@@ -98,8 +132,14 @@ ${guideLines}
 - [Curriculum Hub](${BASE_URL}/learning) — Browse all ${counts.trackCount} engineering tracks (${counts.moduleCount} modules).
 - [About PrepSpaces](${BASE_URL}/about) — ${ABOUT_PAGE.missionSummary}
 
-### AI Mock Interview Supported Tracks (${counts.interviewTrackCount} Tracks, ${counts.interviewModuleCount} Modules)
+### AI Mock Interview Supported Tracks (${counts.interviewTrackCount} Flagship Courses, ${counts.interviewModuleCount} Modules)
 ${aiInterviewTrackList}
+
+### Dedicated AI Mock Interview Categories & Company Profiles (${counts.interviewSeoCategoryCount} Pages)
+${interviewCategoryFullSections}
+
+### Curated Deep-Dive Interview Module Guides (${counts.interviewSeoModuleCount} Modules)
+${interviewModuleFullLines}
 
 ## Interview Preparation Guides (${counts.guideCount} Guides)
 - [Guides Hub](${BASE_URL}/guides)

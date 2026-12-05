@@ -7,6 +7,11 @@ import {
   getGuideBySlug,
 } from "../data/seoContent.js";
 import generatedManifest from "../data/generatedManifest.js";
+import {
+  EDITORIAL_LAST_UPDATED,
+  EDITORIAL_PUBLISHED,
+  resolveInterviewSeoRoute,
+} from "../../backend/src/seo/urlRegistry.js";
 
 export const OG_IMAGE_URL = `${BASE_URL}/og-cover.png`;
 
@@ -168,6 +173,49 @@ export function buildBreadcrumbSchema(pathname, title, { tracks = generatedManif
       });
     }
   }
+  // 3b. /ai-interview/* categories, company simulations, and curated module deep-dives
+  else if (cleanPath.startsWith("/ai-interview/")) {
+    itemListElement.push({
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI Interview Practice",
+      "item": `${BASE_URL}/ai-interview`,
+    });
+    const resolved = resolveInterviewSeoRoute(cleanPath);
+    const entry = resolved && !resolved.isRedirectAlias ? resolved.entry : null;
+    if (entry?.parentPath) {
+      const parentResolved = resolveInterviewSeoRoute(entry.parentPath);
+      const parentEntry = parentResolved?.entry;
+      if (parentEntry) {
+        itemListElement.push({
+          "@type": "ListItem",
+          "position": 3,
+          "name": parentEntry.shortTitle,
+          "item": `${BASE_URL}${parentEntry.path}`,
+        });
+        itemListElement.push({
+          "@type": "ListItem",
+          "position": 4,
+          "name": entry.shortTitle || cleanCurrentTitle,
+          "item": `${BASE_URL}${entry.path}`,
+        });
+      } else {
+        itemListElement.push({
+          "@type": "ListItem",
+          "position": 3,
+          "name": entry.shortTitle || cleanCurrentTitle,
+          "item": `${BASE_URL}${entry.path}`,
+        });
+      }
+    } else {
+      itemListElement.push({
+        "@type": "ListItem",
+        "position": 3,
+        "name": entry?.shortTitle || cleanCurrentTitle,
+        "item": `${BASE_URL}${entry?.path || cleanPath}`,
+      });
+    }
+  }
   // 4. Top-level pages (/ai-interview, /about, /privacy-policy, /terms-of-service, etc.)
   else {
     itemListElement.push({
@@ -278,6 +326,49 @@ export function buildPageJsonLdMap(pathname, meta, {
         "name": faq.question,
         "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
       })),
+    };
+    return result;
+  }
+
+  // 2b. /ai-interview/* dedicated SEO landing pages (WebPage + TechArticle; no fabricated Course/AggregateRating)
+  if (cleanPath.startsWith("/ai-interview/")) {
+    const resolved = resolveInterviewSeoRoute(cleanPath);
+    const entry = resolved && !resolved.isRedirectAlias ? resolved.entry : null;
+    if (!entry) return result;
+
+    result["jsonld-webpage"] = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": meta.title,
+      "description": meta.description,
+      "url": meta.canonical,
+      "isPartOf": { "@id": `${BASE_URL}/#website` },
+      "datePublished": EDITORIAL_PUBLISHED,
+      "dateModified": EDITORIAL_LAST_UPDATED,
+      "publisher": orgRef,
+    };
+
+    result["jsonld-techarticle"] = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": cleanTitle || entry.h1,
+      "description": meta.description,
+      "url": meta.canonical,
+      "image": OG_IMAGE_URL,
+      "inLanguage": "en",
+      "proficiencyLevel": entry.moduleId ? "Intermediate to Expert" : "Beginner to Expert",
+      "datePublished": EDITORIAL_PUBLISHED,
+      "dateModified": EDITORIAL_LAST_UPDATED,
+      "author": orgRef,
+      "publisher": orgRef,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": meta.canonical,
+      },
+      "isPartOf": {
+        "@type": "WebPage",
+        "@id": entry.parentPath ? `${BASE_URL}${entry.parentPath}` : `${BASE_URL}/ai-interview`,
+      },
     };
     return result;
   }

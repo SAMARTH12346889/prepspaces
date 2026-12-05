@@ -4,6 +4,9 @@ import { recordRouteNavigation } from "../services/analyticsService";
 import { scheduleAdSenseForRoute } from "../services/adSenseService";
 import { BRAND_INFO } from "../data/seoContent";
 import { BASE_URL, routeMeta } from "../data/routeMeta";
+import { getAllInterviewSeoRouteMeta } from "../../backend/src/seo/urlRegistry.js";
+
+const INTERVIEW_SEO_ROUTE_META = getAllInterviewSeoRouteMeta();
 import {
   OG_IMAGE_URL,
   buildBreadcrumbSchema,
@@ -69,6 +72,13 @@ function resolveRouteMeta(pathname, conceptsMod = null) {
     return {
       meta: routeMeta[pathname],
       isArticle: pathname.startsWith("/guides/"),
+    };
+  }
+
+  if (INTERVIEW_SEO_ROUTE_META[pathname]) {
+    return {
+      meta: INTERVIEW_SEO_ROUTE_META[pathname],
+      isArticle: true,
     };
   }
 
