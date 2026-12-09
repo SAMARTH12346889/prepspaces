@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useParams, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { getStoredToken } from "../services/authService";
+import { getOrCreateGuestSessionId } from "../services/unlockingService";
+import InterviewReportShell from "../Componets/report/InterviewReportShell";
+import Q1FeedbackPreviewCard from "../Componets/report/Q1FeedbackPreviewCard";
 import {
   Mic,
   MicOff,
@@ -89,69 +93,47 @@ const FALLBACK_AI_QUESTION = {
   active: true,
 };
 
-const SAMPLE_DEMO_REPORT = {
-  overall_rating: 8.0,
-  module_name: "AI Engineering Foundations & Python for AI",
-  overallScore: 80,
-  questions: [
-    {
-      question: "How do AI, machine learning, deep learning, and generative AI relate to one another?",
-      student_answer: "Artificial intelligence is the broad field of intelligent systems. Machine learning allows algorithms to learn from data patterns. Deep learning uses layered neural network representations, and Generative AI produces novel content like images and text.",
-      expected_answer: "Position AI as broad field; Describe ML as data-driven learning; Explain DL layered representations; Describe GenAI as producing new content.",
-      rating: 9,
-      score: 9,
-      overallScore: 9,
-    },
-    {
-      question: "Why is vectorized computation in NumPy dramatically faster than pure Python loops, and how does memory layout affect CPU cache performance?",
-      student_answer: "NumPy uses contiguous C memory arrays which maximizes CPU cache locality and allows SIMD vectorization, avoiding Python loop interpreter overhead.",
-      expected_answer: "Contiguous memory blocks; SIMD processor instructions; CPU cache locality; Eliminating interpreter overhead.",
-      rating: 7,
-      score: 7,
-      overallScore: 7,
-    }
-  ],
-  questionBreakdown: [
-    {
-      question: "How do AI, machine learning, deep learning, and generative AI relate to one another?",
-      student_answer: "Artificial intelligence is the broad field of intelligent systems. Machine learning allows algorithms to learn from data patterns. Deep learning uses layered neural network representations, and Generative AI produces novel content like images and text.",
-      expected_answer: "Position AI as broad field; Describe ML as data-driven learning; Explain DL layered representations; Describe GenAI as producing new content.",
-      rating: 9,
-      score: 9,
-      overallScore: 9,
-    },
-    {
-      question: "Why is vectorized computation in NumPy dramatically faster than pure Python loops, and how does memory layout affect CPU cache performance?",
-      student_answer: "NumPy uses contiguous C memory arrays which maximizes CPU cache locality and allows SIMD vectorization, avoiding Python loop interpreter overhead.",
-      expected_answer: "Contiguous memory blocks; SIMD processor instructions; CPU cache locality; Eliminating interpreter overhead.",
-      rating: 7,
-      score: 7,
-      overallScore: 7,
-    }
-  ]
-};
+function buildInterviewReport(answers = [], trackName = "AI Engineering & Generative AI", courseId = "ai-engineering") {
+  const toRating04 = (val, fallback04 = 0) => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fallback04;
+    if (n <= 4) return Math.max(0, Math.min(4, Math.round(n)));
+    if (n <= 10) return Math.max(0, Math.min(4, Math.round((n / 10) * 4)));
+    return Math.max(0, Math.min(4, Math.round((n / 100) * 4)));
+  };
 
-function buildInterviewReport(answers = [], trackName = "AI Engineering & Generative AI") {
   const formattedQuestions = answers.map((a, idx) => {
+    const qId = a.questionId || a.id || `q_${idx + 1}`;
     const qText = a.questionText || a.question || `Question ${idx + 1}`;
-    const studentAns = (a.candidateTranscript || a.transcript || "").trim() || "No answer provided.";
+    const studentAns = (a.candidateTranscript || a.transcript || a.student_answer || "").trim() || "No answer provided.";
     const words = studentAns === "No answer provided." ? [] : studentAns.split(/\s+/).filter(Boolean);
+    const echoDetected = Boolean(a.is_question_echo || a.isQuestionEcho || isQuestionEcho(studentAns, qText));
 
-    let rating = 0;
-    if (words.length < 3 || studentAns === "No answer provided.") {
-      rating = 0;
-    } else if (a.rating !== undefined && a.rating !== null) {
-      rating = Math.max(0, Math.min(10, Math.round(Number(a.rating))));
-    } else if (a.score !== undefined && a.score !== null) {
-      rating = Math.max(0, Math.min(10, Math.round(Number(a.score))));
-    } else if (a.overallScore !== undefined && a.overallScore !== null) {
-      rating = Math.max(0, Math.min(10, Math.round(Number(a.overallScore))));
+    let rating04 = 0;
+    let score100 = 0;
+    let evaluated = null;
+
+    if (echoDetected || words.length < 3 || studentAns === "No answer provided.") {
+      rating04 = 0;
+      score100 = 0;
+    } else if (a.rating_0_4 !== undefined && a.rating_0_4 !== null) {
+      rating04 = toRating04(a.rating_0_4, 0);
+      score100 = Number.isFinite(Number(a.score_100))
+        ? Math.max(0, Math.min(100, Math.round(Number(a.score_100))))
+        : Math.round((rating04 / 4) * 100);
+    } else if (a.rating04 !== undefined && a.rating04 !== null) {
+      rating04 = toRating04(a.rating04, 0);
+      score100 = Math.round((rating04 / 4) * 100);
+    } else if (a.score_100 !== undefined && a.score_100 !== null) {
+      score100 = Math.max(0, Math.min(100, Math.round(Number(a.score_100))));
+      rating04 = toRating04(score100, 0);
     } else {
-      const evaluated = evaluateAnswerWithRubric(a, studentAns, a.inputMode || "voice");
-      rating = evaluated.rating ?? evaluated.score ?? 0;
+      evaluated = evaluateAnswerWithRubric(a, studentAns, a.inputMode || "voice");
+      rating04 = evaluated.rating_0_4 ?? 0;
+      score100 = evaluated.score_100 ?? Math.round((rating04 / 4) * 100);
     }
 
-    let expectedAnswer = a.expectedAnswer || "";
+    let expectedAnswer = a.reference_answer || a.expected_answer || a.expectedAnswer || "";
     if (!expectedAnswer) {
       if (a.context) {
         expectedAnswer = a.context.replace(/^Expected focus areas:\s*/i, "").trim();
@@ -164,27 +146,94 @@ function buildInterviewReport(answers = [], trackName = "AI Engineering & Genera
       }
     }
 
+    const answerStatus = echoDetected
+      ? "question_echo"
+      : (a.answerStatus || a.answer_status || (words.length < 3 ? "unanswered" : "evaluated"));
+
     return {
+      questionId: qId,
+      questionNumber: a.questionNumber || idx + 1,
+      parentQuestionId: a.parentQuestionId || null,
+      isFollowUp: Boolean(a.isFollowUp),
+      topic: a.competency || a.topic || trackName,
       question: qText,
+      questionText: qText,
       student_answer: studentAns,
+      candidateTranscript: studentAns,
       expected_answer: expectedAnswer,
-      rating,
-      score: rating,
-      overallScore: rating,
+      reference_answer: expectedAnswer,
+      why_reference_is_stronger: "Covers exact concepts, edge cases, and practical trade-offs directly.",
+      rating_0_4: rating04,
+      score_100: score100,
+      rating_label: evaluated?.rating_label || ["No valid answer", "Very weak", "Partially correct", "Good", "Strong"][rating04],
+      is_question_echo: echoDetected,
+      answer_status: answerStatus,
+      reasoning: echoDetected
+        ? "The submitted response repeated or paraphrased the interview question without providing a substantive answer."
+        : (a.feedback || evaluated?.feedback || "Evaluated locally while offline using the PrepSpaces question rubric."),
+      evidence: !echoDetected && words.length >= 3 ? [studentAns.slice(0, 140)] : [],
+      strengths: echoDetected ? [] : (a.strengths || evaluated?.strengths || []),
+      missing_concepts: a.missedPoints || evaluated?.missedPoints || [],
+      improvements: a.improvements || evaluated?.improvements || [],
+      dimension_breakdown: [
+        { key: "technical_accuracy", label: "Technical Accuracy", weight: 0.3, score04: rating04, score100 },
+        { key: "problem_solving", label: "Problem-Solving & Reasoning", weight: 0.25, score04: rating04, score100 },
+        { key: "completeness_depth", label: "Completeness & Depth", weight: 0.2, score04: rating04, score100 },
+        { key: "practical_application", label: "Practical Application", weight: 0.15, score04: rating04, score100 },
+        { key: "communication_clarity", label: "Communication Clarity", weight: 0.1, score04: rating04, score100 },
+      ],
     };
   });
 
-  const totalRating = formattedQuestions.reduce((sum, q) => sum + (Number(q.rating) || 0), 0);
-  const avgRating = formattedQuestions.length > 0
-    ? Number((totalRating / formattedQuestions.length).toFixed(1))
-    : 0.0;
+  const evaluated = formattedQuestions.filter((q) => q.answer_status === "evaluated" || q.answer_status === "question_echo");
+  const totalScore100 = formattedQuestions.reduce((sum, q) => sum + (Number(q.score_100) || 0), 0);
+  const overall100 = formattedQuestions.length > 0 ? Math.round(totalScore100 / formattedQuestions.length) : 0;
+  const overallRating04 = Number(((overall100 / 100) * 4).toFixed(2));
 
   return {
-    overall_rating: avgRating,
+    interview_id: `local_${Date.now().toString(36)}`,
+    overall_score: overall100,
+    overall_rating_0_4: overallRating04,
+    grade: overall100 >= 85 ? "A" : overall100 >= 70 ? "B" : overall100 >= 50 ? "C" : "F",
     module_name: trackName,
-    overallScore: Math.round(avgRating * 10),
+    course_title: trackName,
+    course_id: courseId,
+    interview_category: "technical",
+    rubric_version: "2026.1",
+    interview_date: new Date().toISOString(),
+    duration_seconds: 180,
+    evaluated_questions_count: evaluated.length,
+    unanswered_questions_count: formattedQuestions.filter((q) => q.answer_status === "unanswered").length,
+    technical_failure_count: 0,
+    total_questions_count: formattedQuestions.length,
+    performance_summary: `You completed ${formattedQuestions.length} interview questions with an overall rubric score of ${overall100}/100 (${evaluated.length} evaluated). Review per-question explanations below.`,
+    skill_scores: formattedQuestions[0]?.dimension_breakdown || [],
+    strengths: evaluated.filter((q) => q.score_100 >= 70).slice(0, 3).map((q) => `Q${q.questionNumber}: ${q.topic}`),
+    improvement_areas: formattedQuestions.filter((q) => q.score_100 < 70).slice(0, 3).map((q) => `Q${q.questionNumber}: ${q.topic}`),
     questions: formattedQuestions,
+    answer_evaluations: formattedQuestions,
     questionBreakdown: formattedQuestions,
+    concept_analysis: {
+      strong_concepts: evaluated.filter((q) => q.score_100 >= 75).map((q) => ({ concept: q.topic, evidence: q.evidence[0], question_numbers: [q.questionNumber], competencies: [] })),
+      partially_understood_concepts: evaluated.filter((q) => q.score_100 >= 45 && q.score_100 < 75).map((q) => ({ concept: q.topic, evidence: q.evidence[0], question_numbers: [q.questionNumber], competencies: [] })),
+      knowledge_gaps: formattedQuestions.filter((q) => q.score_100 < 45).map((q) => ({ concept: q.topic, missing_detail: "Requires deeper coverage.", question_numbers: [q.questionNumber], competencies: [] })),
+    },
+    improvement_plan: {
+      course_id: courseId,
+      course_title: trackName,
+      course_route: "/learning",
+      priority_topics: [],
+      recommended_modules: [],
+      targeted_exercises: [],
+      next_interview_practice: [
+        {
+          title: `Retake ${trackName}`,
+          description: "Start a fresh mock session to apply improvements.",
+          route: `/interview?courseId=${encodeURIComponent(courseId)}&moduleId=all`,
+        },
+      ],
+    },
+    report_status: "ready",
   };
 }
 
@@ -276,9 +325,34 @@ class InterviewErrorBoundary extends React.Component {
 function InterviewRoomInner() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { id: routeReportId } = useParams();
   const { goBack } = useSafeBack("/");
   const auth = useAuth();
   const logout = auth?.logout || (() => { window.location.href = "/"; });
+  const searchParams = new URLSearchParams(location.search);
+  const queryCourseId = searchParams.get("courseId");
+  const queryModuleId = searchParams.get("moduleId");
+  const targetReportId = routeReportId || searchParams.get("id") || null;
+  const isResultsRoute = location.pathname.startsWith("/interview/results");
+
+  const getCandidateUid = useCallback(() => {
+    const authUid = auth?.user?.id || auth?.user?.email || null;
+    if (authUid) return String(authUid);
+    return getOrCreateGuestSessionId();
+  }, [auth?.user?.id, auth?.user?.email]);
+
+  const buildAuthHeaders = useCallback(
+    (extra = {}) => {
+      const headers = {
+        "x-guest-session-id": getOrCreateGuestSessionId(),
+        ...extra,
+      };
+      const tok = auth?.token || getStoredToken() || "";
+      if (tok) headers["Authorization"] = `Bearer ${tok}`;
+      return headers;
+    },
+    [auth?.token]
+  );
   const {
     engine,
     registerInterviewActions,
@@ -329,7 +403,34 @@ function InterviewRoomInner() {
   const playQuestionAudioRef = useRef(null);
   const stopQuestionAudioRef = useRef(null);
   const [sessionLoading, setSessionLoading] = useState(true);
-  const [finalReport, setFinalReport] = useState(null);
+  const [finalReport, setFinalReport] = useState(() => {
+    if (!isResultsRoute || !targetReportId) return null;
+    try {
+      const raw = sessionStorage.getItem("prepspaces_last_interview_report");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (
+          parsed?.interview_id === targetReportId &&
+          (!auth?.user?.id || !parsed?.owner_user_id || parsed.owner_user_id === auth.user.id)
+        ) {
+          return parsed;
+        }
+      }
+    } catch {}
+    return null;
+  });
+  const finalReportRef = useRef(null);
+  finalReportRef.current = finalReport;
+  const [reportStudio, setReportStudio] = useState({ rewrites: {}, retries: {} });
+  const [pastReports, setPastReports] = useState([]);
+  const [reportLoading, setReportLoading] = useState(false);
+  const [reportError, setReportError] = useState(null);
+  const [retryingSynthesis, setRetryingSynthesis] = useState(false);
+  const [retryError, setRetryError] = useState(null);
+  const [q1PreviewData, setQ1PreviewData] = useState(null);
+  const [isSubmittingAnswer, setIsSubmittingAnswer] = useState(false);
+  const transcriptionFailureRef = useRef(false);
+  const inFlightAnswerSyncsRef = useRef([]);
 
   // Audio Playback & Groq Whisper transcription state
   const [isPlayingQuestion, setIsPlayingQuestion] = useState(false);
@@ -372,9 +473,11 @@ function InterviewRoomInner() {
     setTurnState(newState);
   }, []);
 
-  // Course & Module Selection (Dynamic Course & Module dropdowns)
-  const [selectedCourse, setSelectedCourse] = useState("ai-engineering");
-  const [selectedModule, setSelectedModule] = useState("all");
+  // Course & Module Selection (Dynamic Course & Module dropdowns, initialized from ?courseId & ?moduleId if provided)
+  const [selectedCourse, setSelectedCourse] = useState(() =>
+    queryCourseId && getCourseById(queryCourseId)?.id === queryCourseId ? queryCourseId : "ai-engineering"
+  );
+  const [selectedModule, setSelectedModule] = useState(() => queryModuleId || "all");
   const currentCourse = React.useMemo(
     () => getCourseById(selectedCourse),
     [selectedCourse]
@@ -386,8 +489,9 @@ function InterviewRoomInner() {
 
   // Timer state
   const [timeRemaining, setTimeRemaining] = useState(180); // 3 mins
-  const [activeTab, setActiveTab] = useState("interview"); // 'preflight', 'interview', 'report'
-  const [expandedQuestion, setExpandedQuestion] = useState(null);
+  const [activeTab, setActiveTab] = useState(() =>
+    location.pathname.startsWith("/interview/results") ? "report" : "preflight"
+  ); // 'preflight', 'interview', 'report'
 
   // Centralized Slot Allocation, FIFO Waiting Queue & Cooldown Notification state
   const [queueState, setQueueState] = useState({
@@ -409,6 +513,7 @@ function InterviewRoomInner() {
     const sendHeartbeat = () => {
       fetch(`${API_URL}/api/interviews/${session.id}/heartbeat`, {
         method: "POST",
+        headers: buildAuthHeaders(),
         keepalive: true,
       }).catch(() => {});
     };
@@ -676,6 +781,7 @@ function InterviewRoomInner() {
         cleanText = (data.transcript || "").trim();
       } else {
         console.warn("[VAD/Whisper] Backend transcribe status:", res.status);
+        transcriptionFailureRef.current = true;
       }
 
       // Invalidate if question changed while transcription was in flight
@@ -714,6 +820,7 @@ function InterviewRoomInner() {
       }
     } catch (err) {
       console.warn("[VAD/Whisper] Failed to send utterance to transcribe proxy:", err);
+      transcriptionFailureRef.current = true;
     } finally {
       activeTranscribeCountRef.current = Math.max(0, activeTranscribeCountRef.current - 1);
       if (activeTranscribeCountRef.current === 0) {
@@ -1901,12 +2008,117 @@ function InterviewRoomInner() {
     };
   }, [stopVadLoop]);
 
+  const loadPersistedReport = useCallback(
+    async (interviewIdOverride = null) => {
+      let lookupId = interviewIdOverride || targetReportId;
+      const alreadyMatchingCached =
+        finalReportRef.current?.interview_id &&
+        (!lookupId || finalReportRef.current.interview_id === lookupId);
+      if (!alreadyMatchingCached) {
+        setReportLoading(true);
+      }
+      setReportError(null);
+      const headers = buildAuthHeaders();
+      let fetchedPastList = [];
+
+      try {
+        const listRes = await fetch(`${API_URL}/api/interviews/reports`, { headers });
+        if (listRes.ok) {
+          const listData = await listRes.json().catch(() => ({}));
+          if (Array.isArray(listData.reports)) {
+            fetchedPastList = listData.reports;
+            setPastReports(listData.reports);
+          }
+        }
+      } catch {}
+
+      if (!lookupId) {
+        try {
+          lookupId = localStorage.getItem("prepspaces_last_report_id");
+        } catch {}
+      }
+      if (!lookupId && fetchedPastList.length > 0) {
+        lookupId = fetchedPastList[0].interview_id;
+      }
+
+      if (lookupId && !String(lookupId).startsWith("local_")) {
+        try {
+          const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(lookupId)}/report`, {
+            headers,
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.report) {
+              setFinalReport(data.report);
+              setReportStudio(data.studio || { rewrites: {}, retries: {} });
+              try {
+                localStorage.setItem("prepspaces_last_report_id", lookupId);
+                sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
+              } catch {}
+              setReportLoading(false);
+              return;
+            }
+          } else if (res.status === 401 || res.status === 403) {
+            const errData = await res.json().catch(() => ({}));
+            setFinalReport(null);
+            setReportError(errData.message || "You do not have permission to access this interview report.");
+            setReportLoading(false);
+            return;
+          }
+        } catch (err) {
+          console.warn("[InterviewRoom] Failed to load persisted report from API:", err);
+        }
+      }
+
+      // Offline / local mock report fallback strictly scoped to current user's sessionStorage record
+      try {
+        const cachedRaw = sessionStorage.getItem("prepspaces_last_interview_report");
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (!lookupId || cached?.interview_id === lookupId || String(lookupId).startsWith("local_")) {
+            setFinalReport(cached);
+            setReportLoading(false);
+            return;
+          }
+        }
+      } catch {}
+
+      setFinalReport(null);
+      setReportLoading(false);
+    },
+    [buildAuthHeaders, targetReportId]
+  );
+
   /* =========================================================
      SESSION INITIALIZATION & BACKEND STATE SYNC
   ========================================================= */
   const initializeSession = useCallback(async (courseOverride = null, moduleOverride = null) => {
     setSessionLoading(true);
     try {
+      const currentlyOnResults =
+        window.location.pathname.startsWith("/interview/results") &&
+        courseOverride === null &&
+        moduleOverride === null;
+
+      if (currentlyOnResults) {
+        setActiveTab("report");
+        const liveUrlId = new URLSearchParams(window.location.search).get("id") || targetReportId;
+        if (
+          finalReportRef.current?.interview_id &&
+          (!liveUrlId || finalReportRef.current.interview_id === liveUrlId)
+        ) {
+          fetch(`${API_URL}/api/interviews/reports`, { headers: buildAuthHeaders() })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => {
+              if (Array.isArray(d?.reports)) setPastReports(d.reports);
+            })
+            .catch(() => {});
+          return;
+        }
+        await loadPersistedReport();
+        return;
+      }
+
       const activeCourseId = courseOverride !== null ? courseOverride : selectedCourse;
       const activeModuleId = moduleOverride !== null ? moduleOverride : selectedModule;
 
@@ -1920,18 +2132,17 @@ function InterviewRoomInner() {
 
       if (cachedId) {
         try {
-          const res = await fetch(`${API_URL}/api/interviews/${cachedId}`);
+          const res = await fetch(`${API_URL}/api/interviews/${cachedId}`, {
+            headers: buildAuthHeaders(),
+          });
           if (res.ok) {
             const data = await res.json();
-            const isResultsRoute = location.pathname === "/interview/results";
-            const canResume =
-              data.session &&
-              (data.session.status === "ACTIVE" || (isResultsRoute && data.session.status === "COMPLETED"));
+            const canResume = data.session && data.session.status === "ACTIVE";
             if (canResume) {
               const sessMod = String(data.session.moduleId || "all").toUpperCase();
               const reqMod = String(activeModuleId || "all").toUpperCase();
               if (sessMod === reqMod && data.session.courseId === activeCourseId) {
-                // Enforce MAX_QUESTIONS limit on cached active/completed sessions
+                // Enforce MAX_QUESTIONS limit on cached active sessions
                 data.session.maxQuestions = MAX_QUESTIONS;
                 if (data.session.questions && data.session.questions.length > MAX_QUESTIONS) {
                   data.session.questions = data.session.questions.slice(0, MAX_QUESTIONS);
@@ -1951,28 +2162,11 @@ function InterviewRoomInner() {
       if (!activeSession) {
         const course = getCourseById(activeCourseId);
         const moduleObj = getModuleById(activeCourseId, activeModuleId);
-        let candidateUid = auth?.user?.id || auth?.user?.email || null;
-        if (!candidateUid) {
-          try {
-            candidateUid = localStorage.getItem("prepspaces_candidate_uid");
-            if (!candidateUid) {
-              candidateUid = `cand_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-              localStorage.setItem("prepspaces_candidate_uid", candidateUid);
-            }
-          } catch {
-            candidateUid = `cand_${Date.now().toString(36)}`;
-          }
-        }
+        const candidateUid = getCandidateUid();
 
         // Try creating new Interview Session via backend
         try {
-          const authToken = auth?.token || localStorage.getItem("prepspaces_token") || "";
-          const headers = {
-            "Content-Type": "application/json",
-            "x-guest-session-id": String(candidateUid),
-          };
-          if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
-
+          const headers = buildAuthHeaders({ "Content-Type": "application/json" });
           const res = await fetch(`${API_URL}/api/interviews`, {
             method: "POST",
             headers,
@@ -2000,36 +2194,74 @@ function InterviewRoomInner() {
       setSession(activeSession);
       answersRef.current = activeSession.answers || [];
       const qIndex = activeSession.currentQuestionIndex || 0;
-      const q = (activeSession.questions && activeSession.questions[qIndex]) || activeSession.questions?.[0] || FALLBACK_AI_QUESTION;
+      const q =
+        activeSession.activeFollowUp ||
+        (activeSession.questions && activeSession.questions[qIndex]) ||
+        activeSession.questions?.[0] ||
+        FALLBACK_AI_QUESTION;
       setCurrentQuestion(q);
 
-      if (location.pathname === "/interview/results" || activeSession.status === "COMPLETED") {
-        setActiveTab("report");
-        if (activeSession.report) {
-          setFinalReport(activeSession.report);
-        } else {
-          try {
-            const cachedReport = sessionStorage.getItem("prepspaces_last_interview_report");
-            if (cachedReport) {
-              setFinalReport(JSON.parse(cachedReport));
-            } else {
-              setFinalReport(SAMPLE_DEMO_REPORT);
-            }
-          } catch {
-            setFinalReport(SAMPLE_DEMO_REPORT);
-          }
-        }
-      } else {
+      try {
+        sessionStorage.removeItem("prepspaces_last_interview_report");
+      } catch {}
+
+      let savedPreview = null;
+      if (activeSession?.id) {
         try {
-          sessionStorage.removeItem("prepspaces_last_interview_report");
+          const rawPreview = sessionStorage.getItem(`prepspaces_q1_preview_${activeSession.id}`);
+          if (rawPreview) savedPreview = JSON.parse(rawPreview);
         } catch {}
-        if (activeSession.status === "ACTIVE") {
-          setActiveTab("interview");
-          updateTurnState("AI_SPEAKING");
+      }
+
+      if (activeSession.status === "ACTIVE") {
+        if (!auth?.isAuthenticated && (savedPreview || (activeSession.answers && activeSession.answers.length >= 1))) {
+          if (savedPreview?.previewData) {
+            setQ1PreviewData(savedPreview.previewData);
+          } else {
+            const firstAns = activeSession.answers[0];
+            const q1Obj = activeSession.questions?.[0] || q;
+            setQ1PreviewData({
+              questionNumber: 1,
+              questionText: firstAns.questionText || q1Obj.questionText || q1Obj.question,
+              category: firstAns.questionType || q1Obj.questionType || "technical",
+              candidateAnswer: firstAns.candidateTranscript || firstAns.transcript || "",
+              sessionId: activeSession.id,
+              evaluation: {
+                rating_0_4: firstAns.rating_0_4 ?? 0,
+                score_100: firstAns.score_100 ?? 0,
+                rating_label: firstAns.rating_label || "Evaluated",
+                is_question_echo: Boolean(firstAns.is_question_echo),
+                answer_status: firstAns.answerStatus || "evaluated",
+                evaluation_reasoning: firstAns.feedback || "",
+                strengths: firstAns.strengths || [],
+                missing_concepts: firstAns.missedPoints || [],
+                improvement_suggestions: firstAns.improvements || [],
+                reference_answer: firstAns.reference_answer || q1Obj.context || "",
+              },
+            });
+          }
+          setActiveTab("q1_preview");
           stopListening(false);
-        } else {
-          setActiveTab("preflight");
+          return;
         }
+
+        if (savedPreview?.pausedAt && activeSession?.id) {
+          const startKey = `prepspaces_interview_start_${activeSession.id}`;
+          const prevStart = Number(sessionStorage.getItem(startKey)) || activeSession.startedAt || Date.now();
+          const adjustedStart = prevStart + Math.max(0, Date.now() - savedPreview.pausedAt);
+          sessionStorage.setItem(startKey, String(adjustedStart));
+          sessionStorage.removeItem(`prepspaces_q1_preview_${activeSession.id}`);
+          setQ1PreviewData(null);
+        }
+
+        setActiveTab("interview");
+        updateTurnState("AI_SPEAKING");
+        stopListening(false);
+      } else if (activeSession.status === "COMPLETED" && activeSession.report) {
+        setFinalReport(activeSession.report);
+        setActiveTab("report");
+      } else {
+        setActiveTab("preflight");
       }
     } catch (err) {
       console.error("Failed to initialize interview session:", err);
@@ -2040,10 +2272,12 @@ function InterviewRoomInner() {
     } finally {
       setSessionLoading(false);
     }
-  }, [selectedCourse, selectedModule, startListening]);
+  }, [selectedCourse, selectedModule, auth?.isAuthenticated, buildAuthHeaders, getCandidateUid, loadPersistedReport, stopListening, updateTurnState]);
 
   useEffect(() => {
-    startCamera();
+    if (!isResultsRoute) {
+      startCamera();
+    }
     initializeSession();
 
     return () => {
@@ -2063,7 +2297,7 @@ function InterviewRoomInner() {
         } catch {}
       }
     };
-  }, [startCamera, initializeSession]);
+  }, [isResultsRoute, startCamera, initializeSession]);
 
   /* =========================================================
      FULL-SCREEN & PROCTORING EXIT PROTECTION LOGIC
@@ -2230,16 +2464,24 @@ function InterviewRoomInner() {
 
         if (currentQuestion && !alreadyAnsweredCurrent) {
           const inputMode = micEnabledRef.current ? "voice" : "typed";
+          const hasTechFail = !currentSpoken && (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
+          const answerStatus = hasTechFail
+            ? (transcriptionFailureRef.current ? "transcription_failure" : "recording_failure")
+            : undefined;
           const rubric = evaluateAnswerWithRubric(currentQuestion, currentSpoken, inputMode);
           accumulatedAnswers.push({
             questionId: currentQuestion.id,
             questionNumber: currentQuestion.questionNumber || ((session?.currentQuestionIndex || 0) + 1),
+            parentQuestionId: currentQuestion.parentQuestionId || null,
+            isFollowUp: Boolean(currentQuestion.isFollowUp),
+            followUpQuestionText: currentQuestion.isFollowUp ? (currentQuestion.questionText || currentQuestion.question) : null,
             questionText: currentQuestion.questionText || currentQuestion.question,
             competency: currentQuestion.subtopic || currentQuestion.topic || currentQuestion.questionType || "AI Technical Competency",
             candidateTranscript: currentSpoken || "No answer provided.",
-            rating: rubric.rating,
-            score: rubric.score,
-            overallScore: rubric.overallScore,
+            rating_0_4: hasTechFail ? null : rubric.rating_0_4,
+            score_100: hasTechFail ? null : rubric.score_100,
+            rating_label: hasTechFail ? "Technical failure" : rubric.rating_label,
+            is_question_echo: Boolean(!hasTechFail && rubric.isQuestionEcho),
             scores: rubric.scores,
             feedback: rubric.feedback,
             rubricFeedback: rubric.rubricFeedback,
@@ -2247,43 +2489,36 @@ function InterviewRoomInner() {
             missedPoints: rubric.missedPoints || [],
             strengths: rubric.strengths || [],
             improvements: rubric.improvements || [],
-            evaluatedBy: rubric.evaluatedBy,
+            evaluatedBy: hasTechFail ? answerStatus : rubric.evaluatedBy,
+            ...(answerStatus ? { answerStatus, technicalFailureReason: micError || "Speech transcription service interrupted." } : {}),
             inputMode,
           });
+        }
 
-          // Async background Groq evaluation for the draft if answer has >= 3 words
-          const answerWords = currentSpoken ? currentSpoken.split(/\s+/).filter(Boolean) : [];
-          if (answerWords.length >= 3 && currentSessionId && !currentSessionId.startsWith("local_")) {
-            fetch(`${API_URL}/api/interviews/${currentSessionId}/answers`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                questionId: currentQuestion.id,
-                transcript: currentSpoken,
-                inputMode,
-                durationMs: 45000,
-              }),
-            }).catch((e) => console.warn("Background draft evaluation sync notice:", e));
-          }
+        // Wait briefly for any in-flight answer sync so backend reuses saved evaluation without duplicating
+        if (inFlightAnswerSyncsRef.current.length > 0) {
+          await Promise.race([
+            Promise.allSettled(inFlightAnswerSyncsRef.current),
+            new Promise((resolve) => setTimeout(resolve, 2500)),
+          ]);
+          inFlightAnswerSyncsRef.current = [];
         }
 
         if (currentSessionId && !currentSessionId.startsWith("local_")) {
           try {
             const res = await fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: buildAuthHeaders({ "Content-Type": "application/json" }),
               body: JSON.stringify({ reason, answers: accumulatedAnswers }),
             });
             if (res.ok) {
               const data = await res.json();
               if (data.report) {
-                setSession(data.session);
-                setFinalReport(data.report);
                 try {
+                  localStorage.setItem("prepspaces_last_report_id", currentSessionId);
                   sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
                 } catch {}
-                setActiveTab("report");
-                navigate("/interview/results", { replace: true });
+                navigate(`/interview/results?id=${encodeURIComponent(currentSessionId)}`, { replace: true });
                 return;
               }
             }
@@ -2292,14 +2527,24 @@ function InterviewRoomInner() {
           }
         }
 
-        // Direct auto-exit to Results page with full performance report
-        const report = buildInterviewReport(accumulatedAnswers, session?.track || "AI Engineering & Generative AI");
-        setFinalReport(report);
+        // Direct auto-exit to Results page with structured local fallback report when offline
+        const report = buildInterviewReport(
+          accumulatedAnswers,
+          session?.courseTitle || session?.track || "AI Engineering & Generative AI",
+          session?.courseId || selectedCourse
+        );
         try {
+          if (report.interview_id) {
+            localStorage.setItem("prepspaces_last_report_id", report.interview_id);
+          }
           sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(report));
         } catch {}
-        setActiveTab("report");
-        navigate("/interview/results", { replace: true });
+        navigate(
+          report.interview_id
+            ? `/interview/results?id=${encodeURIComponent(report.interview_id)}`
+            : "/interview/results",
+          { replace: true }
+        );
         return;
       }
 
@@ -2307,7 +2552,7 @@ function InterviewRoomInner() {
       if (currentSessionId && !currentSessionId.startsWith("local_")) {
         fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: buildAuthHeaders({ "Content-Type": "application/json" }),
           body: JSON.stringify({ reason: "USER_ENDED" }),
         }).catch((e) => console.warn("End interview notification error:", e));
       }
@@ -2499,7 +2744,10 @@ function InterviewRoomInner() {
     setQueueError("");
     if (session?.id && !session.id.startsWith("local_")) {
       try {
-        await fetch(`${API_URL}/api/interviews/${session.id}/leave-queue`, { method: "POST" });
+        await fetch(`${API_URL}/api/interviews/${session.id}/leave-queue`, {
+          method: "POST",
+          headers: buildAuthHeaders(),
+        });
       } catch (_) {}
     }
   }, [session]);
@@ -2527,6 +2775,7 @@ function InterviewRoomInner() {
     try {
       const res = await fetch(`${API_URL}/api/interviews/${session.id}/start`, {
         method: "POST",
+        headers: buildAuthHeaders(),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -2556,7 +2805,9 @@ function InterviewRoomInner() {
         if (queuePollTimerRef.current) clearInterval(queuePollTimerRef.current);
         queuePollTimerRef.current = setInterval(async () => {
           try {
-            const pollRes = await fetch(`${API_URL}/api/interviews/${session.id}/queue-status`);
+            const pollRes = await fetch(`${API_URL}/api/interviews/${session.id}/queue-status`, {
+              headers: buildAuthHeaders(),
+            });
             if (!pollRes.ok) return;
             const pollData = await pollRes.json();
 
@@ -2605,13 +2856,43 @@ function InterviewRoomInner() {
      * Otherwise advances immediately to next question with ZERO delay
      * Evaluates in background asynchronously using Groq (llama-3.3-70b-versatile)
   ========================================================= */
+  const handleContinueFromQ1Preview = useCallback(async () => {
+    if (!session) return;
+    unlockSpeechAndAudio();
+    if (session.id) {
+      try {
+        const raw = sessionStorage.getItem(`prepspaces_q1_preview_${session.id}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.pausedAt) {
+            const startKey = `prepspaces_interview_start_${session.id}`;
+            const prevStart = Number(sessionStorage.getItem(startKey)) || session.startedAt || Date.now();
+            sessionStorage.setItem(startKey, String(prevStart + Math.max(0, Date.now() - parsed.pausedAt)));
+          }
+          sessionStorage.removeItem(`prepspaces_q1_preview_${session.id}`);
+        }
+      } catch {}
+    }
+    setQ1PreviewData(null);
+    enterFullscreen().catch(() => {});
+    const nextIndex = Math.max(1, session.currentQuestionIndex || 1);
+    const nextQ = session.activeFollowUp || session.questions?.[nextIndex] || session.questions?.[0] || FALLBACK_AI_QUESTION;
+    setSession((prev) => (prev ? { ...prev, status: "ACTIVE", currentQuestionIndex: nextIndex } : prev));
+    setCurrentQuestion(nextQ);
+    setActiveTab("interview");
+    updateTurnState("AI_SPEAKING");
+    stopListening(false);
+  }, [session, enterFullscreen, updateTurnState, stopListening, unlockSpeechAndAudio]);
+
   const handleSubmitAnswer = async () => {
-    if (!session || !currentQuestion || isEndingRef.current) return;
+    if (!session || !currentQuestion || isEndingRef.current || isSubmittingAnswer) return;
     // Keep mobile speech synthesis unlocked synchronously across Q1 -> Q7 transitions
     unlockSpeechAndAudio();
 
     const maxQuestions = session.maxQuestions || MAX_QUESTIONS;
     const currentIdx = session.currentQuestionIndex || 0;
+    const qToSubmit = currentQuestion;
+    const isGuestQ1Preview = !auth?.isAuthenticated && currentIdx === 0 && !qToSubmit.isFollowUp;
     const isFinalQuestion = currentIdx >= maxQuestions - 1;
 
     // Capture answer text
@@ -2620,20 +2901,22 @@ function InterviewRoomInner() {
     const answerWords = answerText ? answerText.split(/\s+/).filter(Boolean) : [];
     const inputMode = micEnabledRef.current ? "voice" : "typed";
 
-    const qToSubmit = currentQuestion;
-
-    // 1. Initial 5-criteria evaluation (0ms immediate calculation)
+    // 1. Authoritative local fallback evaluation (0–4 & 0–100, with question-echo guard)
     const localRubric = evaluateAnswerWithRubric(qToSubmit, answerText, inputMode);
 
     const newAnswer = {
       questionId: qToSubmit.id,
       questionNumber: qToSubmit.questionNumber || (currentIdx + 1),
+      parentQuestionId: qToSubmit.parentQuestionId || null,
+      isFollowUp: Boolean(qToSubmit.isFollowUp),
+      followUpQuestionText: qToSubmit.isFollowUp ? (qToSubmit.questionText || qToSubmit.question) : null,
       questionText: qToSubmit.questionText || qToSubmit.question,
       competency: qToSubmit.subtopic || qToSubmit.topic || qToSubmit.questionType || "AI Technical Competency",
       candidateTranscript: answerText || "No answer provided.",
-      rating: localRubric.rating,
-      score: localRubric.score,
-      overallScore: localRubric.overallScore,
+      rating_0_4: localRubric.rating_0_4,
+      score_100: localRubric.score_100,
+      rating_label: localRubric.rating_label,
+      is_question_echo: Boolean(localRubric.isQuestionEcho),
       scores: localRubric.scores,
       feedback: localRubric.feedback,
       rubricFeedback: localRubric.rubricFeedback,
@@ -2641,6 +2924,7 @@ function InterviewRoomInner() {
       missedPoints: localRubric.missedPoints || [],
       strengths: localRubric.strengths || [],
       improvements: localRubric.improvements || [],
+      reference_answer: qToSubmit.context ? qToSubmit.context.replace(/^Expected focus areas:\s*/i, "").trim() : "",
       evaluatedBy: localRubric.evaluatedBy,
       inputMode,
     };
@@ -2652,7 +2936,6 @@ function InterviewRoomInner() {
     currentQuestionTokenRef.current += 1;
     recognitionTokenRef.current = currentQuestionTokenRef.current;
 
-    // Discard any active MediaRecorder callbacks so old audio does NOT append to next question
     if (mediaRecorderRef.current) {
       try {
         mediaRecorderRef.current.ondataavailable = null;
@@ -2664,7 +2947,6 @@ function InterviewRoomInner() {
     }
     activeVadSessionRef.current = null;
 
-    // Flush any pending SpeechRecognition events
     if (recognitionRef.current && isRecognizingRef.current) {
       try {
         recognitionRef.current.abort();
@@ -2677,85 +2959,221 @@ function InterviewRoomInner() {
     setInterimTranscript("");
     finalTranscriptRef.current = "";
 
-    // 3. Background Async Evaluation with Two-Phase Pre-Fallback Notification
-    // Only call Groq if answer has 3 or more words
-    if (answerWords.length >= 3 && session.id && !session.id.startsWith("local_")) {
-      const syncAnswerWithCoordinator = async () => {
-        try {
-          const baseBody = {
-            questionId: qToSubmit.id,
-            transcript: answerText,
-            inputMode,
-            durationMs: 45000,
-            slotId: session.slotId || null,
-            assignedKeyIndex: session.assignedKeyIndex || null,
-          };
+    // 3. Coordinator Evaluation + Live Follow-Up / Two-Phase Pre-Fallback Notification
+    const hadCaptureFailure =
+      answerWords.length === 0 &&
+      (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
+    const failureStatus = transcriptionFailureRef.current ? "transcription_failure" : "recording_failure";
+    transcriptionFailureRef.current = false;
 
-          const res1 = await fetch(`${API_URL}/api/interviews/${session.id}/answers`, {
+    const canCheckFollowUp =
+      !isGuestQ1Preview &&
+      Boolean(auth?.isAuthenticated) &&
+      session.followUpsEnabled !== false &&
+      !qToSubmit.isFollowUp &&
+      currentIdx < maxQuestions - 1 &&
+      !hadCaptureFailure &&
+      answerWords.length >= 4 &&
+      !localRubric.isQuestionEcho &&
+      timeRemaining > 20 &&
+      (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2) &&
+      Boolean(session.id && !String(session.id).startsWith("local_"));
+
+    const shouldAwaitBackend = isGuestQ1Preview || canCheckFollowUp;
+
+    const syncAnswerWithCoordinator = async () => {
+      try {
+        const baseBody = {
+          questionId: qToSubmit.id,
+          transcript: answerText,
+          inputMode,
+          durationMs: 45000,
+          slotId: session.slotId || null,
+          assignedKeyIndex: session.assignedKeyIndex || null,
+          remainingSeconds: timeRemaining,
+          skipFollowUp: isGuestQ1Preview || Boolean(qToSubmit.isFollowUp) || !canCheckFollowUp,
+          ...(qToSubmit.isFollowUp
+            ? {
+                parentQuestionId: qToSubmit.parentQuestionId,
+                followUpQuestionText: qToSubmit.questionText || qToSubmit.question,
+              }
+            : {}),
+          ...(hadCaptureFailure
+            ? {
+                answerStatus: failureStatus,
+                technicalFailureReason: micError || "Speech transcription service was interrupted.",
+              }
+            : {}),
+        };
+
+        const res1 = await fetch(`${API_URL}/api/interviews/${session.id}/answers`, {
+          method: "POST",
+          headers: buildAuthHeaders({
+            "Content-Type": "application/json",
+            "X-PrepSpaces-TwoPhase-Fallback": "1",
+          }),
+          body: JSON.stringify(baseBody),
+        });
+
+        const data1 = await res1.json().catch(() => ({}));
+
+        if (res1.status === 202 && data1.fallbackPending) {
+          setServiceCooldownNotice(
+            data1.notificationMessage ||
+              "AI service is temporarily busy. We are checking service availability and backup options. Your interview progress is safely saved and will be preserved."
+          );
+          await new Promise((r) => setTimeout(r, 80));
+
+          const res2 = await fetch(`${API_URL}/api/interviews/${session.id}/answers`, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "X-PrepSpaces-TwoPhase-Fallback": "1",
-            },
-            body: JSON.stringify(baseBody),
+            headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ ...baseBody, allowBackupFallback: true }),
           });
-
-          const data1 = await res1.json().catch(() => ({}));
-
-          if (res1.status === 202 && data1.fallbackPending) {
-            // Show cooldown notification BEFORE executing backup API call
-            setServiceCooldownNotice(
-              data1.notificationMessage ||
-                "AI service is temporarily busy. We are checking service availability and backup options. Your interview progress is safely saved and will be preserved."
-            );
-            await new Promise((r) => setTimeout(r, 80));
-
-            await fetch(`${API_URL}/api/interviews/${session.id}/answers`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ ...baseBody, allowBackupFallback: true }),
-            });
-          } else if (data1.notificationMessage) {
-            setServiceCooldownNotice(data1.notificationMessage);
-          }
-        } catch (err) {
-          console.warn("[InterviewRoom] Background answer evaluation sync error:", err);
+          return await res2.json().catch(() => data1);
         }
-      };
-      syncAnswerWithCoordinator();
+
+        if (data1.notificationMessage) {
+          setServiceCooldownNotice(data1.notificationMessage);
+        }
+        return data1;
+      } catch (err) {
+        console.warn("[InterviewRoom] Answer evaluation sync error:", err);
+        return null;
+      }
+    };
+
+    let syncData = null;
+    if ((answerWords.length >= 1 || hadCaptureFailure || isGuestQ1Preview) && session.id && !String(session.id).startsWith("local_")) {
+      const syncPromise = syncAnswerWithCoordinator();
+      if (shouldAwaitBackend) {
+        setIsSubmittingAnswer(true);
+        try {
+          syncData = await Promise.race([
+            syncPromise,
+            new Promise((resolve) => setTimeout(() => resolve(null), 12000)),
+          ]);
+        } finally {
+          setIsSubmittingAnswer(false);
+        }
+      } else {
+        inFlightAnswerSyncsRef.current.push(syncPromise);
+      }
     }
 
-    // 4. If final question in the cap: complete interview cleanly & navigate to results!
-    if (isFinalQuestion) {
+    // Reconcile backend evaluation onto local newAnswer copy when returned in time
+    if (syncData?.evaluation) {
+      const ev = syncData.evaluation;
+      newAnswer.rating_0_4 = ev.rating_0_4 ?? newAnswer.rating_0_4;
+      newAnswer.score_100 = ev.score_100 ?? newAnswer.score_100;
+      newAnswer.rating_label = ev.rating_label || newAnswer.rating_label;
+      newAnswer.is_question_echo = Boolean(ev.is_question_echo ?? newAnswer.is_question_echo);
+      newAnswer.feedback = ev.evaluation_reasoning || ev.feedback || newAnswer.feedback;
+      newAnswer.strengths = Array.isArray(ev.strengths) ? ev.strengths : newAnswer.strengths;
+      newAnswer.missedPoints = Array.isArray(ev.missing_concepts) ? ev.missing_concepts : newAnswer.missedPoints;
+      newAnswer.improvements = Array.isArray(ev.improvement_suggestions) ? ev.improvement_suggestions : newAnswer.improvements;
+      newAnswer.reference_answer = ev.reference_answer || newAnswer.reference_answer;
+      newAnswer.evaluatedBy = ev.evaluatedBy || newAnswer.evaluatedBy;
+      answersRef.current = [...accumulatedAnswers.slice(0, -1), newAnswer];
+    }
+
+    // 4A. Guest Progressive Q1 Feedback Preview Gate
+    if (isGuestQ1Preview) {
+      const evalObj = syncData?.evaluation || {
+        rating_0_4: newAnswer.rating_0_4,
+        score_100: newAnswer.score_100,
+        rating_label: newAnswer.rating_label,
+        is_question_echo: newAnswer.is_question_echo,
+        answer_status: hadCaptureFailure ? failureStatus : (newAnswer.is_question_echo ? "question_echo" : "evaluated"),
+        evaluation_reasoning: newAnswer.feedback,
+        strengths: newAnswer.strengths,
+        missing_concepts: newAnswer.missedPoints,
+        improvement_suggestions: newAnswer.improvements,
+        reference_answer: newAnswer.reference_answer,
+      };
+      const previewPayload = {
+        questionNumber: 1,
+        questionText: qToSubmit.questionText || qToSubmit.question,
+        category: qToSubmit.questionType || "technical",
+        candidateAnswer: answerText || "No response provided.",
+        sessionId: session.id,
+        evaluation: evalObj,
+      };
+      setQ1PreviewData(previewPayload);
+      if (session.id) {
+        try {
+          sessionStorage.setItem(
+            `prepspaces_q1_preview_${session.id}`,
+            JSON.stringify({ previewData: previewPayload, pausedAt: Date.now() })
+          );
+        } catch {}
+      }
       setSession((prev) => ({
         ...prev,
-        answers: accumulatedAnswers,
+        currentQuestionIndex: 1,
+        activeFollowUp: null,
+        answers: answersRef.current,
       }));
-      handleEndInterview("MAX_QUESTIONS_REACHED", accumulatedAnswers);
+      stopQuestionAudio(false);
+      stopListening(false);
+      exitFullscreen().catch(() => {});
+      setActiveTab("q1_preview");
       return;
     }
 
-    // 5. Otherwise, advance to next question up to maxQuestions
+    // 4B. Live Dynamic Follow-up returned by backend coordinator
+    if (syncData?.nextQuestion?.isFollowUp) {
+      const followUpQ = syncData.nextQuestion;
+      setSession((prev) => ({
+        ...(syncData.session || prev),
+        activeFollowUp: followUpQ,
+        followUpsAskedCount: syncData.session?.followUpsAskedCount ?? ((prev?.followUpsAskedCount || 0) + 1),
+        answers: answersRef.current,
+      }));
+      setCurrentQuestion(followUpQ);
+      updateTurnState("AI_SPEAKING");
+      isPlayingQuestionRef.current = true;
+      if (streamRef.current) {
+        streamRef.current.getAudioTracks().forEach((track) => {
+          track.enabled = false;
+        });
+      }
+      stopListening(false);
+      return;
+    }
+
+    // 4C. Final root question completed (or follow-up of final question completed)
+    if (currentIdx >= maxQuestions - 1) {
+      setSession((prev) => ({
+        ...prev,
+        activeFollowUp: null,
+        answers: answersRef.current,
+      }));
+      handleEndInterview("MAX_QUESTIONS_REACHED", answersRef.current);
+      return;
+    }
+
+    // 5. Advance to next root question up to maxQuestions
     const nextIdx = currentIdx + 1;
     let nextQ = session.questions[nextIdx];
 
     if (!nextQ) {
       setSession((prev) => ({
         ...prev,
-        answers: accumulatedAnswers,
+        activeFollowUp: null,
+        answers: answersRef.current,
       }));
-      handleEndInterview("MAX_QUESTIONS_REACHED", accumulatedAnswers);
+      handleEndInterview("MAX_QUESTIONS_REACHED", answersRef.current);
       return;
     }
 
     setSession((prev) => ({
       ...prev,
       currentQuestionIndex: nextIdx,
-      answers: accumulatedAnswers,
+      activeFollowUp: null,
+      answers: answersRef.current,
     }));
     setCurrentQuestion(nextQ);
 
-    // Pause listening and set turn state to AI_SPEAKING while the next question loads and speaks
     updateTurnState("AI_SPEAKING");
     isPlayingQuestionRef.current = true;
     if (streamRef.current) {
@@ -2765,7 +3183,6 @@ function InterviewRoomInner() {
     }
     stopListening(false);
 
-    // Synchronously start next question audio/speech inside user tap when cached or in Web Speech mode
     const nextText = String(nextQ.questionText || nextQ.question || "").trim();
     if (nextText && (ttsAudioCacheRef.current.has(nextText) || ttsBackendUnavailableRef.current)) {
       lastSpokenQuestionIdRef.current = nextQ.id;
@@ -2774,7 +3191,15 @@ function InterviewRoomInner() {
   };
 
   const handleRetake = () => {
+    if (session?.id) {
+      try {
+        sessionStorage.removeItem(`prepspaces_q1_preview_${session.id}`);
+      } catch {}
+    }
+    setQ1PreviewData(null);
     answersRef.current = [];
+    inFlightAnswerSyncsRef.current = [];
+    transcriptionFailureRef.current = false;
     isEndingRef.current = false;
     currentQuestionTokenRef.current += 1;
     recognitionTokenRef.current = currentQuestionTokenRef.current;
@@ -2788,12 +3213,99 @@ function InterviewRoomInner() {
     sessionStorage.removeItem("prepspaces_last_interview_report");
     localStorage.removeItem("prepwise_interview_session_id");
     setFinalReport(null);
+    setReportError(null);
+    setReportStudio({ rewrites: {}, retries: {} });
+    setActiveTab("preflight");
     setTranscript("");
     setInterimTranscript("");
     finalTranscriptRef.current = "";
     setTimeRemaining(180);
     navigate("/interview", { replace: true });
+    startCamera();
     initializeSession();
+  };
+
+  const handleRetrySynthesis = async () => {
+    const id = finalReport?.interview_id;
+    if (!id || String(id).startsWith("local_") || retryingSynthesis) return;
+    setRetryingSynthesis(true);
+    setRetryError(null);
+    try {
+      const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/report/retry`, {
+        method: "POST",
+        headers: buildAuthHeaders(),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.report) {
+        setFinalReport(data.report);
+      }
+      if (res.status === 202 && data.message) {
+        setRetryError(data.message);
+      } else if (!res.ok) {
+        setRetryError(data.message || "Unable to retry summary right now.");
+      }
+    } catch (err) {
+      setRetryError(err?.message || "Network error retrying AI summary.");
+    } finally {
+      setRetryingSynthesis(false);
+    }
+  };
+
+  const handleRequestRewrite = async (questionId) => {
+    const id = finalReport?.interview_id;
+    if (!id || String(id).startsWith("local_")) {
+      throw new Error("On-demand AI rewrite requires a saved backend interview report.");
+    }
+    const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/studio/rewrite`, {
+      method: "POST",
+      headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ questionId }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.rewrite) {
+      throw new Error(data.message || "Could not generate rewrite right now.");
+    }
+    setReportStudio((prev) => ({
+      ...prev,
+      rewrites: {
+        ...(prev?.rewrites || {}),
+        [questionId]: data.rewrite,
+      },
+    }));
+    return data.rewrite;
+  };
+
+  const handleSubmitPractice = async (questionId, transcriptText, inputMode = "typed") => {
+    const id = finalReport?.interview_id;
+    if (!id || String(id).startsWith("local_")) {
+      throw new Error("Practice re-evaluation requires a saved backend interview report.");
+    }
+    const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/studio/retry`, {
+      method: "POST",
+      headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ questionId, transcript: transcriptText, inputMode }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.attempt) {
+      throw new Error(data.message || "Could not evaluate practice attempt right now.");
+    }
+    setReportStudio((prev) => ({
+      ...prev,
+      retries: {
+        ...(prev?.retries || {}),
+        [questionId]: data.allAttemptsForQuestion || [
+          data.attempt,
+          ...((prev?.retries?.[questionId] || [])),
+        ],
+      },
+    }));
+    return data.attempt;
+  };
+
+  const handleSelectPastReport = async (interviewId) => {
+    if (!interviewId) return;
+    navigate(`/interview/results?id=${encodeURIComponent(interviewId)}`);
+    await loadPersistedReport(interviewId);
   };
 
   /* =========================================================
@@ -2860,223 +3372,52 @@ function InterviewRoomInner() {
   ]);
 
   /* =========================================================
-     RENDER: SIMPLIFIED POST-INTERVIEW SCREEN (THANK YOU + Q&A REPORT)
-     - Step 1: Clean Thank You Header with Selected Module Name & Overall Score (e.g. 7.5 / 10)
-     - Step 2: Minimal Question-by-Question Report (Only 4 Fields: Question, Your Answer, Expected Answer, Rating)
-     - All 5 metric cards, Executive Summary, Key Strengths, Areas for Growth & Verdict completely removed
+     RENDER: PROGRESSIVE Q1 FEEDBACK PREVIEW
   ========================================================= */
-  if (activeTab === "report" && finalReport) {
-    const rawQuestions = finalReport.questions || finalReport.questionBreakdown || [];
-    const moduleTitle =
-      finalReport.module_name ||
-      session?.track ||
-      selectedModuleObj?.title ||
-      currentCourse?.title ||
-      "AI Engineering & Generative AI";
-
-    const overallRating =
-      finalReport.overall_rating !== undefined && finalReport.overall_rating !== null
-        ? Number(finalReport.overall_rating).toFixed(1)
-        : finalReport.overallScore !== undefined && finalReport.overallScore !== null
-        ? (Number(finalReport.overallScore) / 10).toFixed(1)
-        : "0.0";
-
+  if (activeTab === "q1_preview" && q1PreviewData) {
     return (
-      <div className="min-h-screen bg-[#f6f4ee] px-4 py-8 text-[#18181b] md:px-12 selection:bg-[#f97316] selection:text-white">
-        {/* Subtle warm glow background */}
-        <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-          <div className="absolute top-10 left-1/4 w-96 h-96 bg-orange-500/[0.04] rounded-full blur-[140px]" />
-          <div className="absolute top-1/2 right-10 w-96 h-96 bg-amber-500/[0.04] rounded-full blur-[140px]" />
-        </div>
+      <Q1FeedbackPreviewCard
+        previewData={q1PreviewData}
+        courseTitle={session?.courseTitle || currentCourse?.title || "Mock Interview"}
+        isAuthenticated={Boolean(auth?.isAuthenticated)}
+        totalQuestions={session?.maxQuestions || MAX_QUESTIONS}
+        onContinueToNext={handleContinueFromQ1Preview}
+        onSignIn={() =>
+          navigate("/login", {
+            state: { from: `${location.pathname}${location.search}` },
+          })
+        }
+        onRegister={() =>
+          navigate("/register", {
+            state: { from: `${location.pathname}${location.search}` },
+          })
+        }
+      />
+    );
+  }
 
-        <div className="relative z-10 mx-auto max-w-4xl space-y-6">
-          {/* Top Bar Navigation */}
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => goBack("/dashboard")}
-              className="flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[#e7e3da] bg-white/90 px-3 sm:px-4 py-2 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs backdrop-blur-md active:scale-95 cursor-pointer shrink-0 whitespace-nowrap"
-              aria-label="Back to Dashboard"
-            >
-              <ArrowLeft size={16} />
-              <span>Back<span className="hidden min-[440px]:inline"> to Dashboard</span></span>
-            </button>
-
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  logout();
-                }}
-                title="Log Out"
-                className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:py-2 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-              >
-                <LogOut size={13} />
-                <span className="hidden min-[380px]:inline">Log Out</span>
-              </button>
-              <Logo size="xs" suffix="Assessment" className="shrink-0" />
-            </div>
-          </div>
-
-          {/* 1. Thank You Banner / Header */}
-          <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#ea580c]">
-                  <CheckCircle2 size={13} />
-                  <span>{moduleTitle}</span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#18181b] tracking-tight">
-                  Thank you for completing the interview!
-                </h1>
-                <p className="text-xs sm:text-sm text-stone-600">
-                  Review your question-by-question performance below with ideal expected answers.
-                </p>
-              </div>
-
-              {/* Overall Average Rating Display */}
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-orange-200/90 bg-orange-50/70 px-6 py-4 shadow-2xs shrink-0 sm:min-w-[150px]">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-stone-500 font-bold">
-                  Overall Rating
-                </span>
-                <div className="mt-1 flex items-baseline gap-1">
-                  <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[#ea580c]">
-                    {overallRating}
-                  </span>
-                  <span className="font-mono text-stone-400 font-semibold text-sm">/ 10</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Header Action Buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e7e3da] pt-5">
-              <button
-                onClick={handleRetake}
-                className="flex items-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-orange-500/20 transition active:scale-95 cursor-pointer"
-              >
-                <RotateCcw size={15} />
-                <span>Retake Interview</span>
-              </button>
-              <button
-                onClick={() => navigate("/learning")}
-                className="rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-orange-300 hover:text-[#f97316] px-4 py-2.5 text-xs font-bold text-stone-700 transition cursor-pointer"
-              >
-                Explore Learning Tracks
-              </button>
-            </div>
-          </div>
-
-          {/* 2. Simple Question-by-Question Report (Only 4 Fields per Question) */}
-          <div className="space-y-4">
-            <div className="flex items-center justify-between px-1">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-stone-500 font-mono">
-                Questions Asked ({rawQuestions.length})
-              </h2>
-            </div>
-
-            {rawQuestions.map((q, idx) => {
-              const questionText = q.question || q.questionText || `Question ${idx + 1}`;
-              const studentAnswer =
-                (q.student_answer || q.candidateTranscript || q.transcript || "").trim() ||
-                "No answer provided.";
-
-              let expectedAnswer = q.expected_answer || q.expectedAnswer || "";
-              if (!expectedAnswer) {
-                if (q.context) {
-                  expectedAnswer = q.context.replace(/^Expected focus areas:\s*/i, "").trim();
-                } else if (Array.isArray(q.expectedPoints) && q.expectedPoints.length > 0) {
-                  expectedAnswer = q.expectedPoints.join("; ");
-                } else {
-                  expectedAnswer = "Demonstrate solid architectural reasoning, correct technical terminology, and practical trade-offs.";
-                }
-              }
-
-              const rating =
-                studentAnswer === "No answer provided."
-                  ? 0
-                  : q.rating !== undefined && q.rating !== null
-                  ? q.rating
-                  : q.score !== undefined && q.score !== null
-                  ? q.score
-                  : q.overallScore !== undefined && q.overallScore !== null
-                  ? Math.round(q.overallScore)
-                  : 0;
-
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-[#e7e3da] bg-white p-5 sm:p-6 shadow-2xs space-y-4 transition"
-                >
-                  {/* Top Bar: Question Number + Rating */}
-                  <div className="flex items-center justify-between gap-2 border-b border-[#e7e3da]/80 pb-3">
-                    <span className="flex items-center gap-2 font-mono text-xs font-bold text-[#ea580c]">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-orange-100 text-[#ea580c]">
-                        {idx + 1}
-                      </span>
-                      <span>Question {idx + 1}</span>
-                    </span>
-
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50/90 px-3 py-1 font-mono text-xs font-bold text-[#ea580c] shadow-2xs">
-                      <span>Rating:</span>
-                      <strong className="text-sm text-[#f97316]">{rating}</strong>
-                      <span className="text-[11px] text-stone-500">/ 10</span>
-                    </span>
-                  </div>
-
-                  {/* Field 1: Question */}
-                  <div className="space-y-1">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                      Question:
-                    </p>
-                    <p className="text-sm sm:text-base font-bold text-[#18181b] leading-snug">
-                      {questionText}
-                    </p>
-                  </div>
-
-                  {/* Field 2: Your Answer */}
-                  <div className="space-y-1.5 rounded-xl border border-stone-200/90 bg-[#faf8f4]/60 p-3.5">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                      Your Answer:
-                    </p>
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
-                        studentAnswer === "No answer provided."
-                          ? "text-stone-400 italic"
-                          : "text-stone-800"
-                      }`}
-                    >
-                      {studentAnswer}
-                    </p>
-                  </div>
-
-                  {/* Field 3: Expected Answer */}
-                  <div className="space-y-1.5 rounded-xl border border-emerald-200/90 bg-emerald-50/40 p-3.5">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                      Expected Answer:
-                    </p>
-                    <p className="text-xs sm:text-sm text-stone-800 leading-relaxed">
-                      {expectedAnswer}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Bottom Retake Button */}
-          <div className="pt-2 pb-12 flex justify-center">
-            <button
-              onClick={handleRetake}
-              className="flex items-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-8 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition active:scale-95 cursor-pointer"
-            >
-              <RotateCcw size={16} />
-              <span>Retake Interview</span>
-            </button>
-          </div>
-        </div>
-      </div>
+  /* =========================================================
+     RENDER: FIVE-SECTION INTERACTIVE AI INTERVIEW REPORT
+  ========================================================= */
+  if (activeTab === "report") {
+    return (
+      <InterviewReportShell
+        report={finalReport}
+        studio={reportStudio}
+        pastReports={pastReports}
+        loading={reportLoading}
+        error={reportError}
+        isAuthenticated={Boolean(auth?.isAuthenticated)}
+        onSelectPastReport={handleSelectPastReport}
+        onRetrySynthesis={handleRetrySynthesis}
+        isRetryingSynthesis={retryingSynthesis}
+        retryError={retryError}
+        onRequestRewrite={handleRequestRewrite}
+        onSubmitPractice={handleSubmitPractice}
+        onStartNewInterview={handleRetake}
+        onBack={() => goBack("/dashboard")}
+        onLogout={() => logout()}
+      />
     );
   }
 
@@ -3098,19 +3439,29 @@ function InterviewRoomInner() {
             </button>
 
             <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                logout();
-              }}
-                title="Log Out"
-                className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:py-2 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-              >
-                <LogOut size={13} />
-                <span>Log Out</span>
-              </button>
+              {auth?.isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    logout();
+                  }}
+                  title="Log Out"
+                  className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:py-2 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+                >
+                  <LogOut size={13} />
+                  <span>Log Out</span>
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  state={{ from: `${location.pathname}${location.search}` }}
+                  className="flex items-center gap-1 rounded-xl border border-orange-200 bg-orange-50/90 px-3 py-1.5 sm:py-2 text-xs font-semibold text-[#ea580c] hover:bg-orange-100 transition shadow-2xs whitespace-nowrap shrink-0"
+                >
+                  <span>Sign In</span>
+                </Link>
+              )}
               <Logo size="sm" suffix="Interview" />
             </div>
           </div>
@@ -3408,19 +3759,25 @@ function InterviewRoomInner() {
               <span>Live</span>
             </div>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                logout();
-              }}
-              title="Leave and Log Out"
-              className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-            >
-              <LogOut size={13} />
-              <span className="hidden sm:inline">Log Out</span>
-            </button>
+            {auth?.isAuthenticated ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  logout();
+                }}
+                title="Leave and Log Out"
+                className="flex items-center gap-1 rounded-xl border border-[#e7e3da] bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+              >
+                <LogOut size={13} />
+                <span className="hidden sm:inline">Log Out</span>
+              </button>
+            ) : (
+              <span className="hidden sm:inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+                Guest Q1 Preview
+              </span>
+            )}
           </div>
         </div>
       </header>
@@ -3579,8 +3936,13 @@ function InterviewRoomInner() {
                 </h2>
               </div>
 
-              <span className="font-mono text-xs font-bold text-[#ea580c] bg-orange-50 border border-orange-200/80 px-3 py-1 rounded-lg shadow-2xs">
-                Q{Math.min(currentIdx + 1, maxQuestions)} / {maxQuestions}
+              <span
+                data-testid="active-question-progress"
+                className="font-mono text-xs font-bold text-[#ea580c] bg-orange-50 border border-orange-200/80 px-3 py-1 rounded-lg shadow-2xs"
+              >
+                {currentQuestion?.isFollowUp
+                  ? `Follow-Up • Q${Math.min(currentIdx + 1, maxQuestions)} / ${maxQuestions}`
+                  : `Q${Math.min(currentIdx + 1, maxQuestions)} / ${maxQuestions}`}
               </span>
             </div>
           </div>
@@ -3593,6 +3955,14 @@ function InterviewRoomInner() {
                 <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4]/60 p-4 sm:p-5 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-1.5 flex-wrap">
+                      {currentQuestion.isFollowUp && (
+                        <span
+                          data-testid="live-followup-badge"
+                          className="inline-block rounded-full border border-[#ea580c] bg-[#f97316] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white"
+                        >
+                          Live Follow-up to Q{Math.min(currentIdx + 1, maxQuestions)}
+                        </span>
+                      )}
                       <span className="inline-block rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-700">
                         {currentQuestion.topic || currentQuestion.questionType || "AI TECHNICAL"}
                       </span>
@@ -3642,7 +4012,10 @@ function InterviewRoomInner() {
                     </div>
                   )}
 
-                  <h1 className="text-base sm:text-lg lg:text-xl font-bold leading-snug tracking-tight text-[#18181b]">
+                  <h1
+                    data-testid="active-question-text"
+                    className="text-base sm:text-lg lg:text-xl font-bold leading-snug tracking-tight text-[#18181b]"
+                  >
                     {currentQuestion.questionText}
                   </h1>
 
@@ -3797,11 +4170,28 @@ function InterviewRoomInner() {
           <div className="shrink-0 border-t border-[#e7e3da] p-3.5 sm:p-4 bg-[#faf8f4]/95 backdrop-blur-md">
             <button
               onClick={handleSubmitAnswer}
-              disabled={!currentQuestion}
+              disabled={!currentQuestion || isSubmittingAnswer}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
             >
-              <span>{isFinalQuestion ? "Submit & View Results" : "Submit Answer & Next Question"}</span>
-              <ChevronRight size={16} />
+              {isSubmittingAnswer ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  <span>Evaluating Answer...</span>
+                </>
+              ) : (
+                <>
+                  <span>
+                    {!auth?.isAuthenticated && currentIdx === 0 && !currentQuestion?.isFollowUp
+                      ? "Submit Q1 & View Feedback Preview"
+                      : isFinalQuestion && (currentQuestion?.isFollowUp || !auth?.isAuthenticated)
+                        ? "Submit & View Results"
+                        : isFinalQuestion
+                          ? "Submit & View Results"
+                          : "Submit Answer & Next Question"}
+                  </span>
+                  <ChevronRight size={16} />
+                </>
+              )}
             </button>
           </div>
         </aside>

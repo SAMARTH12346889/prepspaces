@@ -248,13 +248,30 @@ export async function completeModule(courseId, moduleId, activityData = {}) {
 }
 
 /**
- * Migrates guest progress to the authenticated user account upon login/register.
+ * Migrates guest progress and interview sessions/reports to the authenticated user account upon login/register.
  */
 export async function migrateGuestProgress(token = getStoredToken()) {
   if (!token) return { success: false, reason: "no_token" };
 
   const guestId = typeof window !== "undefined" ? localStorage.getItem(GUEST_SESSION_KEY) : null;
-  if (!guestId) return { success: true, migratedCourses: 0 };
+  const candidateUid = typeof window !== "undefined" ? localStorage.getItem("prepspaces_candidate_uid") : null;
+  const activeSessionId = typeof window !== "undefined" ? localStorage.getItem("prepwise_interview_session_id") : null;
+
+  const guestIds = Array.from(
+    new Set([guestId, candidateUid].filter((v) => v && !String(v).startsWith("usr_")))
+  );
+  const sessionIds =
+    activeSessionId && !String(activeSessionId).startsWith("local_") ? [activeSessionId] : [];
+
+  if (guestIds.length === 0 && sessionIds.length === 0) {
+    return { success: true, migratedCourses: 0, migratedSessions: 0, migratedReports: 0 };
+  }
+
+  let primaryGuest = guestIds[0];
+  if (!primaryGuest && sessionIds.length > 0) {
+    // Pass valid fallback guest token shape for session migration
+    primaryGuest = getOrCreateGuestSessionId();
+  }
 
   try {
     const url = `${API_BASE_URL}/api/progress/migrate-guest`;
@@ -264,13 +281,20 @@ export async function migrateGuestProgress(token = getStoredToken()) {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ guestSessionId: guestId }),
+      body: JSON.stringify({
+        guestSessionId: primaryGuest,
+        guestIds,
+        sessionIds,
+      }),
     });
 
     if (res.ok) {
       const data = await res.json();
       if (data.success) {
         clearGuestSessionId();
+        try {
+          localStorage.removeItem("prepspaces_candidate_uid");
+        } catch {}
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent(UNLOCK_UPDATED_EVENT));
         }
@@ -278,7 +302,7 @@ export async function migrateGuestProgress(token = getStoredToken()) {
       }
     }
   } catch (err) {
-    console.warn("[unlockingService] Failed to migrate guest progress:", err);
+    console.warn("[unlockingService] Failed to migrate guest data:", err);
   }
 
   return { success: false };

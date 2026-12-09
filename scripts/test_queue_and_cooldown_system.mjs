@@ -100,11 +100,11 @@ async function runTestSuite() {
 
   // 5. Querying Queue Status
   console.log("\nTest 5: Polling Queue Status Endpoint Logic");
-  const queueStatus1 = rateLimitManager.getQueueStatus(queuedCandidates[0].sessionId);
+  const queueStatus1 = await rateLimitManager.getQueueStatus(queuedCandidates[0].sessionId);
   assert(queueStatus1.status === "QUEUED", "Candidate 1 in queue status is QUEUED");
   assert(queueStatus1.queuePosition === 1, "Candidate 1 in queue position is 1");
 
-  const queueStatus3 = rateLimitManager.getQueueStatus(queuedCandidates[2].sessionId);
+  const queueStatus3 = await rateLimitManager.getQueueStatus(queuedCandidates[2].sessionId);
   assert(queueStatus3.queuePosition === 3, "Candidate 3 in queue position is 3");
 
   // 6. Slot Release & Auto-Admission
@@ -121,12 +121,12 @@ async function runTestSuite() {
   assert(releaseResult.nextAdmitted.assignedKeyIndex === 1, "Admitted candidate inherited dedicated Key 1");
 
   // Verify queue status of admitted candidate is now ADMITTED
-  const admittedStatus = rateLimitManager.getQueueStatus(queuedCandidates[0].sessionId);
+  const admittedStatus = await rateLimitManager.getQueueStatus(queuedCandidates[0].sessionId);
   assert(admittedStatus.status === "ADMITTED", "Candidate status updated to ADMITTED");
   assert(admittedStatus.slotId === "slot_1", "Candidate admitted to slot_1");
 
   // Verify next candidate in queue shifted from #2 to #1
-  const shiftedQueueStatus = rateLimitManager.getQueueStatus(queuedCandidates[1].sessionId);
+  const shiftedQueueStatus = await rateLimitManager.getQueueStatus(queuedCandidates[1].sessionId);
   assert(shiftedQueueStatus.queuePosition === 1, "Candidate 2 in queue is now Position #1 (FIFO order)");
 
   // 7. Provider Response Recording & Rate Limit Monitoring

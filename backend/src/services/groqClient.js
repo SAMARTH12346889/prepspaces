@@ -1,16 +1,21 @@
 /**
- * Groq Client with Centralized Coordinator, Secrets-Only Auth, & Pre-Fallback Notification
+ * Groq Client with Centralized Quota Coordinator, Pre-Reservation, Reconciliation, & Safe Fallback
  *
  * Production Rules:
  * - Zero hardcoded API keys: reads strictly from Worker Secrets (env.GROQ_API_KEY_1..5)
  *   or Node process.env during automated test runs.
- * - Cross-Worker-Instance Coordination: routes state & quota tracking through
+ * - Cross-Worker-Instance Coordination: routes state, reservations & quota tracking through
  *   getCoordinatorClient(env) (backed by InterviewCoordinatorDO in Cloudflare Workers).
- * - Per-Key vs Organization/Project-Wide Limits:
+ * - Organization/Project-Wide Limits:
  *   Never assumes switching Groq API keys bypasses shared org/project limits.
- * - Pre-Fallback Notification:
- *   Shows candidate cooldown notification BEFORE attempting API fallback (supports both
- *   twoPhaseFallback HTTP 202 protocol for the UI and onBeforeFallback hooks).
+ * - Priority & Guardrails:
+ *   Live interview evaluation takes highest priority; background report synthesis and
+ *   Answer Improvement Studio requests reserve headroom for live candidates and defer cleanly.
+ * - Error-Handling Discipline:
+ *   - 429: respects Retry-After/reset headers, never creates retry bursts.
+ *   - 400: fails fast without blind retries.
+ *   - 401/403: marks key auth/config error and logs internal alert; does not loop on bad key.
+ *   - 5xx / transient network errors: bounded jittered exponential backoff before fallback.
  */
 
 import {
@@ -51,7 +56,7 @@ export function getGroqApiKeys(env) {
 }
 
 export function isRetryableGroqError(status) {
-  return [429, 401, 403, 404, 500, 502, 503, 504].includes(status);
+  return [429, 500, 502, 503, 504].includes(status);
 }
 
 function serializeHeaders(headers) {
@@ -85,12 +90,38 @@ function buildFallbackPendingResponse(execPlan) {
   return res;
 }
 
+function buildSyntheticThrottleResponse(message, retryAfterSeconds = 30) {
+  const res = new Response(
+    JSON.stringify({
+      error: message || "Provider/Organization quota cooldown active",
+      skipGroqRotation: true,
+      retryAfterSeconds,
+    }),
+    {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Retry-After": String(retryAfterSeconds),
+      },
+    }
+  );
+  res.skipGroqRotation = true;
+  return res;
+}
+
+async function jitteredSleep(attempt, baseMs = 180) {
+  const jitter = Math.floor(Math.random() * 120);
+  const delay = Math.min(1200, baseMs * Math.pow(2, attempt) + jitter);
+  await new Promise((r) => setTimeout(r, delay));
+}
+
 /**
  * Executes a Groq API request with:
- * - Assigned slot key (1..4) isolation
+ * - Assigned slot key (1..4) isolation or priority-aware key reservation
  * - Pre-fallback notification BEFORE calling Key 5 or secondary fallback
  * - Organization/project-wide limit detection (never rotating keys on shared limits)
- * - Full header telemetry into the distributed coordinator
+ * - Token pre-reservation & post-response reconciliation
+ * - Bounded backoff on transient 5xx / network failures; fast-fail on 400 / 401
  */
 export async function fetchGroqWithFallback(
   url,
@@ -107,8 +138,14 @@ export async function fetchGroqWithFallback(
   const sessionId = options.sessionId || null;
   const slotId = options.slotId || null;
   const serviceType = callLabel.toLowerCase().includes("whisper") ? "whisper" : "llm";
+  const model = options.model || (serviceType === "whisper" ? "whisper-large-v3-turbo" : "llama-3.3-70b-versatile");
+  const estimatedTokens = Number(options.estimatedTokens || options.tokens || 600);
+  const priority = options.priority || (callLabel.toLowerCase().includes("report") ? "report_synthesis" : callLabel.toLowerCase().includes("studio") ? "studio_improvement" : "live_evaluation");
+  const operationType = options.operationType || callLabel;
   const twoPhaseFallback = Boolean(options.twoPhaseFallback);
   const allowBackupFallback = Boolean(options.allowBackupFallback);
+  const maxTransientRetries = Number(options.maxTransientRetries ?? 1);
+  const retryBaseDelayMs = Number(options.retryBaseDelayMs ?? 150);
 
   let notifiedBeforeFallback = false;
   let candidateNotification = null;
@@ -129,6 +166,11 @@ export async function fetchGroqWithFallback(
     }
   };
 
+  // Fast exit if zero keys are configured in environment
+  if (!keySlots.some(Boolean)) {
+    throw new Error(`[GroqClient:${callLabel}] No Groq API keys configured in environment.`);
+  }
+
   // 1. Check execution plan with coordinator BEFORE calling Groq
   let execPlan = null;
   if (preferredKeyIndex || sessionId || slotId) {
@@ -140,27 +182,18 @@ export async function fetchGroqWithFallback(
     });
 
     if (execPlan.isFallback) {
-      // Primary key is already in cooldown / approaching limit / disabled!
       if (twoPhaseFallback && !allowBackupFallback) {
-        // Show cooldown notification to candidate BEFORE attempting fallback!
         return buildFallbackPendingResponse(execPlan);
       }
 
       await notifyBeforeFallback(execPlan);
 
       if (execPlan.skipGroqRotation || !execPlan.keyIndex) {
-        // Organization/project-wide limit exhausted OR Key 5 also unavailable:
-        // Skip redundant Groq key attempts and let caller run secondary fallback cleanly.
-        const exhaustedRes = new Response(
-          JSON.stringify({
-            error: "Provider/Organization quota cooldown active",
-            skipGroqRotation: true,
-            notificationMessage: candidateNotification,
-          }),
-          { status: 429, headers: { "Content-Type": "application/json" } }
+        const exhaustedRes = buildSyntheticThrottleResponse(
+          "Provider/Organization quota cooldown active",
+          execPlan.expectedResetSeconds || 30
         );
         exhaustedRes.candidateNotification = candidateNotification;
-        exhaustedRes.skipGroqRotation = true;
         return exhaustedRes;
       }
     }
@@ -170,13 +203,12 @@ export async function fetchGroqWithFallback(
   const keysToTry = [];
   if (execPlan) {
     if (execPlan.keyIndex) keysToTry.push(execPlan.keyIndex);
-    // If primary was healthy and chosen, backup key 5 is next ONLY if not org-blocked
-    if (!execPlan.isFallback && !keysToTry.includes(5)) {
+    if (!execPlan.isFallback && !keysToTry.includes(5) && priority === "live_evaluation") {
       keysToTry.push(5);
     }
   } else {
-    // Unbound call (e.g. standalone endpoint): try active pool 1..4, then reserved 5
-    for (let k = 1; k <= 5; k++) {
+    const maxK = priority === "live_evaluation" ? 5 : 4;
+    for (let k = 1; k <= maxK; k++) {
       if (keySlots[k - 1]) keysToTry.push(k);
     }
   }
@@ -206,7 +238,6 @@ export async function fetchGroqWithFallback(
           });
 
       if (fallbackPlan.skipGroqRotation) {
-        // Shared org/project quota was hit -> notify & stop rotating Groq keys!
         if (twoPhaseFallback && !allowBackupFallback) {
           return buildFallbackPendingResponse(fallbackPlan);
         }
@@ -221,89 +252,237 @@ export async function fetchGroqWithFallback(
       await notifyBeforeFallback(fallbackPlan);
     }
 
-    const maskedKey = `${key.slice(0, 7)}...${key.slice(-4)}`;
-
-    try {
-      const headers = new Headers(init.headers || {});
-      headers.set("Authorization", `Bearer ${key}`);
-
-      const res = await fetchFn(url, {
-        ...init,
-        headers,
-      });
-
-      const plainHeaders = serializeHeaders(res.headers);
-
-      if (res.ok) {
-        await coordinator.recordProviderResponse({
+    // Reserve tokens & request quota before sending
+    let reservationId = null;
+    let usedLegacyRecordFallback = false;
+    if (!twoPhaseFallback) {
+      try {
+        const reservation = await coordinator.reserveQuota({
           keyIndex,
-          status: res.status,
-          headers: plainHeaders,
-          errorBodyText: "",
-          serviceType,
-          tokens: options.tokens || 0,
-          audioSeconds: options.audioDurationSec || 0,
-        });
-        if (candidateNotification) {
-          res.candidateNotification = candidateNotification;
-        }
-        return res;
-      }
-
-      const errorText = await res.clone().text().catch(() => "");
-      lastResponse = res;
-
-      await coordinator.recordProviderResponse({
-        keyIndex,
-        status: res.status,
-        headers: plainHeaders,
-        errorBodyText: errorText,
-        serviceType,
-        tokens: options.tokens || 0,
-        audioSeconds: options.audioDurationSec || 0,
-      });
-
-      if (isRetryableGroqError(res.status)) {
-        // Re-check coordinator: if this error triggered an org/project-wide cooldown,
-        // stop rotating other Groq keys immediately!
-        const postErrorPlan = await coordinator.getExecutionKeyForSlot({
-          slotId,
           sessionId,
-          assignedKeyIndex: keyIndex,
+          slotId,
+          assignedKeyIndex: preferredKeyIndex,
           serviceType,
+          model,
+          estimatedTokens,
+          priority,
+          operationType,
+          allowBackupKey: priority === "live_evaluation",
+        });
+        if (!reservation.allowed) {
+          if (reservation.skipGroqRotation) {
+            lastResponse = buildSyntheticThrottleResponse(
+              reservation.reason,
+              reservation.retryAfterSeconds || 30
+            );
+            break;
+          }
+          continue;
+        }
+        reservationId = reservation.reservationId;
+      } catch (reserveErr) {
+        if (/unknown (coordinator )?action/i.test(reserveErr?.message || "")) {
+          usedLegacyRecordFallback = true;
+        } else {
+          throw reserveErr;
+        }
+      }
+    }
+
+    const recordOutcome = async (outcomePayload) => {
+      if (usedLegacyRecordFallback || twoPhaseFallback) {
+        await coordinator.recordProviderResponse({
+          keyIndex: outcomePayload.keyIndex,
+          status: outcomePayload.status,
+          headers: outcomePayload.headers,
+          errorBodyText: outcomePayload.errorBodyText,
+          serviceType: outcomePayload.serviceType,
+          model: outcomePayload.model,
+          tokens: outcomePayload.actualTokens || 0,
+          audioSeconds: outcomePayload.audioSeconds || 0,
+        });
+      } else {
+        await coordinator.reconcileQuota(outcomePayload);
+      }
+    };
+
+    const maskedKey = `${key.slice(0, 7)}...${key.slice(-4)}`;
+    let transientAttempt = 0;
+
+    while (true) {
+      try {
+        const headers = new Headers(init.headers || {});
+        headers.set("Authorization", `Bearer ${key}`);
+
+        const res = await fetchFn(url, {
+          ...init,
+          headers,
         });
 
-        console.warn(
-          `[GroqClient:${callLabel}] Key #${keyIndex} (${maskedKey}) returned status ${res.status}: ${errorText.slice(0, 140)}.`
-        );
+        const plainHeaders = serializeHeaders(res.headers);
 
-        if (postErrorPlan.skipGroqRotation) {
-          if (twoPhaseFallback && !allowBackupFallback) {
-            return buildFallbackPendingResponse(postErrorPlan);
+        if (res.ok) {
+          let actualTokens = estimatedTokens;
+          if (serviceType === "llm") {
+            try {
+              const cloned = res.clone();
+              const jsonPreview = await cloned.json().catch(() => null);
+              if (jsonPreview?.usage?.total_tokens) {
+                actualTokens = Number(jsonPreview.usage.total_tokens);
+              }
+            } catch {}
           }
-          await notifyBeforeFallback(postErrorPlan);
-          res.candidateNotification = candidateNotification;
-          res.skipGroqRotation = true;
+
+          await recordOutcome({
+            reservationId,
+            keyIndex,
+            status: res.status,
+            headers: plainHeaders,
+            errorBodyText: "",
+            serviceType,
+            model,
+            actualTokens,
+            audioSeconds: options.audioDurationSec || 0,
+            priority,
+            operationType,
+          });
+          reservationId = null;
+
+          if (candidateNotification) {
+            res.candidateNotification = candidateNotification;
+          }
           return res;
         }
 
-        continue;
-      }
+        const errorText = await res.clone().text().catch(() => "");
+        lastResponse = res;
 
-      return res;
-    } catch (err) {
-      lastError = err;
-      await coordinator.recordProviderResponse({
-        keyIndex,
-        status: 503,
-        headers: {},
-        errorBodyText: err.message || "Network error",
-        serviceType,
-      });
-      console.warn(
-        `[GroqClient:${callLabel}] Network error on Key #${keyIndex} (${maskedKey}): ${err.message}.`
-      );
-      continue;
+        // 400 Bad Request -> invalid request; do NOT retry or rotate
+        if (res.status === 400) {
+          await recordOutcome({
+            reservationId,
+            keyIndex,
+            status: res.status,
+            headers: plainHeaders,
+            errorBodyText: errorText,
+            serviceType,
+            model,
+            actualTokens: 0,
+            priority,
+            operationType,
+          });
+          reservationId = null;
+          console.error(`[GroqClient:${callLabel}] HTTP 400 invalid request (no retry): ${errorText.slice(0, 200)}`);
+          return res;
+        }
+
+        // 401 / 403 Auth or permission failure -> mark config error & alert internally
+        if (res.status === 401 || res.status === 403) {
+          await recordOutcome({
+            reservationId,
+            keyIndex,
+            status: res.status,
+            headers: plainHeaders,
+            errorBodyText: errorText,
+            serviceType,
+            model,
+            actualTokens: 0,
+            priority,
+            operationType,
+          });
+          reservationId = null;
+          console.error(
+            `[GroqClient:${callLabel}] AUTH/CONFIG ALERT on Key #${keyIndex} (${maskedKey}): HTTP ${res.status} - ${errorText.slice(0, 180)}`
+          );
+          if (res.status === 401) {
+            await coordinator.markKeyError(keyIndex, "ERROR", "Authentication failed (HTTP 401)");
+          }
+          break; // try next eligible key if any, do not retry bad key
+        }
+
+        // 5xx -> bounded jittered retry on transient failure before rotating/falling back
+        if (res.status >= 500 && res.status <= 599 && transientAttempt < maxTransientRetries) {
+          transientAttempt++;
+          console.warn(
+            `[GroqClient:${callLabel}] Transient HTTP ${res.status} on Key #${keyIndex} (${maskedKey}), retrying (${transientAttempt}/${maxTransientRetries})...`
+          );
+          await jitteredSleep(transientAttempt - 1, retryBaseDelayMs);
+          continue;
+        }
+
+        // 429 or exhausted 5xx -> reconcile cooldown & check org-wide stop
+        await recordOutcome({
+          reservationId,
+          keyIndex,
+          status: res.status,
+          headers: plainHeaders,
+          errorBodyText: errorText,
+          serviceType,
+          model,
+          actualTokens: 0,
+          audioSeconds: options.audioDurationSec || 0,
+          priority,
+          operationType,
+        });
+        reservationId = null;
+
+        if (isRetryableGroqError(res.status)) {
+          const postErrorPlan = await coordinator.getExecutionKeyForSlot({
+            slotId,
+            sessionId,
+            assignedKeyIndex: keyIndex,
+            serviceType,
+          });
+
+          console.warn(
+            `[GroqClient:${callLabel}] Key #${keyIndex} (${maskedKey}) returned status ${res.status}: ${errorText.slice(0, 140)}.`
+          );
+
+          if (postErrorPlan.skipGroqRotation || priority !== "live_evaluation") {
+            if (twoPhaseFallback && !allowBackupFallback) {
+              return buildFallbackPendingResponse(postErrorPlan);
+            }
+            if (postErrorPlan.skipGroqRotation) {
+              await notifyBeforeFallback(postErrorPlan);
+              res.candidateNotification = candidateNotification;
+              res.skipGroqRotation = true;
+            }
+            return res;
+          }
+
+          break; // move to next eligible key
+        }
+
+        return res;
+      } catch (err) {
+        lastError = err;
+        if (transientAttempt < maxTransientRetries) {
+          transientAttempt++;
+          console.warn(
+            `[GroqClient:${callLabel}] Transient network error on Key #${keyIndex} (${maskedKey}), retrying (${transientAttempt}/${maxTransientRetries}): ${err.message}`
+          );
+          await jitteredSleep(transientAttempt - 1, retryBaseDelayMs);
+          continue;
+        }
+
+        await recordOutcome({
+          reservationId,
+          keyIndex,
+          status: 503,
+          headers: {},
+          errorBodyText: err.message || "Network error",
+          serviceType,
+          model,
+          actualTokens: 0,
+          priority,
+          operationType,
+        });
+        reservationId = null;
+        console.warn(
+          `[GroqClient:${callLabel}] Network error on Key #${keyIndex} (${maskedKey}): ${err.message}.`
+        );
+        break;
+      }
     }
   }
 

@@ -49,6 +49,46 @@ export const DEFAULT_PROVIDER_LIMITS = {
   safetyThresholdRatio: 0.85,
 };
 
+export const REQUEST_PRIORITIES = {
+  live_evaluation: 1,
+  answer_save: 2,
+  report_synthesis: 3,
+  studio_improvement: 4,
+};
+
+export const MODEL_PROVIDER_LIMITS = {
+  "llama-3.3-70b-versatile": {
+    rpm: 30,
+    rph: 1000,
+    rpd: 1000,
+    tpm: 12000,
+    tpd: 100000,
+  },
+  "llama-3.1-8b-instant": {
+    rpm: 30,
+    rph: 1000,
+    rpd: 14400,
+    tpm: 6000,
+    tpd: 500000,
+  },
+  "whisper-large-v3-turbo": {
+    rpm: 20,
+    rph: 600,
+    rpd: 2000,
+    audioSecondsPerHour: 7200,
+    audioSecondsPerDay: 28800,
+  },
+};
+
+export const DEFAULT_APPLICATION_GUARDRAILS = {
+  hourlyRequestsLimit: 600,
+  hourlyTokensLimit: 180000,
+  liveReserveHeadroomRatio: 0.25, // Keep 25% capacity headroom reserved for live interviews
+  studioMaxRequestsPerHourPerInterview: 20,
+  reservationTtlMs: 45000,
+  reportLockTtlMs: 30000,
+};
+
 export const DEFAULT_LEASE_CONFIG = {
   activeHeartbeatTimeoutMs: 60000, // 60s without heartbeat/activity => abandoned
   maxActiveSlotDurationMs: 300000, // 5m hard cap on a 3m interview + report buffer
@@ -142,6 +182,18 @@ export class CentralizedRateLimitAndQueueManager {
     this.organizationCooldowns = new Map(); // orgId -> { cooldowns, reason, updatedAt }
     this.projectCooldowns = new Map(); // projectId -> { cooldowns, reason, updatedAt }
 
+    // Cross-worker token & request pre-reservations, model limits, and separate report/studio queues
+    this.pendingReservations = new Map(); // reservationId -> { id, keyIndex, organizationId, serviceType, model, estimatedTokens, priority, operationType, createdAt, expiresAt }
+    this.modelLimits = new Map(); // `${orgId}:${model}` -> { rpm, tpm, rpd, tpd, updatedAt }
+    this.applicationGuardrails = {
+      ...DEFAULT_APPLICATION_GUARDRAILS,
+      ...(options.applicationGuardrails || {}),
+    };
+    this.applicationUsageLogs = []; // { timestamp, operationType, priority, tokens, success }
+    this.reportLocks = new Map(); // interviewId -> { interviewId, lockOwner, acquiredAt, expiresAt }
+    this.reportJobs = new Map(); // interviewId -> { interviewId, status, retryCount, nextRetryAt, lastError, updatedAt }
+    this.studioUsageByInterview = new Map(); // interviewId -> number[] timestamps
+
     this.metrics = {
       totalInterviewRequests: 0,
       admittedInterviews: 0,
@@ -157,6 +209,11 @@ export class CentralizedRateLimitAndQueueManager {
       orgWideRateLimitHits: 0,
       projectWideRateLimitHits: 0,
       perKeyRateLimitHits: 0,
+      quotaReservationsGranted: 0,
+      quotaReservationsDenied: 0,
+      hourlyGuardrailHits: 0,
+      reportGenerationLocksGranted: 0,
+      reportGenerationLocksRejected: 0,
     };
 
     // Async mutex lock for atomic single-isolate execution
@@ -198,6 +255,12 @@ export class CentralizedRateLimitAndQueueManager {
       keyStates: Array.from(this.keyStates.entries()),
       organizationCooldowns: Array.from(this.organizationCooldowns.entries()),
       projectCooldowns: Array.from(this.projectCooldowns.entries()),
+      pendingReservations: Array.from(this.pendingReservations.entries()),
+      modelLimits: Array.from(this.modelLimits.entries()),
+      applicationUsageLogs: this.applicationUsageLogs.slice(-500),
+      reportLocks: Array.from(this.reportLocks.entries()),
+      reportJobs: Array.from(this.reportJobs.entries()),
+      studioUsageByInterview: Array.from(this.studioUsageByInterview.entries()),
       metrics: { ...this.metrics },
     };
   }
@@ -224,6 +287,24 @@ export class CentralizedRateLimitAndQueueManager {
     }
     if (Array.isArray(snapshot.projectCooldowns)) {
       this.projectCooldowns = new Map(snapshot.projectCooldowns);
+    }
+    if (Array.isArray(snapshot.pendingReservations)) {
+      this.pendingReservations = new Map(snapshot.pendingReservations);
+    }
+    if (Array.isArray(snapshot.modelLimits)) {
+      this.modelLimits = new Map(snapshot.modelLimits);
+    }
+    if (Array.isArray(snapshot.applicationUsageLogs)) {
+      this.applicationUsageLogs = snapshot.applicationUsageLogs;
+    }
+    if (Array.isArray(snapshot.reportLocks)) {
+      this.reportLocks = new Map(snapshot.reportLocks);
+    }
+    if (Array.isArray(snapshot.reportJobs)) {
+      this.reportJobs = new Map(snapshot.reportJobs);
+    }
+    if (Array.isArray(snapshot.studioUsageByInterview)) {
+      this.studioUsageByInterview = new Map(snapshot.studioUsageByInterview);
     }
     if (snapshot.metrics) {
       this.metrics = { ...this.metrics, ...snapshot.metrics };
@@ -626,6 +707,20 @@ export class CentralizedRateLimitAndQueueManager {
     if (limTok !== null) state.providerLimits.limitTokens = Number(limTok);
     if (resetReq !== null) state.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
     if (resetTok !== null) state.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
+
+    // Track observed model-specific limits per organization
+    if (limReq !== null || limTok !== null) {
+      const modelKey = `${state.organizationId || "default_groq_org"}:${arguments[0]?.model || "llama-3.3-70b-versatile"}`;
+      const prevModelLim = this.modelLimits.get(modelKey) || {};
+      const parsedReq = limReq !== null ? Number(limReq) : null;
+      const parsedTok = limTok !== null ? Number(limTok) : null;
+      this.modelLimits.set(modelKey, {
+        ...prevModelLim,
+        ...(parsedReq && parsedReq <= 120 ? { rpm: parsedReq } : parsedReq ? { rpd: parsedReq } : {}),
+        ...(parsedTok && parsedTok <= 100000 ? { tpm: parsedTok } : parsedTok ? { tpd: parsedTok } : {}),
+        updatedAt: now,
+      });
+    }
 
     const lowerErr = (errorBodyText || "").toLowerCase();
 
@@ -1188,6 +1283,436 @@ export class CentralizedRateLimitAndQueueManager {
     };
   }
 
+  _pruneExpiredReservationsAndLocks(now = this.now()) {
+    for (const [resId, res] of this.pendingReservations.entries()) {
+      if (!res || res.expiresAt <= now) {
+        this.pendingReservations.delete(resId);
+      }
+    }
+    for (const [interviewId, lock] of this.reportLocks.entries()) {
+      if (!lock || lock.expiresAt <= now) {
+        this.reportLocks.delete(interviewId);
+      }
+    }
+    const hourAgo = now - 3600000;
+    this.applicationUsageLogs = this.applicationUsageLogs.filter((l) => l.timestamp > hourAgo);
+  }
+
+  getEffectiveModelLimits(organizationId = "default_groq_org", model = "llama-3.3-70b-versatile", serviceType = "llm") {
+    const base =
+      MODEL_PROVIDER_LIMITS[model] ||
+      (serviceType === "whisper" ? DEFAULT_PROVIDER_LIMITS.whisper : DEFAULT_PROVIDER_LIMITS.llm);
+    const observed = this.modelLimits.get(`${organizationId}:${model}`) || {};
+    return {
+      rpm: observed.rpm || base.rpm || DEFAULT_PROVIDER_LIMITS.llm.rpm,
+      rph: observed.rph || base.rph || DEFAULT_PROVIDER_LIMITS.llm.rph,
+      rpd: observed.rpd || base.rpd || DEFAULT_PROVIDER_LIMITS.llm.rpd,
+      tpm: observed.tpm || base.tpm || DEFAULT_PROVIDER_LIMITS.llm.tpm,
+      tpd: observed.tpd || base.tpd || DEFAULT_PROVIDER_LIMITS.llm.tpd,
+      audioSecondsPerHour: base.audioSecondsPerHour || DEFAULT_PROVIDER_LIMITS.whisper.audioSecondsPerHour,
+      audioSecondsPerDay: base.audioSecondsPerDay || DEFAULT_PROVIDER_LIMITS.whisper.audioSecondsPerDay,
+    };
+  }
+
+  calculateOrganizationUsage(organizationId = "default_groq_org") {
+    const now = this.now();
+    this._pruneExpiredReservationsAndLocks(now);
+    const minuteAgo = now - 60000;
+    const hourAgo = now - 3600000;
+    const dayAgo = now - 86400000;
+
+    let rpm = 0;
+    let rph = 0;
+    let rpd = 0;
+    let tpm = 0;
+    let tpd = 0;
+    let reservedRpm = 0;
+    let reservedTpm = 0;
+
+    for (const [kIdx, state] of this.keyStates.entries()) {
+      if ((state.organizationId || "default_groq_org") !== organizationId) continue;
+      this.pruneUsageLogs(kIdx);
+      for (const log of state.usageLogs) {
+        if (log.timestamp > dayAgo) {
+          rpd++;
+          tpd += log.tokens || 0;
+          if (log.timestamp > hourAgo) {
+            rph++;
+            if (log.timestamp > minuteAgo) {
+              rpm++;
+              tpm += log.tokens || 0;
+            }
+          }
+        }
+      }
+    }
+
+    for (const res of this.pendingReservations.values()) {
+      if (res.organizationId === organizationId) {
+        reservedRpm++;
+        reservedTpm += res.estimatedTokens || 0;
+      }
+    }
+
+    return {
+      rpm: rpm + reservedRpm,
+      rph: rph + reservedRpm,
+      rpd: rpd + reservedRpm,
+      tpm: tpm + reservedTpm,
+      tpd: tpd + reservedTpm,
+      reservedRpm,
+      reservedTpm,
+    };
+  }
+
+  calculateApplicationHourlyUsage() {
+    const now = this.now();
+    this._pruneExpiredReservationsAndLocks(now);
+    const hourAgo = now - 3600000;
+    let requests = 0;
+    let tokens = 0;
+
+    for (const log of this.applicationUsageLogs) {
+      if (log.timestamp > hourAgo) {
+        requests++;
+        tokens += log.tokens || 0;
+      }
+    }
+    for (const res of this.pendingReservations.values()) {
+      requests++;
+      tokens += res.estimatedTokens || 0;
+    }
+    return {
+      requests,
+      tokens,
+      hourlyRequestsLimit: this.applicationGuardrails.hourlyRequestsLimit,
+      hourlyTokensLimit: this.applicationGuardrails.hourlyTokensLimit,
+    };
+  }
+
+  /**
+   * Checks & reserves per-key, organization-wide, model-specific, and application-hourly
+   * capacity BEFORE sending a Groq request.
+   * Priority tiers:
+   * - live_evaluation / answer_save: full access up to safety threshold
+   * - report_synthesis / studio_improvement: preserves liveReserveHeadroomRatio (25%)
+   *   for active interview candidates and never steals reserved Key 5.
+   */
+  async reserveQuota({
+    keyIndex = null,
+    sessionId = null,
+    slotId = null,
+    assignedKeyIndex = null,
+    serviceType = "llm",
+    model = "llama-3.3-70b-versatile",
+    estimatedTokens = 600,
+    priority = "live_evaluation",
+    operationType = "evaluation",
+    allowBackupKey = true,
+  } = {}) {
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      this._pruneExpiredReservationsAndLocks(now);
+
+      const isBackgroundPriority =
+        priority === "report_synthesis" || priority === "studio_improvement";
+      const headroomFactor = isBackgroundPriority
+        ? 1 - (this.applicationGuardrails.liveReserveHeadroomRatio || 0.25)
+        : 1.0;
+
+      // 1. Check application-wide hourly guardrail
+      const hourlyUsage = this.calculateApplicationHourlyUsage();
+      const maxHourlyReq = Math.floor(hourlyUsage.hourlyRequestsLimit * headroomFactor);
+      const maxHourlyTok = Math.floor(hourlyUsage.hourlyTokensLimit * headroomFactor);
+      if (hourlyUsage.requests + 1 > maxHourlyReq || hourlyUsage.tokens + estimatedTokens > maxHourlyTok) {
+        this.metrics.hourlyGuardrailHits++;
+        this.metrics.quotaReservationsDenied++;
+        return {
+          allowed: false,
+          reason: "Application hourly usage guardrail reached; preserving headroom for live interviews.",
+          fallbackRecommended: true,
+          skipGroqRotation: true,
+          retryAfterSeconds: 60,
+          reservationId: null,
+        };
+      }
+
+      // 2. Resolve candidate keys in priority order
+      let candidateIndices = [];
+      if (keyIndex && keyIndex >= 1 && keyIndex <= 5) {
+        candidateIndices = [keyIndex];
+      } else if (sessionId || slotId || assignedKeyIndex) {
+        const plan = this.getExecutionKeyForSlot({
+          slotId,
+          sessionId,
+          assignedKeyIndex,
+          serviceType,
+        });
+        if (plan.keyIndex) candidateIndices.push(plan.keyIndex);
+        if (allowBackupKey && !plan.skipGroqRotation && !candidateIndices.includes(5)) {
+          candidateIndices.push(5);
+        }
+      } else {
+        // Unbound calls (report synthesis / studio): check primary pool 1..4 only (reserve Key 5 for live interviews)
+        for (let k = 1; k <= 4; k++) candidateIndices.push(k);
+        if (allowBackupKey && !isBackgroundPriority) candidateIndices.push(5);
+      }
+
+      for (const kIdx of candidateIndices) {
+        const state = this.keyStates.get(kIdx);
+        if (!state) continue;
+        if (isBackgroundPriority && state.isBackup && !keyIndex) continue;
+
+        const keyStatus = this.evaluateKeyStatus(kIdx, serviceType);
+        if (keyStatus === "DISABLED" || keyStatus === "ERROR" || keyStatus === "COOLDOWN") {
+          continue;
+        }
+        if (isBackgroundPriority && keyStatus === "APPROACHING_LIMIT") {
+          continue;
+        }
+
+        const orgId = state.organizationId || "default_groq_org";
+        const orgScope = this.getScopeCooldownStatus(kIdx, serviceType);
+        if (orgScope.blocked) continue;
+
+        const orgUsage = this.calculateOrganizationUsage(orgId);
+        const effLimits = this.getEffectiveModelLimits(orgId, model, serviceType);
+        const safetyRatio = DEFAULT_PROVIDER_LIMITS.safetyThresholdRatio * headroomFactor;
+
+        if (serviceType === "llm") {
+          const maxRpm = Math.max(1, Math.floor(effLimits.rpm * safetyRatio));
+          const maxTpm = Math.max(500, Math.floor(effLimits.tpm * safetyRatio));
+          const maxRpd = Math.max(1, Math.floor(effLimits.rpd * safetyRatio));
+          const maxTpd = Math.max(1000, Math.floor(effLimits.tpd * safetyRatio));
+
+          if (
+            orgUsage.rpm + 1 > maxRpm ||
+            orgUsage.tpm + estimatedTokens > maxTpm ||
+            orgUsage.rpd + 1 > maxRpd ||
+            orgUsage.tpd + estimatedTokens > maxTpd
+          ) {
+            continue;
+          }
+
+          // Respect provider-reported remaining headers and reserve headroom for live interviews
+          const liveReqReserve = isBackgroundPriority ? 2 : 0;
+          const liveTokReserve = isBackgroundPriority ? 2000 : 0;
+          if (
+            state.providerLimits.remainingRequests !== null &&
+            state.providerLimits.remainingRequests <= liveReqReserve
+          ) {
+            continue;
+          }
+          if (
+            state.providerLimits.remainingTokens !== null &&
+            state.providerLimits.remainingTokens < estimatedTokens + liveTokReserve
+          ) {
+            continue;
+          }
+        }
+
+        // Eligible key found — create atomic reservation
+        const reservationId = `qres_${now}_${kIdx}_${Math.random().toString(36).slice(2, 8)}`;
+        this.pendingReservations.set(reservationId, {
+          id: reservationId,
+          keyIndex: kIdx,
+          organizationId: orgId,
+          serviceType,
+          model,
+          estimatedTokens: Number(estimatedTokens) || 0,
+          priority,
+          operationType,
+          createdAt: now,
+          expiresAt: now + (this.applicationGuardrails.reservationTtlMs || 45000),
+        });
+        this.metrics.quotaReservationsGranted++;
+
+        return {
+          allowed: true,
+          reservationId,
+          keyIndex: kIdx,
+          organizationId: orgId,
+          isBackupKey: Boolean(state.isBackup),
+          fallbackRecommended: false,
+          skipGroqRotation: false,
+        };
+      }
+
+      this.metrics.quotaReservationsDenied++;
+      return {
+        allowed: false,
+        reason: "No Groq key within organization/model safety quota for this priority tier.",
+        fallbackRecommended: true,
+        skipGroqRotation: true,
+        retryAfterSeconds: 30,
+        reservationId: null,
+      };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  /**
+   * Reconciles a quota reservation against actual provider response & token usage.
+   */
+  async reconcileQuota({
+    reservationId = null,
+    keyIndex = null,
+    status = 200,
+    headers = null,
+    errorBodyText = "",
+    serviceType = "llm",
+    model = "llama-3.3-70b-versatile",
+    actualTokens = null,
+    audioSeconds = 0,
+    priority = "live_evaluation",
+    operationType = "evaluation",
+  } = {}) {
+    await this.acquireLock();
+    try {
+      let resolvedKeyIdx = keyIndex;
+      let estimatedTokens = 0;
+
+      if (reservationId && this.pendingReservations.has(reservationId)) {
+        const res = this.pendingReservations.get(reservationId);
+        resolvedKeyIdx = resolvedKeyIdx || res.keyIndex;
+        estimatedTokens = res.estimatedTokens || 0;
+        this.pendingReservations.delete(reservationId);
+      }
+
+      if (status === 0) {
+        return { ok: true, released: true, keyIndex: resolvedKeyIdx };
+      }
+
+      const ok = status >= 200 && status < 300;
+      const recordedTokens =
+        actualTokens !== null && actualTokens !== undefined
+          ? Number(actualTokens) || 0
+          : ok
+          ? estimatedTokens
+          : 0;
+
+      if (resolvedKeyIdx) {
+        this.recordProviderResponse({
+          keyIndex: resolvedKeyIdx,
+          status,
+          headers,
+          errorBodyText,
+          serviceType,
+          model,
+          tokens: recordedTokens,
+          audioSeconds,
+        });
+      }
+
+      this.applicationUsageLogs.push({
+        timestamp: this.now(),
+        operationType,
+        priority,
+        tokens: recordedTokens,
+        success: ok,
+      });
+
+      return { ok: true, recordedTokens, keyIndex: resolvedKeyIdx };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async acquireReportGenerationLock({ interviewId, lockOwner = "worker", ttlMs = null } = {}) {
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      this._pruneExpiredReservationsAndLocks(now);
+      const existing = this.reportLocks.get(interviewId);
+      if (existing && existing.expiresAt > now) {
+        this.metrics.reportGenerationLocksRejected++;
+        return {
+          acquired: false,
+          holder: existing.lockOwner,
+          expiresAt: existing.expiresAt,
+        };
+      }
+      const lock = {
+        interviewId,
+        lockOwner,
+        acquiredAt: now,
+        expiresAt: now + (ttlMs || this.applicationGuardrails.reportLockTtlMs || 30000),
+      };
+      this.reportLocks.set(interviewId, lock);
+      this.metrics.reportGenerationLocksGranted++;
+      return { acquired: true, lock };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async releaseReportGenerationLock({ interviewId } = {}) {
+    await this.acquireLock();
+    try {
+      this.reportLocks.delete(interviewId);
+      return { released: true };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async recordReportJobStatus({
+    interviewId,
+    status = "processing",
+    retryCount = 0,
+    nextRetryAt = null,
+    lastError = null,
+  } = {}) {
+    await this.acquireLock();
+    try {
+      const job = {
+        interviewId,
+        status,
+        retryCount,
+        nextRetryAt,
+        lastError,
+        updatedAt: this.now(),
+      };
+      this.reportJobs.set(interviewId, job);
+      return job;
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  getReportJobStatus(interviewId) {
+    return this.reportJobs.get(interviewId) || null;
+  }
+
+  async checkAndRecordStudioRateLimit({ interviewId } = {}) {
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      const hourAgo = now - 3600000;
+      const limit = this.applicationGuardrails.studioMaxRequestsPerHourPerInterview || 20;
+      const logs = (this.studioUsageByInterview.get(interviewId) || []).filter((ts) => ts > hourAgo);
+      if (logs.length >= limit) {
+        return {
+          allowed: false,
+          remaining: 0,
+          limit,
+          retryAfterSeconds: Math.max(10, Math.ceil((logs[0] + 3600000 - now) / 1000)),
+        };
+      }
+      logs.push(now);
+      this.studioUsageByInterview.set(interviewId, logs);
+      return {
+        allowed: true,
+        remaining: Math.max(0, limit - logs.length),
+        limit,
+      };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
   getSystemMetrics() {
     this.reapStaleSessions();
     const now = this.now();
@@ -1294,6 +1819,10 @@ export class CentralizedRateLimitAndQueueManager {
       keyStates: keyMetrics,
       organizationLimits: organizationScopes,
       projectLimits: projectScopes,
+      applicationHourlyUsage: this.calculateApplicationHourlyUsage(),
+      activeReservationsCount: this.pendingReservations.size,
+      activeReportLocksCount: this.reportLocks.size,
+      reportJobsCount: this.reportJobs.size,
       totals: { ...this.metrics },
     };
   }
@@ -1342,6 +1871,13 @@ export function getCoordinatorClient(env = null) {
       recordProviderResponse: (payload) => callDO("recordProviderResponse", payload),
       triggerKeyCooldown: (payload) => callDO("triggerKeyCooldown", payload),
       markKeyError: (keyIndex, status, reason) => callDO("markKeyError", { keyIndex, status, reason }),
+      reserveQuota: (payload) => callDO("reserveQuota", payload),
+      reconcileQuota: (payload) => callDO("reconcileQuota", payload),
+      acquireReportGenerationLock: (payload) => callDO("acquireReportGenerationLock", payload),
+      releaseReportGenerationLock: (payload) => callDO("releaseReportGenerationLock", payload),
+      recordReportJobStatus: (payload) => callDO("recordReportJobStatus", payload),
+      getReportJobStatus: (interviewId) => callDO("getReportJobStatus", { interviewId }),
+      checkAndRecordStudioRateLimit: (payload) => callDO("checkAndRecordStudioRateLimit", payload),
       getSystemMetrics: () => callDO("getSystemMetrics", {}),
       reapStaleSessions: () => callDO("reapStaleSessions", {}),
     };
@@ -1368,6 +1904,13 @@ export function getCoordinatorClient(env = null) {
       rateLimitManager.markKeyError(keyIndex, status, reason);
       return Promise.resolve({ ok: true });
     },
+    reserveQuota: (payload) => rateLimitManager.reserveQuota(payload),
+    reconcileQuota: (payload) => rateLimitManager.reconcileQuota(payload),
+    acquireReportGenerationLock: (payload) => rateLimitManager.acquireReportGenerationLock(payload),
+    releaseReportGenerationLock: (payload) => rateLimitManager.releaseReportGenerationLock(payload),
+    recordReportJobStatus: (payload) => rateLimitManager.recordReportJobStatus(payload),
+    getReportJobStatus: (interviewId) => Promise.resolve(rateLimitManager.getReportJobStatus(interviewId)),
+    checkAndRecordStudioRateLimit: (payload) => rateLimitManager.checkAndRecordStudioRateLimit(payload),
     getSystemMetrics: () => Promise.resolve(rateLimitManager.getSystemMetrics()),
     reapStaleSessions: () => Promise.resolve(rateLimitManager.reapStaleSessions()),
   };

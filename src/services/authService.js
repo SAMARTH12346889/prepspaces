@@ -53,6 +53,23 @@ export function clearStoredSession() {
   }
 }
 
+function collectLocalGuestContext() {
+  if (typeof window === "undefined") return {};
+  try {
+    const gId = localStorage.getItem("prepspaces_guest_session_id");
+    const cUid = localStorage.getItem("prepspaces_candidate_uid");
+    const activeSessId = localStorage.getItem("prepwise_interview_session_id");
+    const guestIds = Array.from(new Set([gId, cUid].filter((v) => v && !String(v).startsWith("usr_"))));
+    const sessionIds = activeSessId && !String(activeSessId).startsWith("local_") ? [activeSessId] : [];
+    return {
+      ...(guestIds[0] ? { guestSessionId: guestIds[0], guestIds } : {}),
+      ...(sessionIds.length > 0 ? { sessionIds } : {}),
+    };
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Authenticate with Google ID token
  */
@@ -60,7 +77,7 @@ export async function loginWithGoogle(credential) {
   const res = await fetch(`${API_BASE_URL}/api/auth/google`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ credential }),
+    body: JSON.stringify({ credential, ...collectLocalGuestContext() }),
   });
 
   const data = await res.json().catch(() => ({}));
@@ -80,7 +97,7 @@ export async function loginWithEmail(email, password) {
   const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, ...collectLocalGuestContext() }),
   });
 
   const data = await res.json().catch(() => ({}));
@@ -100,7 +117,7 @@ export async function registerWithEmail(name, email, password) {
   const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email, password }),
+    body: JSON.stringify({ name, email, password, ...collectLocalGuestContext() }),
   });
 
   const data = await res.json().catch(() => ({}));

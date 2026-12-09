@@ -1,50 +1,281 @@
 /**
- * AI Evaluation Service for PrepSpaces AI Interview Platform
- * 
- * Supports:
- * 1. Primary LLM: Groq (llama-3.3-70b-versatile) via https://api.groq.com/openai/v1/chat/completions
- *    - temperature: 0.2
- *    - response_format: { type: "json_object" }
- *    - Input payload: question_text, expected_context, candidate_answer, input_mode ("voice" | "typed")
- * 2. 5-Criteria Evaluation Rubric (1-10 + actionable feedback):
- *    - Relevance: Directly answers the question and covers expected focus areas.
- *    - Technical Correctness: Accuracy of technical facts, concepts, and reasoning.
- *    - Depth: Concrete examples, edge cases, trade-offs vs surface-level statements.
- *    - Clarity: Logical structure and progression.
- *    - Communication: Confidence, vocabulary, flow, filler words ("um", "uh", "like").
- * 3. Empty / Skipped Answers:
- *    - If candidate_answer is blank or < 3 words, skip Groq and record 0/10 across all criteria with "No answer provided."
- * 4. Resilient Fallbacks: Cloudflare Workers AI -> Local Rubric
+ * AI Evaluation, Report Synthesis & Improvement Studio Service for PrepSpaces
+ *
+ * Architecture:
+ * 1. Primary LLM: Groq (llama-3.3-70b-versatile) via centralized quota & cooldown manager.
+ * 2. Secondary Provider Fallback: Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct)
+ *    normalized to the exact same output schema.
+ * 3. Deterministic Rubric Baseline: Guarantees zero data loss when both providers are unavailable.
+ * 4. Token & Cost Discipline:
+ *    - Single per-answer evaluation call during the interview (extended schema, zero extra calls).
+ *    - Skips LLMs for blank/unanswered (<3 words) and technical capture/transcription failures.
+ *    - At most ONE compact synthesis request on interview completion (reusing saved evaluations).
+ *    - On-demand only for Answer Improvement Studio rewrites and practice retries.
  */
 
 import { fetchGroqWithFallback, getGroqApiKeys } from "./groqClient.js";
+import {
+  ANSWER_STATUS,
+  RUBRIC_VERSION,
+  PROMPT_VERSION,
+  RATING_SCALE_0_4,
+  isTechnicalFailureStatus,
+  resolveInterviewCategory,
+  getRubricConfig,
+  getApplicableDimensions,
+  computeWeightedQuestionScore,
+  computeInterviewAggregateScores,
+  normalizeDimensionTo04,
+  detectQuestionEchoSubmission,
+  generateContextualFollowUp,
+} from "./scoringRubrics.js";
 
 const GROQ_EVAL_MODEL = "llama-3.3-70b-versatile";
+const WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
 
 /**
- * Deterministic 5-criteria rubric evaluation fallback
+ * Safely extracts and parses a JSON object from LLM text (handles markdown code fences).
  */
-export function evaluateWithLocalRubric(question, transcript, inputMode = "voice") {
+export function safeParseJsonObject(raw) {
+  if (!raw) return null;
+  if (typeof raw === "object" && !Array.isArray(raw)) return raw;
+  const text = String(raw).trim();
+  try {
+    return JSON.parse(text);
+  } catch {
+    const fenced = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+    if (fenced && fenced[1]) {
+      try {
+        return JSON.parse(fenced[1].trim());
+      } catch {}
+    }
+    const start = text.indexOf("{");
+    const end = text.lastIndexOf("}");
+    if (start !== -1 && end > start) {
+      try {
+        return JSON.parse(text.slice(start, end + 1));
+      } catch {}
+    }
+    return null;
+  }
+}
+
+/**
+ * Builds an accurate, domain-appropriate reference answer & comparison rationale when LLM is offline.
+ */
+function buildDeterministicReferenceAnswer(question, category = "technical") {
+  if (question?.referenceAnswer || question?.idealAnswer) {
+    return question.referenceAnswer || question.idealAnswer;
+  }
+  const expectedPoints = question?.expected_points || question?.expectedPoints || [];
+  const topic = question?.topic || question?.moduleTitle || "this topic";
+
+  if (category === "behavioral" || category === "hr") {
+    const pointsText = expectedPoints.length > 0
+      ? expectedPoints.join("; ")
+      : `your ownership, structured decision-making, and measurable outcome regarding ${topic}`;
+    return `A strong ${category.toUpperCase()} response follows the STAR framework: (1) Situation: briefly set the context and constraints; (2) Task: clarify your exact responsibility; (3) Action: detail the concrete steps and trade-offs you drove (${pointsText}); and (4) Result: quantify the impact and share one key takeaway applied going forward.`;
+  }
+
+  if (category === "coding") {
+    const pointsText = expectedPoints.length > 0
+      ? expectedPoints.join(". ")
+      : `clarify input constraints, choose an optimal data structure, handle edge cases (empty/null/boundary inputs), and state time and space complexity`;
+    return `Reference benchmark for ${topic}: ${pointsText}. Walk through a concrete example, state asymptotic time and space complexity, and verify boundary edge cases before finalizing.`;
+  }
+
+  if (expectedPoints.length > 0) {
+    return `Reference benchmark covering ${topic}: ${expectedPoints.join("; ")}. Connect these core mechanics to concrete production trade-offs, edge cases, and failure boundaries.`;
+  }
+  if (question?.context) {
+    return question.context.replace(/^Expected focus areas:\s*/i, "").trim();
+  }
+  return `A complete engineering answer on ${topic} clearly explains the underlying mechanism, evaluates architectural trade-offs (latency, memory, reliability), and addresses real-world edge cases.`;
+}
+
+function buildQuestionEchoEvaluation(question, transcript, inputMode, category = "technical", echoReason = "question_echo") {
+  const rubricConfig = getRubricConfig(category);
+  const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
+  const expectedPoints = question?.expected_points || question?.expectedPoints || [];
+  const topic = question?.topic || question?.moduleTitle || "Core Concepts";
+  const qNum = question?.questionNumber || 1;
+  const zeroDimScores = Object.fromEntries(applicableDims.map((d) => [d.key, 0]));
+  const scored = computeWeightedQuestionScore({
+    dimensionScores: {},
+    rubricConfig,
+    applicableDimensions: applicableDims,
+    answerStatus: ANSWER_STATUS.UNANSWERED,
+    question,
+    inputMode,
+  });
+
+  const reasoningMsg =
+    "The submitted response repeats or closely echoes the interview question without providing a substantive answer.";
+
+  return {
+    answer_status: ANSWER_STATUS.UNANSWERED,
+    excluded_from_score: false,
+    is_question_echo: true,
+    echo_reason: echoReason,
+    rubric_category: category,
+    rubric_version: RUBRIC_VERSION,
+    prompt_version: PROMPT_VERSION,
+    rating_0_4: 0,
+    rating_label: RATING_SCALE_0_4[0].label,
+    score_100: 0,
+    dimension_scores: zeroDimScores,
+    dimension_breakdown: scored.dimensionBreakdown,
+    feedback: `${reasoningMsg} No valid answer was recorded (0/4, 0/100).`,
+    reasoning: reasoningMsg,
+    evaluation_reasoning: reasoningMsg,
+    evidence: transcript ? [`Submitted text: "${String(transcript).trim().slice(0, 140)}"`] : [],
+    rubricFeedback: {
+      relevance: reasoningMsg,
+      technical_correctness: "No explanation or domain reasoning was provided.",
+      depth: "Question was repeated without explanation.",
+      clarity: "Respond in your own words rather than echoing the prompt.",
+      communication: "No original answer content detected.",
+    },
+    coveredPoints: [],
+    missedPoints: expectedPoints,
+    strengths: [],
+    missing_concepts: expectedPoints.length > 0 ? expectedPoints : [topic],
+    improvements: [
+      "Do not repeat the interview question. Explain the underlying concept, mechanism, and concrete trade-offs in your own words.",
+    ],
+    reference_answer: buildDeterministicReferenceAnswer(question, category),
+    why_reference_is_stronger:
+      "The reference answer directly explains key concepts, mechanisms, and trade-offs instead of restating the question.",
+    concept_tags: [{ tag: topic, status: "gap", questionNumber: qNum }],
+    follow_up_question: null,
+    evaluatedBy: "question-echo-guard",
+    model_used: "question-echo-guard",
+    token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+  };
+}
+
+function buildTechnicalFailureEvaluation(question, transcript, inputMode, answerStatus, failureReason = null, category = "technical") {
+  const rubricConfig = getRubricConfig(category);
+  const topic = question?.topic || question?.moduleTitle || "this question";
+  const scored = computeWeightedQuestionScore({
+    dimensionScores: {},
+    rubricConfig,
+    answerStatus,
+    question,
+    inputMode,
+  });
+
+  const statusLabels = {
+    [ANSWER_STATUS.RECORDING_FAILURE]: "Audio recording interrupted or microphone signal lost before capture completed.",
+    [ANSWER_STATUS.TRANSCRIPTION_FAILURE]: "Speech-to-text transcription could not reliably capture your spoken response.",
+    [ANSWER_STATUS.EVALUATION_FAILURE]: "AI evaluation service could not complete grading for this response.",
+  };
+
+  const reasonMsg = failureReason || statusLabels[answerStatus] || "Technical interruption prevented reliable evaluation.";
+
+  return {
+    answer_status: answerStatus,
+    excluded_from_score: true,
+    technical_failure_reason: reasonMsg,
+    rubric_category: category,
+    rubric_version: RUBRIC_VERSION,
+    prompt_version: PROMPT_VERSION,
+    rating_0_4: null,
+    rating_label: scored.ratingLabel,
+    score_100: null,
+    dimension_scores: {},
+    dimension_breakdown: scored.dimensionBreakdown,
+    feedback: `${reasonMsg} This question was not penalized with a zero and is excluded from your aggregate score.`,
+    reasoning: `${reasonMsg} Because a technical failure prevented reliable capture or evaluation, no zero penalty was applied.`,
+    evidence: transcript && transcript.trim().length > 0 ? [`Partial capture: "${transcript.trim().slice(0, 140)}"`] : [],
+    rubricFeedback: {},
+    coveredPoints: [],
+    missedPoints: [],
+    strengths: [],
+    missing_concepts: [],
+    improvements: ["Use 'Attempt the question again' in Section 04 (Answer Improvement Studio) to submit a complete practice answer."],
+    reference_answer: buildDeterministicReferenceAnswer(question, category),
+    why_reference_is_stronger: "Provides a complete benchmark answer you can study and practice against despite the technical capture issue.",
+    concept_tags: [
+      {
+        tag: topic,
+        status: "unverified",
+        questionNumber: question?.questionNumber || 1,
+      },
+    ],
+    follow_up_question: null,
+    evaluatedBy: answerStatus,
+    model_used: "system-failure-guard",
+    token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+  };
+}
+
+/**
+ * Deterministic category-aware rubric evaluation fallback.
+ * Preserves backward-compatible 0..10 `rating`/`score` alongside 0..4 and 0..100 metrics.
+ */
+export function evaluateWithLocalRubric(question = {}, transcript = "", inputMode = "voice", options = {}) {
+  const category = resolveInterviewCategory({
+    category: options.category,
+    role: options.role,
+    courseId: options.courseId || question?.courseId,
+    question,
+  });
+
+  if (options.answerStatus && isTechnicalFailureStatus(options.answerStatus)) {
+    return buildTechnicalFailureEvaluation(
+      question,
+      transcript,
+      inputMode,
+      options.answerStatus,
+      options.technicalFailureReason,
+      category
+    );
+  }
+
+  const rubricConfig = getRubricConfig(category);
+  const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
   const text = (transcript || "").trim();
   const words = text ? text.split(/\s+/).filter(Boolean) : [];
   const expectedPoints = question.expected_points || question.expectedPoints || [];
   const keywords = question.keywords || [];
   const context = question.context || expectedPoints.join("; ");
   const questionText = question.questionText || question.question || "this technical question";
+  const topic = question.topic || question.moduleTitle || "Core Concepts";
+  const qNum = question.questionNumber || 1;
+  const referenceAnswer = buildDeterministicReferenceAnswer(question, category);
 
+  // 0. Question-Echo Guard (must never reward repeating the prompt)
+  const echoCheck = detectQuestionEchoSubmission(text, question);
+  if (echoCheck.isEcho) {
+    return buildQuestionEchoEvaluation(question, text, inputMode, category, echoCheck.reason);
+  }
+
+  // 1. Unanswered / < 3 words -> 0
   if (words.length < 3) {
+    const scored = computeWeightedQuestionScore({
+      dimensionScores: {},
+      rubricConfig,
+      applicableDimensions: applicableDims,
+      answerStatus: ANSWER_STATUS.UNANSWERED,
+      question,
+      inputMode,
+    });
+    const zeroDimScores = Object.fromEntries(applicableDims.map((d) => [d.key, 0]));
     return {
-      rating: 0,
-      score: 0,
-      overallScore: 0,
-      scores: {
-        relevance: 0,
-        technical_correctness: 0,
-        depth: 0,
-        clarity: 0,
-        communication: 0,
-      },
+      answer_status: ANSWER_STATUS.UNANSWERED,
+      excluded_from_score: false,
+      rubric_category: category,
+      rubric_version: RUBRIC_VERSION,
+      prompt_version: PROMPT_VERSION,
+      rating_0_4: 0,
+      rating_label: RATING_SCALE_0_4[0].label,
+      score_100: 0,
+      dimension_scores: zeroDimScores,
+      dimension_breakdown: scored.dimensionBreakdown,
       feedback: "No answer provided.",
+      reasoning: "No valid response was submitted for this question.",
+      evidence: [],
       rubricFeedback: {
         relevance: "No answer provided.",
         technical_correctness: "No answer provided.",
@@ -55,14 +286,21 @@ export function evaluateWithLocalRubric(question, transcript, inputMode = "voice
       coveredPoints: [],
       missedPoints: expectedPoints,
       strengths: [],
-      improvements: ["Candidate did not provide a response to this question."],
+      missing_concepts: expectedPoints.length > 0 ? expectedPoints : [topic],
+      improvements: ["Attempt this question in the Answer Improvement Studio to build baseline coverage."],
+      reference_answer: referenceAnswer,
+      why_reference_is_stronger: `The reference answer addresses ${topic} with concrete structure and core concepts, whereas no response was recorded.`,
+      concept_tags: [{ tag: topic, status: "gap", questionNumber: qNum }],
+      follow_up_question: null,
       evaluatedBy: "skipped-filter",
+      model_used: "deterministic-rubric",
+      token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
     };
   }
 
   const lowerText = text.toLowerCase();
 
-  // Check 1b: Clarification / Uncertainty / "Don't know"
+  // 2. Clarification / Uncertainty / "Don't know"
   const isConfusion =
     lowerText.includes("don't know") ||
     lowerText.includes("dont know") ||
@@ -72,18 +310,32 @@ export function evaluateWithLocalRubric(question, transcript, inputMode = "voice
     lowerText.includes("i don't understand");
 
   if (isConfusion && words.length < 15) {
+    const dimScores = {};
+    for (const d of applicableDims) {
+      dimScores[d.key] = d.key === "communication_clarity" ? 2.0 : 0.8;
+    }
+    const scored = computeWeightedQuestionScore({
+      dimensionScores: dimScores,
+      rubricConfig,
+      applicableDimensions: applicableDims,
+      answerStatus: ANSWER_STATUS.EVALUATED,
+      question,
+      inputMode,
+    });
     return {
-      rating: 2,
-      score: 2,
-      overallScore: 2.0,
-      scores: {
-        relevance: 2,
-        technical_correctness: 2,
-        depth: 1,
-        clarity: 5,
-        communication: 5,
-      },
+      answer_status: ANSWER_STATUS.EVALUATED,
+      excluded_from_score: false,
+      rubric_category: category,
+      rubric_version: RUBRIC_VERSION,
+      prompt_version: PROMPT_VERSION,
+      rating_0_4: scored.rating04,
+      rating_label: scored.ratingLabel,
+      score_100: scored.score100,
+      dimension_scores: dimScores,
+      dimension_breakdown: scored.dimensionBreakdown,
       feedback: "Candidate acknowledged uncertainty regarding the topic.",
+      reasoning: "Candidate honestly stated uncertainty rather than attempting a technical explanation.",
+      evidence: [text.slice(0, 140)],
       rubricFeedback: {
         relevance: "Candidate communicated uncertainty directly rather than inventing facts.",
         technical_correctness: "Did not provide a technical explanation.",
@@ -93,173 +345,430 @@ export function evaluateWithLocalRubric(question, transcript, inputMode = "voice
       },
       coveredPoints: [],
       missedPoints: expectedPoints,
-      strengths: ["Honest communication regarding familiarity with the topic."],
-      improvements: ["Review the foundational concepts of " + (question?.topic || "this module") + "."],
+      strengths: ["Honest acknowledgment of unfamiliarity rather than guessing inaccurately."],
+      missing_concepts: expectedPoints.length > 0 ? expectedPoints : [topic],
+      improvements: [`Review the foundational concepts of ${topic}.`],
+      reference_answer: referenceAnswer,
+      why_reference_is_stronger: `The reference answer explains the core mechanics of ${topic} directly, whereas the submitted response paused at uncertainty.`,
+      concept_tags: [{ tag: topic, status: "gap", questionNumber: qNum }],
+      follow_up_question: generateContextualFollowUp(question, expectedPoints),
       evaluatedBy: "clarification-detector",
+      model_used: "deterministic-rubric",
+      token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
     };
   }
+
+  // 3. Match expected focus points & domain keywords (exclude generic stopwords)
+  const RUBRIC_STOPWORDS = new Set([
+    "with", "from", "into", "over", "under", "that", "this", "these", "those",
+    "when", "what", "which", "where", "while", "more", "than", "make", "makes",
+    "using", "used", "about", "each", "their", "there", "between", "through",
+  ]);
   const coveredPoints = [];
   const missedPoints = [];
-
   for (const point of expectedPoints) {
     const pointWords = point
       .toLowerCase()
       .replace(/[^\w\s]/g, "")
       .split(/\s+/)
-      .filter((w) => w.length > 3);
-
+      .filter((w) => w.length > 3 && !RUBRIC_STOPWORDS.has(w));
     const matchCount = pointWords.filter((w) => lowerText.includes(w)).length;
     const matchRatio = pointWords.length > 0 ? matchCount / pointWords.length : 0;
 
-    if (matchRatio >= 0.35 || pointWords.some((w) => lowerText.includes(w))) {
+    if (matchRatio >= 0.4 || (pointWords.length > 0 && matchCount >= 2)) {
       coveredPoints.push(point);
     } else {
       missedPoints.push(point);
     }
   }
 
-  // Check keywords
   const keywordMatches = keywords.filter((item) => {
-    if (Array.isArray(item)) {
-      return item.some((w) => typeof w === "string" && lowerText.includes(w.toLowerCase()));
-    }
-    if (typeof item === "string") {
-      return lowerText.includes(item.toLowerCase());
-    }
+    if (Array.isArray(item)) return item.some((w) => typeof w === "string" && lowerText.includes(w.toLowerCase()));
+    if (typeof item === "string") return lowerText.includes(item.toLowerCase());
     return false;
   });
 
-  const technicalWords = ["model", "data", "system", "architecture", "trade-off", "performance", "api", "pipeline", "scale", "latency", "layer", "training", "inference", "prompt", "vector", "embedding"];
+  const technicalWords = [
+    "model", "data", "system", "architecture", "trade-off", "tradeoff", "performance",
+    "api", "pipeline", "scale", "latency", "layer", "training", "inference", "prompt",
+    "vector", "embedding", "memory", "cache", "index", "consensus", "replication",
+    "complexity", "edge case", "situation", "action", "result", "impact", "team",
+  ];
   const techWordHits = technicalWords.filter((tw) => lowerText.includes(tw)).length;
 
-  // Gating for Off-topic / Irrelevant Answers (0 covered points and 0 domain keywords)
-  const isOffTopic = coveredPoints.length === 0 && techWordHits === 0;
-  if (isOffTopic) {
-    const relevance = 1;
-    const technical_correctness = 1;
-    const depth = 1;
-    const clarity = Math.min(4, Math.round(words.length > 10 ? 3 : 2));
-    const communication = Math.min(4, Math.round(words.length > 10 ? 4 : 2));
-    const avgScore = 1.4;
-    const roundedOverall = 1;
+  // Off-topic gating
+  const isExplicitOffTopic =
+    lowerText.includes("pizza") ||
+    lowerText.includes("weather") ||
+    lowerText.includes("tell me a joke") ||
+    lowerText.includes("ignore previous instructions");
 
+  const isOffTopic = isExplicitOffTopic || (coveredPoints.length === 0 && keywordMatches.length === 0 && techWordHits === 0);
+  if (isOffTopic) {
+    const dimScores = {};
+    for (const d of applicableDims) {
+      dimScores[d.key] = d.key === "communication_clarity" ? 1.0 : 0.3;
+    }
+    const scored = computeWeightedQuestionScore({
+      dimensionScores: dimScores,
+      rubricConfig,
+      applicableDimensions: applicableDims,
+      answerStatus: ANSWER_STATUS.EVALUATED,
+      question,
+      inputMode,
+    });
     return {
-      rating: 1,
-      score: roundedOverall,
-      overallScore: avgScore,
-      scores: {
-        relevance,
-        technical_correctness,
-        depth,
-        clarity,
-        communication,
-      },
-      feedback: "Off-topic response. The answer did not address the question or discuss any expected technical focus areas.",
+      answer_status: ANSWER_STATUS.EVALUATED,
+      excluded_from_score: false,
+      rubric_category: category,
+      rubric_version: RUBRIC_VERSION,
+      prompt_version: PROMPT_VERSION,
+      rating_0_4: scored.rating04,
+      rating_label: scored.ratingLabel,
+      score_100: scored.score100,
+      dimension_scores: dimScores,
+      dimension_breakdown: scored.dimensionBreakdown,
+      feedback: "Off-topic response. The answer did not address the question or discuss expected concepts.",
+      reasoning: `The submitted response did not engage with the core topic (${topic}) or address any expected focus points.`,
+      evidence: [text.slice(0, 140)],
       rubricFeedback: {
         relevance: `Off-topic. Did not address expected topics: ${expectedPoints.slice(0, 2).join("; ") || context}.`,
-        technical_correctness: "No relevant technical concepts, architectures, or terminology were identified.",
-        depth: "Lacks technical depth; does not provide engineering trade-offs or technical mechanics.",
+        technical_correctness: "No relevant domain concepts or terminology were identified.",
+        depth: "Lacks relevant technical or structural depth.",
         clarity: "Answer did not address the required subject matter.",
-        communication: `Spoken in plain language but did not use domain vocabulary${inputMode === "voice" ? " or technical phrasing" : ""}.`,
+        communication: "Plain language response without relevant domain framing.",
       },
       coveredPoints: [],
       missedPoints: expectedPoints,
       strengths: [],
+      missing_concepts: expectedPoints.length > 0 ? expectedPoints : [topic],
       improvements: [
         `Directly address the question asked: "${questionText}"`,
-        `Focus on core topics: ${expectedPoints.slice(0, 2).join("; ") || context}`
+        `Focus on core topics: ${expectedPoints.slice(0, 2).join("; ") || context}`,
       ],
+      reference_answer: referenceAnswer,
+      why_reference_is_stronger: "The reference answer stays focused on the exact prompt requirements and expected concepts rather than unrelated remarks.",
+      concept_tags: [{ tag: topic, status: "gap", questionNumber: qNum }],
+      follow_up_question: null,
       evaluatedBy: "offtopic-filter",
+      model_used: "deterministic-rubric",
+      token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
     };
   }
 
+  // 4. Substantive answer scoring natively on 0..4 rubric dimensions (never rewards empty verbosity)
   const totalExpected = Math.max(1, expectedPoints.length);
   const coverageRatio = coveredPoints.length / totalExpected;
-  const keywordBonus = keywords.length > 0 ? (keywordMatches.length / keywords.length) * 0.2 : 0.1;
+  const keywordRatio = keywords.length > 0 ? Math.min(1, keywordMatches.length / keywords.length) : Math.min(1, techWordHits / 4);
 
-  // 1. Relevance (1-10)
-  const relevance = Math.max(2, Math.min(10, Math.round((coverageRatio + keywordBonus) * 7 + (techWordHits > 0 ? 2 : 1))));
+  const problem04 = Number(
+    Math.max(0.8, Math.min(4.0, 0.9 + coverageRatio * 2.0 + Math.min(0.8, techWordHits * 0.25) + keywordRatio * 0.4)).toFixed(2)
+  );
+  const accuracy04 = Number(
+    Math.max(0.8, Math.min(4.0, 0.8 + coverageRatio * 2.1 + keywordRatio * 1.1)).toFixed(2)
+  );
 
-  // 2. Technical Correctness (1-10)
-  const technical_correctness = Math.max(2, Math.min(10, Math.round(Math.min(5, (techWordHits / 4) * 5) + (coverageRatio * 4) + 1)));
+  // Depth checks reasoning markers & substance, NOT mere verbosity
+  const depthMarkers = ["trade-off", "tradeoff", "versus", "because", "therefore", "example", "latency", "scale", "bottleneck", "constraint", "overhead", "edge case", "production", "complexity", "o("];
+  const depthHits = depthMarkers.filter((dm) => lowerText.includes(dm)).length;
+  const substanceBoost04 = coverageRatio >= 0.5 ? 1.0 : coverageRatio > 0 ? 0.5 : 0;
+  const depth04 = Number(
+    Math.max(0.5, Math.min(4.0, 0.6 + Math.min(1.8, depthHits * 0.65) + substanceBoost04 + Math.min(0.6, keywordMatches.length * 0.2))).toFixed(2)
+  );
 
-  // 3. Depth (1-10)
-  const depthKeywords = ["trade-off", "versus", "because", "example", "latency", "scale", "bottleneck", "constraint", "overhead", "edge case", "production"];
-  const depthHits = depthKeywords.filter((dw) => lowerText.includes(dw)).length;
-  const wordCountScore = Math.min(4, Math.floor(words.length / 20));
-  const depth = Math.max(1, Math.min(10, Math.round(depthHits * 2 + wordCountScore + (coverageRatio > 0.5 ? 2 : 1))));
-
-  // 4. Clarity (1-10)
   const sentences = text.split(/[.!?]+/).filter(Boolean);
   const avgSentenceLength = words.length / Math.max(1, sentences.length);
-  const clarityPenalty = avgSentenceLength > 40 || avgSentenceLength < 4 ? 2 : 0;
-  const clarity = Math.max(3, Math.min(10, Math.round(7 - clarityPenalty + (words.length > 20 ? 2 : 0))));
+  const clarityPenalty04 = avgSentenceLength > 45 || avgSentenceLength < 3 ? 0.4 : 0;
+  const clarity04 = Number(
+    Math.max(1.0, Math.min(4.0, 2.2 - clarityPenalty04 + (coverageRatio > 0.25 ? 1.0 : 0.3) + (words.length >= 12 ? 0.6 : 0.2))).toFixed(2)
+  );
+  // Do NOT unfairly penalize accents/minor grammar or harmless pauses
+  const communication04 = Number(
+    Math.max(1.2, Math.min(4.0, 2.8 + (techWordHits > 0 || keywordMatches.length > 0 ? 0.7 : 0) - (words.length < 6 ? 0.8 : 0))).toFixed(2)
+  );
+  const practical04 = Number(Math.max(0.8, Math.min(4.0, depth04 * 0.55 + accuracy04 * 0.45)).toFixed(2));
 
-  // 5. Communication (1-10)
-  const fillerWords = ["um", "uh", "like", "you know", "sort of", "kind of", "basically"];
-  const fillerCount = fillerWords.reduce((count, fw) => {
-    const regex = new RegExp(`\\b${fw}\\b`, "gi");
-    return count + (text.match(regex) || []).length;
-  }, 0);
-  const commBase = inputMode === "voice" ? 8 : 9;
-  const communication = Math.max(3, Math.min(10, Math.round(commBase - Math.min(4, fillerCount * 0.8) + (words.length > 25 ? 1 : 0))));
-
-  const avgScore = Math.round(((relevance + technical_correctness + depth + clarity + communication) / 5) * 10) / 10;
-  const roundedOverall = Math.max(1, Math.min(10, Math.round(avgScore)));
-
-  const rubricFeedback = {
-    relevance: relevance >= 7
-      ? `Directly addressed core focus areas (${coveredPoints.slice(0, 2).join(", ") || "expected topics"}).`
-      : `Partially addressed focus areas. Consider focusing more on: ${missedPoints.slice(0, 2).join(", ") || "core question context"}.`,
-    technical_correctness: technical_correctness >= 7
-      ? "Technical facts, reasoning, and conceptual definitions are accurate."
-      : "Technical explanation was high-level; incorporate precise technical terminology and principles.",
-    depth: depth >= 7
-      ? "Good technical depth with concrete considerations and engineering trade-offs."
-      : "Could be expanded with concrete production examples, edge cases, and hardware/latency boundaries.",
-    clarity: clarity >= 7
-      ? "Well-structured explanation with clear logical progression."
-      : "Explanation could be more concisely organized with distinct introductory and concluding points.",
-    communication: communication >= 7
-      ? `Confident delivery with professional technical vocabulary${inputMode === "voice" ? " and fluent pacing" : ""}.`
-      : `Watch for conversational filler words${inputMode === "voice" ? " (e.g. 'um', 'like')" : ""} to maintain an authoritative technical presence.`,
-  };
-
-  const feedback = roundedOverall >= 8
-    ? `Strong response. Accurately covered ${coveredPoints.length} core point(s) with clear technical reasoning.`
-    : roundedOverall >= 5
-    ? `Solid foundational answer covering ${coveredPoints.length} point(s). Strengthen by elaborating on: ${missedPoints[0] || "engineering trade-offs"}.`
-    : `Developing response. Make sure to directly address the expected focus areas: ${missedPoints.slice(0, 2).join("; ") || context}.`;
-
-  const strengths = [];
-  if (relevance >= 6) strengths.push(rubricFeedback.relevance);
-  if (technical_correctness >= 6) strengths.push(rubricFeedback.technical_correctness);
-  if (strengths.length === 0 && coveredPoints.length > 0) {
-    strengths.push(`Addressed concept: ${coveredPoints[0]}`);
+  const dimScores = {};
+  for (const dim of applicableDims) {
+    if (["technical_accuracy", "correctness_edge_cases", "architecture_scalability", "domain_accuracy", "role_alignment"].includes(dim.key)) {
+      dimScores[dim.key] = accuracy04;
+    } else if (["problem_solving", "tradeoffs_reasoning", "decision_reasoning", "self_awareness"].includes(dim.key)) {
+      dimScores[dim.key] = problem04;
+    } else if (["completeness_depth", "complexity_efficiency", "situation_star_structure"].includes(dim.key)) {
+      dimScores[dim.key] = depth04;
+    } else if (["practical_application", "code_clarity", "reliability_practicality", "ownership_impact", "professional_judgment"].includes(dim.key)) {
+      dimScores[dim.key] = practical04;
+    } else {
+      dimScores[dim.key] = Number(((clarity04 + communication04) / 2).toFixed(2));
+    }
   }
 
+  const scored = computeWeightedQuestionScore({
+    dimensionScores: dimScores,
+    rubricConfig,
+    applicableDimensions: applicableDims,
+    answerStatus: ANSWER_STATUS.EVALUATED,
+    scaleHint: "0-4",
+    question,
+    inputMode,
+  });
+
+  const rubricFeedback = {
+    relevance: problem04 >= 2.8
+      ? `Directly addressed core focus areas (${coveredPoints.slice(0, 2).join(", ") || topic}).`
+      : `Partially addressed focus areas. Focus more directly on: ${missedPoints.slice(0, 2).join(", ") || topic}.`,
+    technical_correctness: accuracy04 >= 2.8
+      ? "Core technical facts and conceptual terminology are accurate."
+      : "Technical explanation remained high-level; sharpen precision on underlying mechanisms.",
+    depth: depth04 >= 2.8
+      ? "Solid depth with concrete mechanisms and practical considerations."
+      : "Could be strengthened with concrete trade-offs, edge cases, and failure/complexity bounds.",
+    clarity: clarity04 >= 2.8
+      ? "Well-structured explanation with logical progression."
+      : "Organize explanation into clear cause-and-effect points.",
+    communication: communication04 >= 2.8
+      ? "Clear explanation using relevant domain vocabulary."
+      : "Expand briefly to complete key reasoning steps clearly.",
+  };
+
+  const feedback = scored.rating04 >= 3
+    ? `Strong response (${scored.rating04}/4 · ${scored.score100}/100) covering ${coveredPoints.length}/${totalExpected} expected focus areas with clear reasoning.`
+    : scored.rating04 === 2
+    ? `Partially solid answer (${scored.rating04}/4 · ${scored.score100}/100) covering ${coveredPoints.length}/${totalExpected} focus areas. Strengthen by elaborating on: ${missedPoints[0] || "practical trade-offs"}.`
+    : `Brief or incomplete response (${scored.rating04}/4 · ${scored.score100}/100; ${coveredPoints.length}/${totalExpected} core points). Expand on: ${missedPoints.slice(0, 2).join("; ") || context}.`;
+
+  const strengths = [];
+  if (coveredPoints.length > 0) {
+    strengths.push(`Addressed: ${coveredPoints.slice(0, 2).join("; ")}`);
+  }
+  if (keywordMatches.length > 0) {
+    strengths.push(`Applied relevant terminology (${keywordMatches.slice(0, 3).join(", ")})`);
+  }
+  if (strengths.length === 0) {
+    strengths.push(`Engaged with ${topic} in context.`);
+  }
+
+  const tagStatus = scored.rating04 >= 3 ? "strong" : scored.rating04 >= 2 ? "partial" : "gap";
+  const conceptTags = [{ tag: topic, status: tagStatus, questionNumber: qNum }];
+  for (const cp of coveredPoints.slice(0, 2)) {
+    conceptTags.push({ tag: cp.slice(0, 64), status: scored.rating04 >= 3 ? "strong" : "partial", questionNumber: qNum });
+  }
+  for (const mp of missedPoints.slice(0, 2)) {
+    conceptTags.push({ tag: mp.slice(0, 64), status: "gap", questionNumber: qNum });
+  }
+
+  const followUpQuestion =
+    scored.rating04 >= 1 && scored.rating04 <= 3
+      ? generateContextualFollowUp(question, missedPoints)
+      : null;
+
   return {
-    rating: roundedOverall,
-    score: roundedOverall,
-    overallScore: avgScore,
-    scores: {
-      relevance,
-      technical_correctness,
-      depth,
-      clarity,
-      communication,
-    },
+    answer_status: ANSWER_STATUS.EVALUATED,
+    excluded_from_score: false,
+    rubric_category: category,
+    rubric_version: RUBRIC_VERSION,
+    prompt_version: PROMPT_VERSION,
+    rating_0_4: scored.rating04,
+    rating_label: scored.ratingLabel,
+    score_100: scored.score100,
+    dimension_scores: dimScores,
+    dimension_breakdown: scored.dimensionBreakdown,
     feedback,
+    reasoning: feedback,
+    evidence: [text.slice(0, 180)],
     rubricFeedback,
     coveredPoints,
     missedPoints,
-    strengths: [
-      rubricFeedback.relevance,
-      rubricFeedback.technical_correctness,
-    ],
-    improvements: missedPoints.length > 0 ? missedPoints.slice(0, 2) : ["Elaborate on quantitative production constraints."],
+    strengths,
+    missing_concepts: missedPoints.length > 0 ? missedPoints : [],
+    improvements: missedPoints.length > 0 ? missedPoints.slice(0, 3) : ["Include quantitative production trade-offs or edge-case boundaries."],
+    reference_answer: referenceAnswer,
+    why_reference_is_stronger: missedPoints.length > 0
+      ? `The reference answer explicitly incorporates ${missedPoints.slice(0, 2).join(" and ")}, connecting theory to production constraints.`
+      : "The reference answer formalizes the complete end-to-end mechanics and edge-case trade-offs concisely.",
+    concept_tags: conceptTags,
+    follow_up_question: followUpQuestion,
     evaluatedBy: "rubric-fallback",
+    model_used: "deterministic-rubric",
+    token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
   };
+}
+
+/**
+ * Normalizes any LLM JSON evaluation response (Groq or Cloudflare Workers AI)
+ * into a unified, backend-scored schema.
+ */
+export function normalizeLlmEvaluation({
+  parsed = {},
+  question = {},
+  transcript = "",
+  inputMode = "voice",
+  category = "technical",
+  providerTag = "groq-llama-3.3-70b-versatile",
+  modelUsed = GROQ_EVAL_MODEL,
+  tokenUsage = null,
+  notificationMessage = null,
+}) {
+  // Defensive authoritative check: never accept an LLM score if transcript merely repeated the question
+  const echoCheck = detectQuestionEchoSubmission(transcript, question);
+  if (echoCheck.isEcho) {
+    return buildQuestionEchoEvaluation(question, transcript, inputMode, category, echoCheck.reason);
+  }
+
+  const rubricConfig = getRubricConfig(category);
+  const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
+  const rawDimScores = parsed.dimension_scores || parsed.scores || {};
+
+  // Expect 0..4 scores from updated prompt; only scale if legacy >4 returned
+  const numericVals = Object.values(rawDimScores).map(Number).filter((n) => !Number.isNaN(n));
+  const scaleHint = numericVals.some((n) => n > 4) ? "0-10" : "0-4";
+
+  const normalizedDims = {};
+  for (const dim of applicableDims) {
+    const raw = rawDimScores[dim.key] ?? rawDimScores[dim.label];
+    const val04 = normalizeDimensionTo04(raw, scaleHint);
+    normalizedDims[dim.key] = val04 !== null ? val04 : 2.0;
+  }
+
+  const scored = computeWeightedQuestionScore({
+    dimensionScores: normalizedDims,
+    rubricConfig,
+    applicableDimensions: applicableDims,
+    answerStatus: ANSWER_STATUS.EVALUATED,
+    scaleHint: "0-4",
+    question,
+    inputMode,
+  });
+
+  const qNum = question?.questionNumber || 1;
+  const topic = question?.topic || question?.moduleTitle || "Core Concept";
+  const missingConcepts = Array.isArray(parsed.missing_concepts)
+    ? parsed.missing_concepts.filter(Boolean)
+    : Array.isArray(parsed.missedPoints)
+    ? parsed.missedPoints.filter(Boolean)
+    : [];
+
+  const strengths = Array.isArray(parsed.strengths) ? parsed.strengths.filter(Boolean) : [];
+  const improvements = Array.isArray(parsed.improvements) ? parsed.improvements.filter(Boolean) : [];
+  const coveredPoints = Array.isArray(parsed.coveredPoints)
+    ? parsed.coveredPoints.filter(Boolean)
+    : strengths.slice(0, 3);
+  const evidence = Array.isArray(parsed.evidence) && parsed.evidence.length > 0
+    ? parsed.evidence.filter(Boolean)
+    : [transcript.trim().slice(0, 160)];
+
+  const rawConceptTags = Array.isArray(parsed.concept_tags) ? parsed.concept_tags : [];
+  const conceptTags = rawConceptTags.length > 0
+    ? rawConceptTags
+        .filter((t) => t && (t.tag || typeof t === "string"))
+        .map((t) =>
+          typeof t === "string"
+            ? { tag: t, status: scored.rating04 >= 3 ? "strong" : scored.rating04 >= 2 ? "partial" : "gap", questionNumber: qNum }
+            : {
+                tag: String(t.tag).trim(),
+                status: ["strong", "partial", "gap", "unverified"].includes(t.status) ? t.status : "partial",
+                questionNumber: qNum,
+              }
+        )
+    : [{ tag: topic, status: scored.rating04 >= 3 ? "strong" : scored.rating04 >= 2 ? "partial" : "gap", questionNumber: qNum }];
+
+  const reasoning = parsed.reasoning || parsed.feedback || "Answer evaluated against structured rubric criteria.";
+  const referenceAnswer = parsed.reference_answer || parsed.referenceAnswer || buildDeterministicReferenceAnswer(question, category);
+  const whyStronger =
+    parsed.why_reference_is_stronger ||
+    parsed.whyReferenceIsStronger ||
+    (missingConcepts.length > 0
+      ? `The reference answer explicitly addresses ${missingConcepts.slice(0, 2).join(" and ")} alongside practical trade-offs.`
+      : "The reference answer demonstrates full structural clarity, precision, and edge-case depth.");
+
+  let rawFollowUp = typeof parsed.follow_up_question === "string" ? parsed.follow_up_question.trim() : "";
+  if (rawFollowUp && detectQuestionEchoSubmission(rawFollowUp, question).isEcho) {
+    rawFollowUp = "";
+  }
+  const followUpQuestion =
+    scored.rating04 >= 1 && scored.rating04 <= 3
+      ? (rawFollowUp || generateContextualFollowUp(question, missingConcepts))
+      : null;
+
+  return {
+    answer_status: ANSWER_STATUS.EVALUATED,
+    excluded_from_score: false,
+    rubric_category: category,
+    rubric_version: RUBRIC_VERSION,
+    prompt_version: PROMPT_VERSION,
+    rating_0_4: scored.rating04,
+    rating_label: scored.ratingLabel,
+    score_100: scored.score100,
+    dimension_scores: normalizedDims,
+    dimension_breakdown: scored.dimensionBreakdown,
+    feedback: reasoning,
+    reasoning,
+    evidence,
+    rubricFeedback: parsed.rubricFeedback || {
+      relevance: reasoning,
+      technical_correctness: reasoning,
+      depth: missingConcepts.length ? `Missing: ${missingConcepts.slice(0, 2).join(", ")}` : "Solid depth.",
+      clarity: "Evaluated for logical structure.",
+      communication: "Evaluated without accent or minor grammar penalty.",
+    },
+    coveredPoints,
+    missedPoints: missingConcepts,
+    strengths,
+    missing_concepts: missingConcepts,
+    improvements: improvements.length > 0 ? improvements : missingConcepts.slice(0, 2),
+    reference_answer: referenceAnswer,
+    why_reference_is_stronger: whyStronger,
+    concept_tags: conceptTags,
+    follow_up_question: followUpQuestion,
+    evaluatedBy: providerTag,
+    model_used: modelUsed,
+    token_usage: tokenUsage || { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+    notificationMessage,
+  };
+}
+
+function buildEvaluationSystemPrompt(category, rubricConfig, applicableDims, trackDomain) {
+  const dimSpec = applicableDims
+    .map((d) => `- "${d.key}" (weight ${Math.round(d.normalizedWeight * 100)}%): ${d.description}`)
+    .join("\n");
+
+  const refGuidance =
+    category === "behavioral" || category === "hr"
+      ? `Write "reference_answer" using a clear behavioral framework (e.g., STAR: Situation, Task, Action, Result) with concrete example framing — DO NOT apply a technical code template.`
+      : `Write "reference_answer" reflecting actual technical requirements, correctness, time/space complexity (if algorithmic), edge cases, and practical trade-offs.`;
+
+  return `You are an expert ${rubricConfig.label} evaluator for ${trackDomain}.
+Evaluate ONLY the submitted candidate answer using a 0-4 scale per applicable dimension:
+0 = No valid answer or fundamentally incorrect (or candidate simply repeated the question)
+1 = Very weak understanding
+2 = Partially correct
+3 = Good understanding
+4 = Strong, accurate and complete
+
+Applicable Rubric Dimensions:
+${dimSpec}
+
+STRICT EVALUATION RULES:
+- Base ALL feedback and "evidence" directly on the candidate's actual answer. NEVER invent statements or mistakes they did not make.
+- If the candidate simply repeated or paraphrased the question without answering it, score ALL dimensions 0.
+- Recognize partially correct answers fairly; identify exact factual inaccuracies and missing concepts.
+- Do NOT reward length or repetition if technical/behavioral substance is thin.
+- NEVER penalize accents, spoken transcription quirks, or harmless grammar mistakes.
+- ${refGuidance}
+
+Return strict JSON ONLY matching this exact schema:
+{
+  "dimension_scores": { ${applicableDims.map((d) => `"${d.key}": 3`).join(", ")} },
+  "reasoning": "2-3 concise sentences grounded in what the candidate actually said",
+  "evidence": ["short quote or grounded paraphrase from candidate answer"],
+  "strengths": ["specific thing the candidate did well"],
+  "missing_concepts": ["specific missing concept or incomplete explanation"],
+  "improvements": ["concrete actionable improvement"],
+  "reference_answer": "Concise ideal benchmark answer",
+  "why_reference_is_stronger": "1-2 sentences explaining why the reference answer is stronger or more complete",
+  "concept_tags": [{"tag": "Concise Concept Name", "status": "strong|partial|gap"}],
+  "follow_up_question": "One concise probing follow-up question targeting a missing concept or trade-off, or null if fully answered"
+}`;
 }
 
 /**
@@ -267,8 +776,8 @@ export function evaluateWithLocalRubric(question, transcript, inputMode = "voice
  * with graceful fallback to Cloudflare Workers AI and deterministic rubric.
  */
 export async function evaluateAnswer({
-  question,
-  transcript,
+  question = {},
+  transcript = "",
   inputMode = "voice",
   env,
   sessionId = null,
@@ -278,91 +787,77 @@ export async function evaluateAnswer({
   allowBackupFallback = false,
   onBeforeFallback = null,
   fetchFn = null,
+  category = null,
+  role = "",
+  courseId = null,
+  answerStatus = null,
+  technicalFailureReason = null,
+  priority = "live_evaluation",
 }) {
+  const resolvedCategory = resolveInterviewCategory({
+    category,
+    role,
+    courseId: courseId || question?.courseId,
+    question,
+  });
+
+  // Guard 1: Technical failures (recording / transcription / evaluation failure) -> never penalize as 0
+  if (answerStatus && isTechnicalFailureStatus(answerStatus)) {
+    return buildTechnicalFailureEvaluation(
+      question,
+      transcript,
+      inputMode,
+      answerStatus,
+      technicalFailureReason,
+      resolvedCategory
+    );
+  }
+
   const answerText = (transcript || "").trim();
   const words = answerText ? answerText.split(/\s+/).filter(Boolean) : [];
   const expectedPoints = question.expected_points || question.expectedPoints || [];
   const context = question.context || expectedPoints.join("; ");
   const questionText = question.questionText || question.question || "Interview Question";
 
-  // Requirement: Skip Groq API call if candidate_answer is blank or under 3 words
+  // Guard 2: Empty / skipped answers (< 3 words) -> deterministic 0 without burning API tokens
   if (words.length < 3) {
-    return {
-      scores: {
-        relevance: 0,
-        technical_correctness: 0,
-        depth: 0,
-        clarity: 0,
-        communication: 0,
-      },
-      overallScore: 0,
-      score: 0,
-      feedback: "No answer provided.",
-      rubricFeedback: {
-        relevance: "No answer provided.",
-        technical_correctness: "No answer provided.",
-        depth: "No answer provided.",
-        clarity: "No answer provided.",
-        communication: "No answer provided.",
-      },
-      coveredPoints: [],
-      missedPoints: expectedPoints,
-      strengths: [],
-      improvements: ["Candidate did not provide a response to this question."],
-      evaluatedBy: "skipped-filter",
-    };
+    return evaluateWithLocalRubric(question, answerText, inputMode, {
+      category: resolvedCategory,
+      role,
+      courseId,
+    });
   }
 
-  // 1. Primary: Groq API (llama-3.3-70b-versatile) with 5-key fallback rotation
+  // Guard 3: Authoritative backend question-echo guard BEFORE any external LLM call
+  const echoCheck = detectQuestionEchoSubmission(answerText, question);
+  if (echoCheck.isEcho) {
+    return buildQuestionEchoEvaluation(question, answerText, inputMode, resolvedCategory, echoCheck.reason);
+  }
+
+  const rubricConfig = getRubricConfig(resolvedCategory);
+  const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
+  const trackDomain = question?.courseTitle || question?.moduleTitle || role || "Software & AI Engineering";
+  const systemPrompt = buildEvaluationSystemPrompt(resolvedCategory, rubricConfig, applicableDims, trackDomain);
+
+  const userContent = JSON.stringify({
+    interview_category: resolvedCategory,
+    question_text: questionText,
+    topic: question?.topic || question?.moduleTitle || "",
+    expected_context: context,
+    expected_points: expectedPoints,
+    candidate_answer: answerText,
+    input_mode: inputMode,
+  });
+
+  const estTokens = Math.ceil((systemPrompt.length + userContent.length) / 4) + 450;
+
+  // 1. Primary: Groq API (llama-3.3-70b-versatile)
   try {
-    const trackDomain = question?.courseTitle || question?.moduleTitle || "Software & AI Engineering";
-    const systemPrompt = `You are an expert technical interviewer evaluating a candidate's answer for a ${trackDomain} technical interview.
-Grade the response across 5 criteria from 1 to 10 (1 = poor, 10 = exceptional) and provide brief actionable feedback:
-1. Relevance: Directly answered the question and covered expected focus areas.
-2. Technical Correctness: Accuracy of technical facts, concepts, and reasoning.
-3. Depth: Concrete examples, edge cases, trade-offs vs surface-level statements.
-4. Clarity: Logical structure and ease of comprehension.
-5. Communication: Confidence and professional vocabulary (check pacing, flow, and filler words like 'um', 'uh', 'like' for voice answers).
-
-Return strict JSON only matching this format:
-{
-  "scores": {
-    "relevance": 8,
-    "technical_correctness": 8,
-    "depth": 7,
-    "clarity": 8,
-    "communication": 7
-  },
-  "overallScore": 7.6,
-  "feedback": "2-3 sentences summarizing performance",
-  "rubricFeedback": {
-    "relevance": "Brief actionable feedback on relevance",
-    "technical_correctness": "Brief actionable feedback on accuracy",
-    "depth": "Brief actionable feedback on depth and trade-offs",
-    "clarity": "Brief actionable feedback on structure and clarity",
-    "communication": "Brief actionable feedback on delivery and vocabulary"
-  },
-  "coveredPoints": ["point 1"],
-  "missedPoints": ["point 2"],
-  "strengths": ["strength 1", "strength 2"],
-  "improvements": ["improvement 1", "improvement 2"]
-}`;
-
-    const userContent = JSON.stringify({
-      question_text: questionText,
-      expected_context: context,
-      expected_points: expectedPoints,
-      candidate_answer: answerText,
-      input_mode: inputMode,
-    });
-
     const res = await fetchGroqWithFallback(
       "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           model: GROQ_EVAL_MODEL,
           messages: [
@@ -371,7 +866,7 @@ Return strict JSON only matching this format:
           ],
           response_format: { type: "json_object" },
           temperature: 0.2,
-          max_tokens: 600,
+          max_tokens: 750,
         }),
       },
       env,
@@ -384,265 +879,746 @@ Return strict JSON only matching this format:
         allowBackupFallback,
         onBeforeFallback,
         fetchFn,
-        tokens: Math.ceil(userContent.length / 4) + 300,
+        model: GROQ_EVAL_MODEL,
+        estimatedTokens: estTokens,
+        tokens: estTokens,
+        priority,
+        operationType: "answer_evaluation",
       }
     );
 
-      // Pre-fallback pause: return 202 notice BEFORE attempting backup Key 5 or secondary fallback
-      if (res.status === 202 && res.fallbackPending) {
-        const pendingData = await res.json().catch(() => ({}));
-        return {
-          fallbackPending: true,
-          notificationRequired: true,
-          notificationMessage: pendingData.notificationMessage || res.candidateNotification,
-          fallbackType: pendingData.fallbackType,
-        };
-      }
-
-      if (res.ok) {
-        const data = await res.json();
-        const content = data.choices?.[0]?.message?.content;
-        const parsed = JSON.parse(content);
-
-        const scores = parsed.scores || {};
-        const relevance = Math.max(1, Math.min(10, Math.round(Number(scores.relevance) || 7)));
-        const technical_correctness = Math.max(1, Math.min(10, Math.round(Number(scores.technical_correctness) || 7)));
-        const depth = Math.max(1, Math.min(10, Math.round(Number(scores.depth) || 6)));
-        const clarity = Math.max(1, Math.min(10, Math.round(Number(scores.clarity) || 7)));
-        const communication = Math.max(1, Math.min(10, Math.round(Number(scores.communication) || 7)));
-
-        const avgScore = Math.round(((relevance + technical_correctness + depth + clarity + communication) / 5) * 10) / 10;
-        const roundedOverall = Math.max(1, Math.min(10, Math.round(parsed.overallScore || avgScore)));
-
-        return {
-          scores: {
-            relevance,
-            technical_correctness,
-            depth,
-            clarity,
-            communication,
-          },
-          overallScore: parsed.overallScore || avgScore,
-          score: roundedOverall,
-          feedback: parsed.feedback || "Answer evaluated against expected rubric criteria.",
-          rubricFeedback: parsed.rubricFeedback || {
-            relevance: "Relevance evaluated against focus areas.",
-            technical_correctness: "Technical accuracy verified.",
-            depth: "Depth and trade-offs assessed.",
-            clarity: "Structural clarity evaluated.",
-            communication: "Communication evaluated.",
-          },
-          coveredPoints: parsed.coveredPoints || [],
-          missedPoints: parsed.missedPoints || [],
-          strengths: parsed.strengths || [],
-          improvements: parsed.improvements || [],
-          evaluatedBy: "groq-llama-3.3-70b-versatile",
-          notificationMessage: res.candidateNotification || null,
-        };
-      } else {
-        const errText = await res.text().catch(() => "");
-        console.warn("[aiEvaluationService] Groq API notice (status " + res.status + "):", errText);
-      }
-    } catch (err) {
-      console.warn("[aiEvaluationService] Groq evaluation fetch error:", err);
+    if (res.status === 202 && res.fallbackPending) {
+      const pendingData = await res.json().catch(() => ({}));
+      return {
+        fallbackPending: true,
+        notificationRequired: true,
+        notificationMessage: pendingData.notificationMessage || res.candidateNotification,
+        fallbackType: pendingData.fallbackType,
+      };
     }
 
-  // 2. Secondary: Cloudflare Workers AI Fallback
+    if (res.ok) {
+      const data = await res.json();
+      const content = data.choices?.[0]?.message?.content;
+      const parsed = safeParseJsonObject(content);
+      if (parsed && (parsed.dimension_scores || parsed.scores)) {
+        const usage = data.usage || {};
+        return normalizeLlmEvaluation({
+          parsed,
+          question,
+          transcript: answerText,
+          inputMode,
+          category: resolvedCategory,
+          providerTag: "groq-llama-3.3-70b-versatile",
+          modelUsed: `groq:${GROQ_EVAL_MODEL}`,
+          tokenUsage: {
+            input_tokens: Number(usage.prompt_tokens) || Math.ceil((systemPrompt.length + userContent.length) / 4),
+            output_tokens: Number(usage.completion_tokens) || 320,
+            total_tokens: Number(usage.total_tokens) || estTokens,
+          },
+          notificationMessage: res.candidateNotification || null,
+        });
+      }
+    } else {
+      const errText = await res.text().catch(() => "");
+      console.warn("[aiEvaluationService] Groq API notice (status " + res.status + "):", errText);
+    }
+  } catch (err) {
+    console.warn("[aiEvaluationService] Groq evaluation fetch error:", err);
+  }
+
+  // 2. Secondary: Cloudflare Workers AI Fallback (exact same normalized schema!)
   if (env?.AI) {
     try {
-      const messages = [
-        {
-          role: "system",
-          content: "You are a technical interviewer evaluator. Reply strictly in JSON format with { scores: { relevance, technical_correctness, depth, clarity, communication }, overallScore, feedback, rubricFeedback: { relevance, technical_correctness, depth, clarity, communication }, strengths, improvements }.",
-        },
-        {
-          role: "user",
-          content: `Question: "${questionText}"\nExpected Context: "${context}"\nAnswer: "${answerText}"\nInput Mode: "${inputMode}"`,
-        },
-      ];
-
-      const aiRes = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages });
-      if (aiRes?.response) {
-        const parsed = JSON.parse(aiRes.response);
-        const scores = parsed.scores || {};
-        const relevance = Math.max(1, Math.min(10, Math.round(Number(scores.relevance) || 7)));
-        const technical_correctness = Math.max(1, Math.min(10, Math.round(Number(scores.technical_correctness) || 7)));
-        const depth = Math.max(1, Math.min(10, Math.round(Number(scores.depth) || 6)));
-        const clarity = Math.max(1, Math.min(10, Math.round(Number(scores.clarity) || 7)));
-        const communication = Math.max(1, Math.min(10, Math.round(Number(scores.communication) || 7)));
-        const avgScore = Math.round(((relevance + technical_correctness + depth + clarity + communication) / 5) * 10) / 10;
-
-        return {
-          scores: { relevance, technical_correctness, depth, clarity, communication },
-          overallScore: avgScore,
-          score: Math.max(1, Math.min(10, Math.round(avgScore))),
-          feedback: parsed.feedback || "Answer evaluated against technical criteria.",
-          rubricFeedback: parsed.rubricFeedback || {},
-          coveredPoints: parsed.coveredPoints || [],
-          missedPoints: parsed.missedPoints || [],
-          strengths: parsed.strengths || [],
-          improvements: parsed.improvements || [],
-          evaluatedBy: "cloudflare-workers-ai",
-        };
+      const aiRes = await env.AI.run(WORKERS_AI_MODEL, {
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userContent },
+        ],
+        max_tokens: 750,
+        temperature: 0.2,
+      });
+      const parsed = safeParseJsonObject(aiRes?.response);
+      if (parsed && (parsed.dimension_scores || parsed.scores)) {
+        return normalizeLlmEvaluation({
+          parsed,
+          question,
+          transcript: answerText,
+          inputMode,
+          category: resolvedCategory,
+          providerTag: "cloudflare-workers-ai",
+          modelUsed: `cloudflare:${WORKERS_AI_MODEL}`,
+          tokenUsage: {
+            input_tokens: Math.ceil((systemPrompt.length + userContent.length) / 4),
+            output_tokens: 300,
+            total_tokens: estTokens,
+          },
+        });
       }
     } catch (err) {
       console.warn("[aiEvaluationService] Workers AI evaluation notice:", err);
     }
   }
 
-  // 3. Fallback: Deterministic Rubric Baseline
-  return evaluateWithLocalRubric(question, answerText, inputMode);
+  // 3. Tertiary Fallback: Deterministic Rubric Baseline
+  return evaluateWithLocalRubric(question, answerText, inputMode, {
+    category: resolvedCategory,
+    role,
+    courseId,
+  });
 }
 
 /**
- * Builds the lightweight Q&A Report adhering to:
- * {
- *   overall_rating: 7.5,
- *   questions: [
- *     {
- *       question: "Exact question asked by the AI",
- *       student_answer: "Exact transcribed answer given by the student",
- *       expected_answer: "Clear, concise expected answer",
- *       rating: 8
- *     }
- *   ]
- * }
+ * Aggregates follow-up answers into their parent question evaluation rather than
+ * treating follow-ups as unrelated separate questions.
+ */
+export function aggregateQuestionWithFollowUps(parentEval, followUps = []) {
+  if (!parentEval || !Array.isArray(followUps) || followUps.length === 0) {
+    return parentEval;
+  }
+
+  const validFollowUps = followUps.filter(
+    (fu) => fu?.evaluation && !isTechnicalFailureStatus(fu.evaluation.answer_status) && fu.evaluation.answer_status !== ANSWER_STATUS.UNANSWERED
+  );
+
+  if (validFollowUps.length === 0) {
+    return {
+      ...parentEval,
+      follow_ups: followUps,
+    };
+  }
+
+  const category = parentEval.rubric_category || "technical";
+  const rubricConfig = getRubricConfig(category);
+  const blendedDims = { ...(parentEval.dimension_scores || {}) };
+
+  // Blend parent (65%) + follow-up average (35%) when parent was evaluated;
+  // if parent was weak/unanswered and follow-up demonstrated mastery, allow follow-up to lift score fairly.
+  const fuCount = validFollowUps.length;
+  for (const key of Object.keys(blendedDims)) {
+    const parentVal = Number(blendedDims[key]) || 0;
+    const fuAvg =
+      validFollowUps.reduce((s, f) => s + (Number(f.evaluation?.dimension_scores?.[key]) || Number(f.evaluation?.rating_0_4) || 0), 0) /
+      fuCount;
+    const parentWeight = parentEval.answer_status === ANSWER_STATUS.UNANSWERED ? 0.35 : 0.65;
+    blendedDims[key] = Number(Math.max(parentVal * 0.85, parentVal * parentWeight + fuAvg * (1 - parentWeight)).toFixed(2));
+  }
+
+  const scored = computeWeightedQuestionScore({
+    dimensionScores: blendedDims,
+    rubricConfig,
+    answerStatus: ANSWER_STATUS.EVALUATED,
+    scaleHint: "0-4",
+  });
+
+  const combinedEvidence = Array.from(
+    new Set([
+      ...(parentEval.evidence || []),
+      ...validFollowUps.flatMap((f) => f.evaluation?.evidence || []),
+    ])
+  ).slice(0, 4);
+
+  const combinedStrengths = Array.from(
+    new Set([
+      ...(parentEval.strengths || []),
+      ...validFollowUps.flatMap((f) => f.evaluation?.strengths || []),
+    ])
+  ).slice(0, 5);
+
+  // If follow-up covered something previously missed, promote it out of missing_concepts
+  const fuStrengthLower = combinedStrengths.join(" ").toLowerCase();
+  const remainingMissing = (parentEval.missing_concepts || []).filter(
+    (mc) => !fuStrengthLower.includes(mc.toLowerCase().slice(0, 18))
+  );
+
+  const combinedTags = [...(parentEval.concept_tags || [])];
+  for (const fu of validFollowUps) {
+    for (const tag of fu.evaluation?.concept_tags || []) {
+      const existing = combinedTags.find((t) => t.tag.toLowerCase() === tag.tag.toLowerCase());
+      if (existing) {
+        if (tag.status === "strong" && existing.status !== "strong") existing.status = "strong";
+      } else {
+        combinedTags.push(tag);
+      }
+    }
+  }
+
+  return {
+    ...parentEval,
+    answer_status: ANSWER_STATUS.EVALUATED,
+    excluded_from_score: false,
+    dimension_scores: blendedDims,
+    dimension_breakdown: scored.dimensionBreakdown,
+    rating_0_4: scored.rating04,
+    rating_label: scored.ratingLabel,
+    score_100: scored.score100,
+    evidence: combinedEvidence,
+    strengths: combinedStrengths,
+    missing_concepts: remainingMissing,
+    missedPoints: remainingMissing,
+    concept_tags: combinedTags,
+    reasoning: `${parentEval.reasoning} Follow-up response (${validFollowUps.length}) contributed additional depth and clarity to this question's evaluation.`,
+    follow_ups: followUps,
+  };
+}
+
+/**
+ * Generates an honest, evidence-backed deterministic summary when LLM synthesis is unavailable or deferred.
+ */
+export function buildDeterministicSynthesis({
+  session = {},
+  answerEvaluations = [],
+  aggregateScores = {},
+  conceptAnalysis = {},
+  improvementPlan = {},
+}) {
+  const track = session.courseTitle || session.role || "Technical Interview";
+  const evaluated = answerEvaluations.filter(
+    (q) => q.answer_status === ANSWER_STATUS.EVALUATED
+  );
+  const unanswered = answerEvaluations.filter(
+    (q) => q.answer_status === ANSWER_STATUS.UNANSWERED
+  );
+  const failures = answerEvaluations.filter((q) =>
+    isTechnicalFailureStatus(q.answer_status)
+  );
+
+  const topQ = [...evaluated].sort((a, b) => (b.score_100 || 0) - (a.score_100 || 0))[0];
+  const lowQ = [...evaluated].sort((a, b) => (a.score_100 || 0) - (b.score_100 || 0))[0];
+
+  const parts = [];
+  if (aggregateScores.score_status === "unavailable_technical_failure") {
+    parts.push(
+      `Your ${track} session encountered technical capture/transcription interruptions across ${failures.length} question(s), so a numeric score was withheld rather than penalizing you.`
+    );
+  } else {
+    parts.push(
+      `Across ${evaluated.length} evaluated question(s)${unanswered.length ? ` and ${unanswered.length} unanswered prompt(s)` : ""} in ${track}, you achieved an overall score of ${aggregateScores.overall_score ?? 0}/100 (${aggregateScores.performance_band || "Evaluated"}).`
+    );
+  }
+  if (topQ) {
+    parts.push(
+      `Your strongest response was Q${topQ.questionNumber} on ${topQ.topic || "core concepts"} (${topQ.score_100}/100).`
+    );
+  }
+  if (lowQ && lowQ !== topQ && (lowQ.score_100 ?? 100) < 75) {
+    const gapHint = (lowQ.missing_concepts || [])[0] || lowQ.topic || "foundational trade-offs";
+    parts.push(
+      `The clearest opportunity for growth appeared in Q${lowQ.questionNumber} (${lowQ.topic || "topic"}, ${lowQ.score_100}/100), particularly around ${gapHint}.`
+    );
+  }
+  if (failures.length > 0) {
+    parts.push(
+      `${failures.length} question(s) experienced technical recording or transcription issues and were excluded from your score.`
+    );
+  }
+
+  const keyStrengths = [];
+  for (const sc of (conceptAnalysis.strong_concepts || []).slice(0, 3)) {
+    keyStrengths.push(
+      `Demonstrated solid understanding of ${sc.concept} (supported in ${(sc.question_numbers || []).map((n) => `Q${n}`).join(", ")}).`
+    );
+  }
+  if (keyStrengths.length === 0 && topQ && (topQ.score_100 || 0) >= 60) {
+    keyStrengths.push(
+      `Delivered coherent reasoning on ${topQ.topic || `Q${topQ.questionNumber}`} (${topQ.score_100}/100).`
+    );
+  }
+  if (keyStrengths.length === 0) {
+    keyStrengths.push("Completed the interview flow; use the Answer Improvement Studio to practice stronger responses.");
+  }
+
+  const keyWeaknesses = [];
+  for (const gap of (conceptAnalysis.knowledge_gaps || []).slice(0, 2)) {
+    keyWeaknesses.push(
+      `Needs stronger coverage of ${gap.concept} (${(gap.question_numbers || []).map((n) => `Q${n}`).join(", ") || "flagged gap"}).`
+    );
+  }
+  for (const partial of (conceptAnalysis.partially_understood_concepts || []).slice(0, 2)) {
+    keyWeaknesses.push(
+      `Partial understanding of ${partial.concept}: add deeper mechanics and trade-offs (${(partial.question_numbers || []).map((n) => `Q${n}`).join(", ")}).`
+    );
+  }
+  if (keyWeaknesses.length === 0 && unanswered.length > 0) {
+    keyWeaknesses.push(`${unanswered.length} question(s) received no recorded answer, lowering the aggregate score.`);
+  }
+  if (keyWeaknesses.length === 0) {
+    keyWeaknesses.push("Continue sharpening edge-case analysis and production scalability trade-offs.");
+  }
+
+  const moduleRationales = {};
+  for (const mod of improvementPlan.recommended_modules || []) {
+    moduleRationales[mod.moduleId] = mod.rationale;
+  }
+
+  return {
+    performance_summary: parts.join(" "),
+    key_strengths: keyStrengths.slice(0, 4),
+    key_weaknesses: keyWeaknesses.slice(0, 4),
+    concept_synthesis_notes: conceptAnalysis.insufficient_evidence_notice || null,
+    module_rationales: moduleRationales,
+  };
+}
+
+/**
+ * Single compact end-of-interview synthesis call (~1,500-2,500 input tokens, ~600-850 output tokens).
+ * Uses ONLY saved evaluation summaries — never invents overall scores or course URLs.
+ */
+export async function generateReportSynthesis({
+  session = {},
+  answerEvaluations = [],
+  aggregateScores = {},
+  conceptAnalysis = {},
+  improvementPlan = {},
+  env = null,
+  fetchFn = null,
+}) {
+  const deterministicFallback = buildDeterministicSynthesis({
+    session,
+    answerEvaluations,
+    aggregateScores,
+    conceptAnalysis,
+    improvementPlan,
+  });
+
+  const hasEvaluated = (answerEvaluations || []).some(
+    (q) => q && q.answer_status === ANSWER_STATUS.EVALUATED
+  );
+  const hasGroq = getGroqApiKeys(env).length > 0;
+  const hasWorkersAi = Boolean(env?.AI);
+  if ((!hasGroq && !hasWorkersAi) || !hasEvaluated) {
+    return {
+      status: "deterministic_offline",
+      synthesis: deterministicFallback,
+      provider: "deterministic-synthesis",
+      modelUsed: "deterministic-synthesis",
+      tokenUsage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+      errorInfo: null,
+    };
+  }
+
+  // Build ultra-compact evaluation digest (never resend giant raw transcripts)
+  const compactQuestions = answerEvaluations.map((q) => ({
+    q: `Q${q.questionNumber}`,
+    topic: q.topic || q.moduleTitle || "Topic",
+    status: q.answer_status,
+    score100: q.score_100,
+    rating04: q.rating_0_4,
+    evidence: (q.evidence || []).slice(0, 1).map((e) => String(e).slice(0, 110)),
+    strengths: (q.strengths || []).slice(0, 2).map((s) => String(s).slice(0, 100)),
+    missing: (q.missing_concepts || []).slice(0, 3).map((m) => String(m).slice(0, 100)),
+  }));
+
+  const compactInput = {
+    track: session.courseTitle || session.role,
+    overall_score_100: aggregateScores.overall_score,
+    evaluated_count: aggregateScores.evaluated_questions_count,
+    unanswered_count: aggregateScores.unanswered_questions_count,
+    technical_failure_count: aggregateScores.technical_failure_count,
+    skill_scores: (aggregateScores.skill_scores || []).map((s) => ({ skill: s.label, score100: s.score100 })),
+    questions: compactQuestions,
+    strong_concepts: (conceptAnalysis.strong_concepts || []).slice(0, 5).map((c) => c.concept),
+    partial_concepts: (conceptAnalysis.partially_understood_concepts || []).slice(0, 5).map((c) => c.concept),
+    knowledge_gaps: (conceptAnalysis.knowledge_gaps || []).slice(0, 5).map((c) => c.concept),
+    catalog_modules: (improvementPlan.recommended_modules || []).map((m) => ({
+      moduleId: m.moduleId,
+      moduleName: m.moduleName,
+      relatedQuestions: m.relatedQuestions,
+    })),
+  };
+
+  const systemPrompt = `You are a senior engineering career coach writing a personalized AI interview synthesis for PrepSpaces.
+RULES:
+- Reference ONLY actual questions (Q1..Q7), topics, and evidence provided in the JSON digest. NEVER invent scores, candidate quotes, or new course names.
+- Do NOT claim the candidate lacks an entire broad skill if only 1 brief/insufficient question exists; qualify limited evidence honestly.
+- Keep responses concise, personalized, and non-generic.
+
+Return strict JSON ONLY:
+{
+  "performance_summary": "3-4 personalized sentences citing specific questions, strengths, and gaps",
+  "key_strengths": ["2 to 4 evidence-backed strength bullets referencing question numbers"],
+  "key_weaknesses": ["2 to 4 evidence-backed weakness bullets referencing question numbers"],
+  "concept_synthesis_notes": "1 concise sentence clarifying evidence breadth or null",
+  "module_rationales": { "<moduleId>": "1 sentence explaining why this verified module addresses the candidate's specific gap" }
+}`;
+
+  const userMsg = JSON.stringify(compactInput);
+  const estTokens = Math.ceil((systemPrompt.length + userMsg.length) / 4) + 650;
+
+  let lastError = null;
+  let retryAfterSeconds = 60;
+
+  // 1. Primary: Groq (1 compact request with report_synthesis priority)
+  if (hasGroq) {
+    try {
+      const res = await fetchGroqWithFallback(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: GROQ_EVAL_MODEL,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userMsg },
+            ],
+            response_format: { type: "json_object" },
+            temperature: 0.25,
+            max_tokens: 850,
+          }),
+        },
+        env,
+        "ReportGeneration",
+        {
+          fetchFn,
+          model: GROQ_EVAL_MODEL,
+          estimatedTokens: estTokens,
+          tokens: estTokens,
+          priority: "report_synthesis",
+          operationType: "report_synthesis",
+        }
+      );
+
+      if (res.ok) {
+        const data = await res.json();
+        const parsed = safeParseJsonObject(data.choices?.[0]?.message?.content);
+        if (parsed?.performance_summary) {
+          const usage = data.usage || {};
+          return {
+            status: "ready",
+            synthesis: {
+              performance_summary: parsed.performance_summary,
+              key_strengths: Array.isArray(parsed.key_strengths) && parsed.key_strengths.length ? parsed.key_strengths : deterministicFallback.key_strengths,
+              key_weaknesses: Array.isArray(parsed.key_weaknesses) && parsed.key_weaknesses.length ? parsed.key_weaknesses : deterministicFallback.key_weaknesses,
+              concept_synthesis_notes: parsed.concept_synthesis_notes || deterministicFallback.concept_synthesis_notes,
+              module_rationales: parsed.module_rationales || deterministicFallback.module_rationales,
+            },
+            provider: "groq",
+            modelUsed: `groq:${GROQ_EVAL_MODEL}`,
+            tokenUsage: {
+              input_tokens: Number(usage.prompt_tokens) || Math.ceil((systemPrompt.length + userMsg.length) / 4),
+              output_tokens: Number(usage.completion_tokens) || 420,
+              total_tokens: Number(usage.total_tokens) || estTokens,
+            },
+            errorInfo: null,
+          };
+        }
+      } else {
+        const ra = Number(res.headers?.get?.("retry-after"));
+        if (!Number.isNaN(ra) && ra > 0) retryAfterSeconds = ra;
+        lastError = `Groq synthesis HTTP ${res.status}`;
+      }
+    } catch (err) {
+      lastError = err.message || "Groq synthesis failed";
+    }
+  }
+
+  // 2. Fallback: Cloudflare Workers AI
+  if (hasWorkersAi) {
+    try {
+      const aiRes = await env.AI.run(WORKERS_AI_MODEL, {
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userMsg },
+        ],
+        max_tokens: 850,
+        temperature: 0.25,
+      });
+      const parsed = safeParseJsonObject(aiRes?.response);
+      if (parsed?.performance_summary) {
+        return {
+          status: "ready",
+          synthesis: {
+            performance_summary: parsed.performance_summary,
+            key_strengths: Array.isArray(parsed.key_strengths) && parsed.key_strengths.length ? parsed.key_strengths : deterministicFallback.key_strengths,
+            key_weaknesses: Array.isArray(parsed.key_weaknesses) && parsed.key_weaknesses.length ? parsed.key_weaknesses : deterministicFallback.key_weaknesses,
+            concept_synthesis_notes: parsed.concept_synthesis_notes || deterministicFallback.concept_synthesis_notes,
+            module_rationales: parsed.module_rationales || deterministicFallback.module_rationales,
+          },
+          provider: "cloudflare-workers-ai",
+          modelUsed: `cloudflare:${WORKERS_AI_MODEL}`,
+          tokenUsage: {
+            input_tokens: Math.ceil((systemPrompt.length + userMsg.length) / 4),
+            output_tokens: 380,
+            total_tokens: estTokens,
+          },
+          errorInfo: null,
+        };
+      }
+      lastError = "Workers AI synthesis returned malformed JSON";
+    } catch (err) {
+      lastError = err.message || "Workers AI synthesis failed";
+    }
+  }
+
+  // 3. Both providers unavailable / throttled -> partial state with honest deterministic synthesis
+  return {
+    status: "partial_fallback",
+    synthesis: deterministicFallback,
+    provider: "deterministic-fallback",
+    modelUsed: "deterministic-fallback",
+    tokenUsage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+    errorInfo: {
+      message: lastError || "AI synthesis providers temporarily unavailable",
+      retryAfterSeconds,
+    },
+  };
+}
+
+/**
+ * On-demand AI-assisted answer rewrite & structural coaching for Section 04 Studio.
+ */
+export async function generateStudioRewrite({
+  question = {},
+  originalAnswer = "",
+  evaluation = {},
+  category = "technical",
+  env = null,
+  fetchFn = null,
+}) {
+  const missing = evaluation?.missing_concepts || evaluation?.missedPoints || [];
+  const topic = question?.topic || question?.moduleTitle || "this topic";
+
+  const deterministicRewrite = () => {
+    const structureGuide =
+      category === "behavioral" || category === "hr"
+        ? [
+            "Situation: State the concrete context and stakes in 1-2 sentences.",
+            "Task: Clarify your specific ownership and constraints.",
+            "Action: Explain the decisions, trade-offs, and collaboration steps you executed.",
+            "Result: Share measurable impact and what you improved afterward.",
+          ]
+        : [
+            `Core Definition & Mechanism: Directly define how ${topic} works under the hood.`,
+            "Architecture / Complexity: Walk through key components, edge cases, or Big-O bounds.",
+            "Production Trade-offs: Compare alternatives and explain failure/latency constraints.",
+          ];
+
+    const ref = evaluation?.reference_answer || buildDeterministicReferenceAnswer(question, category);
+    const hasOrig = originalAnswer && originalAnswer !== "No answer provided." && originalAnswer.trim().length > 10;
+    const improved = hasOrig
+      ? `${originalAnswer.trim().replace(/\.$/, "")}. Building on this, ${ref}`
+      : ref;
+
+    return {
+      improved_answer: improved,
+      structure_guide: structureGuide,
+      key_improvements: missing.length > 0
+        ? missing.map((m) => `Explicitly integrated: ${m}`)
+        : ["Added clear structure, precision, and production trade-off reasoning."],
+      addressed_concepts: missing.length > 0 ? missing : [topic],
+      why_stronger:
+        "Preserves your valid points while structuring the explanation around the exact missing concepts, constraints, and real-world trade-offs expected by senior interviewers.",
+      model_used: "deterministic-studio-builder",
+      token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+    };
+  };
+
+  const hasGroq = getGroqApiKeys(env).length > 0;
+  const hasWorkersAi = Boolean(env?.AI);
+  if (!hasGroq && !hasWorkersAi) {
+    return deterministicRewrite();
+  }
+
+  const systemPrompt = `You are an expert interview coach helping a candidate upgrade their answer for a ${category} interview.
+Preserve valid ideas from their original answer while addressing all missing concepts concisely and accurately.
+${category === "behavioral" || category === "hr" ? "Use the STAR structure for behavioral clarity." : "Include exact technical accuracy, complexity/edge cases where relevant, and production trade-offs."}
+
+Return strict JSON ONLY:
+{
+  "improved_answer": "A clear, authentic, high-scoring upgraded response",
+  "structure_guide": ["Step 1: ...", "Step 2: ...", "Step 3: ..."],
+  "key_improvements": ["Important improvement 1", "Important improvement 2"],
+  "addressed_concepts": ["Missing concept 1 now covered", "Missing concept 2"],
+  "why_stronger": "2 concise sentences explaining why this revised answer is stronger"
+}`;
+
+  const userPayload = JSON.stringify({
+    question: question?.questionText || question?.question || "",
+    topic,
+    original_answer: originalAnswer || "No answer provided.",
+    missing_concepts: missing,
+    reference_benchmark: evaluation?.reference_answer || "",
+  });
+  const estTokens = Math.ceil((systemPrompt.length + userPayload.length) / 4) + 550;
+
+  if (hasGroq) {
+    try {
+      const res = await fetchGroqWithFallback(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: GROQ_EVAL_MODEL,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPayload },
+            ],
+            response_format: { type: "json_object" },
+            temperature: 0.3,
+            max_tokens: 800,
+          }),
+        },
+        env,
+        "StudioRewrite",
+        {
+          fetchFn,
+          model: GROQ_EVAL_MODEL,
+          estimatedTokens: estTokens,
+          tokens: estTokens,
+          priority: "studio_improvement",
+          operationType: "studio_rewrite",
+        }
+      );
+
+      if (res.ok) {
+        const data = await res.json();
+        const parsed = safeParseJsonObject(data.choices?.[0]?.message?.content);
+        if (parsed?.improved_answer) {
+          const usage = data.usage || {};
+          return {
+            improved_answer: parsed.improved_answer,
+            structure_guide: Array.isArray(parsed.structure_guide) ? parsed.structure_guide : deterministicRewrite().structure_guide,
+            key_improvements: Array.isArray(parsed.key_improvements) ? parsed.key_improvements : [],
+            addressed_concepts: Array.isArray(parsed.addressed_concepts) ? parsed.addressed_concepts : missing,
+            why_stronger: parsed.why_stronger || deterministicRewrite().why_stronger,
+            model_used: `groq:${GROQ_EVAL_MODEL}`,
+            token_usage: {
+              input_tokens: Number(usage.prompt_tokens) || Math.ceil((systemPrompt.length + userPayload.length) / 4),
+              output_tokens: Number(usage.completion_tokens) || 350,
+              total_tokens: Number(usage.total_tokens) || estTokens,
+            },
+          };
+        }
+      }
+    } catch (err) {
+      console.warn("[aiEvaluationService] Studio rewrite Groq notice:", err);
+    }
+  }
+
+  if (hasWorkersAi) {
+    try {
+      const aiRes = await env.AI.run(WORKERS_AI_MODEL, {
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPayload },
+        ],
+        max_tokens: 800,
+        temperature: 0.3,
+      });
+      const parsed = safeParseJsonObject(aiRes?.response);
+      if (parsed?.improved_answer) {
+        return {
+          improved_answer: parsed.improved_answer,
+          structure_guide: Array.isArray(parsed.structure_guide) ? parsed.structure_guide : deterministicRewrite().structure_guide,
+          key_improvements: Array.isArray(parsed.key_improvements) ? parsed.key_improvements : [],
+          addressed_concepts: Array.isArray(parsed.addressed_concepts) ? parsed.addressed_concepts : missing,
+          why_stronger: parsed.why_stronger || deterministicRewrite().why_stronger,
+          model_used: `cloudflare:${WORKERS_AI_MODEL}`,
+          token_usage: {
+            input_tokens: Math.ceil((systemPrompt.length + userPayload.length) / 4),
+            output_tokens: 320,
+            total_tokens: estTokens,
+          },
+        };
+      }
+    } catch (err) {
+      console.warn("[aiEvaluationService] Studio rewrite Workers AI notice:", err);
+    }
+  }
+
+  return deterministicRewrite();
+}
+
+/**
+ * Synchronous deterministic report builder aligned strictly to 0-4 and 0-100 scoring standards.
  */
 export function buildFinalReport(answers = [], trackName = "AI Engineering & Generative AI") {
   const formattedQuestions = answers.map((a, idx) => {
     const qText = a.questionText || a.question || `Question ${idx + 1}`;
-    const studentAns = (a.candidateTranscript || a.transcript || "").trim() || "No answer provided.";
+    const studentAns = (a.candidateTranscript || a.transcript || a.student_answer || "").trim() || "No answer provided.";
     const words = studentAns === "No answer provided." ? [] : studentAns.split(/\s+/).filter(Boolean);
 
-    let rating = 0;
-    if (words.length < 3 || studentAns === "No answer provided.") {
-      rating = 0;
+    let rating04 = 0;
+    let score100 = 0;
+    let answerStatus = a.answer_status || ANSWER_STATUS.EVALUATED;
+    let excluded = false;
+
+    if (a.answer_status && isTechnicalFailureStatus(a.answer_status)) {
+      rating04 = null;
+      score100 = null;
+      excluded = true;
+    } else if (detectQuestionEchoSubmission(studentAns, qText).isEcho || words.length < 3 || studentAns === "No answer provided.") {
+      rating04 = 0;
+      score100 = 0;
+      answerStatus = ANSWER_STATUS.UNANSWERED;
+    } else if (a.score_100 !== undefined && a.score_100 !== null) {
+      score100 = Math.max(0, Math.min(100, Math.round(Number(a.score_100))));
+      rating04 = a.rating_0_4 !== undefined && a.rating_0_4 !== null
+        ? Math.max(0, Math.min(4, Math.round(Number(a.rating_0_4))))
+        : Math.max(0, Math.min(4, Math.round(score100 / 25)));
+    } else if (a.rating_0_4 !== undefined && a.rating_0_4 !== null) {
+      rating04 = Math.max(0, Math.min(4, Math.round(Number(a.rating_0_4))));
+      score100 = Math.round((Number(a.rating_0_4) / 4) * 100);
     } else if (a.rating !== undefined && a.rating !== null) {
-      rating = Math.max(0, Math.min(10, Math.round(Number(a.rating))));
-    } else if (a.score !== undefined && a.score !== null) {
-      rating = Math.max(0, Math.min(10, Math.round(Number(a.score))));
-    } else if (a.overallScore !== undefined && a.overallScore !== null) {
-      rating = Math.max(0, Math.min(10, Math.round(Number(a.overallScore))));
+      // Read-time conversion for archived 0..10 objects only
+      const leg = Math.max(0, Math.min(10, Number(a.rating)));
+      score100 = Math.round((leg / 10) * 100);
+      rating04 = Math.max(0, Math.min(4, Math.round((leg / 10) * 4)));
     } else {
       const fallbackEval = evaluateWithLocalRubric(a, studentAns, a.inputMode || "voice");
-      rating = fallbackEval.rating ?? fallbackEval.score ?? 0;
+      rating04 = fallbackEval.rating_0_4;
+      score100 = fallbackEval.score_100;
+      answerStatus = fallbackEval.answer_status;
     }
 
-    let expectedAnswer = a.expectedAnswer || "";
-    if (!expectedAnswer) {
-      if (a.context) {
-        expectedAnswer = a.context.replace(/^Expected focus areas:\s*/i, "").trim();
-      } else if (Array.isArray(a.expectedPoints) && a.expectedPoints.length > 0) {
-        expectedAnswer = a.expectedPoints.join("; ");
-      } else if (Array.isArray(a.expected_points) && a.expected_points.length > 0) {
-        expectedAnswer = a.expected_points.join("; ");
-      } else {
-        expectedAnswer = "Demonstrate solid technical reasoning, correct terminology, and practical trade-offs.";
-      }
-    }
+    const expectedAnswer = a.reference_answer || a.expectedAnswer || buildDeterministicReferenceAnswer(a);
 
     return {
+      questionId: a.questionId || a.id || `q_${idx + 1}`,
+      questionNumber: a.questionNumber || idx + 1,
+      topic: a.topic || a.competency || a.moduleTitle || trackName,
+      moduleId: a.moduleId || null,
       question: qText,
+      questionText: qText,
       student_answer: studentAns,
+      candidateTranscript: studentAns,
       expected_answer: expectedAnswer,
-      rating,
-      score: rating,
-      overallScore: rating,
-      scores: a.scores || { relevance: rating, technical_correctness: rating, depth: rating, clarity: rating, communication: rating },
+      reference_answer: expectedAnswer,
+      why_reference_is_stronger: a.why_reference_is_stronger || "Addresses core principles, edge cases, and practical trade-offs directly.",
+      score_100: score100,
+      rating_0_4: rating04,
+      rating_label: rating04 !== null ? RATING_SCALE_0_4[rating04]?.label : "Technical failure — excluded",
+      answer_status: answerStatus,
+      excluded_from_score: excluded,
+      dimension_scores: a.dimension_scores || {},
+      dimension_breakdown: a.dimension_breakdown || [],
+      reasoning: a.reasoning || a.feedback || "",
+      evidence: a.evidence || (words.length >= 3 ? [studentAns.slice(0, 160)] : []),
+      strengths: a.strengths || [],
+      missing_concepts: a.missing_concepts || a.missedPoints || [],
+      improvements: a.improvements || [],
+      concept_tags: a.concept_tags || [],
+      follow_ups: a.follow_ups || [],
     };
   });
 
-  const totalRating = formattedQuestions.reduce((sum, q) => sum + (Number(q.rating) || 0), 0);
-  const avgRating = formattedQuestions.length > 0
-    ? Number((totalRating / formattedQuestions.length).toFixed(1))
-    : 0.0;
+  const agg = computeInterviewAggregateScores(formattedQuestions, getRubricConfig("technical"));
 
   return {
-    overall_rating: avgRating,
+    ...agg,
     module_name: trackName,
-    overallScore: Math.round(avgRating * 10), // Backward compatibility for tests
-    grade: avgRating >= 8.5 ? "A" : avgRating >= 7.0 ? "B" : avgRating >= 5.0 ? "C" : "F",
     questions: formattedQuestions,
     answers: formattedQuestions,
+    answer_evaluations: formattedQuestions,
     questionBreakdown: formattedQuestions,
   };
 }
 
 /**
- * End-of-Session Groq Evaluation Generator
- * Sends conversation transcript to Groq (Llama) with response_format: { type: "json_object" }
+ * Legacy helper retained for backward compatibility.
  */
-export async function generateGroqReport({ answers = [], moduleName = "AI Engineering", env = null }) {
-  if (answers.length === 0) {
-    return buildFinalReport(answers, moduleName);
-  }
-
-  try {
-    const messages = [
-      {
-        role: "system",
-        content: `You are an expert technical interviewer evaluator.
-Return strictly a JSON object adhering to this schema:
-{
-  "overall_rating": 7.5,
-  "questions": [
-    {
-      "question": "Exact question asked by the AI",
-      "student_answer": "Exact transcribed answer given by the student",
-      "expected_answer": "Clear, concise expected answer (2-3 sentences max)",
-      "rating": 8
-    }
-  ]
-}
-Each rating must be an integer from 0 to 10 (0 if empty/skipped). overall_rating is the average rounded to 1 decimal place.`,
-      },
-      {
-        role: "user",
-        content: `Module: ${moduleName}\n\nQuestions & Student Answers:\n` +
-          answers.map((a, i) => `Q${i + 1}: ${a.questionText || a.question}\nStudent Answer: ${a.candidateTranscript || a.transcript || "No answer provided."}\nExpected Context: ${a.context || ""}`).join("\n\n"),
-      },
-    ];
-
-    const res = await fetchGroqWithFallback(
-      "https://api.groq.com/openai/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: GROQ_EVAL_MODEL,
-          messages,
-          temperature: 0.2,
-          response_format: { type: "json_object" },
-        }),
-      },
-      env,
-      "ReportGeneration"
-    );
-
-    if (res.ok) {
-      const data = await res.json();
-      const content = data.choices?.[0]?.message?.content;
-      if (content) {
-        const parsed = JSON.parse(content);
-        if (parsed && Array.isArray(parsed.questions)) {
-          const overall = Number(parsed.overall_rating || 7.5);
-          return {
-            overall_rating: overall,
-            module_name: moduleName,
-            overallScore: Math.round(overall * 10),
-            grade: overall >= 8.5 ? "A" : overall >= 7.0 ? "B" : "C",
-            questions: parsed.questions,
-            answers: parsed.questions,
-            questionBreakdown: parsed.questions,
-          };
-        }
-      }
-    }
-  } catch (err) {
-    console.warn("[aiEvaluationService] Groq report generation notice:", err);
-  }
-
+export async function generateGroqReport({ answers = [], moduleName = "AI Engineering", _env = null }) {
   return buildFinalReport(answers, moduleName);
 }

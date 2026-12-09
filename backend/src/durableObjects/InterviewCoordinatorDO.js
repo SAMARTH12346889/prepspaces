@@ -124,6 +124,28 @@ export class InterviewCoordinatorDO {
           this.manager.markKeyError(payload.keyIndex, payload.status, payload.reason);
           result = { ok: true };
           break;
+        case "reserveQuota":
+          result = await this.manager.reserveQuota(payload);
+          break;
+        case "reconcileQuota":
+          result = await this.manager.reconcileQuota(payload);
+          break;
+        case "acquireReportGenerationLock":
+          result = await this.manager.acquireReportGenerationLock(payload);
+          break;
+        case "releaseReportGenerationLock":
+          result = await this.manager.releaseReportGenerationLock(payload);
+          break;
+        case "recordReportJobStatus":
+          result = await this.manager.recordReportJobStatus(payload);
+          break;
+        case "getReportJobStatus":
+          result = this.manager.getReportJobStatus(payload.interviewId);
+          shouldPersist = false;
+          break;
+        case "checkAndRecordStudioRateLimit":
+          result = await this.manager.checkAndRecordStudioRateLimit(payload);
+          break;
         case "reapStaleSessions":
           result = this.manager.reapStaleSessions();
           break;

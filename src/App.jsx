@@ -2137,9 +2137,13 @@ function App() {
             <Route path="/courses/system-design" element={<SystemDesignIntro />} />
             <Route path="/courses/cloud" element={<CloudComputing />} />
             <Route path="/courses/devops" element={<DevOpsLinux />} />
-            {/* INTERVIEW PAGE */}
+            {/* INTERVIEW PAGE (Allows guests to complete Q1 & view feedback preview before signing in) */}
             <Route
               path="/interview"
+              element={<InterviewRoom />}
+            />
+            <Route
+              path="/interview/results"
               element={
                 <ProtectedRoute>
                   <InterviewRoom />
@@ -2147,7 +2151,7 @@ function App() {
               }
             />
             <Route
-              path="/interview/results"
+              path="/interview/results/:id"
               element={
                 <ProtectedRoute>
                   <InterviewRoom />

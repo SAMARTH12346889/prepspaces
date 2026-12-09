@@ -20,50 +20,16 @@ import {
   isValidModuleId,
 } from "../config/courseInterviewConfig.js";
 import { COURSE_INTERVIEW_BANK } from "../data/courseInterviewBank.js";
-import { evaluateAnswer, buildFinalReport } from "./aiEvaluationService.js";
-
-// In-memory session store when KV is not attached in local tests
-const interviewMemoryStore = new Map();
-
-async function getStore(env) {
-  if (env?.PREPSPACES_DB) {
-    return {
-      async get(key, type = "text") {
-        if (type === "json") return await env.PREPSPACES_DB.get(key, { type: "json" });
-        return await env.PREPSPACES_DB.get(key);
-      },
-      async put(key, val, options = {}) {
-        const valStr = typeof val === "string" ? val : JSON.stringify(val);
-        return await env.PREPSPACES_DB.put(key, valStr, options);
-      },
-      async delete(key) {
-        return await env.PREPSPACES_DB.delete(key);
-      },
-    };
-  }
-
-  return {
-    async get(key, type = "text") {
-      const v = interviewMemoryStore.get(key);
-      if (v === undefined || v === null) return null;
-      if (type === "json") {
-        try {
-          return JSON.parse(v);
-        } catch {
-          return null;
-        }
-      }
-      return v;
-    },
-    async put(key, val) {
-      const valStr = typeof val === "string" ? val : JSON.stringify(val);
-      interviewMemoryStore.set(key, valStr);
-    },
-    async delete(key) {
-      interviewMemoryStore.delete(key);
-    },
-  };
-}
+import { evaluateAnswer } from "./aiEvaluationService.js";
+import { finalizeAndGenerateReport } from "./reportService.js";
+import { resolveInterviewCategory } from "./scoringRubrics.js";
+import {
+  getInterviewSessionRecord,
+  saveInterviewSessionRecord,
+  getInterviewHistoryRecord,
+  saveInterviewHistoryRecord,
+  upsertUserSessionsIndex,
+} from "./storageService.js";
 
 export { normalizeModuleId };
 
@@ -886,21 +852,37 @@ function buildAdaptiveResponse({ question, transcript, conversationHistory, inde
 export async function createSession({
   userId,
   user,
+  isGuest = false,
+  ownerAuthUserId = null,
+  guestSessionId = null,
   courseId = "ai-engineering",
   moduleId = "all",
   role = null,
+  interviewCategory = null,
+  followUpsEnabled = true,
+  maxFollowUpsPerQuestion = 1,
+  maxTotalFollowUps = 2,
   env,
 }) {
-  const store = await getStore(env);
   const sessionId = `int_${crypto.randomUUID()}`;
   const courseObj = getCourseById(courseId) || PREPSPACES_COURSES[0];
   const resolvedCourseId = isValidCourseId(courseId) ? courseObj.id : PREPSPACES_COURSES[0].id;
   const normMod = normalizeModuleId(moduleId, resolvedCourseId);
   const resolvedRole = role || `${courseObj.title} Mock Interview`;
+  const resolvedCategory = resolveInterviewCategory({
+    category: interviewCategory,
+    role: resolvedRole,
+    courseId: resolvedCourseId,
+  });
+
+  const resolvedAuthId =
+    ownerAuthUserId || (!isGuest && userId && !String(userId).startsWith("guest_") ? userId : null);
+  const resolvedGuestId = guestSessionId || null;
+  const ownerType = resolvedAuthId ? "authenticated" : resolvedGuestId ? "guest" : "anonymous";
 
   // Load recent question history for this candidate + course to prevent cross-session repeats
   const historyKey = `interview:history:${resolvedCourseId}:${userId || "anonymous"}`;
-  const history = (await store.get(historyKey, "json")) || {
+  const history = (await getInterviewHistoryRecord(historyKey, env)) || {
     recentFingerprints: [],
     recentModules: [],
   };
@@ -923,14 +905,18 @@ export async function createSession({
     recentModules: [...new Set([...newModules, ...(history.recentModules || [])])].slice(0, 14),
     updatedAt: Date.now(),
   };
-  await store.put(historyKey, updatedHistory, { expirationTtl: 60 * 60 * 24 * 30 });
+  await saveInterviewHistoryRecord(historyKey, updatedHistory, env, 60 * 60 * 24 * 30);
 
   const session = {
     id: sessionId,
     candidateId: userId,
     candidateName: user?.name || "Candidate",
     candidateEmail: user?.email || "",
+    ownerType,
+    ownerAuthUserId: resolvedAuthId,
+    guestSessionId: resolvedGuestId,
     role: resolvedRole,
+    interviewCategory: resolvedCategory,
     courseId: resolvedCourseId,
     courseTitle: courseObj.title,
     moduleId: normMod,
@@ -942,9 +928,16 @@ export async function createSession({
     timerDurationSeconds: 180,
     currentQuestionIndex: 0,
     maxQuestions: 7,
+    followUpsEnabled: followUpsEnabled !== false,
+    maxFollowUpsPerQuestion: Number(maxFollowUpsPerQuestion) || 1,
+    maxTotalFollowUps: Number(maxTotalFollowUps) || 2,
+    followUpsAskedCount: 0,
+    activeFollowUp: null,
     questions,
     currentQuestion: questions[0] || null,
     answers: [],
+    report: null,
+    reportId: null,
     conversationHistory: [
       {
         turn: 1,
@@ -959,7 +952,28 @@ export async function createSession({
     violationsCount: 0,
   };
 
-  await store.put(`interview:session:${sessionId}`, session);
+  await saveInterviewSessionRecord(session, env);
+
+  const sessionSummary = {
+    id: sessionId,
+    courseId: resolvedCourseId,
+    moduleId: normMod,
+    status: session.status,
+    currentQuestionIndex: 0,
+    maxQuestions: 7,
+    createdAt: session.createdAt,
+    completedAt: null,
+  };
+  if (resolvedAuthId) {
+    await upsertUserSessionsIndex(`auth:${resolvedAuthId}`, sessionSummary, env);
+  } else {
+    if (resolvedGuestId) {
+      await upsertUserSessionsIndex(`guest:${resolvedGuestId}`, sessionSummary, env);
+    }
+    if (userId) {
+      await upsertUserSessionsIndex(`cand:${userId}`, sessionSummary, env);
+    }
+  }
   return session;
 }
 
@@ -967,16 +981,14 @@ export async function createSession({
  * 2. Get an existing Interview Session
  */
 export async function getSession(sessionId, env) {
-  const store = await getStore(env);
-  return await store.get(`interview:session:${sessionId}`, "json");
+  return await getInterviewSessionRecord(sessionId, env);
 }
 
 /**
  * 3. Start the interview session (Transitions to ACTIVE)
  */
 export async function startSession(sessionId, env, slotMetadata = {}) {
-  const store = await getStore(env);
-  const session = await store.get(`interview:session:${sessionId}`, "json");
+  const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
   if (session.status !== "ACTIVE") {
@@ -987,7 +999,7 @@ export async function startSession(sessionId, env, slotMetadata = {}) {
   if (slotMetadata.slotId) session.slotId = slotMetadata.slotId;
   if (slotMetadata.assignedKeyIndex) session.assignedKeyIndex = slotMetadata.assignedKeyIndex;
 
-  await store.put(`interview:session:${sessionId}`, session);
+  await saveInterviewSessionRecord(session, env);
   return session;
 }
 
@@ -1006,14 +1018,22 @@ export async function submitAnswer({
   allowBackupFallback = false,
   onBeforeFallback = null,
   fetchFn = null,
+  parentQuestionId = null,
+  followUpQuestionText = null,
+  answerStatus = null,
+  technicalFailureReason = null,
+  category = null,
+  skipFollowUp = false,
+  remainingSeconds = null,
   env,
 }) {
-  const store = await getStore(env);
-  const session = await store.get(`interview:session:${sessionId}`, "json");
+  const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
+  const isFollowUp = Boolean(parentQuestionId);
   const sessionQuestions = Array.isArray(session.questions) ? session.questions : [];
-  const matchedIdx = questionId ? sessionQuestions.findIndex((q) => q.id === questionId) : -1;
+  const lookupQId = parentQuestionId || questionId;
+  const matchedIdx = lookupQId ? sessionQuestions.findIndex((q) => q.id === lookupQId) : -1;
   const currentIdx = matchedIdx >= 0 ? matchedIdx : (session.currentQuestionIndex || 0);
   const currentQ = sessionQuestions[currentIdx] || buildDynamicQuestion({
     courseId: session.courseId,
@@ -1022,9 +1042,25 @@ export async function submitAnswer({
     excludeQuestions: sessionQuestions,
   });
 
-  // Idempotency guard: prevent duplicate answer submission for the same questionId
-  const targetQId = questionId || currentQ.id;
-  const existingAnswer = (session.answers || []).find((a) => a.questionId === targetQId);
+  // Idempotency guard: prevent duplicate answer submission for the same root question or identical follow-up
+  const existingFollowUpCount = isFollowUp
+    ? (session.answers || []).filter((a) => a.parentQuestionId === parentQuestionId).length
+    : 0;
+
+  const targetQId = isFollowUp
+    ? (questionId && questionId !== parentQuestionId
+        ? questionId
+        : `${parentQuestionId}::fu_${existingFollowUpCount + 1}`)
+    : (questionId || currentQ.id);
+
+  const existingAnswer = (session.answers || []).find((a) =>
+    isFollowUp
+      ? a.parentQuestionId === parentQuestionId &&
+        ((questionId && questionId !== parentQuestionId && a.questionId === questionId) ||
+          (followUpQuestionText && a.followUpQuestionText === followUpQuestionText && a.transcript === (transcript || "")))
+      : a.questionId === targetQId && !a.parentQuestionId
+  );
+
   if (existingAnswer) {
     return {
       session,
@@ -1036,16 +1072,27 @@ export async function submitAnswer({
 
   // Persist spoken transcript progress immediately BEFORE calling external AI APIs
   session.pendingDraft = {
-    questionId: currentQ.id,
+    questionId: targetQId,
+    parentQuestionId: parentQuestionId || null,
+    followUpQuestionText: followUpQuestionText || null,
     transcript: transcript || "",
     inputMode,
+    answerStatus: answerStatus || null,
+    technicalFailureReason: technicalFailureReason || null,
     savedAt: Date.now(),
   };
-  await store.put(`interview:session:${sessionId}`, session);
+  await saveInterviewSessionRecord(session, env);
+
+  const evalQuestionObj = isFollowUp
+    ? {
+        ...currentQ,
+        questionText: followUpQuestionText || currentQ.followUp || currentQ.questionText,
+      }
+    : currentQ;
 
   // 1. Evaluate current answer
   const evaluation = await evaluateAnswer({
-    question: currentQ,
+    question: evalQuestionObj,
     transcript: transcript || "",
     inputMode,
     env,
@@ -1056,6 +1103,12 @@ export async function submitAnswer({
     allowBackupFallback,
     onBeforeFallback,
     fetchFn,
+    category: category || session.interviewCategory,
+    role: session.role,
+    courseId: session.courseId,
+    answerStatus,
+    technicalFailureReason,
+    priority: "live_evaluation",
   });
 
   // Two-phase fallback pause: primary key is in cooldown/rate-limited.
@@ -1072,68 +1125,143 @@ export async function submitAnswer({
   delete session.pendingDraft;
 
   const answerRecord = {
-    questionId: currentQ.id,
+    questionId: targetQId,
+    ...(isFollowUp ? { parentQuestionId, followUpQuestionText: followUpQuestionText || evalQuestionObj.questionText } : {}),
     questionNumber: currentIdx + 1,
-    questionText: currentQ.questionText,
+    topic: currentQ.topic || currentQ.moduleTitle || session.courseTitle,
+    moduleId: currentQ.moduleId || session.moduleId,
+    moduleTitle: currentQ.moduleTitle || session.role,
+    difficulty: currentQ.difficulty || "medium",
+    questionText: isFollowUp ? evalQuestionObj.questionText : currentQ.questionText,
+    expectedPoints: currentQ.expectedPoints || [],
+    keywords: currentQ.keywords || [],
     context: currentQ.context,
     transcript: transcript || "",
     inputMode,
     durationMs,
     submittedAt: Date.now(),
-    rating: evaluation.rating ?? evaluation.score ?? evaluation.overallScore,
-    scores: evaluation.scores,
-    overallScore: evaluation.overallScore,
-    score: evaluation.overallScore,
-    feedback: evaluation.feedback,
+    rating_0_4: evaluation.rating_0_4 ?? null,
+    rating_label: evaluation.rating_label || "",
+    score_100: evaluation.score_100 ?? null,
+    dimension_scores: evaluation.dimension_scores || {},
+    dimension_breakdown: evaluation.dimension_breakdown || [],
+    feedback: evaluation.feedback || evaluation.reasoning || "",
+    reasoning: evaluation.reasoning || evaluation.feedback || "",
+    evidence: evaluation.evidence || [],
     rubricFeedback: evaluation.rubricFeedback,
-    strengths: evaluation.strengths,
-    improvements: evaluation.improvements,
+    strengths: evaluation.strengths || [],
+    missing_concepts: evaluation.missing_concepts || evaluation.missedPoints || [],
+    improvements: evaluation.improvements || [],
+    reference_answer: evaluation.reference_answer || evaluation.expectedAnswer || "",
+    why_reference_is_stronger: evaluation.why_reference_is_stronger || "",
+    concept_tags: evaluation.concept_tags || [],
+    is_question_echo: Boolean(evaluation.is_question_echo),
+    answer_status: evaluation.answer_status || "evaluated",
+    excluded_from_score: Boolean(evaluation.excluded_from_score),
+    technical_failure_reason: evaluation.technical_failure_reason || null,
+    rubric_category: evaluation.rubric_category || session.interviewCategory,
+    rubric_version: evaluation.rubric_version || null,
+    prompt_version: evaluation.prompt_version || null,
+    follow_up_question: evaluation.follow_up_question || null,
+    evaluatedBy: evaluation.evaluatedBy || "unknown",
+    model_used: evaluation.model_used || evaluation.evaluatedBy || "unknown",
+    token_usage: evaluation.token_usage || { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
   };
 
+  session.answers = session.answers || [];
   session.answers.push(answerRecord);
 
   // 2. Record candidate response in conversation history
+  session.conversationHistory = session.conversationHistory || [];
   session.conversationHistory.push({
     turn: currentIdx + 1,
     role: "candidate",
+    isFollowUp,
+    parentQuestionId: parentQuestionId || null,
     text: transcript || "",
     timestamp: Date.now(),
   });
 
-  // 3. Advance question index
-  const nextIdx = currentIdx + 1;
-  session.currentQuestionIndex = nextIdx;
-
   let nextQuestion = null;
 
-  // 4. Check if max questions reached or session finished
-  if (nextIdx >= session.maxQuestions) {
-    session.status = "COMPLETED";
-    session.completedAt = Date.now();
-    const finalReport = buildFinalReport(session.answers, session.role);
-    session.report = finalReport;
-  } else {
-    // Preserve pre-allocated session question so client and server question IDs stay synchronized
-    nextQuestion = session.questions[nextIdx] || buildDynamicQuestion({
-      courseId: session.courseId,
-      moduleId: session.moduleId,
-      index: nextIdx,
-      difficulty: nextIdx >= 3 ? "hard" : "medium",
-      excludeQuestions: session.questions || [],
-    });
-    session.questions[nextIdx] = nextQuestion;
+  const canTriggerFollowUp =
+    !isFollowUp &&
+    !skipFollowUp &&
+    session.followUpsEnabled !== false &&
+    currentIdx + 1 < session.maxQuestions &&
+    (remainingSeconds === null || remainingSeconds === undefined || Number(remainingSeconds) >= 25) &&
+    existingFollowUpCount < (session.maxFollowUpsPerQuestion ?? 1) &&
+    (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2) &&
+    evaluation.answer_status === "evaluated" &&
+    !evaluation.is_question_echo &&
+    typeof evaluation.rating_0_4 === "number" &&
+    evaluation.rating_0_4 >= 1 &&
+    evaluation.rating_0_4 <= 3 &&
+    typeof evaluation.follow_up_question === "string" &&
+    evaluation.follow_up_question.trim().length > 8;
 
-    // Record interviewer's response in conversation history
+  if (canTriggerFollowUp) {
+    nextQuestion = {
+      id: `${currentQ.id}::fu_1`,
+      parentQuestionId: currentQ.id,
+      isFollowUp: true,
+      followUpNumber: 1,
+      questionNumber: currentIdx + 1,
+      moduleId: currentQ.moduleId || session.moduleId,
+      moduleTitle: currentQ.moduleTitle || session.role,
+      topic: currentQ.topic || "Follow-up Clarification",
+      difficulty: currentQ.difficulty || "medium",
+      questionText: evaluation.follow_up_question.trim(),
+      expectedPoints: currentQ.expectedPoints || [],
+      keywords: currentQ.keywords || [],
+      context: `Follow-up to Q${currentIdx + 1}: ${evaluation.missing_concepts?.[0] || currentQ.topic || "depth & trade-offs"}`,
+    };
+    session.activeFollowUp = nextQuestion;
+    session.followUpsAskedCount = (session.followUpsAskedCount || 0) + 1;
     session.conversationHistory.push({
-      turn: nextIdx + 1,
+      turn: currentIdx + 1,
       role: "interviewer",
+      isFollowUp: true,
+      parentQuestionId: currentQ.id,
       text: nextQuestion.questionText,
       questionId: nextQuestion.id,
       timestamp: Date.now(),
     });
+  } else {
+    session.activeFollowUp = null;
+    // Advance root question index (applies both after non-follow-up root answers and after finishing a follow-up)
+    const nextIdx = currentIdx + 1;
+    session.currentQuestionIndex = nextIdx;
+
+    if (nextIdx >= session.maxQuestions) {
+      session.status = "COMPLETED";
+      session.completedAt = session.completedAt || Date.now();
+      const { report } = await finalizeAndGenerateReport({ session, env, fetchFn });
+      session.report = report;
+      session.reportId = report?.report_id || `rpt_${session.id}`;
+    } else {
+      // Preserve pre-allocated session question so client and server question IDs stay synchronized
+      nextQuestion = session.questions[nextIdx] || buildDynamicQuestion({
+        courseId: session.courseId,
+        moduleId: session.moduleId,
+        index: nextIdx,
+        difficulty: nextIdx >= 3 ? "hard" : "medium",
+        excludeQuestions: session.questions || [],
+      });
+      session.questions[nextIdx] = nextQuestion;
+
+      // Record interviewer's response in conversation history
+      session.conversationHistory.push({
+        turn: nextIdx + 1,
+        role: "interviewer",
+        text: nextQuestion.questionText,
+        questionId: nextQuestion.id,
+        timestamp: Date.now(),
+      });
+    }
   }
 
-  await store.put(`interview:session:${sessionId}`, session);
+  await saveInterviewSessionRecord(session, env);
 
   return {
     session,
@@ -1145,9 +1273,8 @@ export async function submitAnswer({
 /**
  * 5. End interview session (3-minute timer expired or candidate clicked End)
  */
-export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswers = [], env }) {
-  const store = await getStore(env);
-  const session = await store.get(`interview:session:${sessionId}`, "json");
+export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswers = [], env, fetchFn = null }) {
+  const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
   // Idempotency guard: if already completed and no additional answers supplied, return existing report
@@ -1165,54 +1292,113 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
 
   session.answers = session.answers || [];
   const existingIds = new Set(session.answers.map((a) => a.questionId).filter(Boolean));
-  const existingNumbers = new Set(session.answers.map((a) => a.questionNumber).filter((n) => typeof n === "number"));
+  const existingNumbers = new Set(
+    session.answers
+      .filter((a) => !a.parentQuestionId)
+      .map((a) => a.questionNumber)
+      .filter((n) => typeof n === "number")
+  );
+  const existingFollowUpKeys = new Set(
+    session.answers
+      .filter((a) => a.parentQuestionId)
+      .map((a) => `${a.parentQuestionId}::${a.followUpQuestionText || a.questionId || ""}`)
+  );
 
   // Recover pendingDraft if cooldown/interruption occurred before answer evaluation finished
   if (session.pendingDraft && session.pendingDraft.transcript && !existingIds.has(session.pendingDraft.questionId)) {
-    const qObj = (session.questions || []).find((q) => q.id === session.pendingDraft.questionId) || {};
-    if (!(typeof qObj.questionNumber === "number" && existingNumbers.has(qObj.questionNumber))) {
+    const qLookup = session.pendingDraft.parentQuestionId || session.pendingDraft.questionId;
+    const qObj = (session.questions || []).find((q) => q.id === qLookup) || {};
+    if (
+      session.pendingDraft.parentQuestionId ||
+      !(typeof qObj.questionNumber === "number" && existingNumbers.has(qObj.questionNumber))
+    ) {
       session.answers.push({
         questionId: session.pendingDraft.questionId,
+        ...(session.pendingDraft.parentQuestionId
+          ? {
+              parentQuestionId: session.pendingDraft.parentQuestionId,
+              followUpQuestionText: session.pendingDraft.followUpQuestionText,
+            }
+          : {}),
         questionNumber: qObj.questionNumber,
-        questionText: qObj.questionText || qObj.question || "Interview Question",
+        questionText:
+          session.pendingDraft.followUpQuestionText ||
+          qObj.questionText ||
+          qObj.question ||
+          "Interview Question",
         context: qObj.context || "",
         transcript: session.pendingDraft.transcript,
         inputMode: session.pendingDraft.inputMode || "voice",
+        answerStatus: session.pendingDraft.answerStatus || null,
+        technicalFailureReason: session.pendingDraft.technicalFailureReason || null,
         submittedAt: session.pendingDraft.savedAt || Date.now(),
       });
       existingIds.add(session.pendingDraft.questionId);
-      if (typeof qObj.questionNumber === "number") existingNumbers.add(qObj.questionNumber);
+      if (!session.pendingDraft.parentQuestionId && typeof qObj.questionNumber === "number") {
+        existingNumbers.add(qObj.questionNumber);
+      }
     }
     delete session.pendingDraft;
   }
 
-  // Merge clientAnswers with session.answers without duplicating by questionId or questionNumber
+  // Track genuinely new client answers so finalizeAndGenerateReport knows if report needs update
+  const newlyMergedClientAnswers = [];
+
   if (Array.isArray(clientAnswers) && clientAnswers.length > 0) {
     for (const ca of clientAnswers) {
-      const hasId = ca.questionId && existingIds.has(ca.questionId);
+      const caId = ca.questionId || ca.id;
+      if (ca.parentQuestionId) {
+        const fuKey = `${ca.parentQuestionId}::${ca.followUpQuestionText || caId || ""}`;
+        if (!(caId && existingIds.has(caId)) && !existingFollowUpKeys.has(fuKey)) {
+          session.answers.push(ca);
+          if (caId) existingIds.add(caId);
+          existingFollowUpKeys.add(fuKey);
+          newlyMergedClientAnswers.push(ca);
+        }
+        continue;
+      }
+
+      const hasId = caId && existingIds.has(caId);
       const hasNum = typeof ca.questionNumber === "number" && existingNumbers.has(ca.questionNumber);
       if (!hasId && !hasNum) {
         session.answers.push(ca);
-        if (ca.questionId) existingIds.add(ca.questionId);
+        if (caId) existingIds.add(caId);
         if (typeof ca.questionNumber === "number") existingNumbers.add(ca.questionNumber);
+        newlyMergedClientAnswers.push(ca);
       }
     }
   }
 
   session.answers.sort((a, b) => (a.questionNumber || 999) - (b.questionNumber || 999));
-  if (session.maxQuestions && session.answers.length > session.maxQuestions) {
-    session.answers = session.answers.slice(0, session.maxQuestions);
+
+  // Cap root questions to maxQuestions while preserving all linked follow-ups
+  if (session.maxQuestions) {
+    const roots = session.answers.filter((a) => !a.parentQuestionId);
+    if (roots.length > session.maxQuestions) {
+      const allowedRootIds = new Set(roots.slice(0, session.maxQuestions).map((r) => r.questionId));
+      session.answers = session.answers.filter(
+        (a) => (!a.parentQuestionId && allowedRootIds.has(a.questionId)) || (a.parentQuestionId && allowedRootIds.has(a.parentQuestionId))
+      );
+    }
   }
 
-  // Build holistic final report across all submitted answers and conversation history
-  const report = buildFinalReport(session.answers, session.role);
+  // Generate & persist authoritative backend report (handles single compact synthesis + fallback + partial status)
+  const { report, idempotentHit } = await finalizeAndGenerateReport({
+    session,
+    clientAnswers: [],
+    forceUpdate: newlyMergedClientAnswers.length > 0,
+    env,
+    fetchFn,
+  });
   session.report = report;
+  session.reportId = report?.report_id || `rpt_${session.id}`;
 
-  await store.put(`interview:session:${sessionId}`, session);
+  await saveInterviewSessionRecord(session, env);
 
   return {
     session,
     report,
+    ...(idempotentHit ? { idempotentHit: true } : {}),
   };
 }
 
@@ -1220,8 +1406,7 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
  * 6. Record proctoring violation event
  */
 export async function recordViolation({ sessionId, violationType = "unknown", env }) {
-  const store = await getStore(env);
-  const session = await store.get(`interview:session:${sessionId}`, "json");
+  const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
   const violation = {
@@ -1233,7 +1418,7 @@ export async function recordViolation({ sessionId, violationType = "unknown", en
   session.violations.push(violation);
   session.violationsCount = (session.violationsCount || 0) + 1;
 
-  await store.put(`interview:session:${sessionId}`, session);
+  await saveInterviewSessionRecord(session, env);
   return session;
 }
 

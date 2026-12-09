@@ -33,8 +33,9 @@ export function AuthProvider({ children }) {
             if (fetchedUser) {
               setUser(fetchedUser);
               setToken(initialToken);
-              // Background sync local progress
+              // Background sync local progress and migrate any un-merged guest interview/course data
               syncLocalProgressToServer(initialToken);
+              migrateGuestProgress(initialToken);
             } else {
               setUser(null);
               setToken(null);

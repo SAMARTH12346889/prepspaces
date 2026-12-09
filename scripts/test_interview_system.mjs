@@ -185,8 +185,16 @@ async function runInterviewApiTests() {
     );
     assert("Submit answer returns HTTP 200", res.status === 200);
     const data = await res.json();
-    assert("Evaluation contains score between 1 and 10", typeof data.evaluation?.score === "number" && data.evaluation?.score >= 1 && data.evaluation?.score <= 10);
-    assert("Evaluation contains feedback string", typeof data.evaluation?.feedback === "string");
+    assert(
+      "Evaluation contains rating_0_4 between 0 and 4 and score_100 between 0 and 100",
+      typeof data.evaluation?.rating_0_4 === "number" &&
+        data.evaluation.rating_0_4 >= 0 &&
+        data.evaluation.rating_0_4 <= 4 &&
+        typeof data.evaluation?.score_100 === "number" &&
+        data.evaluation.score_100 >= 0 &&
+        data.evaluation.score_100 <= 100
+    );
+    assert("Evaluation contains evaluation_reasoning / feedback string", typeof (data.evaluation?.evaluation_reasoning || data.evaluation?.feedback) === "string");
     assert("Next question is returned for uncapped flow", !!data.nextQuestion?.id);
     assert("Next question is different from first question", data.nextQuestion?.id !== firstQuestionId);
   }
@@ -207,9 +215,9 @@ async function runInterviewApiTests() {
     const data = await res.json();
     assert("Session status changed to COMPLETED", data.session?.status === "COMPLETED");
     assert("Final report is generated", !!data.report);
-    assert("Report contains overall score", typeof data.report?.overallScore === "number");
+    assert("Report contains overall_score (0-100) and overall_rating_0_4 (0-4)", typeof data.report?.overall_score === "number" && typeof data.report?.overall_rating_0_4 === "number");
     assert("Report contains grade badge (A/B/C/D)", !!data.report?.grade);
-    assert("Report includes answers breakdown", Array.isArray(data.report?.answers) && data.report.answers.length >= 1);
+    assert("Report includes answer_evaluations / questions breakdown", Array.isArray(data.report?.answer_evaluations) && data.report.answer_evaluations.length >= 1);
   }
 
   // 7. Voice Transcribe Endpoint Guard & Validation

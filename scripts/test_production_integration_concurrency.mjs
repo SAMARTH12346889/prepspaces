@@ -244,11 +244,11 @@ async function runIntegrationAndConcurrencyTests() {
   const flowSession = await createSession({ userId: "recovery_user", moduleId: "M01", env: envTest });
   await startSession(flowSession.id, envTest, { slotId: "slot_1", assignedKeyIndex: 1 });
 
-  // Q1 succeeds normally on Key 1
+  // Q1 succeeds normally on Key 1 (standardized 0-4 rubric dimensions)
   const q1EvalFetch = async () =>
     new Response(
       JSON.stringify({
-        choices: [{ message: { content: JSON.stringify({ scores: { relevance: 9, technical_correctness: 9, depth: 8, clarity: 9, communication: 9 }, overallScore: 8.8, feedback: "Great Q1" }) } }],
+        choices: [{ message: { content: JSON.stringify({ dimension_scores: { technical_accuracy: 4, problem_solving: 3, completeness_depth: 3, practical_application: 4, communication_clarity: 4 }, rating_0_4: 4, reasoning: "Great Q1", strengths: ["Clear hierarchy"], missing_concepts: [], improvements: [], reference_answer: "AI > ML > DL > GenAI." }) } }],
       }),
       { status: 200 }
     );

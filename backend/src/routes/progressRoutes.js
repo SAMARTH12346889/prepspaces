@@ -169,8 +169,10 @@ progressRouter.post("/migrate-guest", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
     const guestSessionId = (body.guestSessionId || "").trim();
+    const extraGuestIds = Array.isArray(body.guestIds) ? body.guestIds : [];
+    const candidateIds = [guestSessionId, ...extraGuestIds].filter((g) => g && GUEST_ID_PATTERN.test(String(g).trim()));
 
-    if (!guestSessionId || !GUEST_ID_PATTERN.test(guestSessionId)) {
+    if (candidateIds.length === 0) {
       return c.json({
         success: false,
         error: "invalid_guest_id",
@@ -178,11 +180,16 @@ progressRouter.post("/migrate-guest", async (c) => {
       }, 400);
     }
 
-    const migrationResult = await migrateGuestToUser(guestSessionId, user.userId, c.env);
+    const sessionIds = [
+      body.sessionId,
+      ...(Array.isArray(body.sessionIds) ? body.sessionIds : []),
+    ].filter(Boolean);
+
+    const migrationResult = await migrateGuestToUser(candidateIds, user.userId, c.env, { sessionIds });
 
     return c.json({
       success: true,
-      message: "Guest progress successfully merged into authenticated student account.",
+      message: "Guest progress and interview data successfully merged into authenticated student account.",
       ...migrationResult,
     });
   } catch (error) {

@@ -32,34 +32,42 @@ function deleteL1(key) {
   l1MemoryCache.delete(key);
 }
 
-async function getStore(env) {
+export async function getStore(env, options = {}) {
+  const bypassCache = Boolean(options.bypassCache);
   if (env?.PREPSPACES_DB) {
     return {
       type: "kv",
       async get(key, type = "text") {
-        // 1. Check ultra-fast L1 isolate cache
-        const l1Val = getL1(key);
-        if (l1Val !== null && l1Val !== undefined) {
-          return l1Val;
+        // 1. Check ultra-fast L1 isolate cache unless bypassed for mutable records
+        if (!bypassCache) {
+          const l1Val = getL1(key);
+          if (l1Val !== null && l1Val !== undefined) {
+            return l1Val;
+          }
         }
 
-        // 2. Fetch from Cloudflare KV with edge colo caching (cacheTtl: 60s)
-        let result = null;
-        if (type === "json") {
-          result = await env.PREPSPACES_DB.get(key, { type: "json", cacheTtl: 60 });
-        } else {
-          result = await env.PREPSPACES_DB.get(key, { cacheTtl: 60 });
-        }
+        // 2. Fetch from Cloudflare KV
+        const kvOpts = bypassCache
+          ? (type === "json" ? { type: "json" } : undefined)
+          : (type === "json" ? { type: "json", cacheTtl: 60 } : { cacheTtl: 60 });
 
-        if (result !== null && result !== undefined) {
+        const result = kvOpts
+          ? await env.PREPSPACES_DB.get(key, kvOpts)
+          : await env.PREPSPACES_DB.get(key);
+
+        if (result !== null && result !== undefined && !bypassCache) {
           setL1(key, result);
         }
         return result;
       },
-      async put(key, value, options = {}) {
-        setL1(key, value);
+      async put(key, value, putOptions = {}) {
+        if (!bypassCache) {
+          setL1(key, value);
+        } else {
+          deleteL1(key);
+        }
         const valStr = typeof value === "string" ? value : JSON.stringify(value);
-        return await env.PREPSPACES_DB.put(key, valStr, options);
+        return await env.PREPSPACES_DB.put(key, valStr, putOptions);
       },
       async delete(key) {
         deleteL1(key);
@@ -263,62 +271,455 @@ export async function getAllGuestProgress(guestId, env) {
   return Object.fromEntries(records.filter(([, p]) => Boolean(p)));
 }
 
+const ALL_KNOWN_COURSE_IDS = [
+  "ai-engineering",
+  "machine-learning",
+  "data-engineering",
+  "system-design",
+  "operating-systems",
+  "computer-networks",
+  "devops",
+  "cloud",
+  "cybersecurity",
+  "blockchain",
+  "frontend",
+  "backend",
+];
+
+function isEligibleGuestId(id) {
+  if (!id || typeof id !== "string") return false;
+  const trimmed = id.trim();
+  if (!trimmed || trimmed.startsWith("usr_")) return false;
+  return /^[a-z0-9_-]{4,80}$/i.test(trimmed);
+}
+
 /**
- * Migrates all valid guest progress records into the authenticated user's account.
- * Uses a safe union of completed modules and never overwrites higher account progress.
+ * Migrates all valid guest progress AND interview records (sessions, answers, reports,
+ * partial reports, studio data, and question history) into the authenticated user's account.
+ * Idempotent, crash/retry safe, and strictly enforces cross-user ownership boundaries.
  */
-export async function migrateGuestToUser(guestId, userId, env) {
-  if (!guestId || !userId) {
-    return { success: false, migratedCourses: 0 };
+export async function migrateGuestToUser(guestIdOrIds, userId, env, options = {}) {
+  if (!guestIdOrIds || !userId) {
+    return { success: false, migratedCourses: 0, migratedSessions: 0, migratedReports: 0 };
   }
 
-  const store = await getStore(env);
-  const guestProgressMap = await getAllGuestProgress(guestId, env);
-  const courseIds = Object.keys(guestProgressMap);
+  const rawList = Array.isArray(guestIdOrIds) ? guestIdOrIds : [guestIdOrIds];
+  const guestIds = Array.from(new Set(rawList.map((g) => String(g || "").trim()).filter(isEligibleGuestId)));
+  if (guestIds.length === 0) {
+    return { success: false, migratedCourses: 0, migratedSessions: 0, migratedReports: 0 };
+  }
 
-  let migratedCount = 0;
-  const mergedResults = {};
+  const explicitSessionIds = Array.isArray(options?.sessionIds)
+    ? options.sessionIds.filter((id) => typeof id === "string" && id.trim().length > 0)
+    : [];
 
-  for (const courseId of courseIds) {
-    const guestProg = guestProgressMap[courseId];
-    if (!guestProg || !Array.isArray(guestProg.completedModuleIds)) continue;
+  const guestIdSet = new Set(guestIds);
+  const store = await getStore(env, { bypassCache: true });
+  const nowIso = new Date().toISOString();
 
-    const userProg = (await getCourseProgress(userId, courseId, env)) || {
-      courseId,
-      completedModuleIds: [],
-    };
+  let totalMigratedCourses = 0;
+  let totalMigratedSessions = 0;
+  let totalMigratedReports = 0;
+  let totalMigratedStudio = 0;
+  const mergedCourses = {};
+  const migratedSessionIds = new Set();
+  const migratedReportIds = new Set();
 
-    // Union of completed modules (deduplicated)
-    const mergedCompleted = Array.from(
+  for (const guestId of guestIds) {
+    // Check cross-user migration marker: never allow hijacking a guestId already owned/migrated by another user
+    const markerKey = `progress:guest:${guestId}:migrated_to`;
+    const existingMarker = await store.get(markerKey, "json");
+    if (existingMarker?.status === "completed" && existingMarker.userId && existingMarker.userId !== userId) {
+      continue;
+    }
+
+    await store.put(markerKey, {
+      userId,
+      status: "in_progress",
+      startedAt: existingMarker?.startedAt || nowIso,
+      updatedAt: nowIso,
+    });
+
+    // 1. Course Progress Migration
+    const guestProgressMap = await getAllGuestProgress(guestId, env);
+    for (const courseId of Object.keys(guestProgressMap)) {
+      const guestProg = guestProgressMap[courseId];
+      if (!guestProg || !Array.isArray(guestProg.completedModuleIds)) continue;
+
+      const userProg = (await getCourseProgress(userId, courseId, env)) || {
+        courseId,
+        completedModuleIds: [],
+      };
+
+      const mergedCompleted = Array.from(
+        new Set([...(userProg.completedModuleIds || []), ...(guestProg.completedModuleIds || [])])
+      );
+
+      // Never overwrite newer authenticated timestamps or fields with stale guest metadata
+      const userNewer =
+        userProg.lastAccessedAt &&
+        guestProg.lastAccessedAt &&
+        new Date(userProg.lastAccessedAt).getTime() >= new Date(guestProg.lastAccessedAt).getTime();
+
+      const merged = userNewer
+        ? {
+            ...guestProg,
+            ...userProg,
+            courseId,
+            completedModuleIds: mergedCompleted,
+            status: mergedCompleted.length > 0 ? "in-progress" : userProg.status || "not-started",
+          }
+        : {
+            ...userProg,
+            ...guestProg,
+            courseId,
+            completedModuleIds: mergedCompleted,
+            status: mergedCompleted.length > 0 ? "in-progress" : userProg.status || "not-started",
+            lastAccessedAt: nowIso,
+          };
+
+      await saveCourseProgress(userId, courseId, merged, env);
+      mergedCourses[courseId] = merged;
+      totalMigratedCourses++;
+    }
+
+    // 2. Collect all candidate Interview Sessions & Reports owned by this guestId
+    const [guestSessIdx, candSessIdx, guestRptIdx, candRptIdx] = await Promise.all([
+      getUserSessionsIndex(`guest:${guestId}`, env),
+      getUserSessionsIndex(`cand:${guestId}`, env),
+      getUserReportsIndex(`guest:${guestId}`, env),
+      getUserReportsIndex(`cand:${guestId}`, env),
+    ]);
+
+    const candidateSessionIds = Array.from(
       new Set([
-        ...(userProg.completedModuleIds || []),
-        ...(guestProg.completedModuleIds || []),
-      ])
+        ...guestSessIdx.map((s) => s.id),
+        ...candSessIdx.map((s) => s.id),
+        ...guestRptIdx.map((r) => r.interview_id),
+        ...candRptIdx.map((r) => r.interview_id),
+        ...explicitSessionIds,
+      ].filter(Boolean))
     );
 
-    const merged = {
-      ...userProg,
-      ...guestProg,
-      courseId,
-      completedModuleIds: mergedCompleted,
-      status: mergedCompleted.length > 0 ? "in-progress" : userProg.status || "not-started",
-      lastAccessedAt: new Date().toISOString(),
-    };
+    // 3. Migrate Interview Sessions (preserving original session IDs & merging answers without duplicates)
+    for (const sessId of candidateSessionIds) {
+      const sess = await getInterviewSessionRecord(sessId, env);
+      if (!sess) continue;
 
-    await saveCourseProgress(userId, courseId, merged, env);
-    mergedResults[courseId] = merged;
-    migratedCount++;
+      // Strict ownership guard: skip records belonging to another authenticated user or another guest
+      if (sess.ownerType === "authenticated" && sess.ownerAuthUserId && sess.ownerAuthUserId !== userId) {
+        continue;
+      }
+      const belongsToGuest =
+        guestIdSet.has(sess.guestSessionId) ||
+        guestIdSet.has(sess.candidateId) ||
+        guestIdSet.has(sess.migratedFromGuestId) ||
+        (sess.ownerType === "anonymous" && explicitSessionIds.includes(sessId));
+
+      if (!belongsToGuest && sess.ownerAuthUserId !== userId) {
+        continue;
+      }
+
+      const dedupAnswers = [];
+      const seenAnsIds = new Set();
+      for (const ans of Array.isArray(sess.answers) ? sess.answers : []) {
+        const key = ans.parentQuestionId
+          ? `${ans.parentQuestionId}::${ans.questionId || ans.followUpQuestionText || ""}`
+          : ans.questionId;
+        if (key && seenAnsIds.has(key)) continue;
+        if (key) seenAnsIds.add(key);
+        dedupAnswers.push(ans);
+      }
+
+      const updatedSession = {
+        ...sess,
+        answers: dedupAnswers,
+        ownerType: "authenticated",
+        ownerAuthUserId: userId,
+        migratedFromGuestId: sess.migratedFromGuestId || guestId,
+        migratedAt: sess.migratedAt || nowIso,
+      };
+
+      if (updatedSession.report && typeof updatedSession.report === "object") {
+        updatedSession.report = {
+          ...updatedSession.report,
+          owner_type: "authenticated",
+          owner_user_id: userId,
+          migrated_from_guest_id: updatedSession.report.migrated_from_guest_id || guestId,
+        };
+      }
+
+      await saveInterviewSessionRecord(updatedSession, env);
+      await upsertUserSessionsIndex(
+        `auth:${userId}`,
+        {
+          id: updatedSession.id,
+          courseId: updatedSession.courseId,
+          moduleId: updatedSession.moduleId,
+          status: updatedSession.status,
+          currentQuestionIndex: updatedSession.currentQuestionIndex || 0,
+          maxQuestions: updatedSession.maxQuestions || 7,
+          createdAt: updatedSession.createdAt,
+          completedAt: updatedSession.completedAt || null,
+        },
+        env
+      );
+
+      if (!migratedSessionIds.has(sessId)) {
+        migratedSessionIds.add(sessId);
+        totalMigratedSessions++;
+      }
+
+      // If session already completed and has embedded report without separate report key, materialize it
+      if (updatedSession.report?.report_id) {
+        const existingRpt = await getInterviewReportRecord(sessId, env);
+        if (!existingRpt) {
+          await saveInterviewReportRecord(updatedSession.report, env);
+        }
+      }
+    }
+
+    // 4. Migrate Completed & Partial Interview Reports + Answer Improvement Studio records
+    const candidateReportIds = Array.from(
+      new Set([
+        ...guestRptIdx.map((r) => r.interview_id),
+        ...candRptIdx.map((r) => r.interview_id),
+        ...candidateSessionIds,
+      ].filter(Boolean))
+    );
+
+    for (const rptId of candidateReportIds) {
+      const rpt = await getInterviewReportRecord(rptId, env);
+      if (!rpt) continue;
+
+      if (rpt.owner_type === "authenticated" && rpt.owner_user_id && rpt.owner_user_id !== userId) {
+        continue;
+      }
+
+      const belongsToGuest =
+        guestIdSet.has(rpt.guest_session_id) ||
+        guestIdSet.has(rpt.candidate_id) ||
+        guestIdSet.has(rpt.migrated_from_guest_id) ||
+        migratedSessionIds.has(rptId);
+
+      if (!belongsToGuest && rpt.owner_user_id !== userId) {
+        continue;
+      }
+
+      const updatedRpt = {
+        ...rpt,
+        owner_type: "authenticated",
+        owner_user_id: userId,
+        migrated_from_guest_id: rpt.migrated_from_guest_id || guestId,
+        updated_at: rpt.updated_at || nowIso,
+      };
+
+      await saveInterviewReportRecord(updatedRpt, env);
+      await upsertUserReportsIndex(
+        `auth:${userId}`,
+        {
+          report_id: updatedRpt.report_id,
+          interview_id: updatedRpt.interview_id,
+          course_id: updatedRpt.course_id,
+          course_title: updatedRpt.course_title,
+          module_name: updatedRpt.module_name,
+          overall_score: updatedRpt.overall_score,
+          overall_rating_0_4: updatedRpt.overall_rating_0_4,
+          grade: updatedRpt.grade,
+          report_status: updatedRpt.report_status,
+          evaluated_questions_count: updatedRpt.evaluated_questions_count,
+          interview_date: updatedRpt.interview_date,
+        },
+        env
+      );
+
+      if (!migratedReportIds.has(rptId)) {
+        migratedReportIds.add(rptId);
+        totalMigratedReports++;
+      }
+
+      // Migrate Answer Improvement Studio record metadata cleanly
+      const studio = await getStudioRecord(rptId, env);
+      const hasStudioContent =
+        Object.keys(studio?.rewrites || {}).length > 0 ||
+        Object.keys(studio?.retries || {}).length > 0;
+      if (hasStudioContent) {
+        await saveStudioRecord(
+          rptId,
+          {
+            ...studio,
+            owner_user_id: userId,
+            migrated_from_guest_id: studio.migrated_from_guest_id || guestId,
+          },
+          env
+        );
+        totalMigratedStudio++;
+      }
+    }
+
+    // 5. Merge Interview Question History across all courses (union fingerprints without losing user history)
+    for (const cId of ALL_KNOWN_COURSE_IDS) {
+      const guestHist = await getInterviewHistoryRecord(`interview:history:${cId}:${guestId}`, env);
+      if (!guestHist) continue;
+
+      const userHistKey = `interview:history:${cId}:${userId}`;
+      const userHist = (await getInterviewHistoryRecord(userHistKey, env)) || {
+        recentFingerprints: [],
+        recentModules: [],
+      };
+      const mergedHist = {
+        recentFingerprints: Array.from(
+          new Set([...(userHist.recentFingerprints || []), ...(guestHist.recentFingerprints || [])])
+        ).slice(0, 49),
+        recentModules: Array.from(
+          new Set([...(userHist.recentModules || []), ...(guestHist.recentModules || [])])
+        ).slice(0, 14),
+        updatedAt: Math.max(userHist.updatedAt || 0, guestHist.updatedAt || 0) || Date.now(),
+      };
+      await saveInterviewHistoryRecord(userHistKey, mergedHist, env, 60 * 60 * 24 * 30);
+    }
+
+    // Mark migration complete
+    await store.put(markerKey, {
+      userId,
+      status: "completed",
+      migratedSessions: totalMigratedSessions,
+      migratedReports: totalMigratedReports,
+      migratedAt: nowIso,
+    });
   }
-
-  // Mark guest session as migrated to prevent duplicate merges
-  await store.put(`progress:guest:${guestId}:migrated_to`, {
-    userId,
-    migratedAt: new Date().toISOString(),
-  });
 
   return {
     success: true,
-    migratedCourses: migratedCount,
-    courses: mergedResults,
+    migratedCourses: totalMigratedCourses,
+    migratedSessions: totalMigratedSessions,
+    migratedReports: totalMigratedReports,
+    migratedStudioRecords: totalMigratedStudio,
+    migratedSessionIds: Array.from(migratedSessionIds),
+    migratedReportIds: Array.from(migratedReportIds),
+    courses: mergedCourses,
   };
+}
+
+/**
+ * Interview Sessions, Reports & Answer Improvement Studio Persistence
+ * Always bypasses stale L1/KV edge cache so report status transitions & practice attempts stay consistent.
+ */
+export async function getInterviewSessionRecord(sessionId, env) {
+  if (!sessionId) return null;
+  const store = await getStore(env, { bypassCache: true });
+  return await store.get(`interview:session:${sessionId}`, "json");
+}
+
+export async function saveInterviewSessionRecord(session, env, ttlSeconds = null) {
+  if (!session?.id) return null;
+  const store = await getStore(env, { bypassCache: true });
+  const opts = store.type === "kv" && ttlSeconds ? { expirationTtl: ttlSeconds } : {};
+  await store.put(`interview:session:${session.id}`, session, opts);
+  return session;
+}
+
+export async function getInterviewHistoryRecord(historyKey, env) {
+  if (!historyKey) return null;
+  const store = await getStore(env, { bypassCache: true });
+  return await store.get(historyKey, "json");
+}
+
+export async function saveInterviewHistoryRecord(historyKey, historyData, env, ttlSeconds = 60 * 60 * 24 * 30) {
+  if (!historyKey) return;
+  const store = await getStore(env, { bypassCache: true });
+  const opts = store.type === "kv" ? { expirationTtl: ttlSeconds } : {};
+  await store.put(historyKey, historyData, opts);
+}
+
+export async function getInterviewReportRecord(interviewId, env) {
+  if (!interviewId) return null;
+  const store = await getStore(env, { bypassCache: true });
+  return await store.get(`interview:report:${interviewId}`, "json");
+}
+
+export async function saveInterviewReportRecord(report, env) {
+  if (!report?.interview_id) {
+    throw new Error("Invalid report payload: interview_id is required");
+  }
+  const store = await getStore(env, { bypassCache: true });
+  await store.put(`interview:report:${report.interview_id}`, report);
+  return report;
+}
+
+export async function getUserSessionsIndex(ownerKey, env) {
+  if (!ownerKey) return [];
+  const store = await getStore(env, { bypassCache: true });
+  const list = await store.get(`interview:sessions:user:${ownerKey}`, "json");
+  return Array.isArray(list) ? list : [];
+}
+
+export async function upsertUserSessionsIndex(ownerKey, summaryItem, env) {
+  if (!ownerKey || !summaryItem?.id) return [];
+  const store = await getStore(env, { bypassCache: true });
+  const key = `interview:sessions:user:${ownerKey}`;
+  const existing = (await store.get(key, "json")) || [];
+  const list = Array.isArray(existing) ? existing.filter((s) => s.id !== summaryItem.id) : [];
+  list.unshift(summaryItem);
+  const trimmed = list.slice(0, 50);
+  await store.put(key, trimmed);
+  return trimmed;
+}
+
+export async function getUserReportsIndex(ownerKey, env) {
+  if (!ownerKey) return [];
+  const store = await getStore(env, { bypassCache: true });
+  const list = await store.get(`interview:reports:user:${ownerKey}`, "json");
+  return Array.isArray(list) ? list : [];
+}
+
+export async function upsertUserReportsIndex(ownerKey, summaryItem, env) {
+  if (!ownerKey || !summaryItem?.interview_id) return [];
+  const store = await getStore(env, { bypassCache: true });
+  const key = `interview:reports:user:${ownerKey}`;
+  const existing = (await store.get(key, "json")) || [];
+  const list = Array.isArray(existing) ? existing.filter((r) => r.interview_id !== summaryItem.interview_id) : [];
+  list.unshift(summaryItem);
+  const trimmed = list.slice(0, 50);
+  await store.put(key, trimmed);
+  return trimmed;
+}
+
+export async function getStudioRecord(interviewId, env) {
+  if (!interviewId) return { interview_id: interviewId, rewrites: {}, retries: {} };
+  const store = await getStore(env, { bypassCache: true });
+  const rec = await store.get(`interview:studio:${interviewId}`, "json");
+  return (
+    rec || {
+      interview_id: interviewId,
+      rewrites: {},
+      retries: {},
+      updated_at: null,
+    }
+  );
+}
+
+export async function saveStudioRecord(interviewId, studioData, env) {
+  if (!interviewId) return null;
+  const store = await getStore(env, { bypassCache: true });
+  const payload = {
+    ...studioData,
+    interview_id: interviewId,
+    updated_at: new Date().toISOString(),
+  };
+  await store.put(`interview:studio:${interviewId}`, payload);
+  return payload;
+}
+
+export async function getCachedStudioOperation(cacheKey, env) {
+  if (!cacheKey) return null;
+  const store = await getStore(env, { bypassCache: true });
+  return await store.get(`interview:studio:cache:${cacheKey}`, "json");
+}
+
+export async function saveCachedStudioOperation(cacheKey, payload, env, ttlSeconds = 60 * 60 * 24 * 30) {
+  if (!cacheKey) return;
+  const store = await getStore(env, { bypassCache: true });
+  const opts = store.type === "kv" ? { expirationTtl: ttlSeconds } : {};
+  await store.put(`interview:studio:cache:${cacheKey}`, payload, opts);
 }

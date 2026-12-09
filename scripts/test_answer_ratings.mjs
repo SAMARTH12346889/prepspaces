@@ -27,72 +27,92 @@ const q2 = {
   keywords: ["contiguous", "simd", "cache", "locality", "strides", "pointer"]
 };
 
-console.log("=== TESTING DYNAMIC ANSWER RATINGS (FRONTEND) ===");
+console.log("=== TESTING STANDARDIZED 0-4 & 0-100 ANSWER RATINGS (FRONTEND) ===");
 
 const feEmpty = evaluateAnswerWithRubric(q1, "");
-console.log("Empty:", feEmpty.rating, "=> Expected: 0");
-if (feEmpty.rating !== 0) throw new Error("Frontend empty rating failed");
+console.log("Empty:", feEmpty.rating_0_4, feEmpty.score_100, "=> Expected: 0/4 (0/100)");
+if (feEmpty.rating_0_4 !== 0 || feEmpty.score_100 !== 0) throw new Error("Frontend empty rating failed");
 
 const feShort = evaluateAnswerWithRubric(q1, "Just hello");
-console.log("Short (<3 words):", feShort.rating, "=> Expected: 0");
-if (feShort.rating !== 0) throw new Error("Frontend short rating failed");
+console.log("Short (<3 words):", feShort.rating_0_4, feShort.score_100, "=> Expected: 0/4");
+if (feShort.rating_0_4 !== 0 || feShort.score_100 !== 0) throw new Error("Frontend short rating failed");
+
+const feEcho = evaluateAnswerWithRubric(q1, "How do AI, machine learning, deep learning, and generative AI relate to one another?");
+console.log("Question echo:", feEcho.rating_0_4, feEcho.score_100, "echo=", feEcho.isQuestionEcho, "=> Expected: 0/4 (0/100)");
+if (feEcho.rating_0_4 !== 0 || feEcho.score_100 !== 0 || !feEcho.isQuestionEcho) {
+  throw new Error("Frontend question echo rating failed");
+}
 
 const feOffTopic = evaluateAnswerWithRubric(q1, "I really like to eat pizza and watch movies");
-console.log("Off-topic:", feOffTopic.rating, "=> Expected: 1");
-if (feOffTopic.rating !== 1) throw new Error("Frontend off-topic rating failed");
+console.log("Off-topic:", feOffTopic.rating_0_4, feOffTopic.score_100, "=> Expected: <= 1/4");
+if (feOffTopic.rating_0_4 < 0 || feOffTopic.rating_0_4 > 1) throw new Error("Frontend off-topic rating failed: " + feOffTopic.rating_0_4);
 
 const feConfusion = evaluateAnswerWithRubric(q1, "I don't know the answer to this question");
-console.log("Confusion / Don't know:", feConfusion.rating, "=> Expected: 2");
-if (feConfusion.rating !== 2) throw new Error("Frontend confusion rating failed");
+console.log("Confusion / Don't know:", feConfusion.rating_0_4, "=> Expected: <= 1/4");
+if (feConfusion.rating_0_4 > 1) throw new Error("Frontend confusion rating failed: " + feConfusion.rating_0_4);
 
 const feBrief = evaluateAnswerWithRubric(q2, "NumPy uses contiguous arrays in C.");
-console.log("Brief (1 phrase):", feBrief.rating, "=> Expected: 2-4");
-if (feBrief.rating < 2 || feBrief.rating > 4) throw new Error("Frontend brief rating failed: " + feBrief.rating);
+console.log("Brief (1 phrase):", feBrief.rating_0_4, feBrief.score_100, "=> Expected: 1-2/4");
+if (feBrief.rating_0_4 < 1 || feBrief.rating_0_4 > 2) throw new Error("Frontend brief rating failed: " + feBrief.rating_0_4);
 
 const feSolid = evaluateAnswerWithRubric(q2, "NumPy stores elements in contiguous memory blocks in C, which enables CPU cache hits and leverages SIMD vector processor instructions. This avoids the Python loop interpreter overhead and dynamic type checking.");
-console.log("Solid answer:", feSolid.rating, "=> Expected: 7-9");
-if (feSolid.rating < 7 || feSolid.rating > 9) throw new Error("Frontend solid rating failed: " + feSolid.rating);
+console.log("Solid answer:", feSolid.rating_0_4, feSolid.score_100, "=> Expected: 3-4/4");
+if (feSolid.rating_0_4 < 3 || feSolid.rating_0_4 > 4 || feSolid.score_100 < 65) {
+  throw new Error("Frontend solid rating failed: " + feSolid.rating_0_4 + " / " + feSolid.score_100);
+}
 
 const feComprehensive = evaluateAnswerWithRubric(q1, "Artificial intelligence is the broad overarching domain of machines exhibiting intelligent behavior. Machine learning is a specific subset of AI where algorithms learn patterns directly from data rather than being explicitly programmed. Deep learning is a specialized branch of machine learning utilizing multi-layered artificial neural networks to automatically extract hierarchical feature representations. Finally, Generative AI is a subset of deep learning focused on synthesizing novel content, such as text, images, and audio, using models like transformers and diffusion models.");
-console.log("Comprehensive answer:", feComprehensive.rating, "=> Expected: 9-10");
-if (feComprehensive.rating < 9 || feComprehensive.rating > 10) throw new Error("Frontend comprehensive rating failed: " + feComprehensive.rating);
+console.log("Comprehensive answer:", feComprehensive.rating_0_4, feComprehensive.score_100, "=> Expected: 4/4 (85-100)");
+if (feComprehensive.rating_0_4 !== 4 || feComprehensive.score_100 < 85) {
+  throw new Error("Frontend comprehensive rating failed: " + feComprehensive.rating_0_4 + " / " + feComprehensive.score_100);
+}
 
-console.log("\n=== TESTING BACKEND LOCAL RUBRIC RATINGS ===");
+console.log("\n=== TESTING BACKEND LOCAL RUBRIC RATINGS (0-4 & 0-100) ===");
 
 const beEmpty = evaluateWithLocalRubric(q1, "");
-console.log("Backend Empty:", beEmpty.rating, "=> Expected: 0");
-if (beEmpty.rating !== 0) throw new Error("Backend empty rating failed");
+console.log("Backend Empty:", beEmpty.rating_0_4, beEmpty.score_100, "=> Expected: 0/4");
+if (beEmpty.rating_0_4 !== 0 || beEmpty.score_100 !== 0) throw new Error("Backend empty rating failed");
+
+const beEcho = evaluateWithLocalRubric(q1, q1.questionText);
+console.log("Backend Question Echo:", beEcho.rating_0_4, beEcho.score_100, "echo=", beEcho.is_question_echo, "=> Expected: 0/4 (0/100)");
+if (beEcho.rating_0_4 !== 0 || beEcho.score_100 !== 0 || !beEcho.is_question_echo) {
+  throw new Error("Backend question echo rating failed");
+}
 
 const beOffTopic = evaluateWithLocalRubric(q1, "I like pizza and sunshine");
-console.log("Backend Off-topic:", beOffTopic.rating, "=> Expected: 1");
-if (beOffTopic.rating !== 1) throw new Error("Backend off-topic rating failed");
+console.log("Backend Off-topic:", beOffTopic.rating_0_4, "=> Expected: <= 1/4");
+if (beOffTopic.rating_0_4 > 1) throw new Error("Backend off-topic rating failed");
 
 const beConfusion = evaluateWithLocalRubric(q1, "I don't know");
-console.log("Backend Don't know:", beConfusion.rating, "=> Expected: 2");
-if (beConfusion.rating !== 2) throw new Error("Backend confusion rating failed");
+console.log("Backend Don't know:", beConfusion.rating_0_4, "=> Expected: <= 1/4");
+if (beConfusion.rating_0_4 > 1) throw new Error("Backend confusion rating failed");
 
 const beSolid = evaluateWithLocalRubric(q1, "Artificial intelligence is the broad field of intelligent systems. Machine learning allows algorithms to learn from data patterns. Deep learning uses layered neural network representations, and Generative AI produces novel content like images and text.");
-console.log("Backend Solid:", beSolid.rating, "=> Expected: 7-10");
-if (beSolid.rating < 7 || beSolid.rating > 10) throw new Error("Backend solid rating failed: " + beSolid.rating);
+console.log("Backend Solid:", beSolid.rating_0_4, beSolid.score_100, "=> Expected: 3-4/4");
+if (beSolid.rating_0_4 < 3 || beSolid.rating_0_4 > 4 || beSolid.score_100 < 70) {
+  throw new Error("Backend solid rating failed: " + beSolid.rating_0_4 + " / " + beSolid.score_100);
+}
 
-console.log("\n=== TESTING FINAL REPORT OVERALL RATING CALCULATION ===");
+console.log("\n=== TESTING FINAL REPORT OVERALL RATING CALCULATION (0-4 & 0-100) ===");
 
 const report1 = buildFinalReport([
-  { questionText: q1.questionText, candidateTranscript: "Artificial intelligence is the broad field of intelligent systems. Machine learning allows algorithms to learn from data patterns. Deep learning uses layered neural network representations, and Generative AI produces novel content like images and text.", rating: 9 },
-  { questionText: q2.questionText, candidateTranscript: "NumPy is faster.", rating: 3 }
+  { questionText: q1.questionText, candidateTranscript: "Artificial intelligence is the broad field of intelligent systems. Machine learning allows algorithms to learn from data patterns. Deep learning uses layered neural network representations, and Generative AI produces novel content like images and text.", rating_0_4: 4, score_100: 100 },
+  { questionText: q2.questionText, candidateTranscript: "NumPy is faster.", rating_0_4: 1, score_100: 25 }
 ]);
-console.log("Report (9, 3) overall_rating:", report1.overall_rating, "=> Expected: 6.0");
-if (report1.overall_rating !== 6.0) throw new Error("Report average failed: " + report1.overall_rating);
+console.log("Report (100, 25) overall_score:", report1.overall_score, "overall_rating_0_4:", report1.overall_rating_0_4);
+if (report1.overall_score !== 63 || report1.overall_rating_0_4 !== 2.52) {
+  throw new Error(`Report average mismatch: overall_score=${report1.overall_score}, overall_rating_0_4=${report1.overall_rating_0_4}`);
+}
 
 const report2 = buildFinalReport([
-  { questionText: q1.questionText, candidateTranscript: "", rating: 0 },
-  { questionText: q2.questionText, candidateTranscript: "", rating: 0 }
+  { questionText: q1.questionText, candidateTranscript: "", rating_0_4: 0, score_100: 0 },
+  { questionText: q2.questionText, candidateTranscript: "", rating_0_4: 0, score_100: 0 }
 ]);
-console.log("Report (0, 0) overall_rating:", report2.overall_rating, "=> Expected: 0.0");
-if (report2.overall_rating !== 0.0) throw new Error("Report 0 average failed: " + report2.overall_rating);
+console.log("Report (0, 0) overall_score:", report2.overall_score, "=> Expected: 0");
+if (report2.overall_score !== 0 || report2.overall_rating_0_4 !== 0) throw new Error("Report 0 average failed");
 
 const report3 = buildFinalReport([]);
-console.log("Report empty overall_rating:", report3.overall_rating, "=> Expected: 0.0");
-if (report3.overall_rating !== 0.0) throw new Error("Report empty average failed: " + report3.overall_rating);
+console.log("Report empty overall_score:", report3.overall_score, "=> Expected: 0");
+if (report3.overall_score !== 0 || report3.overall_rating_0_4 !== 0) throw new Error("Report empty average failed");
 
 console.log("\n>>> ALL TESTS PASSED SUCCESSFULLY! <<<");

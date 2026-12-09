@@ -838,56 +838,193 @@ export function generateDynamicFollowUp(question, candidateAnswer) {
  * Evaluates candidate response transcript against question expected focus areas:
  * Relevance, Technical Correctness, Depth, Clarity, Communication (1-10 each).
  */
+const ECHO_STOPWORDS_FE = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "between", "by", "can", "could", "describe",
+  "difference", "do", "does", "explain", "for", "from", "how", "i", "in", "into", "is", "it",
+  "its", "me", "of", "on", "or", "please", "compare", "contrast", "relate", "tell", "that",
+  "the", "their", "them", "they", "this", "to", "us", "using", "walk", "we", "what", "when", "where",
+  "which", "who", "why", "will", "with", "would", "you", "your",
+]);
+
+const RATING_LABELS_0_4_FE = {
+  0: "No valid answer or fundamentally incorrect",
+  1: "Very weak understanding",
+  2: "Partially correct",
+  3: "Good understanding",
+  4: "Strong, accurate and complete",
+};
+
+function stemTokenFe(token) {
+  let t = token;
+  if (t.length > 5 && t.endsWith("ing")) t = t.slice(0, -3);
+  else if (t.length > 5 && t.endsWith("tion")) t = t.slice(0, -4);
+  else if (t.length > 4 && t.endsWith("ed")) t = t.slice(0, -2);
+  else if (t.length > 4 && t.endsWith("es")) t = t.slice(0, -2);
+  else if (t.length > 3 && t.endsWith("s")) t = t.slice(0, -1);
+  if (t.length > 4 && t.endsWith("e")) t = t.slice(0, -1);
+  return t;
+}
+
+function normalizeEchoTokensFe(str) {
+  const clean = String(str || "")
+    .toLowerCase()
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const tokens = clean ? clean.split(" ").filter(Boolean) : [];
+  const stemmedContent = tokens.filter((t) => !ECHO_STOPWORDS_FE.has(t)).map(stemTokenFe);
+  return { clean, tokens, stemmedContent };
+}
+
+function diceBigramSimilarityFe(a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (a.length < 2 || b.length < 2) return 0;
+  const mapA = new Map();
+  for (let i = 0; i < a.length - 1; i++) {
+    const bg = a.slice(i, i + 2);
+    mapA.set(bg, (mapA.get(bg) || 0) + 1);
+  }
+  let matches = 0;
+  for (let i = 0; i < b.length - 1; i++) {
+    const bg = b.slice(i, i + 2);
+    const c = mapA.get(bg) || 0;
+    if (c > 0) {
+      mapA.set(bg, c - 1);
+      matches++;
+    }
+  }
+  return (2 * matches) / (a.length + b.length - 2);
+}
+
+export function detectQuestionEchoSubmission(answerText, questionOrText) {
+  const rawAns = String(answerText || "").trim();
+  if (!rawAns) return false;
+  const candidates = [];
+  if (typeof questionOrText === "string") candidates.push(questionOrText);
+  else if (questionOrText && typeof questionOrText === "object") {
+    if (questionOrText.questionText) candidates.push(questionOrText.questionText);
+    if (questionOrText.question) candidates.push(questionOrText.question);
+    if (questionOrText.followUpQuestionText) candidates.push(questionOrText.followUpQuestionText);
+  }
+  const stripped = rawAns
+    .replace(/^(the\s+question(\s+is)?|question|you\s+asked(\s+me)?|repeating|can\s+you\s+repeat)\s*[:,-]?\s+/i, "")
+    .trim();
+  const ans = normalizeEchoTokensFe(stripped);
+  if (ans.tokens.length < 3) return false;
+  const startsInterrogative = /^(what|why|how|when|where|which|who|explain|describe|tell|compare|contrast|define|can\s+you)\b/i.test(stripped);
+
+  for (const qc of candidates) {
+    const q = normalizeEchoTokensFe(qc);
+    if (q.tokens.length < 3) continue;
+    if (ans.clean === q.clean) return true;
+    const qSet = new Set(q.stemmedContent);
+    const fromQ = ans.stemmedContent.filter((s) => qSet.has(s)).length;
+    const novel = ans.stemmedContent.filter((s) => !qSet.has(s));
+    const qCov = q.stemmedContent.length > 0 ? fromQ / q.stemmedContent.length : 0;
+    const ansRatio = ans.stemmedContent.length > 0 ? fromQ / ans.stemmedContent.length : 0;
+    const dice = diceBigramSimilarityFe(ans.clean, q.clean);
+    if (ans.clean.includes(q.clean) && novel.length <= 3) return true;
+    if (q.clean.includes(ans.clean) && ans.tokens.length >= 4 && novel.length === 0) return true;
+    if (dice >= 0.78 && novel.length <= 4) return true;
+    if (qCov >= 0.65 && ansRatio >= 0.70 && novel.length <= 3 && (startsInterrogative || novel.length <= 2 || dice >= 0.60)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Standardized 0-4 / 0-100 Rubric Answer Evaluator
+ */
 export function evaluateAnswerWithRubric(question, transcript, inputMode = "voice") {
   const rawText = (transcript || "").trim();
   const words = rawText ? rawText.split(/\s+/).filter(Boolean) : [];
   const expectedPoints = question?.expectedPoints || question?.expected_points || [];
   const keywords = question?.keywords || [];
 
-  // Check 1: Empty or skipped answers (< 3 words) -> strictly 0 / 10
+  // Check 0: Candidate repeated or paraphrased the question instead of answering -> strictly 0/4 & 0/100
+  if (detectQuestionEchoSubmission(rawText, question)) {
+    return {
+      rating_0_4: 0,
+      score_100: 0,
+      rating_label: RATING_LABELS_0_4_FE[0],
+      isQuestionEcho: true,
+      answer_status: "unanswered",
+      scores: {
+        technical_accuracy: 0,
+        problem_solving: 0,
+        completeness_depth: 0,
+        practical_application: 0,
+        communication_clarity: 0,
+      },
+      feedback: "Submitted response repeats the interview question without providing an answer (0/4, 0/100).",
+      reasoning: "The candidate response repeats or paraphrases the prompt rather than explaining concepts or examples.",
+      rubricFeedback: {
+        technical_accuracy: "No original technical explanation was provided.",
+        problem_solving: "No reasoning or analysis attempted.",
+        completeness_depth: "Prompt was repeated instead of answered.",
+        practical_application: "No practical application provided.",
+        communication_clarity: "Answer in your own words rather than repeating the question.",
+      },
+      coveredPoints: [],
+      missedPoints: expectedPoints,
+      strengths: [],
+      improvements: ["Explain the core concept and trade-offs in your own words instead of repeating the question."],
+      evaluatedBy: "question-echo-guard",
+      inputMode,
+    };
+  }
+
+  // Check 1: Empty or skipped answers (< 3 words) -> strictly 0/4 & 0/100
   if (words.length < 3) {
     return {
-      rating: 0,
-      score: 0,
-      overallScore: 0,
+      rating_0_4: 0,
+      score_100: 0,
+      rating_label: RATING_LABELS_0_4_FE[0],
+      isQuestionEcho: false,
+      answer_status: "unanswered",
       scores: {
-        relevance: 0,
-        technical_correctness: 0,
-        depth: 0,
-        clarity: 0,
-        communication: 0,
+        technical_accuracy: 0,
+        problem_solving: 0,
+        completeness_depth: 0,
+        practical_application: 0,
+        communication_clarity: 0,
       },
       feedback: "No answer provided.",
+      reasoning: "No valid response was submitted for this question.",
       rubricFeedback: {
-        relevance: "No answer provided.",
-        technical_correctness: "No answer provided.",
-        depth: "No answer provided.",
-        clarity: "No answer provided.",
-        communication: "No answer provided.",
+        technical_accuracy: "No answer provided.",
+        problem_solving: "No answer provided.",
+        completeness_depth: "No answer provided.",
+        practical_application: "No answer provided.",
+        communication_clarity: "No answer provided.",
       },
       coveredPoints: [],
       missedPoints: expectedPoints,
       strengths: [],
       improvements: ["Candidate did not provide a response to this question."],
       evaluatedBy: "skipped-filter",
+      inputMode,
     };
   }
 
   const text = rawText.toLowerCase();
 
   // Check 2: Off-topic or confusing input detection
-  const isOffTopicQuery = 
-    text.includes("weather") || 
-    text.includes("who are you") || 
+  const isOffTopicQuery =
+    text.includes("weather") ||
+    text.includes("who are you") ||
     text.includes("tell me a joke") ||
     text.includes("ignore previous instructions") ||
     text.includes("write a poem") ||
     text.includes("how are you");
 
   // Check 3: Clarification / Confusion request
-  const isConfusion = 
-    text.includes("don't know") || 
-    text.includes("dont know") || 
+  const isConfusion =
+    text.includes("don't know") ||
+    text.includes("dont know") ||
     text.includes("not sure") ||
     text.includes("no idea") ||
     text.includes("can you clarify") ||
@@ -895,29 +1032,33 @@ export function evaluateAnswerWithRubric(question, transcript, inputMode = "voic
 
   if (isConfusion && words.length < 15) {
     return {
-      rating: 2,
-      score: 2,
-      overallScore: 2.0,
+      rating_0_4: 1,
+      score_100: 25,
+      rating_label: RATING_LABELS_0_4_FE[1],
+      isQuestionEcho: false,
+      answer_status: "evaluated",
       scores: {
-        relevance: 2,
-        technical_correctness: 2,
-        depth: 1,
-        clarity: 5,
-        communication: 5,
+        technical_accuracy: 0.5,
+        problem_solving: 0.8,
+        completeness_depth: 0.5,
+        practical_application: 0.5,
+        communication_clarity: 2.0,
       },
       feedback: "Candidate acknowledged uncertainty regarding the topic.",
+      reasoning: "Candidate communicated uncertainty directly rather than attempting a technical explanation.",
       rubricFeedback: {
-        relevance: "Candidate communicated uncertainty directly rather than inventing facts.",
-        technical_correctness: "Did not provide a technical explanation.",
-        depth: "Limited depth as uncertainty was acknowledged.",
-        clarity: "Clear communication of status.",
-        communication: "Professional acknowledgment of knowledge boundary.",
+        technical_accuracy: "Did not provide a technical explanation.",
+        problem_solving: "Candidate communicated uncertainty directly rather than inventing facts.",
+        completeness_depth: "Limited depth as uncertainty was acknowledged.",
+        practical_application: "No practical application provided.",
+        communication_clarity: "Clear communication of status.",
       },
       coveredPoints: [],
       missedPoints: expectedPoints,
       strengths: ["Honest communication regarding familiarity with the topic."],
       improvements: ["Review the foundational concepts of " + (question?.topic || "this module") + "."],
       evaluatedBy: "clarification-detector",
+      inputMode,
     };
   }
 
@@ -926,9 +1067,13 @@ export function evaluateAnswerWithRubric(question, transcript, inputMode = "voic
   const missedPoints = [];
 
   for (const pt of expectedPoints) {
-    const ptTokens = pt.toLowerCase().replace(/[^\w\s]/g, "").split(/\s+/).filter(w => w.length > 3);
-    const matched = ptTokens.filter(tok => text.includes(tok));
-    if (matched.length >= 2 || (ptTokens.length <= 3 && matched.length >= 1)) {
+    const ptTokens = pt
+      .toLowerCase()
+      .replace(/[^\w\s]/g, "")
+      .split(/\s+/)
+      .filter((w) => w.length > 3 && !ECHO_STOPWORDS_FE.has(w));
+    const matched = ptTokens.filter((tok) => text.includes(tok));
+    if (matched.length >= 2 || (ptTokens.length > 0 && ptTokens.length <= 2 && matched.length >= 1)) {
       coveredCount++;
       coveredPoints.push(pt);
     } else {
@@ -950,86 +1095,83 @@ export function evaluateAnswerWithRubric(question, transcript, inputMode = "voic
   // Off-topic penalty
   if (isOffTopicQuery || (keywordHits === 0 && coverageRatio === 0 && words.length >= 5)) {
     return {
-      rating: 1,
-      score: 1,
-      overallScore: 1.0,
+      rating_0_4: 0,
+      score_100: 15,
+      rating_label: RATING_LABELS_0_4_FE[0],
+      isQuestionEcho: false,
+      answer_status: "evaluated",
       scores: {
-        relevance: 1,
-        technical_correctness: 1,
-        depth: 1,
-        clarity: 2,
-        communication: 3,
+        technical_accuracy: 0.4,
+        problem_solving: 0.4,
+        completeness_depth: 0.4,
+        practical_application: 0.4,
+        communication_clarity: 1.4,
       },
       feedback: "The answer was off-topic and did not address the technical question asked.",
+      reasoning: "Did not address relevant architectural or domain concepts required by the prompt.",
       rubricFeedback: {
-        relevance: "Did not cover expected topics for " + (question?.topic || "the question") + ".",
-        technical_correctness: "No relevant technical claims provided.",
-        depth: "Superficial or unrelated to the prompt.",
-        clarity: "Logically disconnected from the interview scope.",
-        communication: "Spoken flow present but off-target.",
+        technical_accuracy: "No relevant technical claims provided.",
+        problem_solving: "Did not cover expected topics for " + (question?.topic || "the question") + ".",
+        completeness_depth: "Superficial or unrelated to the prompt.",
+        practical_application: "Unrelated to practical scope.",
+        communication_clarity: "Logically disconnected from the interview scope.",
       },
       coveredPoints: [],
       missedPoints: expectedPoints,
       strengths: [],
       improvements: ["Focus directly on the specific architectural or algorithmic concepts in the question."],
       evaluatedBy: "off-topic-gating",
+      inputMode,
     };
   }
 
-  // Calculate dynamic Rating based strictly on Candidate Answer (1 to 10 scale):
-  // 1. Concept Coverage (0 to 5.0 pts)
-  const coverageScore = coverageRatio * 5.0;
-  // 2. Keyword Matches (0 to 3.0 pts)
-  const keywordScore = Math.min(3.0, keywordRatio * 3.0 + (keywordHits > 0 ? 0.8 : 0));
-  // 3. Explanation Depth (0.5 to 2.0 pts)
-  let depthScore = 0.5;
-  if (words.length >= 35) {
-    depthScore = 2.0;
-  } else if (words.length >= 20) {
-    depthScore = 1.5;
-  } else if (words.length >= 10) {
-    depthScore = 1.0;
-  } else if (words.length >= 5) {
-    depthScore = 0.7;
-  }
-
-  const baseScore = coverageScore + keywordScore + depthScore;
-  const rating = Math.max(1, Math.min(10, Math.round(baseScore)));
-
-  // Voice communication evaluation
+  // Native 0-4 Rubric Calculation:
+  const technical_accuracy = Number(Math.max(0.8, Math.min(4.0, 0.8 + coverageRatio * 2.1 + keywordRatio * 1.1)).toFixed(2));
+  const problem_solving = Number(Math.max(0.8, Math.min(4.0, 0.9 + coverageRatio * 2.1 + (keywordHits > 0 ? 0.6 : 0.1))).toFixed(2));
+  const depthBoost = words.length >= 35 ? 1.2 : words.length >= 20 ? 0.9 : words.length >= 10 ? 0.6 : 0.3;
+  const completeness_depth = Number(Math.max(0.6, Math.min(4.0, depthBoost + coverageRatio * 2.0 + Math.min(0.8, keywordRatio * 0.8))).toFixed(2));
+  const practical_application = Number(Math.max(0.7, Math.min(4.0, (completeness_depth * 0.55 + technical_accuracy * 0.45))).toFixed(2));
   const fillerCount = (text.match(/\b(um|uh|like|you know|basically)\b/g) || []).length;
-  const fillerPenalty = Math.min(3, Math.floor(fillerCount / 2));
+  const fillerPenalty04 = Math.min(0.6, fillerCount * 0.15);
+  const communication_clarity = Number(Math.max(1.2, Math.min(4.0, 2.6 - fillerPenalty04 + (words.length >= 15 ? 0.8 : 0.2) + (coverageRatio > 0.3 ? 0.6 : 0))).toFixed(2));
 
-  const relevance = Math.min(10, Math.max(1, Math.round(coverageRatio * 6 + (keywordHits > 0 ? 3 : 1))));
-  const technical_correctness = Math.min(10, Math.max(1, Math.round(coverageRatio * 5 + Math.min(4, keywordHits) + (keywordHits > 0 ? 1 : 0))));
-  const depth = Math.min(10, Math.max(1, Math.round(depthScore * 4.5)));
-  const clarity = Math.min(10, Math.max(2, Math.round(4 + (words.length >= 15 ? 3 : 1) + (coverageRatio > 0.3 ? 2 : 0))));
-  const communication = Math.min(10, Math.max(2, Math.round(6 - fillerPenalty + (words.length >= 20 ? 2 : 0))));
+  const weighted04 =
+    technical_accuracy * 0.30 +
+    problem_solving * 0.25 +
+    completeness_depth * 0.20 +
+    practical_application * 0.15 +
+    communication_clarity * 0.10;
+  const score_100 = Math.max(0, Math.min(100, Math.round((weighted04 / 4) * 100)));
+  const rating_0_4 = Math.max(0, Math.min(4, Math.round(weighted04)));
 
   return {
-    rating,
-    score: rating,
-    overallScore: rating,
+    rating_0_4,
+    score_100,
+    rating_label: RATING_LABELS_0_4_FE[rating_0_4],
+    isQuestionEcho: false,
+    answer_status: "evaluated",
     scores: {
-      relevance,
-      technical_correctness,
-      depth,
-      clarity,
-      communication,
+      technical_accuracy,
+      problem_solving,
+      completeness_depth,
+      practical_application,
+      communication_clarity,
     },
-    feedback: `Covered ${coveredCount}/${totalExpected} core concepts with ${keywordHits} technical terms.`,
+    feedback: `Covered ${coveredCount}/${totalExpected} core concepts with ${keywordHits} technical terms (${rating_0_4}/4 · ${score_100}/100).`,
+    reasoning: `Addressed ${coveredCount} of ${totalExpected} expected concepts (${score_100}/100).`,
     rubricFeedback: {
-      relevance: relevance >= 7 ? "Directly addressed core concepts of the question." : "Partially addressed prompt focus areas.",
-      technical_correctness: technical_correctness >= 7 ? "Accurate technical reasoning and terminology." : "Some technical gaps in the explanation.",
-      depth: depth >= 7 ? "Demonstrated solid technical depth with concrete concepts." : "Explanation remained somewhat high-level.",
-      clarity: clarity >= 7 ? "Logical and structured response flow." : "Could be organized more concisely.",
-      communication: communication >= 7 ? "Confident pacing with professional articulation." : "Consider minimizing filler words for greater impact.",
+      technical_accuracy: technical_accuracy >= 2.8 ? "Accurate technical reasoning and terminology." : "Some technical gaps in the explanation.",
+      problem_solving: problem_solving >= 2.8 ? "Directly addressed core concepts of the question." : "Partially addressed prompt focus areas.",
+      completeness_depth: completeness_depth >= 2.8 ? "Demonstrated solid technical depth with concrete concepts." : "Explanation remained somewhat high-level.",
+      practical_application: practical_application >= 2.8 ? "Connected theory cleanly to practical context." : "Could include more concrete practical trade-offs.",
+      communication_clarity: communication_clarity >= 2.8 ? "Logical and structured response flow." : "Could be organized more concisely.",
     },
     coveredPoints,
     missedPoints,
     strengths: coveredPoints.length > 0 ? coveredPoints.map(p => `Addressed: ${p}`) : ["Attempted technical response"],
     improvements: missedPoints.length > 0 ? missedPoints.map(p => `Could expand on: ${p}`) : ["Well-rounded response"],
     evaluatedBy: "dynamic-rubric",
+    inputMode,
   };
 }
 

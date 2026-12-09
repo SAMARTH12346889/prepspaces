@@ -1,5 +1,10 @@
 import { Hono } from "hono";
-import { getSession as getAuthSession } from "../services/storageService.js";
+import {
+  getSession as getAuthSession,
+  getInterviewReportRecord,
+  getUserSessionsIndex,
+  migrateGuestToUser,
+} from "../services/storageService.js";
 import {
   createSession,
   getSession,
@@ -8,6 +13,14 @@ import {
   endSession,
   recordViolation,
 } from "../services/interviewService.js";
+import {
+  getPersistedInterviewReport,
+  listCandidateReports,
+  retryPartialReportSynthesis,
+  requestStudioRewrite,
+  submitStudioPracticeAttempt,
+  verifyCandidateOwnership,
+} from "../services/reportService.js";
 import {
   isValidCourseId,
   isValidModuleId,
@@ -31,15 +44,18 @@ async function resolveInterviewUser(c) {
         userId: authSession.userId,
         user: { name: authSession.name, email: authSession.email },
         isGuest: false,
+        explicitGuestHeader: null,
       };
     }
   }
 
-  const guestId = c.req.header("x-guest-session-id") || `guest_${crypto.randomUUID()}`;
+  const explicitGuestHeader = c.req.header("x-guest-session-id") || null;
+  const guestId = explicitGuestHeader || `guest_${crypto.randomUUID()}`;
   return {
     userId: guestId,
     user: null,
     isGuest: true,
+    explicitGuestHeader,
   };
 }
 
@@ -67,6 +83,75 @@ interviewRouter.get("/system-status", handleSystemStatus);
 interviewRouter.get("/admin/metrics", handleSystemStatus);
 
 /**
+ * List persisted reports owned by the authenticated user or explicit guest session
+ * GET /api/interviews/reports
+ */
+interviewRouter.get("/reports", async (c) => {
+  try {
+    const requester = await resolveInterviewUser(c);
+    if (requester.isGuest && !requester.explicitGuestHeader) {
+      return c.json({ success: true, reports: [] });
+    }
+    const reports = await listCandidateReports({ requester, env: c.env });
+    return c.json({ success: true, reports });
+  } catch (error) {
+    console.error("[InterviewRoutes] List reports error:", error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * List interview sessions owned by authenticated user or explicit guest session
+ * GET /api/interviews/sessions
+ */
+interviewRouter.get("/sessions", async (c) => {
+  try {
+    const requester = await resolveInterviewUser(c);
+    if (requester.isGuest && !requester.explicitGuestHeader) {
+      return c.json({ success: true, sessions: [] });
+    }
+    const ownerKey = !requester.isGuest ? `auth:${requester.userId}` : `guest:${requester.userId}`;
+    const sessions = await getUserSessionsIndex(ownerKey, c.env);
+    return c.json({ success: true, sessions });
+  } catch (error) {
+    console.error("[InterviewRoutes] List sessions error:", error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * Migrate guest interview sessions, answers, reports, and studio data into authenticated user
+ * POST /api/interviews/migrate-guest
+ */
+interviewRouter.post("/migrate-guest", async (c) => {
+  try {
+    const requester = await resolveInterviewUser(c);
+    if (requester.isGuest || !requester.userId) {
+      return c.json({ error: "Unauthorized", message: "Authentication required to migrate interviews." }, 401);
+    }
+    const body = await c.req.json().catch(() => ({}));
+    const guestIds = [
+      body.guestSessionId,
+      ...(Array.isArray(body.guestIds) ? body.guestIds : []),
+      c.req.header("x-guest-session-id"),
+    ].filter(Boolean);
+    const sessionIds = [
+      body.sessionId,
+      ...(Array.isArray(body.sessionIds) ? body.sessionIds : []),
+    ].filter(Boolean);
+
+    const migration = await migrateGuestToUser(guestIds, requester.userId, c.env, { sessionIds });
+    return c.json({
+      success: true,
+      ...migration,
+    });
+  } catch (error) {
+    console.error("[InterviewRoutes] Migrate guest error:", error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
  * 1. Create a new Interview Session
  * POST /api/interviews
  */
@@ -79,6 +164,10 @@ interviewRouter.post("/", async (c) => {
       topicId = null,
       role,
       candidateId,
+      interviewCategory = null,
+      followUpsEnabled = true,
+      maxFollowUpsPerQuestion = 1,
+      maxTotalFollowUps = 2,
     } = body;
     const requestedModule = moduleId || topicId || "all";
 
@@ -108,9 +197,16 @@ interviewRouter.post("/", async (c) => {
     const session = await createSession({
       userId: candidateId || userContext.userId,
       user: userContext.user,
+      isGuest: userContext.isGuest,
+      ownerAuthUserId: !userContext.isGuest ? userContext.userId : null,
+      guestSessionId: userContext.explicitGuestHeader || null,
       courseId: courseObj.id,
       moduleId: requestedModule,
       role: role || `${courseObj.title} Mock Interview`,
+      interviewCategory,
+      followUpsEnabled,
+      maxFollowUpsPerQuestion,
+      maxTotalFollowUps,
       env: c.env,
     });
 
@@ -140,8 +236,22 @@ interviewRouter.get("/:id", async (c) => {
       return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
     }
 
+    const requester = await resolveInterviewUser(c);
+    const ownCheck = verifyCandidateOwnership(session, requester);
+    if (!ownCheck.allowed) {
+      return c.json(
+        { error: ownCheck.status === 401 ? "Unauthorized" : "Forbidden", message: ownCheck.message },
+        ownCheck.status
+      );
+    }
+
+    if (session.status === "COMPLETED" && !session.report) {
+      const persistedReport = await getInterviewReportRecord(sessionId, c.env);
+      if (persistedReport) session.report = persistedReport;
+    }
+
     const currentIdx = session.currentQuestionIndex || 0;
-    const currentQ = session.questions[currentIdx] || null;
+    const currentQ = session.activeFollowUp || session.questions[currentIdx] || null;
 
     return c.json({
       success: true,
@@ -307,6 +417,20 @@ interviewRouter.post("/:id/leave-queue", async (c) => {
 interviewRouter.post("/:id/answers", async (c) => {
   const sessionId = c.req.param("id");
   try {
+    const existingSession = await getSession(sessionId, c.env);
+    if (!existingSession) {
+      return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
+    }
+
+    const requester = await resolveInterviewUser(c);
+    const ownCheck = verifyCandidateOwnership(existingSession, requester);
+    if (!ownCheck.allowed) {
+      return c.json(
+        { error: ownCheck.status === 401 ? "Unauthorized" : "Forbidden", message: ownCheck.message },
+        ownCheck.status
+      );
+    }
+
     const body = await c.req.json().catch(() => ({}));
     const {
       questionId,
@@ -316,6 +440,13 @@ interviewRouter.post("/:id/answers", async (c) => {
       slotId,
       assignedKeyIndex,
       allowBackupFallback = false,
+      parentQuestionId = null,
+      followUpQuestionText = null,
+      answerStatus = null,
+      technicalFailureReason = null,
+      category = null,
+      skipFollowUp = false,
+      remainingSeconds = null,
     } = body;
 
     const twoPhaseFallback = c.req.header("x-prepspaces-twophase-fallback") === "1" || Boolean(body.twoPhaseFallback);
@@ -333,6 +464,13 @@ interviewRouter.post("/:id/answers", async (c) => {
       assignedKeyIndex,
       twoPhaseFallback,
       allowBackupFallback: Boolean(allowBackupFallback),
+      parentQuestionId,
+      followUpQuestionText,
+      answerStatus,
+      technicalFailureReason,
+      category,
+      skipFollowUp: Boolean(skipFollowUp),
+      remainingSeconds,
       env: c.env,
     });
 
@@ -400,6 +538,20 @@ interviewRouter.post("/evaluate", async (c) => {
 interviewRouter.post("/:id/end", async (c) => {
   const sessionId = c.req.param("id");
   try {
+    const existingSession = await getSession(sessionId, c.env);
+    if (!existingSession) {
+      return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
+    }
+
+    const requester = await resolveInterviewUser(c);
+    const ownCheck = verifyCandidateOwnership(existingSession, requester);
+    if (!ownCheck.allowed) {
+      return c.json(
+        { error: ownCheck.status === 401 ? "Unauthorized" : "Forbidden", message: ownCheck.message },
+        ownCheck.status
+      );
+    }
+
     const body = await c.req.json().catch(() => ({}));
     const { reason = "USER_ENDED", answers = [] } = body;
 
@@ -427,10 +579,187 @@ interviewRouter.post("/:id/end", async (c) => {
       success: true,
       session: result.session,
       report: result.report,
+      idempotentHit: Boolean(result.idempotentHit),
       slotRelease: slotReleaseInfo,
     });
   } catch (error) {
     console.error(`[InterviewRoutes] End session '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * 7. Get persisted Interview Report + Studio history (0 LLM calls)
+ * GET /api/interviews/:id/report
+ */
+interviewRouter.get("/:id/report", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const requester = await resolveInterviewUser(c);
+    const res = await getPersistedInterviewReport({
+      interviewId: sessionId,
+      requester,
+      env: c.env,
+    });
+
+    if (res.status !== 200) {
+      return c.json({ error: res.error || "Error", message: res.message }, res.status);
+    }
+
+    return c.json({
+      success: true,
+      report: res.report,
+      studio: res.studio,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Get report '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * 8. Retry AI synthesis for a ready_partial / failed report without altering saved evaluations or scores
+ * POST /api/interviews/:id/report/retry
+ */
+interviewRouter.post("/:id/report/retry", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const requester = await resolveInterviewUser(c);
+    const res = await retryPartialReportSynthesis({
+      interviewId: sessionId,
+      requester,
+      env: c.env,
+    });
+
+    if (res.status >= 400) {
+      return c.json({ error: res.error || "Error", message: res.message }, res.status);
+    }
+
+    return c.json(
+      {
+        success: true,
+        ...res,
+      },
+      res.status
+    );
+  } catch (error) {
+    console.error(`[InterviewRoutes] Retry report synthesis '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * 9. Get Answer Improvement Studio history for an interview
+ * GET /api/interviews/:id/studio
+ */
+interviewRouter.get("/:id/studio", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const requester = await resolveInterviewUser(c);
+    const res = await getPersistedInterviewReport({
+      interviewId: sessionId,
+      requester,
+      env: c.env,
+    });
+
+    if (res.status !== 200) {
+      return c.json({ error: res.error || "Error", message: res.message }, res.status);
+    }
+
+    return c.json({
+      success: true,
+      studio: res.studio,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Get studio '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * 10. Request on-demand AI answer rewrite & comparison (cached, immutable original)
+ * POST /api/interviews/:id/studio/rewrite
+ */
+interviewRouter.post("/:id/studio/rewrite", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const { questionId } = body;
+    if (!questionId) {
+      return c.json({ error: "Bad Request", message: "questionId is required." }, 400);
+    }
+
+    const requester = await resolveInterviewUser(c);
+    const res = await requestStudioRewrite({
+      interviewId: sessionId,
+      questionId,
+      requester,
+      env: c.env,
+    });
+
+    if (res.status !== 200) {
+      return c.json(
+        {
+          error: res.error || "Error",
+          message: res.message,
+          ...(res.retryAfterSeconds ? { retryAfterSeconds: res.retryAfterSeconds } : {}),
+        },
+        res.status
+      );
+    }
+
+    return c.json({
+      success: true,
+      rewrite: res.rewrite,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Studio rewrite '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+  }
+});
+
+/**
+ * 11. Evaluate a new practice attempt against the immutable original rubric
+ * POST /api/interviews/:id/studio/retry
+ */
+interviewRouter.post("/:id/studio/retry", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const { questionId, transcript = "", inputMode = "typed" } = body;
+    if (!questionId) {
+      return c.json({ error: "Bad Request", message: "questionId is required." }, 400);
+    }
+
+    const requester = await resolveInterviewUser(c);
+    const res = await submitStudioPracticeAttempt({
+      interviewId: sessionId,
+      questionId,
+      transcript,
+      inputMode,
+      requester,
+      env: c.env,
+    });
+
+    if (res.status !== 200) {
+      return c.json(
+        {
+          error: res.error || "Error",
+          message: res.message,
+          ...(res.retryAfterSeconds ? { retryAfterSeconds: res.retryAfterSeconds } : {}),
+        },
+        res.status
+      );
+    }
+
+    return c.json({
+      success: true,
+      attempt: res.attempt,
+      original: res.original,
+      allAttemptsForQuestion: res.allAttemptsForQuestion,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Studio retry '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: error.message }, 500);
   }
 });

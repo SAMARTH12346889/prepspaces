@@ -7,9 +7,29 @@ import {
   getSession,
   deleteSession,
   normalizeEmail,
+  migrateGuestToUser,
 } from "../services/storageService.js";
 
 export const authRouter = new Hono();
+
+async function runPostAuthGuestMigration(c, body, userId) {
+  try {
+    const guestIds = [
+      body?.guestSessionId,
+      ...(Array.isArray(body?.guestIds) ? body.guestIds : []),
+      c.req.header("x-guest-session-id"),
+    ].filter(Boolean);
+    if (guestIds.length === 0) return null;
+    const sessionIds = [
+      body?.sessionId,
+      ...(Array.isArray(body?.sessionIds) ? body.sessionIds : []),
+    ].filter(Boolean);
+    return await migrateGuestToUser(guestIds, userId, c.env, { sessionIds });
+  } catch (err) {
+    console.warn("[Auth] Non-fatal guest migration notice:", err);
+    return null;
+  }
+}
 
 const GOOGLE_CLIENT_ID_FALLBACK =
   "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com";
@@ -135,6 +155,8 @@ authRouter.post("/google", async (c) => {
       c.env
     );
 
+    const migration = await runPostAuthGuestMigration(c, body, user.id);
+
     // Sanitized user object (no internal secrets)
     const sanitizedUser = {
       id: user.id,
@@ -149,6 +171,7 @@ authRouter.post("/google", async (c) => {
       success: true,
       token,
       user: sanitizedUser,
+      ...(migration ? { migration } : {}),
     });
   } catch (error) {
     console.error("[Auth Google] Exception:", error);
@@ -225,6 +248,8 @@ authRouter.post("/register", async (c) => {
       c.env
     );
 
+    const migration = await runPostAuthGuestMigration(c, body, user.id);
+
     const sanitizedUser = {
       id: user.id,
       email: user.email,
@@ -238,6 +263,7 @@ authRouter.post("/register", async (c) => {
       success: true,
       token,
       user: sanitizedUser,
+      ...(migration ? { migration } : {}),
     });
   } catch (error) {
     console.error("[Auth Register] Exception:", error);
@@ -309,6 +335,8 @@ authRouter.post("/login", async (c) => {
       c.env
     );
 
+    const migration = await runPostAuthGuestMigration(c, body, user.id);
+
     const sanitizedUser = {
       id: user.id,
       email: user.email,
@@ -322,6 +350,7 @@ authRouter.post("/login", async (c) => {
       success: true,
       token,
       user: sanitizedUser,
+      ...(migration ? { migration } : {}),
     });
   } catch (error) {
     console.error("[Auth Login] Exception:", error);
