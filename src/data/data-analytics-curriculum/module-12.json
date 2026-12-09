@@ -1,0 +1,243 @@
+{
+  "moduleNumber": "DA M12",
+  "title": "Python Programming Essentials for Analysts",
+  "subtitle": "Python + Jupyter + Practical Programming",
+  "badges": [
+    "University-Level Curriculum",
+    "Python 3 & Jupyter Notebook",
+    "CSV, JSON & Excel Automation",
+    "Modular Analytical Scripting"
+  ],
+  "overview": {
+    "description": "Develop the programming foundations needed to collect, read, organize, transform, validate, and analyze business data using Python. Learn to write reusable programs, work with different file formats, handle errors, and automate common analytical tasks.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "DA M9–M11 taught you SQL for retrieving, joining, and analyzing relational database tables. DA M12 introduces Python—allowing you to automate multi-format data ingestion (CSV, JSON, Excel), validation, metric calculation, and reporting workflows."
+      },
+      {
+        "type": "h3",
+        "text": "How Python & SQL Complement Each Other"
+      },
+      {
+        "type": "table",
+        "headers": ["Tool", "Primary Role in Analytics"],
+        "rows": [
+          ["SQL", "Retrieve, filter, join, and aggregate relational database records"],
+          ["Python", "Automate data processing, validation, multi-format pipelines, and custom analytics"],
+          ["Excel", "Ad-hoc spreadsheet analysis and business reporting"],
+          ["Power BI / Tableau", "Interactive visual dashboards for stakeholders"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-environment-setup",
+      "badge": "Part 1",
+      "title": "Python Setup, Jupyter Notebook & Execution Workflows",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On Windows, install Python 3 using the Python Install Manager from python.org or the Microsoft Store. Verify your interpreter and pip using PowerShell:"
+        },
+        {
+          "type": "code",
+          "text": "python --version\npy --version\npython -m pip --version\n\n# Install and launch Jupyter Notebook\npython -m pip install notebook\npython -m notebook"
+        },
+        {
+          "type": "ul",
+          "items": [
+            ".py files: Standalone Python scripts executed via `python script.py` (ideal for automation in VS Code).",
+            ".ipynb files: Interactive Jupyter Notebooks with Code, Markdown, and Output cells (ideal for exploratory analysis).",
+            "Key Jupyter shortcuts: Shift+Enter (run cell & advance), Ctrl+Enter (run in place), M (Markdown), Y (Code), A/B (insert cell above/below)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-variables-types-operators",
+      "badge": "Part 2",
+      "title": "Variables, Data Types (int, float, Decimal, str, bool, None) & Operators",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Use snake_case for variable names (e.g., `average_order_value`, `net_sales`). Choose data types carefully—especially for currency."
+        },
+        {
+          "type": "table",
+          "headers": ["Type", "Description", "Example"],
+          "rows": [
+            ["int", "Whole numbers", "total_orders = 150"],
+            ["float", "Approximate binary decimals", "conversion_rate = 5.25"],
+            ["Decimal", "Exact decimal arithmetic for currency", "Decimal(\"19.99\") * 3"],
+            ["str", "Text sequences", "city = \"Mumbai\""],
+            ["bool", "Logical states (True / False)", "is_active = True"],
+            ["NoneType", "Absence of value (check with `is None`)", "customer_phone = None"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Operators include arithmetic (+, -, *, /, // floor division, % modulo, ** power), comparison (==, !=, >, <, >=, <=), logical (and, or, not), membership (in, not in), and identity (is, is not)."
+        }
+      ]
+    },
+    {
+      "id": "part-3-strings-collections",
+      "badge": "Part 3",
+      "title": "Strings & Core Collections (List, Tuple, Set, Dictionary)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Strings support zero-based indexing, slicing (`string[start:stop:step]`), cleaning methods (`.strip()`, `.lower()`, `.upper()`, `.title()`, `.replace()`, `.split()`), and f-string formatting (`f\"AOV: ₹{aov:,.2f}\"`)."
+        },
+        {
+          "type": "table",
+          "headers": ["Collection", "Ordered", "Mutable", "Duplicates", "Primary Analytical Use"],
+          "rows": [
+            ["List [...]", "Yes", "Yes", "Yes", "Ordered sequences of records, prices, or products"],
+            ["Tuple (...)", "Yes", "No", "Yes", "Fixed records & returning multiple values from functions"],
+            ["Set {...}", "No guaranteed order", "Yes", "No", "Unique IDs, deduplication, union (|), intersection (&), difference (-)"],
+            ["Dictionary {k: v}", "Insertion-ordered", "Yes", "Keys unique", "Structured records, lookups, and nested JSON-like data"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-conditions-loops",
+      "badge": "Part 4",
+      "title": "Conditional Logic (if/elif/else) & Loops (for, while, break, continue)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Use if/elif/else to implement business classification rules, for loops with range() or .items() to process datasets, while loops for condition-driven iteration, and break/continue/pass for loop control."
+        },
+        {
+          "type": "code",
+          "text": "if revenue > 50000:\n    tier = \"High Value\"\nelif revenue > 20000:\n    tier = \"Medium Value\"\nelse:\n    tier = \"Regular Customer\""
+        }
+      ]
+    },
+    {
+      "id": "part-5-functions-comprehensions",
+      "badge": "Part 5",
+      "title": "Reusable Functions, Variable Scope & Comprehensions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Functions encapsulate repeatable business logic using parameters, default values, keyword arguments, docstrings, and return statements (note: print() displays text and returns None, whereas return sends values back to callers)."
+        },
+        {
+          "type": "code",
+          "text": "# List comprehension with condition\nhigh_sales = [val for val in sales if val > 1000]\n\n# Dictionary comprehension with 10% discount\ndiscounted = {prod: price * 0.90 for prod, price in prices.items() if price > 1000}"
+        }
+      ]
+    },
+    {
+      "id": "part-6-exceptions",
+      "badge": "Part 6",
+      "title": "Exception Handling (try, except, else, finally)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Production analytical scripts must handle missing files (`FileNotFoundError`), bad numeric conversions (`ValueError`), missing dictionary keys (`KeyError`), list bounds (`IndexError`), and zero division (`ZeroDivisionError`) without crashing silently."
+        },
+        {
+          "type": "code",
+          "text": "try:\n    quantity = int(transaction[\"quantity\"])\n    price = float(transaction[\"price\"])\n    revenue = quantity * price\nexcept (TypeError, ValueError, KeyError) as error:\n    print(f\"Transaction could not be processed: {error}\")"
+        }
+      ]
+    },
+    {
+      "id": "part-7-file-handling",
+      "badge": "Part 7",
+      "title": "File Handling: Text, CSV, JSON & Excel (openpyxl)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Always open text, CSV, and JSON files using `with open(..., encoding=\"utf-8\")` so files close automatically and international/currency characters are preserved."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "CSV (`csv.DictReader` / `csv.DictWriter`): Always pass `newline=\"\"`. Remember all `DictReader` fields arrive as strings and must be converted to `int`/`Decimal` before math.",
+            "JSON (`json.load`, `json.dump`, `json.loads`, `json.dumps`): Handles nested objects and arrays; pass `default=str` to serialize `Decimal` values safely.",
+            "Excel (`openpyxl`): `load_workbook(\"sales.xlsx\")` reads `.xlsx` sheets; `Workbook()` + `worksheet.append([...])` + `workbook.save(...)` writes formatted reports."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-8-modules-venv",
+      "badge": "Part 8",
+      "title": "Modules, Standard Library, Analytical Packages & Virtual Environments",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Organize reusable code across `.py` modules (`import validation`), leverage built-in modules (`math`, `statistics`, `datetime`, `pathlib`, `csv`, `json`, `collections`, `decimal`), and isolate project dependencies with virtual environments."
+        },
+        {
+          "type": "code",
+          "text": "python -m venv .venv\n.venv\\Scripts\\Activate.ps1\npython -m pip install pandas numpy openpyxl\npython -m pip freeze > requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "part-9-practical-lab",
+      "badge": "Part 9",
+      "title": "Practical Lab: Modular Transaction Analysis Project",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Build `DA_M12_Transaction_Analysis/` with `data/transactions.csv`, `src/validation.py`, `src/analysis.py`, `src/main.py`, and `output/` reports (`business_summary.json` and `product_revenue.csv`)."
+        },
+        {
+          "type": "code",
+          "text": "transaction_id,customer_id,product,category,quantity,unit_price,discount,status\n1,101,Laptop,Electronics,2,60000,3000,completed\n2,102,Mouse,Accessories,3,800,100,completed\n3,103,Keyboard,Accessories,2,1500,0,completed\n4,104,Monitor,Electronics,1,15000,500,completed\n5,101,Laptop,Electronics,1,60000,2000,completed\n6,105,Chair,Furniture,2,5000,500,completed\n7,106,Mouse,Accessories,2,800,0,cancelled\n8,107,Monitor,Electronics,1,15000,1000,completed\n9,108,Keyboard,Accessories,3,1500,200,completed\n10,109,Chair,Furniture,1,5000,0,completed\n11,110,Laptop,Electronics,1,60000,1000,completed\n12,111,Mouse,Accessories,4,800,100,completed"
+        },
+        {
+          "type": "h3",
+          "text": "Verified Lab Output (Corrected Answer Key)"
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Verified Value"],
+          "rows": [
+            ["Completed transaction lines", "11 (row 7 is cancelled)"],
+            ["Total units sold", "21"],
+            ["Gross revenue", "₹298,100"],
+            ["Total discounts", "₹8,400"],
+            ["Net revenue", "₹289,700"],
+            ["Average transaction-line value", "₹26,336.36"],
+            ["Top Products (Net Revenue)", "Laptop ₹234,000 > Monitor ₹28,500 > Chair ₹14,500 > Keyboard ₹7,300 > Mouse ₹5,400"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important Export Fix: Use `json.dump(report, file, indent=4, default=str)` so tuples of `Decimal` serialize cleanly, and `writer.writerows((product, str(revenue)) for product, revenue in report[\"top_products\"])` to preserve exact decimal strings in CSV."
+        }
+      ]
+    },
+    {
+      "id": "part-10-resources-summary",
+      "badge": "Part 10",
+      "title": "Official Resources, Module Summary & Next Steps",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Python Official Tutorial (docs.python.org/3/tutorial/)",
+            "Python Standard Library Reference (docs.python.org/3/library/)",
+            "Jupyter Documentation (docs.jupyter.org/)",
+            "Python Packaging User Guide — Virtual Environments (packaging.python.org/)",
+            "openpyxl Documentation (openpyxl.readthedocs.io/)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Next Logical Module: DA M13 — Python for Data Analysis: NumPy & pandas, where you will move from core Python structures to vectorized arrays, DataFrames, merging, grouping, and large-scale data cleaning."
+        }
+      ]
+    }
+  ]
+}

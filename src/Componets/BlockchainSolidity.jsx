@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Layers,
@@ -861,7 +862,7 @@ forge create src/StudentRegistry.sol:StudentRegistry \
                 <div>
                   <h3 className="text-base font-bold text-neutral-900 mb-1">7.5.2 &amp; 7.5.3 Integer Data Types and Ranges</h3>
                   <p>
-                    Solidity provides signed (<code>int8</code> to <code>int256</code>) and unsigned (<code>uint8</code> to <code>uint256</code>) integers in increments of 8 bits. Unsigned integers range from \(0\) to \(2^N - 1\). Signed integers range from \(-2^{N-1}\) to \(2^{N-1} - 1\).
+                    Solidity provides signed (<code>int8</code> to <code>int256</code>) and unsigned (<code>uint8</code> to <code>uint256</code>) integers in increments of 8 bits. Unsigned integers range from <code>0</code> to <code>2<sup>N</sup> &minus; 1</code>. Signed integers range from <code>&minus;2<sup>N&minus;1</sup></code> to <code>2<sup>N&minus;1</sup> &minus; 1</code>.
                   </p>
                   
                   <div className="overflow-x-auto mt-3">
@@ -2806,12 +2807,12 @@ contract StudentRegistryTest is Test {
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
                       </button>
 
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-[#fbfaf7] border-t border-[#ece8de] text-xs text-neutral-700 leading-relaxed space-y-1">
                           <strong className="text-neutral-900 block font-sans">Model Answer:</strong>
                           <p>{sq.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}
@@ -2841,12 +2842,12 @@ contract StudentRegistryTest is Test {
                         {isOpen ? <ChevronUp size={16} className="text-neutral-500 shrink-0" /> : <ChevronDown size={16} className="text-neutral-500 shrink-0" />}
                       </button>
 
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-[#fbfaf7] border-t border-[#ece8de] text-xs text-neutral-700 leading-relaxed space-y-1">
                           <strong className="text-neutral-900 block font-sans">Technical Analysis:</strong>
                           <p>{tq.answer}</p>
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}

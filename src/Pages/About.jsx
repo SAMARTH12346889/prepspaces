@@ -7,7 +7,7 @@ import {
   AUTHORITATIVE_CITATIONS,
   BRAND_INFO,
 } from "../data/seoContent";
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Mic, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Clock, ExternalLink, Mic, ShieldCheck } from "lucide-react";
 
 export default function About() {
   return (
@@ -52,16 +52,40 @@ export default function About() {
         </nav>
 
         <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-10 shadow-2xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
-            <ShieldCheck size={13} />
-            <span>Authoritative Platform Overview</span>
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+              <ShieldCheck size={13} />
+              <span>Authoritative Platform Overview</span>
+            </span>
+            {/* TODO(editorial): Replace generic engineering attribution with named founder bio, credentials, and LinkedIn profile URL once provided. */}
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+              <Clock size={12} />
+              <span>Last updated: {BRAND_INFO.lastUpdated} &bull; {BRAND_INFO.reviewerAttribution}</span>
+            </p>
+          </div>
           <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18181b]">
             About PrepSpaces: AI Interview Practice &amp; Systems Engineering Education
           </h1>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone-700 border-l-4 border-[#f97316] bg-[#fbf9f4] px-4 py-3.5 rounded-r-xl">
             {ABOUT_PAGE.missionSummary}
           </p>
+
+          <div className="mt-6 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-5 space-y-3">
+            <h2 className="text-lg font-extrabold text-[#18181b]">
+              {ABOUT_PAGE.whatIsPrepSpacesEntity.heading}
+            </h2>
+            <p className="text-xs sm:text-sm leading-relaxed text-stone-700">
+              {ABOUT_PAGE.whatIsPrepSpacesEntity.summary}
+            </p>
+            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#ea580c] pt-1">
+              How PrepSpaces Works in 4 Steps
+            </h3>
+            <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
+              {ABOUT_PAGE.whatIsPrepSpacesEntity.workflowSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
             {ABOUT_PAGE.pillars.map((pillar) => (
@@ -74,22 +98,35 @@ export default function About() {
         </section>
 
         {/* Verifiable Platform Profile */}
-        <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#18181b]">
-            Verified Platform Specifications
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-stone-600">
-            Consistent factual profile of the PrepSpaces platform for students, educators, search crawlers, and AI answer engines.
-          </p>
+        <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs space-y-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#18181b]">
+              Verified Platform Specifications
+            </h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-stone-600">
+              Consistent factual profile of the PrepSpaces platform for students, educators, search crawlers, and AI answer engines.
+            </p>
+          </div>
 
-          <dl className="mt-5 divide-y divide-stone-200/80 border-t border-b border-stone-200/80">
-            {ABOUT_PAGE.platformFacts.map((fact) => (
-              <div key={fact.label} className="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 text-xs sm:text-sm">
-                <dt className="font-bold text-stone-800">{fact.label}</dt>
-                <dd className="sm:col-span-2 text-stone-600">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="overflow-x-auto rounded-2xl border border-stone-200" tabIndex={0}>
+            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <caption className="sr-only">PrepSpaces Verified Platform Facts</caption>
+              <thead className="bg-[#faf8f4] border-b border-stone-200 text-stone-800">
+                <tr>
+                  <th scope="col" className="p-3.5 font-bold">Attribute</th>
+                  <th scope="col" className="p-3.5 font-bold">Verified Specification</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 bg-white">
+                {ABOUT_PAGE.platformFacts.map((fact) => (
+                  <tr key={fact.label}>
+                    <th scope="row" className="p-3.5 font-bold text-stone-800 whitespace-nowrap">{fact.label}</th>
+                    <td className="p-3.5 text-stone-600">{fact.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
@@ -105,7 +142,13 @@ export default function About() {
               className="inline-flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-white hover:border-orange-300 px-5 py-2.5 text-xs font-bold text-stone-800 transition"
             >
               <BookOpen size={15} />
-              <span>View All 10 Engineering Tracks</span>
+              <span>View All {BRAND_INFO.trackCount} Engineering Tracks</span>
+            </Link>
+            <Link
+              to="/concepts"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-white hover:border-orange-300 px-5 py-2.5 text-xs font-bold text-stone-800 transition"
+            >
+              <span>Browse {BRAND_INFO.conceptCount} Concepts</span>
             </Link>
           </div>
         </section>
@@ -139,7 +182,7 @@ export default function About() {
 
           <div className="mt-6 pt-5 border-t border-stone-100">
             <h3 className="text-sm font-bold text-[#18181b] mb-3">
-              Complete List of Supported Tracks ({AI_INTERVIEW_COURSE_LINKS.length} Tracks / {BRAND_INFO.moduleCount} Modules)
+              Supported AI Mock Interview Tracks ({BRAND_INFO.courseCount} Tracks / {BRAND_INFO.moduleCount} Interview Modules — {BRAND_INFO.trackCount} Total Courses)
             </h3>
             <div className="flex flex-wrap gap-2">
               {AI_INTERVIEW_COURSE_LINKS.map((track) => (

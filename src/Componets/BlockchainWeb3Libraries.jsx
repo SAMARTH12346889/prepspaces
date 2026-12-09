@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Cpu,
@@ -2923,7 +2924,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
               </span>
             </button>
 
-            {isOpen && (
+            <AccordionPanel isOpen={Boolean(isOpen)}>
               <div className="p-4 sm:p-6 bg-white border-t border-[#e7e3da] space-y-4 text-xs sm:text-sm text-[#27272a] leading-relaxed">
                 <div className="p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500 text-amber-900">
                   <span className="font-bold block text-xs uppercase mb-1">Production Interview Scenario</span>
@@ -2944,7 +2945,7 @@ console.log("Received Transfer Events:", logs.length);`}</pre>
                   </ul>
                 </div>
               </div>
-            )}
+            </AccordionPanel>
           </div>
         );
       })}

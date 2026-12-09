@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainDeFiProtocols.jsx
 import React, { useState, useEffect, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import { Link } from "react-router-dom";
 
@@ -2808,7 +2809,7 @@ contract LiquidityPool is ReentrancyGuard {
                       </span>
                     </button>
 
-                    {isExpanded && (
+                    <AccordionPanel isOpen={Boolean(isExpanded)}>
                       <div className="p-5 border-t border-neutral-200 bg-neutral-50/60 space-y-4 font-mono text-xs">
                         <div className="space-y-1.5 text-neutral-800">
                           <strong className="text-neutral-900 font-sans block text-sm mb-1">
@@ -2835,7 +2836,7 @@ contract LiquidityPool is ReentrancyGuard {
                           </div>
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}
@@ -3110,7 +3111,7 @@ contract LiquidityPool is ReentrancyGuard {
                       </span>
                     </button>
 
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-4 sm:p-6 border-t border-neutral-200 bg-neutral-50/50 space-y-4">
                         <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed whitespace-pre-line font-sans">
                           {item.answer}
@@ -3134,7 +3135,7 @@ contract LiquidityPool is ReentrancyGuard {
                           </div>
                         )}
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}

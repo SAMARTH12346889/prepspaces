@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Brain,
@@ -1577,14 +1578,14 @@ if __name__ == "__main__":
                     </span>
                   </button>
 
-                  {isOpen && (
+                  <AccordionPanel isOpen={Boolean(isOpen)}>
                     <div className="p-5 sm:p-6 bg-[#faf8f4] border-t border-[#e7e3da] text-xs sm:text-sm text-stone-700 leading-relaxed">
                       <strong className="text-stone-900 block font-mono text-xs uppercase mb-2">
                         Senior Architectural Explanation &amp; Industry Standards:
                       </strong>
                       <p>{scenario.answer}</p>
                     </div>
-                  )}
+                  </AccordionPanel>
                 </div>
               );
             })}

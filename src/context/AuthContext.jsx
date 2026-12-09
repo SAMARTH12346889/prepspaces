@@ -11,7 +11,9 @@ import {
 } from "../services/authService";
 import { syncLocalProgressToServer } from "../services/progressService";
 import { migrateGuestProgress } from "../services/unlockingService";
+import { mergePendingGuestInterview } from "../services/interviewGuestService";
 import { GOOGLE_CLIENT_ID, API_BASE_URL } from "../config/auth";
+import { trackEvent } from "../services/analyticsService";
 
 const AuthContext = createContext(null);
 
@@ -83,15 +85,22 @@ export function AuthProvider({ children }) {
 
   // Handle Google Login Callback
   const handleGoogleCredentialResponse = useCallback(
-    async (response) => {
+    async (response, options = {}) => {
       if (!response?.credential) {
         throw new Error("No credential received from Google.");
       }
-      const data = await apiLoginWithGoogle(response.credential);
+      const data = await apiLoginWithGoogle(response.credential, options);
       setToken(data.token);
       setUser(data.user);
-      await syncLocalProgressToServer(data.token);
-      await migrateGuestProgress(data.token);
+      trackEvent(data.isNewUser ? "sign_up" : "login", {
+        method: "google",
+        is_guest: false,
+      });
+      await Promise.all([
+        syncLocalProgressToServer(data.token),
+        migrateGuestProgress(data.token),
+        mergePendingGuestInterview(data.token),
+      ]);
       return data;
     },
     []
@@ -99,12 +108,19 @@ export function AuthProvider({ children }) {
 
   // Login with Google credential
   const loginWithGoogle = useCallback(
-    async (credential) => {
-      const data = await apiLoginWithGoogle(credential);
+    async (credential, options = {}) => {
+      const data = await apiLoginWithGoogle(credential, options);
       setToken(data.token);
       setUser(data.user);
-      await syncLocalProgressToServer(data.token);
-      await migrateGuestProgress(data.token);
+      trackEvent(data.isNewUser ? "sign_up" : "login", {
+        method: "google",
+        is_guest: false,
+      });
+      await Promise.all([
+        syncLocalProgressToServer(data.token),
+        migrateGuestProgress(data.token),
+        mergePendingGuestInterview(data.token),
+      ]);
       return data;
     },
     []
@@ -115,18 +131,32 @@ export function AuthProvider({ children }) {
     const data = await apiLoginWithEmail(email, password);
     setToken(data.token);
     setUser(data.user);
-    await syncLocalProgressToServer(data.token);
-      await migrateGuestProgress(data.token);
+    trackEvent("login", {
+      method: "email",
+      is_guest: false,
+    });
+    await Promise.all([
+      syncLocalProgressToServer(data.token),
+      migrateGuestProgress(data.token),
+      mergePendingGuestInterview(data.token),
+    ]);
     return data;
   }, []);
 
   // Register with Email
-  const registerWithEmail = useCallback(async (name, email, password) => {
-    const data = await apiRegisterWithEmail(name, email, password);
+  const registerWithEmail = useCallback(async (name, email, password, options = {}) => {
+    const data = await apiRegisterWithEmail(name, email, password, options);
     setToken(data.token);
     setUser(data.user);
-    await syncLocalProgressToServer(data.token);
-      await migrateGuestProgress(data.token);
+    trackEvent("sign_up", {
+      method: "email",
+      is_guest: false,
+    });
+    await Promise.all([
+      syncLocalProgressToServer(data.token),
+      migrateGuestProgress(data.token),
+      mergePendingGuestInterview(data.token),
+    ]);
     return data;
   }, []);
 
@@ -205,8 +235,10 @@ export function AuthProvider({ children }) {
           client_id: GOOGLE_CLIENT_ID,
           callback: async (res) => {
             try {
-              await handleGoogleCredentialResponse(res);
-              if (options.onSuccess) options.onSuccess();
+              const authData = await handleGoogleCredentialResponse(res, {
+                emailConsent: Boolean(options.emailConsent),
+              });
+              if (options.onSuccess) options.onSuccess(authData);
             } catch (err) {
               if (options.onError) options.onError(err);
             }

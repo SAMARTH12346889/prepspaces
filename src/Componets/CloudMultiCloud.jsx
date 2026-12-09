@@ -1,4 +1,5 @@
 import useModuleContent from "../hooks/useModuleContent";
+import AccordionPanel from "./AccordionPanel";
 import ModuleLoadingSkeleton from "./ModuleLoadingSkeleton";
 import ModuleErrorState from "./ModuleErrorState";
 import React, { useMemo, useState } from "react";
@@ -1016,14 +1017,14 @@ return (
                     </span>
                     {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                   </button>
-                  {isOpen && (
+                  <AccordionPanel isOpen={Boolean(isOpen)}>
                     <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-200/60 bg-white">
                       <span className="font-mono text-[10px] font-bold uppercase text-orange-600 block mb-1">
                         Architectural Answer & Deep Explanation:
                       </span>
                       {mq.a}
                     </div>
-                  )}
+                  </AccordionPanel>
                 </div>
               );
             })}

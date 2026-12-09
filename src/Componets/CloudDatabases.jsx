@@ -52,6 +52,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
 
 /* -------------------------------------------------------------------------- */
@@ -745,6 +746,14 @@ return (
                       <span className="font-bold text-stone-900 block mb-1">Architectural Answer:</span>
                       {qa.a}
                     </div>
+                    <PracticeCTA
+                      topic="cloud"
+                      role="cloud"
+                      question={qa.q}
+                      ctaId={`module_q_clouddatabases_${idx}`}
+                      variant="inline-question"
+                      label="Practice this question out loud with AI"
+                    />
                   </div>
                 ))}
               </div>

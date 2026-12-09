@@ -442,3 +442,9 @@ html, body {
     }
   }
 }
+
+@layer base {
+  [hidden="until-found"] {
+    content-visibility: hidden;
+  }
+}

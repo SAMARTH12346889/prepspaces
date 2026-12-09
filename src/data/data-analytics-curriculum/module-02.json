@@ -1,0 +1,878 @@
+{
+  "moduleNumber": "02",
+  "title": "DA M2 — Business Problem Solving, Metrics & KPI Frameworks",
+  "badges": [
+    "Phase 1 — Business, Data & Analytics Foundations",
+    "Beginner to Intermediate",
+    "University-level curriculum"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "In DA M1, you learned what Data Analytics and Business Intelligence are, how organizations use analytics and how analysts transform data into insights. Now we move to one of the most important responsibilities of a professional Data Analyst: knowing what to measure, why to measure it, and how to determine whether a business is actually succeeding."
+    },
+    {
+      "type": "p",
+      "text": "Imagine you work as a Data Analyst at an e-commerce company and the CEO tells you: \"Our business needs to grow. Please prepare a dashboard showing our performance.\" This sounds simple, but it creates critical questions: What does business growth actually mean? Does management want more revenue or more profit? Should the company acquire new customers or retain existing ones? Which performance measurements matter most? What targets should we establish? How frequently should performance be monitored? Which departments are responsible for improving the results?"
+    },
+    {
+      "type": "p",
+      "text": "Without answering these questions, you might create a beautiful dashboard that measures dozens of things but does not help the company make better decisions. This is why business problem-solving and KPI design come before dashboard development."
+    },
+    {
+      "type": "h3",
+      "text": "Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "By the end of this module, you should be able to:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Translate business problems into specific analytical questions.",
+        "Identify stakeholders and gather their analytical requirements.",
+        "Prepare a professional analytical brief.",
+        "Understand business objectives, SMART goals and OKRs.",
+        "Differentiate KPIs, metrics and dimensions.",
+        "Understand leading and lagging indicators.",
+        "Build KPI trees and identify performance drivers.",
+        "Define targets, thresholds and benchmarks.",
+        "Calculate and interpret major e-commerce business metrics.",
+        "Define revenue, profit, conversion, retention, churn and customer lifetime value.",
+        "Create consistent metric definitions using numerators, denominators, time windows and granularity.",
+        "Design North Star metrics and Balanced Scorecards.",
+        "Develop a complete KPI dictionary and performance measurement framework."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Module objective: Estimated learning time is 8–10 hours, including the practical assignment and assessment."
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Business Problem Solving",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. Understanding Business Problems Before Analyzing Data"
+        },
+        {
+          "type": "p",
+          "text": "**2.1 What is a business problem?**"
+        },
+        {
+          "type": "p",
+          "text": "A business problem is a situation in which an organization is experiencing an undesirable outcome, facing a challenge or identifying an opportunity that requires a decision or improvement. Examples include decreasing revenue, increasing customer complaints, high employee turnover, rising marketing expenditure without returns, frequent product stockouts, cart abandonment, longer delivery times, or declining customer retention."
+        },
+        {
+          "type": "p",
+          "text": "However, a business problem is not necessarily an analytical problem yet. An analyst must translate the business situation into questions that can be investigated using relevant information:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Initial business problem:** \"Our e-commerce business is not growing fast enough.\" (Too broad; does not specify which performance area needs improvement.)",
+            "**More specific understanding:** \"Monthly revenue has remained almost unchanged for three consecutive months despite an increase in website traffic.\"",
+            "**Analytical problem:** \"Determine whether stagnating revenue is associated with declining purchase conversion, lower average order value, customer retention, or changes in product availability and traffic quality.\""
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**2.2 Business problems versus analytical questions**"
+        },
+        {
+          "type": "table",
+          "headers": ["Business problem", "Analytical question"],
+          "rows": [
+            ["Revenue is declining", "Which products, regions and channels account for the decline?"],
+            ["Customers are leaving", "What percentage of existing customers stop purchasing?"],
+            ["Advertising is expensive", "What is the customer acquisition cost by channel?"],
+            ["Products are frequently unavailable", "Which products experience the most stockouts?"],
+            ["Delivery performance is poor", "What percentage of orders arrive after the promised date?"],
+            ["Profitability is decreasing", "Which product categories have declining contribution margins?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A business problem explains the situation. An analytical question specifies what information must be examined to understand that situation."
+        },
+        {
+          "type": "p",
+          "text": "**2.3 The five levels of problem formulation**"
+        },
+        {
+          "type": "table",
+          "headers": ["Level", "Stage", "Question & Example"],
+          "rows": [
+            ["Level 1", "Business symptom", "What is visibly happening? Example: Monthly revenue is decreasing."],
+            ["Level 2", "Business problem", "What business outcome is affected? Example: Struggling to achieve profitable growth objective."],
+            ["Level 3", "Decision to be made", "What decision must management make? Example: Change marketing allocation, retention strategy or pricing?"],
+            ["Level 4", "Analytical questions", "What must the analyst investigate? Example: Did conversion rates, AOV or returning customer purchases change?"],
+            ["Level 5", "Measurements and evidence", "Which metrics and data sources answer those questions? Example: Revenue, conversion rate, AOV, repeat purchase rate, contribution margin."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**2.4 Problem decomposition**"
+        },
+        {
+          "type": "p",
+          "text": "Large business problems should be divided into smaller components. Suppose an e-commerce company wants to improve profitability:"
+        },
+        {
+          "type": "code",
+          "text": "Profit  = Revenue - Total Expenses\nRevenue = Number of Orders × AOV\nOrders  ≈ Sessions × Purchase Conversion Rate\nRevenue ≈ Sessions × Conversion Rate × AOV"
+        },
+        {
+          "type": "p",
+          "text": "This reveals that revenue can change due to traffic vs. conversion, visitor volume vs. AOV, order volume vs. returns, or sales vs. profit margins. Core principle: Decompose a large problem into measurable drivers before deciding which data to collect."
+        },
+        {
+          "type": "p",
+          "text": "**2.5 Techniques for investigating business problems**"
+        },
+        {
+          "type": "p",
+          "text": "**A. The Five Whys:** Repeatedly asking why an observed problem occurred to investigate potential underlying factors:"
+        },
+        {
+          "type": "table",
+          "headers": ["Question", "Possible finding"],
+          "rows": [
+            ["Why did orders decrease?", "Fewer visitors completed purchases."],
+            ["Why did fewer visitors purchase?", "Checkout abandonment increased."],
+            ["Why did checkout abandonment increase?", "Payment failures increased."],
+            ["Why did payment failures increase?", "One payment method experienced errors."],
+            ["Why did errors increase?", "A recent integration change introduced failures."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note: The Five Whys is an investigation aid, not proof of causality. Each suspected cause must be validated."
+        },
+        {
+          "type": "p",
+          "text": "**B. Issue trees:** Divide a broad problem into logical branches. For example, why is profit declining? Revenue-side issues (lower orders, lower AOV, more refunds, lower repeat sales) vs. Cost-side issues (higher acquisition costs, higher product costs, delivery expenses, operational overhead)."
+        },
+        {
+          "type": "p",
+          "text": "**C. Hypothesis-driven investigation:** Establish possible explanations before examining the data (e.g., H1: Mobile visitors have lower conversion; H2: Payment failures increased; H3: Paid campaign visitors convert less; H4: Product availability decreased; H5: Delivery charges reduce checkout completion), then test each hypothesis. A hypothesis is a proposition to investigate, not a conclusion to assume."
+        },
+        {
+          "type": "h3",
+          "text": "3. Converting Business Problems into Analytical Questions"
+        },
+        {
+          "type": "p",
+          "text": "**3.1 What makes an analytical question good?** It should be specific, connected to a business decision, answerable using available or obtainable data, measurable where appropriate, clear about its population or segment, and defined within a relevant time period."
+        },
+        {
+          "type": "p",
+          "text": "Weak: \"How are our customers behaving?\" Improved: \"How has the 90-day repeat purchase rate changed across first-time customer acquisition channels during the last two quarters?\" (identifies population, measurement, 90-day window, channel segmentation, and two-quarter comparison)."
+        },
+        {
+          "type": "p",
+          "text": "**3.2 Types of analytical questions**"
+        },
+        {
+          "type": "table",
+          "headers": ["Question category", "Example"],
+          "rows": [
+            ["Performance", "Are we achieving monthly revenue targets?"],
+            ["Comparison", "Which product category generates higher margins?"],
+            ["Diagnostic", "Why are checkout failures increasing?"],
+            ["Customer behaviour", "Which customer groups purchase repeatedly?"],
+            ["Operational", "Which warehouses experience the most delays?"],
+            ["Forecasting", "What is the expected demand next quarter?"],
+            ["Decision support", "Which marketing channel should receive additional budget?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**3.3 The analytical question framework:** Business area + business outcome + measurement + comparison or segment + time period. Example: \"Evaluate the change in purchase conversion rate among mobile users from paid advertising campaigns during the last 90 days compared with the previous 90-day period.\""
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Stakeholder Requirements and Analytical Briefs",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Understanding Stakeholders"
+        },
+        {
+          "type": "p",
+          "text": "A stakeholder is an individual or group that influences a business decision, provides requirements, contributes information or uses the results of an analytical project. Each stakeholder has different expectations:"
+        },
+        {
+          "type": "table",
+          "headers": ["Stakeholder", "Primary concern", "Information required"],
+          "rows": [
+            ["CEO", "Overall business growth", "Revenue, profit and customer growth"],
+            ["CFO", "Financial performance", "Revenue, margins, cash flow and costs"],
+            ["Marketing Manager", "Campaign performance", "CAC, ROAS and conversion"],
+            ["Sales Manager", "Sales performance", "Orders, AOV and revenue"],
+            ["Operations Manager", "Fulfillment quality", "Delivery time and cancellation rate"],
+            ["Product Manager", "Customer experience", "Funnel conversion and checkout success"],
+            ["Customer Support Manager", "Customer satisfaction", "Complaints, returns and resolution time"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For example, a Marketing Manager may celebrate an increase in new customers, while the CFO may be concerned that acquisition costs have risen faster than the gross profit generated by those customers. A good analyst must understand both viewpoints."
+        },
+        {
+          "type": "h3",
+          "text": "5. Stakeholder Requirement Gathering"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Identify stakeholders:** Who requested the analysis, who owns the decision, and who will use its results.",
+            "**Understand the business objective:** What the organization wants to achieve.",
+            "**Clarify the problem:** Current situation and why it matters.",
+            "**Identify decisions:** What decisions the analysis should support.",
+            "**Define required measurements:** Agree on KPIs, metrics, definitions and comparisons.",
+            "**Identify data sources and constraints:** Availability, access, quality, confidentiality and limitations.",
+            "**Confirm deliverables and review process:** Report, dashboard, time period and accountable owners."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**5.2 Key questions to ask stakeholders:** Ask about the business problem (what, why now, impact if unsolved), business objective (outcome, success criteria, target date), measurements (current metrics, formulas, conflicting definitions, key segments), data (sources, owners, history, missing records, privacy limits), and deliverables (audience, refresh frequency, format, decisions supported)."
+        },
+        {
+          "type": "p",
+          "text": "**5.3 One request, four stakeholder perspectives:** A request like \"Improve our customer performance\" means long-term customer value to the CEO, lower CAC to the Marketing Manager, higher purchase conversion to the Product Manager, and higher repeat purchase/retention to the Customer Success Manager."
+        },
+        {
+          "type": "p",
+          "text": "**5.4 Handling conflicting requirements:** Identify the underlying organizational objective, document each stakeholder's requirement, identify competing constraints, establish mutually agreed metric definitions, agree on primary KPIs and guardrail metrics, record unresolved assumptions, and escalate decisions requiring management ownership."
+        },
+        {
+          "type": "h3",
+          "text": "6. Preparing a Professional Analytical Brief"
+        },
+        {
+          "type": "p",
+          "text": "An analytical brief records what an analytics project is expected to investigate, why it matters and how success will be measured."
+        },
+        {
+          "type": "table",
+          "headers": ["Section", "What it contains"],
+          "rows": [
+            ["Project title", "Name of the analytical initiative"],
+            ["Background", "Organizational context"],
+            ["Business problem", "What needs to be investigated"],
+            ["Business objective", "Desired organizational outcome"],
+            ["Analytical questions", "Questions the analysis will answer"],
+            ["Scope", "Included and excluded areas"],
+            ["Stakeholders", "Decision-makers and users"],
+            ["KPIs and metrics", "Agreed performance measurements"],
+            ["Data requirements", "Required sources and fields"],
+            ["Time window", "Historical period and reporting frequency"],
+            ["Deliverables", "Expected reports, dashboards or recommendations"],
+            ["Limitations", "Data gaps, assumptions and constraints"],
+            ["Ownership", "Accountable business and data owners"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.2 Worked example — E-commerce Profitable Growth Analysis:** Investigates stagnant revenue despite rising traffic/ad spend; aligns CEO, CFO, Marketing, Product, and Operations around net revenue, contribution margin, conversion rate, CAC, repeat purchase rate, churn, and CLV; produces an executive KPI dashboard, KPI dictionary, performance analysis, and recommendations while noting identity reconciliation, refund timing, and attribution limitations."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Business Objectives, OKRs and SMART Goals",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Understanding Business Objectives"
+        },
+        {
+          "type": "p",
+          "text": "A business objective communicates what the business wants to accomplish rather than merely listing activities:"
+        },
+        {
+          "type": "table",
+          "headers": ["Activity", "Business objective"],
+          "rows": [
+            ["Launch five advertising campaigns", "Increase profitable customer acquisition"],
+            ["Create a new checkout page", "Improve successful purchase completion"],
+            ["Hire ten employees", "Improve fulfillment capacity and service reliability"],
+            ["Send weekly emails", "Increase repeat customer purchases"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "8. SMART Goals Framework"
+        },
+        {
+          "type": "p",
+          "text": "SMART converts broad ambitions into clear, assessable goals: **Specific**, **Measurable**, **Achievable**, **Relevant**, and **Time-bound**."
+        },
+        {
+          "type": "table",
+          "headers": ["SMART element", "Example: Increase 90-day repeat purchase rate from 22% to 28% by end of Q2 without reducing contribution margin"],
+          "rows": [
+            ["Specific", "Focuses on repeat purchases among eligible first-time customers"],
+            ["Measurable", "22% to 28%"],
+            ["Achievable", "Requires validation against historical and operational data"],
+            ["Relevant", "Supports profitable customer growth (protected by contribution margin condition)"],
+            ["Time-bound", "By the end of Q2"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "9. Objectives and Key Results (OKRs)"
+        },
+        {
+          "type": "p",
+          "text": "OKRs align teams around desired outcomes using an **Objective** (what we want to accomplish), **Key Results** (measurable outcomes), and supporting **Initiatives** (activities/projects). Treating an activity (e.g., \"Launch a loyalty program\") as a Key Result is a common mistake."
+        },
+        {
+          "type": "table",
+          "headers": ["Key Result (Objective: Build a stronger and more profitable customer base)", "Baseline", "Target"],
+          "rows": [
+            ["Increase 90-day repeat purchase rate", "22%", "28%"],
+            ["Improve contribution margin", "18%", "21%"],
+            ["Reduce new customer CAC", "₹600", "₹500"],
+            ["Increase on-time delivery rate", "88%", "95%"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "SMART", "OKRs"],
+          "rows": [
+            ["Main purpose", "Make goals clear and measurable", "Align teams around important outcomes"],
+            ["Structure", "One well-defined goal", "Objective plus Key Results"],
+            ["Focus", "Goal quality", "Strategic alignment and progress"],
+            ["Activities", "Usually separate", "Expressed as supporting initiatives"],
+            ["Use", "Individual, project or business goals", "Team and organizational planning"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — KPI, Metrics and Dimensions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10. Understanding Business Metrics & KPIs"
+        },
+        {
+          "type": "p",
+          "text": "A **metric** is a quantitative measurement used to describe an activity, process, outcome or business condition. A **KPI (Key Performance Indicator)** is a measurement specifically selected to evaluate progress toward an important business objective."
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "KPI"],
+          "rows": [
+            ["A general measurement", "A strategically important measurement"],
+            ["May describe any activity", "Measures progress toward an objective"],
+            ["Can be monitored without being a priority", "Requires management attention"],
+            ["Many can be tracked", "A smaller selected set should drive decisions"],
+            ["Example: Page views", "Example: Purchase conversion rate"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: A KPI is a type of metric, but not every metric should be treated as a KPI."
+        },
+        {
+          "type": "h3",
+          "text": "11. Understanding Dimensions"
+        },
+        {
+          "type": "p",
+          "text": "A **dimension** is an attribute or descriptive category used to organize, group or segment business measurements (e.g., Time, Geography, Customer type, Product category, Device, Marketing channel, Payment method, Order status)."
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Answers", "Example"],
+          "rows": [
+            ["KPI", "Are we achieving an important objective?", "90-day repeat purchase rate"],
+            ["Metric", "What can we measure?", "Number of repeat orders"],
+            ["Dimension", "Which category are we examining?", "Region, device or customer segment"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Leading and Lagging Indicators",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12–14. Leading vs. Lagging Indicators"
+        },
+        {
+          "type": "p",
+          "text": "A **leading indicator** provides an early signal about future performance or an activity teams can influence (e.g., purchase conversion rate, product availability, checkout completion rate, warehouse dispatch time). A **lagging indicator** measures an outcome that has already occurred (e.g., monthly revenue, net profit, customer churn, 90-day retention rate)."
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "Leading indicator", "Lagging indicator"],
+          "rows": [
+            ["Focus", "Potential future outcome", "Realized past outcome"],
+            ["Main purpose", "Early warning and influence", "Performance evaluation"],
+            ["Timing", "Often available earlier", "Often available later"],
+            ["Typical application", "Process improvement", "Business results"],
+            ["Example", "Checkout completion rate", "Monthly revenue"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Combining both for an e-commerce company:**"
+        },
+        {
+          "type": "table",
+          "headers": ["Business objective", "Leading indicator", "Lagging indicator"],
+          "rows": [
+            ["Grow revenue", "Purchase conversion", "Revenue growth"],
+            ["Improve retention", "Customer engagement", "Repeat purchase rate"],
+            ["Reduce returns", "Product description accuracy and quality checks", "Return rate"],
+            ["Improve delivery", "Warehouse dispatch time", "On-time delivery rate"],
+            ["Improve marketing efficiency", "Qualified traffic and campaign conversion", "CAC and contribution from acquired customers"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Core principle: Use leading indicators to manage activities and lagging indicators to evaluate outcomes."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — KPI Trees, Targets, Thresholds and Benchmarks",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "15. What Is a KPI Tree?"
+        },
+        {
+          "type": "p",
+          "text": "A KPI tree is a hierarchical structure that connects a major business objective to its measurable drivers. For example:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Revenue KPI Tree:** Increase Revenue → Order Volume (Website sessions × Purchase conversion rate) × Average Order Value (Units per order × Average selling price).",
+            "**Profit KPI Tree:** Operating Profit = Net Revenue − Operating Expenses (Product costs, Marketing costs, Delivery expenses, Operating overhead).",
+            "**Retention KPI Tree:** 90-Day Customer Retention Rate ← Customer Experience (Delivery reliability, Complaint resolution, Return experience) + Customer Behaviour (Purchase frequency, Repeat purchase, Engagement)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "16–18. Targets, Thresholds and Benchmarks"
+        },
+        {
+          "type": "p",
+          "text": "A **target** is the desired performance level. A **threshold** marks a boundary to classify performance or trigger an alert (e.g., On-time delivery: ≥95% On track, 90%–94.99% Warning, <90% Critical). A **benchmark** is a reference value for comparison (Historical, Internal, Competitive, Industry, or Strategic)."
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Main purpose", "Example"],
+          "rows": [
+            ["KPI", "What performance matters?", "Conversion rate"],
+            ["Target", "What do we want?", "3.0%"],
+            ["Threshold", "When should we be concerned?", "Below 2.3%"],
+            ["Benchmark", "What reference are we comparing against?", "Prior-year rate of 2.7%"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: A benchmark is not automatically a target. An organization should choose its target based on its strategy and circumstances, not blindly copy another company's performance."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Core E-Commerce Business Metrics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "19–24. Revenue, Profit, Conversion, Retention, Churn, CLV & CAC"
+        },
+        {
+          "type": "code",
+          "text": "Gross Sales           = Units Sold × Selling Price\nNet Sales             = Gross Sales - Discounts - Returns\nGross Profit          = Net Sales - Cost of Goods Sold (COGS)\nGross Margin (%)      = (Gross Profit / Net Sales) × 100\nContribution Profit   = Net Revenue - Variable Costs\nOperating Profit      = Gross Profit - Operating Expenses\nPurchase CR (%)       = (Sessions with ≥1 Purchase / Total Eligible Sessions) × 100\nRepeat Purchase (%)   = (Customers with 2+ Qualifying Purchases / Eligible Customers) × 100\nCustomer Churn (%)    = (Customers Lost During Period / Customers Active at Period Start) × 100\nRevenue-Based CLV     = AOV × Annual Purchase Frequency × Average Customer Lifespan (Years)\nMargin-Adjusted CLV   = Revenue-Based CLV × Gross Margin\nCAC                   = Acquisition Expenditure / Number of New Customers Acquired\nCLV:CAC Ratio         = Margin-Adjusted CLV / CAC"
+        },
+        {
+          "type": "p",
+          "text": "**Key analytical distinctions:**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Revenue vs. Profit:** High revenue does not guarantee profitability if COGS, variable fulfillment, or operating expenses exceed sales.",
+            "**Conversion Rate:** Always align numerator and denominator (orders per session vs. converted sessions per session vs. purchasing users per unique user).",
+            "**Conversion Funnel:** Track step-by-step drop-off (Visitors → Product viewers → Add to cart → Begin checkout → Purchase).",
+            "**Non-subscription Churn:** E-commerce requires a business-defined inactivity rule (e.g., 180 days without a qualifying purchase). Retention and churn are not automatically exact complements.",
+            "**Simple CLV Limitations:** Can be misleading when purchase cycles are irregular, lifespans are poorly estimated, margins differ across products, or refunds/returns are excluded."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Metric Definitions and Measurement Governance",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "25–28. Metric Definitions, Grain & Dictionaries"
+        },
+        {
+          "type": "p",
+          "text": "When Marketing reports 3.2% conversion (Purchases ÷ Unique Visitors) and Product reports 2.7% (Sessions with Purchase ÷ Total Sessions), the organization has a **metric-definition problem**, not necessarily a data problem."
+        },
+        {
+          "type": "p",
+          "text": "**Six essential components of a metric definition:** (1) Name and purpose, (2) Formula and aggregation method, (3) Numerator and denominator, (4) Measurement time window, (5) Population, eligibility and granularity, and (6) Data source and accountable owner."
+        },
+        {
+          "type": "p",
+          "text": "**Data grain vs. reporting granularity:** Data grain is the level represented by an individual record (e.g., one row per order or per product line). Misunderstanding data grain causes duplicate customer counts or overstated revenue. A **metric dictionary** documents business measurements and formulas, while a **data dictionary** documents underlying data fields, types, and meanings."
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — North Star Metrics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29. North Star Metric & Guardrails"
+        },
+        {
+          "type": "p",
+          "text": "A **North Star Metric (NSM)** is a primary customer-value measurement that aligns product and business strategy around delivering meaningful value to customers. A good NSM represents customer value, connects with sustainable growth, is measurable, is influenceable, and encourages healthy behaviour."
+        },
+        {
+          "type": "table",
+          "headers": ["Business", "Possible North Star Metric"],
+          "rows": [
+            ["E-commerce", "Monthly customers with a successfully fulfilled purchase"],
+            ["Education platform", "Weekly learners completing meaningful learning activities"],
+            ["Music streaming", "Weekly engaged listeners"],
+            ["Food delivery", "Successfully completed customer orders"],
+            ["SaaS", "Weekly active accounts completing a core workflow"],
+            ["Marketplace", "Successfully matched and completed transactions"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Why guardrail metrics matter:** If a team boosts Monthly Active Purchasing Customers using aggressive discounts, contribution margin may collapse. Guardrails (contribution margin, complaint rate, return rate, cancellation rate) prevent improving one metric at the expense of business health."
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Balanced Scorecard Framework",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "30. The Four Balanced Scorecard Perspectives"
+        },
+        {
+          "type": "p",
+          "text": "Developed by Robert Kaplan and David Norton, the Balanced Scorecard translates strategy into objectives, measures, targets and initiatives across four connected perspectives:"
+        },
+        {
+          "type": "table",
+          "headers": ["Perspective", "Strategic objective", "Sample KPI", "Illustrative target"],
+          "rows": [
+            ["Financial", "Improve profitability & grow sales", "Contribution margin / Monthly net revenue", "21% / ₹60 lakh"],
+            ["Customer", "Improve loyalty & experience", "90-day repeat purchase rate / Customer satisfaction", "28% / 90%"],
+            ["Internal Processes", "Improve fulfillment & reduce returns", "On-time delivery rate / Return rate", "95% / 7%"],
+            ["Learning & Growth", "Improve employee capability & data reliability", "Training completion / KPI validation pass rate", "90% / 99%"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**North Star vs. Balanced Scorecard:** North Star provides one central customer-value focal point supported by input metrics and guardrails; Balanced Scorecard provides a broader multi-perspective structure across Financial, Customer, Internal, and Learning & Growth. Organizations can use both simultaneously."
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Practical Lab: ShopSphere KPI Framework",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "31–42. DA M2 LAB — Build a Complete KPI Dictionary and Performance Measurement Framework"
+        },
+        {
+          "type": "p",
+          "text": "**Scenario:** You are a Junior Business Data Analyst at **ShopSphere**, a fictional Indian e-commerce company selling electronics, clothing, home products, and accessories. Departments currently report conflicting figures, retention is measured inconsistently, and targets/thresholds are undocumented. Your job is to design a unified performance measurement framework."
+        },
+        {
+          "type": "p",
+          "text": "**Lab Datasets (Month 1 vs. Month 2 — Simulated):**"
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Metric", "Month 1", "Month 2"],
+          "rows": [
+            ["Financial", "Gross sales", "₹54,00,000", "₹68,00,000"],
+            ["Financial", "Discounts", "₹2,00,000", "₹3,00,000"],
+            ["Financial", "Returns and refunds", "₹2,00,000", "₹2,00,000"],
+            ["Financial", "Net revenue", "₹50,00,000", "₹63,00,000"],
+            ["Financial", "Orders", "2,600", "3,150"],
+            ["Financial", "Gross profit", "₹18,00,000", "₹23,31,000"],
+            ["Financial", "Contribution profit", "₹6,00,000", "₹8,19,000"],
+            ["Customer", "Website sessions", "100,000", "120,000"],
+            ["Customer", "Sessions with ≥1 purchase", "2,500", "3,000"],
+            ["Customer", "Unique purchasing customers", "2,400", "2,800"],
+            ["Customer", "New customers acquired", "1,000", "1,250"],
+            ["Customer", "Eligible repeat-purchase cohort", "2,000", "2,000"],
+            ["Customer", "Customers with 2+ purchases within 90 days", "480", "520"],
+            ["Customer", "Customers active at period start", "5,000", "5,200"],
+            ["Customer", "Customers classified as churned (180-day lapsed rule)", "300", "286"],
+            ["Marketing", "Marketing acquisition expenditure", "₹8,00,000", "₹9,00,000"],
+            ["Marketing", "Paid advertising expenditure", "₹5,00,000", "₹6,00,000"],
+            ["Operations", "Delivered orders", "2,500", "3,000"],
+            ["Operations", "Returned orders", "200", "225"],
+            ["Operations", "Orders delivered on time", "2,300", "2,820"],
+            ["Operations", "Customer satisfaction score", "85%", "88%"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Lab Tasks (1–10):** (1) Business problem statement, (2) Stakeholder requirement analysis, (3) 3 SMART objectives & OKRs with initiatives, (4) Calculate all 10 major KPIs and percentage-point differences, (5) Build a 15-KPI dictionary, (6) Design 3 KPI trees (Revenue, Retention, Operations), (7) Establish targets, thresholds, and benchmarks, (8) Select North Star Metric (Monthly Active Purchasing Customers) with guardrails, (9) Build a Balanced Scorecard, and (10) Write the Executive Performance Measurement Report for the CEO."
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Lab Solution and Analytical Reasoning",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "43–45. ShopSphere Calculations & Interpretation"
+        },
+        {
+          "type": "table",
+          "headers": ["KPI", "Month 1", "Month 2", "Change"],
+          "rows": [
+            ["Net revenue", "₹50 lakh", "₹63 lakh", "+26%"],
+            ["AOV", "₹1,923.08", "₹2,000", "+4%"],
+            ["Purchase conversion", "2.5%", "2.5%", "0 pp"],
+            ["Gross margin", "36%", "37%", "+1 pp"],
+            ["Contribution margin", "12%", "13%", "+1 pp"],
+            ["CAC", "₹800", "₹720", "−10%"],
+            ["Repeat purchase", "24%", "26%", "+2 pp"],
+            ["Customer churn", "6%", "5.5%", "−0.5 pp"],
+            ["Return rate", "8%", "7.5%", "−0.5 pp"],
+            ["On-time delivery", "92%", "94%", "+2 pp"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Note: `pp` = percentage points. Use percentage change for relative growth and percentage points when comparing two percentages directly."
+        },
+        {
+          "type": "p",
+          "text": "**Key insight:** ShopSphere grew net revenue by 26% while improving gross margin, contribution margin, blended CAC, repeat purchase rate, churn, on-time delivery, and return rate. However, **purchase conversion remained flat at 2.5%**, making funnel/checkout and channel conversion investigation a top priority."
+        },
+        {
+          "type": "h3",
+          "text": "46–47. Completed KPI Dictionary & Final Balanced Scorecard"
+        },
+        {
+          "type": "table",
+          "headers": ["ID", "KPI", "Formula / operational definition", "Target", "Warning / Critical"],
+          "rows": [
+            ["001", "Net Revenue", "Gross sales − discounts − returns/refunds", "₹70 lakh", "<₹65L / <₹60L"],
+            ["002", "Revenue Growth", "(Current − previous) ÷ previous × 100", "10% MoM", "<5% / Negative"],
+            ["003", "Gross Profit Margin", "Gross profit ÷ net revenue × 100", "38%", "<37% / <35%"],
+            ["004", "Contribution Margin", "Contribution profit ÷ net revenue × 100", "15%", "<14% / <12%"],
+            ["005", "AOV", "Net revenue ÷ qualifying orders", "₹2,100", "<₹1,950 / <₹1,850"],
+            ["006", "Purchase Conversion", "Purchase sessions ÷ eligible sessions × 100", "2.8%", "<2.6% / <2.3%"],
+            ["007", "Blended CAC", "Acquisition expenditure ÷ new customers", "≤₹700", ">₹700 / >₹800"],
+            ["008", "90-Day Repeat Purchase", "Customers with 2+ purchases ÷ cohort × 100", "30%", "<28% / <25%"],
+            ["009", "Customer Churn", "Lapsed customers ÷ starting active × 100", "≤5%", ">5% / >6%"],
+            ["010", "Margin-Adjusted CLV", "AOV × freq × lifespan × gross margin (₹6,660; 9.25:1 CLV:CAC)", "≥₹6,000", "<₹6,000 / <₹5,000"],
+            ["011", "Monthly Purchasing Customers", "Unique customers with ≥1 fulfilled purchase", "3,000", "<2,800 / <2,500"],
+            ["012", "Return Rate", "Returned orders (30d) ÷ delivered orders × 100", "≤6.5%", ">7% / >8%"],
+            ["013", "On-Time Delivery", "On-time orders ÷ delivered orders × 100", "97%", "<95% / <90%"],
+            ["014", "Customer Satisfaction", "Satisfied responses ÷ valid responses × 100", "90%", "<88% / <85%"],
+            ["015", "Payment Success Rate", "Unique successful intents ÷ eligible intents × 100", "98%", "<97% / <95%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Implementing a Performance Measurement System",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "48. Putting the KPI Framework into Practice"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Stage 1 — Business alignment:** Agree on organizational objectives, stakeholder requirements and decisions.",
+            "**Stage 2 — KPI selection:** Select a limited set of meaningful KPIs and supporting metrics.",
+            "**Stage 3 — Metric standardization:** Approve formulas, numerator, denominator, time window, granularity and ownership.",
+            "**Stage 4 — Data validation:** Test completeness, accuracy, consistency and reconciliation with trusted sources.",
+            "**Stage 5 — Target setting:** Establish baselines, targets, thresholds and benchmarks.",
+            "**Stage 6 — Reporting:** Create Executive (strategic), Department (management), and Operational (execution) dashboards.",
+            "**Stage 7 — Performance reviews:** Review deviations, investigate causes and assign accountable owners.",
+            "**Stage 8 — Continuous improvement:** Evaluate framework effectiveness and version-control definition updates."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Preventing KPI misuse (local optimization):** Pair growth measurements with profitability guardrails, speed with quality, acquisition with retention/CLV, and satisfaction with operational performance."
+        }
+      ]
+    },
+    {
+      "id": "part-14",
+      "badge": "Part 14",
+      "title": "PART 14 — Knowledge Assessment & Practical Assignment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "49. Multiple-Choice Knowledge Assessment (15 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 15-question multiple-choice assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "50. Short-Answer and Analytical Questions"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Explain how a business problem is converted into an analytical question.",
+            "Why are stakeholder requirements important in an analytics project?",
+            "Explain the difference between a SMART goal and an OKR.",
+            "Differentiate a KPI, metric and dimension using an e-commerce example.",
+            "Explain leading and lagging indicators with three examples each.",
+            "What is a KPI tree? Explain how it helps analyze revenue.",
+            "Differentiate target, threshold and benchmark.",
+            "Explain why an organization needs a standardized metric dictionary.",
+            "Why is understanding data grain important when calculating business KPIs?",
+            "Explain customer retention, churn and repeat purchase rate.",
+            "Why is revenue-based CLV different from margin-adjusted CLV?",
+            "What makes a good North Star Metric?",
+            "Explain the four perspectives of the Balanced Scorecard.",
+            "Why should a business use guardrail metrics?",
+            "Explain how the KPI framework can help ShopSphere improve profitable growth."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "51. Independent Practical Assignment & Evaluation Rubric"
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: Design a complete Performance Measurement Framework for a business of your choice (E-commerce, Food delivery, Online education, Banking, Retail, SaaS, or Manufacturing) including: business problem, analytical brief, 3 SMART objectives, 3 OKRs, 2 KPI trees, 15-metric KPI dictionary, leading/lagging classification, targets/thresholds, North Star Metric, Balanced Scorecard, and executive report."
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment area", "Weight"],
+          "rows": [
+            ["Business problem formulation", "10%"],
+            ["Stakeholder analysis and brief", "10%"],
+            ["SMART goals and OKRs", "10%"],
+            ["KPI tree and hierarchy", "15%"],
+            ["KPI dictionary and definitions", "20%"],
+            ["Calculations and analytical interpretation", "15%"],
+            ["North Star and Balanced Scorecard", "10%"],
+            ["Reporting and recommendations", "10%"],
+            ["Total", "100%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-15",
+      "badge": "Part 15",
+      "title": "PART 15 — Recommended Learning Resources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "52. Further Reading and Academic References"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Harvard Business School — Business Analytics:** [Read the Business Analytics syllabus](https://online.hbs.edu/documents/Syllabus_Business_Analytics.pdf) — Recommended for problem formulation and analytical decision-making.",
+            "**Microsoft Learn — OKRs:** [Learn the OKR framework](https://learn.microsoft.com/en-us/viva/goals/get-to-know-okrs) — Study objectives, key results, initiatives and organizational alignment.",
+            "**Balanced Scorecard Institute:** [Balanced Scorecard fundamentals](https://balancedscorecard.org/bsc-basics-overview/) — Financial, customer, internal process and organizational capacity perspectives.",
+            "**Amplitude — North Star Framework:** [Read the North Star Playbook](https://www.amplitude.com/books/north-star/about-north-star-framework) — Select a customer-value metric and build supporting input measures.",
+            "**Shopify — E-commerce Metrics:** [Customer Lifetime Value guide](https://www.shopify.com/blog/customer-lifetime-value) & [Conversion Rate calculation guide](https://www.shopify.com/blog/calculate-conversion-rate).",
+            "**ICAEW — Balanced Scorecard:** [Balanced Scorecard guide](https://www.icaew.com/technical/business/balanced-scorecard) — Strategy, organizational performance and measurement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-16",
+      "badge": "Part 16",
+      "title": "PART 16 — Module Completion",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "53–54. Learning Outcome Checklist & Final Conceptual Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Core question"],
+          "rows": [
+            ["Business problem", "What is wrong or what opportunity exists?"],
+            ["Analytical question", "What information must we investigate?"],
+            ["Stakeholder requirement", "Who needs the analysis and why?"],
+            ["SMART goal", "What measurable outcome should we achieve?"],
+            ["OKR", "How do teams align around results?"],
+            ["Metric", "What can we measure?"],
+            ["KPI", "What measurement is strategically important?"],
+            ["Dimension", "How can we segment the measurement?"],
+            ["Leading indicator", "What may signal future performance?"],
+            ["Lagging indicator", "What outcome has already occurred?"],
+            ["KPI tree", "What drives the business outcome?"],
+            ["Target", "What performance do we want?"],
+            ["Threshold", "When should we take action?"],
+            ["Benchmark", "What reference should we compare against?"],
+            ["KPI dictionary", "How is every important measurement defined?"],
+            ["North Star Metric", "What central measurement reflects customer value?"],
+            ["Balanced Scorecard", "How do we monitor organizational strategy holistically?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: You have learned how to connect business strategy with analytical questions, measurements, targets and organizational decisions through the ShopSphere case study. Next module: DA M3 — Business Data Fundamentals: Data Types, Structures, Sources & Quality."
+        }
+      ]
+    }
+  ]
+}

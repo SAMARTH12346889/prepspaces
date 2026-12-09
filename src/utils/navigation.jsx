@@ -1,168 +1,198 @@
 import React, { createContext, useContext, useEffect, useRef, useCallback, useMemo } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import GENERATED_MANIFEST from "../data/generatedManifest.js";
 
 const NavigationContext = createContext(null);
+
+const COURSE_SCROLL_STORAGE_KEY = "prepspaces_course_page_scroll";
+
+const TRACK_PREFIX_ALIASES = [
+  { trackId: "ai-engineering", exact: ["/learning/ai", "/learning/ai-engineering", "/learn/ai", "/learn/ai-engineering", "/courses/artificial-intelligence", "/courses/generative-ai"], prefixes: ["/learning/ai/", "/learning/ai-engineering/", "/learn/ai/", "/learn/ai-engineering/", "/courses/ai/", "/courses/ai-engineering/", "/courses/generative-ai/"] },
+  { trackId: "operating-systems", exact: ["/learning/os", "/learning/operating-systems", "/learn/os", "/learn/operating-systems", "/courses/os", "/courses/operating-systems"], prefixes: ["/learning/os/", "/learning/operating-systems/", "/learn/os/", "/learn/operating-systems/", "/courses/os/", "/courses/operating-systems/"] },
+  { trackId: "computer-networks", exact: ["/learning/networks", "/learning/computer-networks", "/learn/networks", "/learn/computer-networks", "/courses/networks", "/courses/computer-networks"], prefixes: ["/learning/networks/", "/learning/computer-networks/", "/learn/networks/", "/learn/computer-networks/", "/courses/networks/", "/courses/computer-networks/"] },
+  { trackId: "cybersecurity", exact: ["/learning/cybersecurity", "/learn/cybersecurity", "/courses/cybersecurity"], prefixes: ["/learning/cybersecurity/", "/learn/cybersecurity/", "/courses/cybersecurity/"] },
+  { trackId: "system-design", exact: ["/learning/system-design", "/learn/system-design", "/courses/system-design"], prefixes: ["/learning/system-design/", "/learn/system-design/", "/courses/system-design/"] },
+  { trackId: "devops", exact: ["/learning/devops", "/learn/devops", "/courses/devops"], prefixes: ["/learning/devops/", "/learn/devops/", "/courses/devops/"] },
+  { trackId: "cloud", exact: ["/learning/cloud", "/learn/cloud", "/courses/cloud"], prefixes: ["/learning/cloud/", "/learn/cloud/", "/courses/cloud/"] },
+  { trackId: "blockchain", exact: ["/learning/blockchain", "/learn/blockchain", "/courses/blockchain"], prefixes: ["/learning/blockchain/", "/learn/blockchain/", "/courses/blockchain/"] },
+  { trackId: "data-engineering", exact: ["/learning/data-engineering", "/learn/data-engineering", "/courses/data-engineering"], prefixes: ["/learning/data-engineering/", "/learn/data-engineering/", "/courses/data-engineering/"] },
+  { trackId: "machine-learning", exact: ["/learning/machine-learning", "/learning/ml", "/learn/machine-learning", "/courses/machine-learning", "/courses/ml"], prefixes: ["/learning/machine-learning/", "/learning/ml/", "/learn/machine-learning/", "/courses/machine-learning/", "/courses/ml/"] },
+  { trackId: "backend-engineering", exact: ["/learning/backend-engineering", "/learning/backend", "/learn/backend-engineering", "/courses/backend-engineering", "/courses/backend"], prefixes: ["/learning/backend-engineering/", "/learning/backend/", "/learn/backend-engineering/", "/courses/backend-engineering/", "/courses/backend/"] },
+  { trackId: "frontend-engineering", exact: ["/learning/frontend-engineering", "/learning/frontend", "/learn/frontend-engineering", "/courses/frontend-engineering", "/courses/frontend"], prefixes: ["/learning/frontend-engineering/", "/learning/frontend/", "/learn/frontend-engineering/", "/courses/frontend-engineering/", "/courses/frontend/"] },
+  { trackId: "data-analytics", exact: ["/learning/data-analytics", "/learn/data-analytics", "/courses/data-analytics"], prefixes: ["/learning/data-analytics/", "/learn/data-analytics/", "/courses/data-analytics/"] },
+  { trackId: "data-science", exact: ["/learning/data-science", "/learn/data-science", "/courses/data-science"], prefixes: ["/learning/data-science/", "/learn/data-science/", "/courses/data-science/"] },
+];
+
+const TRACK_MAP = new Map((GENERATED_MANIFEST.tracks || []).map((t) => [t.id, t]));
+
+export function normalizePathname(rawPath = "/") {
+  const pathOnly = String(rawPath || "/").split("?")[0].split("#")[0];
+  const collapsed = pathOnly.replace(/\/+$/, "").toLowerCase();
+  return collapsed || "/";
+}
+
+/**
+ * Resolve any canonical or alias course/module URL to its canonical track metadata.
+ * Returns null for non-module routes (/, /learning, /concepts, /guides, /interview, etc.).
+ */
+export function resolveTrackContext(pathname) {
+  const p = normalizePathname(pathname);
+  if (p === "/" || p === "/learning" || p === "/learn" || p === "/courses") {
+    return null;
+  }
+
+  for (const rule of TRACK_PREFIX_ALIASES) {
+    if (rule.exact.includes(p) || rule.prefixes.some((pre) => p.startsWith(pre))) {
+      const track = TRACK_MAP.get(rule.trackId) || {
+        id: rule.trackId,
+        title: rule.trackId,
+        route: rule.exact[0],
+        modulePrefix: rule.prefixes[0],
+      };
+      return {
+        track,
+        trackId: track.id,
+        canonicalTrackRoute: track.route,
+        isTrackRoot: p === normalizePathname(track.route) || rule.exact.includes(p),
+      };
+    }
+  }
+
+  return null;
+}
+
+export function resolveTargetUrl(to, currentPathname = "/") {
+  if (!to) {
+    return { pathname: normalizePathname(currentPathname), search: "", hash: "", isExternal: false };
+  }
+  if (typeof to === "string") {
+    if (/^(https?:|mailto:|tel:)/i.test(to)) {
+      return { pathname: to, search: "", hash: "", isExternal: true };
+    }
+    if (to.startsWith("#")) {
+      return { pathname: normalizePathname(currentPathname), search: "", hash: to, isExternal: false };
+    }
+    try {
+      const base = `https://prepspaces.local${normalizePathname(currentPathname)}`;
+      const parsed = new URL(to, base);
+      return {
+        pathname: normalizePathname(parsed.pathname),
+        search: parsed.search || "",
+        hash: parsed.hash || "",
+        isExternal: false,
+      };
+    } catch {
+      return { pathname: normalizePathname(to), search: "", hash: "", isExternal: false };
+    }
+  }
+  return {
+    pathname: normalizePathname(to.pathname || currentPathname),
+    search: to.search || "",
+    hash: to.hash || "",
+    isExternal: false,
+  };
+}
+
+/**
+ * Returns true when transitioning between two modules inside the exact same course track.
+ */
+export function isSameTrackModuleTransition(currentPathname, targetTo) {
+  const fromCtx = resolveTrackContext(currentPathname);
+  if (!fromCtx) return false;
+  const target = resolveTargetUrl(targetTo, currentPathname);
+  if (target.isExternal) return false;
+  const toCtx = resolveTrackContext(target.pathname);
+  if (!toCtx) return false;
+  return fromCtx.trackId === toCtx.trackId;
+}
+
+/**
+ * Determines whether an in-app navigation should use replace instead of push.
+ * - Module-to-module navigation within the same track -> replace
+ * - Query/hash updates on the same pathname (tabs, sections, ?topic=X) -> replace
+ * - External-to-module entry (Home, /learning, concepts, guides, search, cross-track) -> push
+ */
+export function shouldReplaceNavigation(currentLocation, targetTo, state = null) {
+  if (state?.forcePush === true) return false;
+  if (state?.forceReplace === true) return true;
+
+  const currentPath = normalizePathname(currentLocation?.pathname || "/");
+  const target = resolveTargetUrl(targetTo, currentPath);
+  if (target.isExternal) return false;
+
+  if (target.pathname === currentPath) {
+    return true;
+  }
+
+  return isSameTrackModuleTransition(currentPath, targetTo);
+}
+
+export function saveCoursePageScroll(scrollY) {
+  if (typeof window === "undefined") return;
+  try {
+    const val = Math.max(0, Math.round(Number(scrollY ?? window.scrollY) || 0));
+    window.sessionStorage.setItem(COURSE_SCROLL_STORAGE_KEY, String(val));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function readCoursePageScroll() {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw = window.sessionStorage.getItem(COURSE_SCROLL_STORAGE_KEY);
+    const val = Number(raw);
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function clearCoursePageScroll() {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(COURSE_SCROLL_STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+/**
+ * Shared <Link> helper preserving real <a href> semantics while automatically
+ * replacing history on module-to-module navigation within the same track.
+ */
+export function CourseModuleLink({ to, replace: explicitReplace, state, children, ...rest }) {
+  const location = useLocation();
+  const autoReplace = useMemo(
+    () => Boolean(explicitReplace) || shouldReplaceNavigation(location, to, state),
+    [explicitReplace, location, to, state]
+  );
+
+  return (
+    <Link to={to} replace={autoReplace} state={state} {...rest}>
+      {children}
+    </Link>
+  );
+}
 
 /**
  * Determine a logical hierarchy fallback when no in-app history entry exists
  * (e.g. direct URL visit, new tab, external referrer, or hard refresh).
  */
 export function getContextualFallback(pathname) {
-  if (!pathname || pathname === "/") return "/";
+  const p = normalizePathname(pathname);
+  if (!p || p === "/") return "/";
 
-  // Normalize lower-case and strip trailing slash
-  const p = pathname.toLowerCase().replace(/\/+$/, "");
-
-  // AI & Generative AI Course (/learning/ai/..., /learn/ai/..., /learning/ai-engineering/...)
-  if (
-    p.startsWith("/learning/ai/") ||
-    p.startsWith("/learning/ai-engineering/") ||
-    p.startsWith("/learn/ai/") ||
-    p.startsWith("/learn/ai-engineering/")
-  ) {
-    const isAiRoot =
-      p === "/learning/ai/intro" ||
-      p === "/learning/ai/foundations" ||
-      p === "/learning/ai-engineering/intro" ||
-      p === "/learning/ai-engineering/foundations" ||
-      p === "/learn/ai/foundations";
-    return isAiRoot ? "/learning" : "/learning/ai";
+  const ctx = resolveTrackContext(p);
+  if (ctx) {
+    return ctx.isTrackRoot ? "/learning" : ctx.canonicalTrackRoute;
   }
-  if (
-    p === "/learning/ai" ||
-    p === "/learning/ai-engineering" ||
-    p === "/learn/ai" ||
-    p === "/learn/ai-engineering" ||
-    p === "/courses/artificial-intelligence" ||
-    p === "/courses/generative-ai"
-  ) {
+
+  if (p.startsWith("/learning/") || p.startsWith("/learn/") || p.startsWith("/courses/")) {
     return "/learning";
   }
 
-  // Blockchain Technology Course (/learning/blockchain/..., /learn/blockchain/..., /courses/blockchain)
-  if (
-    p.startsWith("/learning/blockchain/") ||
-    p.startsWith("/learn/blockchain/")
-  ) {
-    const isBcRoot = p === "/learning/blockchain/intro";
-    return isBcRoot ? "/learning" : "/learning/blockchain";
-  }
-  if (
-    p === "/learning/blockchain" ||
-    p === "/learn/blockchain" ||
-    p === "/courses/blockchain"
-  ) {
-    return "/learning";
-  }
-
-  // Operating Systems Course (/learning/os/..., /learning/operating-systems/..., /learn/os/...)
-  if (
-    p.startsWith("/learning/os/") ||
-    p.startsWith("/learning/operating-systems/") ||
-    p.startsWith("/learn/os/")
-  ) {
-    const isOsRoot =
-      p === "/learning/os/intro" ||
-      p === "/learning/operating-systems/intro";
-    return isOsRoot ? "/learning" : "/learning/os";
-  }
-  if (
-    p === "/learning/os" ||
-    p === "/learning/operating-systems" ||
-    p === "/learn/os"
-  ) {
-    return "/learning";
-  }
-
-  // Computer Networks Course (/learning/networks/..., /learning/computer-networks/..., /learn/networks/...)
-  if (
-    p.startsWith("/learning/networks/") ||
-    p.startsWith("/learning/computer-networks/") ||
-    p.startsWith("/learn/networks/")
-  ) {
-    const isNetRoot = p === "/learning/networks/intro";
-    return isNetRoot ? "/learning" : "/learning/networks";
-  }
-  if (
-    p === "/learning/networks" ||
-    p === "/learning/computer-networks" ||
-    p === "/learn/networks"
-  ) {
-    return "/learning";
-  }
-
-  // Cybersecurity Course (/learning/cybersecurity/..., /learn/cybersecurity/...)
-  if (
-    p.startsWith("/learning/cybersecurity/") ||
-    p.startsWith("/learn/cybersecurity/")
-  ) {
-    const isCyberRoot = p === "/learning/cybersecurity/intro";
-    return isCyberRoot ? "/learning" : "/learning/cybersecurity";
-  }
-  if (p === "/learning/cybersecurity" || p === "/learn/cybersecurity") {
-    return "/learning";
-  }
-
-  // System Design Course (/learning/system-design/..., /learn/system-design/...)
-  if (
-    p.startsWith("/learning/system-design/") ||
-    p.startsWith("/learn/system-design/")
-  ) {
-    const isSdRoot = p === "/learning/system-design/intro";
-    return isSdRoot ? "/learning" : "/learning/system-design";
-  }
-  if (p === "/learning/system-design" || p === "/learn/system-design") {
-    return "/learning";
-  }
-
-  // DevOps Course (/learning/devops/..., /learn/devops/...)
-  if (
-    p.startsWith("/learning/devops/") ||
-    p.startsWith("/learn/devops/")
-  ) {
-    const isDevOpsRoot =
-      p === "/learning/devops/linux" ||
-      p === "/learning/devops/intro" ||
-      p === "/learning/devops";
-    return isDevOpsRoot ? "/learning" : "/learning/devops/linux";
-  }
-  if (p === "/learning/devops" || p === "/learn/devops") {
-    return "/learning";
-  }
-
-  // Cloud Computing Course (/learning/cloud/..., /learn/cloud/...)
-  if (
-    p.startsWith("/learning/cloud/") ||
-    p.startsWith("/learn/cloud/")
-  ) {
-    const isCloudRoot =
-      p === "/learning/cloud/intro" ||
-      p === "/learning/cloud/foundations";
-    return isCloudRoot ? "/learning" : "/learning/cloud";
-  }
-  if (p === "/learning/cloud" || p === "/learn/cloud") {
-    return "/learning";
-  }
-
-  // Any other learning subroute -> course catalog (/learning)
-  if (p.startsWith("/learning/") || p.startsWith("/learn/")) {
-    return "/learning";
-  }
-
-  // Course catalog (/learning, /learn) -> Home (/)
   if (p === "/learning" || p === "/learn") {
-    return "/";
-  }
-
-  // App routes -> Home (/)
-  if (
-    p === "/interview" ||
-    p === "/dashboard" ||
-    p === "/login" ||
-    p === "/register" ||
-    p === "/privacy-policy" ||
-    p === "/terms-of-service"
-  ) {
     return "/";
   }
 
@@ -187,25 +217,66 @@ export function NavigationProvider({ children }) {
         stack.pop();
       }
     } else {
-      // Don't add duplicate entries if user stayed on same path
       if (stack.length === 0 || stack[stack.length - 1] !== currentEntry) {
         stack.push(currentEntry);
       }
     }
   }, [location.pathname, location.search]);
 
+  // Intercept same-page hash anchors (<a href="#section-1">) globally so browser
+  // never pushes hash fragments onto window.history while keeping real <a href>.
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+
+    const handleHashAnchorClick = (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const targetEl = event.target;
+      const anchor = targetEl && typeof targetEl.closest === "function" ? targetEl.closest("a[href]") : null;
+      if (!anchor) return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || !rawHref.startsWith("#")) return;
+      if (anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+
+      event.preventDefault();
+      const fragmentId = rawHref.slice(1);
+      if (fragmentId) {
+        const el = document.getElementById(decodeURIComponent(fragmentId));
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const nextUrl = `${window.location.pathname}${window.location.search}${rawHref}`;
+      window.history.replaceState(window.history.state, "", nextUrl);
+    };
+
+    document.addEventListener("click", handleHashAnchorClick);
+    return () => document.removeEventListener("click", handleHashAnchorClick);
+  }, []);
+
   const goBack = useCallback((explicitFallback) => {
     const historyIdx = window.history.state?.idx;
     const hasInAppStack = historyStackRef.current.length > 1;
 
-    // If an in-app history entry exists before the current page
     if (hasInAppStack || (typeof historyIdx === "number" && historyIdx > 0)) {
       isBackActionRef.current = true;
       navigate(-1);
     } else {
-      // Safe hierarchical fallback: module -> course root -> /learning -> /
       const fallback = explicitFallback || getContextualFallback(location.pathname);
-      navigate(fallback);
+      navigate(fallback, { replace: true });
     }
   }, [navigate, location.pathname]);
 
@@ -217,7 +288,6 @@ export function NavigationProvider({ children }) {
 
     const handleTouchStart = (e) => {
       if (!e.touches || e.touches.length !== 1) return;
-      // Guard: never treat touches starting on interactive elements as an edge swipe gesture
       if (
         e.target &&
         typeof e.target.closest === "function" &&
@@ -229,8 +299,6 @@ export function NavigationProvider({ children }) {
       const touch = e.touches[0];
       touchStartX = touch.clientX;
       touchStartY = touch.clientY;
-
-      // Only trigger if swipe starts within 36px of left edge of screen
       isEdgeSwipe = touchStartX <= 36;
     };
 
@@ -240,7 +308,6 @@ export function NavigationProvider({ children }) {
       const deltaX = touch.clientX - touchStartX;
       const deltaY = Math.abs(touch.clientY - touchStartY);
 
-      // Must be a predominantly horizontal swipe rightwards by at least 60px with max 80px vertical movement
       if (deltaX >= 60 && deltaY < 80) {
         goBack();
       }
@@ -285,22 +352,18 @@ export function useSafeBack(defaultFallback) {
           const fallback = customFallback || defaultFallback || getContextualFallback(location.pathname);
           navigate(fallback, { replace: true });
         }
-      }
+      },
     };
   }
 
   return {
-    goBack: (customFallback) => context.goBack(customFallback || defaultFallback)
+    goBack: (customFallback) => context.goBack(customFallback || defaultFallback),
   };
 }
 
 /**
  * Hook to synchronize topic/lesson index with browser URL search parameters (?topic=X).
- * Uses { replace: true } when switching topics so clicking 10 lessons doesn't trap the user
- * with 10 intermediate back button states.
- * Enables:
- * - Direct shareable/bookmarkable URLs for specific topics
- * - Smooth Back button navigation escaping directly back to the curriculum overview and home
+ * Always uses { replace: true } so tab/topic clicks never add browser history entries.
  */
 export function useSyncedTopic(maxTopicsOrFallback = 100, defaultFallback) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -318,13 +381,11 @@ export function useSyncedTopic(maxTopicsOrFallback = 100, defaultFallback) {
 
   const selectedTopic = useMemo(() => {
     if (!topicParam) return fallback;
-    // If topicParam is purely digits, parse it as integer
     if (/^\d+$/.test(topicParam)) {
       const n = parseInt(topicParam, 10);
       const min = typeof fallback === "number" ? Math.min(fallback, 0) : 0;
       return !isNaN(n) && n >= min && n <= max ? n : fallback;
     }
-    // Otherwise it's a string identifier like 'what-is-system-design'
     return topicParam;
   }, [topicParam, max, fallback]);
 

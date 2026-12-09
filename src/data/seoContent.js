@@ -4,18 +4,58 @@
  * SeoManager.jsx, and scripts/prerender.js so visible copy and JSON-LD stay synchronized.
  */
 
+import generatedManifest from "./generatedManifest.js";
+
 export const BASE_URL = "https://prepspaces.com";
 
 export const BRAND_INFO = {
   name: "PrepSpaces",
   url: BASE_URL,
   logo: `${BASE_URL}/logo-mark.png`,
+  ogImage: `${BASE_URL}/og-cover.png`,
   email: "support@prepspaces.com",
   instagram: "https://www.instagram.com/prepspaces/",
   tagline: "AI Interview Practice & Technical Systems Learning Platform",
-  courseCount: 10,
-  moduleCount: 216,
+  lastUpdated: "December 3, 2026",
+  lastUpdatedIso: "2026-12-03",
+  reviewerAttribution: "Reviewed by PrepSpaces Engineering Team",
+  // TODO(editorial): Replace generic engineering-team attribution with named founder/reviewer bio, credentials, and LinkedIn profile URL once supplied.
+  trackCount: generatedManifest.counts.trackCount,
+  totalModuleCount: generatedManifest.counts.moduleCount,
+  courseCount: generatedManifest.counts.interviewTrackCount,
+  moduleCount: generatedManifest.counts.interviewModuleCount,
+  conceptCount: generatedManifest.counts.conceptCount,
+  conceptCategoryCount: generatedManifest.counts.conceptCategoryCount,
+  guideCount: generatedManifest.counts.guideCount,
   questionsPerSession: 7,
+};
+
+export const HOME_PAGE = {
+  title: "AI Mock Interview Practice for Engineers | PrepSpaces",
+  description:
+    "Practice voice AI mock interviews for software, system design and data roles. Get instant feedback, then learn with free courses and concept guides.",
+  h1: "Free AI Mock Interview Practice and Engineering Courses",
+  whatIsPrepSpaces: `PrepSpaces is a technical career preparation platform for software, data, cloud, and AI engineers. Practice timed voice-based AI mock interviews across ${generatedManifest.counts.interviewTrackCount} tracks with automated 1-10 rubric feedback, then strengthen weak areas using ${generatedManifest.counts.trackCount} structured courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides, and ${generatedManifest.counts.guideCount} interview playbooks.`,
+  faqs: [
+    {
+      question: "What is PrepSpaces?",
+      answer: `PrepSpaces is an open technical learning and AI mock interview platform offering ${generatedManifest.counts.trackCount} engineering courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} focused concept lessons across ${generatedManifest.counts.conceptCategoryCount} topic hubs, and timed voice AI mock interviews.`,
+    },
+    {
+      question: "Are AI mock interviews and engineering courses free?",
+      answer:
+        "All public learning modules, technical concept lessons, and interview preparation guides are free to read without login. You can also launch any mock interview right away without logging in to answer Question 1 free in voice or text mode before signing in with a free Google account to save your full report.",
+    },
+    {
+      question: "How does the voice AI mock interview work?",
+      answer:
+        "Pick your track and experience level in two taps, choose voice mode (with optional camera preview) or text-only mode, and complete a default 3-question sprint (3 min, with a Keep going option) before reviewing 1-10 rubric scores and ideal answers.",
+    },
+    {
+      question: "Which engineering tracks are included on PrepSpaces?",
+      answer: `You can study AI & Generative AI, System Design, Operating Systems, Computer Networks, Cybersecurity, Cloud Computing, DevOps & SRE, Backend Engineering, Frontend Engineering, Data Engineering, Machine Learning, Data Analytics, Data Science, and Blockchain across ${generatedManifest.counts.trackCount} full tracks.`,
+    },
+  ],
 };
 
 export const AUTHORITATIVE_CITATIONS = [
@@ -65,50 +105,48 @@ export const AI_INTERVIEW_COURSE_LINKS = [
   { id: "cybersecurity", title: "Cybersecurity Masterclass", modules: 24, route: "/learning/cybersecurity", summary: "STRIDE threat modeling, OWASP Top 10, IAM, PKI cryptography, SIEM, and defense." },
   { id: "devops", title: "DevOps & SRE Track", modules: 12, route: "/learning/devops/linux", summary: "Linux administration, Git workflows, Docker, Kubernetes, Terraform, CI/CD, and SLOs." },
   { id: "cloud", title: "Cloud Computing Track", modules: 13, route: "/learning/cloud", summary: "AWS, Azure, GCP networking, compute, S3/EBS storage, IAM, and FinOps architecture." },
-  { id: "machine-learning", title: "Machine Learning Master Course", modules: 24, route: "/learning/machine-learning/intro", summary: "Regression, XGBoost/LightGBM, SVM, validation, clustering, Optuna, SHAP, and ML ops." },
-  { id: "data-engineering", title: "Data Engineering Master Course", modules: 23, route: "/learning/data-engineering/intro", summary: "SQL internals, ETL/ELT, Spark, Kafka, Airflow, dbt, Iceberg/Delta lakehouses, and CDC." },
-  { id: "blockchain", title: "Blockchain & Decentralized Systems", modules: 24, route: "/learning/blockchain", summary: "SHA-256 cryptography, EVM, Solidity, DeFi, Layer 2 rollups, security audits, and Solana." },
+  { id: "machine-learning", title: "Machine Learning Master Course", modules: 24, route: "/courses/machine-learning", summary: "Regression, XGBoost/LightGBM, SVM, validation, clustering, Optuna, SHAP, and ML ops." },
+  { id: "data-engineering", title: "Data Engineering Master Course", modules: 23, route: "/courses/data-engineering", summary: "SQL internals, ETL/ELT, Spark, Kafka, Airflow, dbt, Iceberg/Delta lakehouses, and CDC." },
+  { id: "blockchain", title: "Blockchain & Decentralized Systems", modules: 24, route: "/courses/blockchain", summary: "SHA-256 cryptography, EVM, Solidity, DeFi, Layer 2 rollups, security audits, and Solana." },
 ];
 
 export const AI_INTERVIEW_PAGE = {
   route: "/ai-interview",
-  title: "AI Interview Practice — Free Online AI Mock Interview Platform | PrepSpaces",
+  title: "Free AI Mock Interview Practice Online | PrepSpaces",
   description:
-    "Practice realistic voice-based technical AI mock interviews across 10 engineering courses and 216 modules. Get instant rubric scores (1–10), expected answer breakdowns, and structured interview reports on PrepSpaces.",
-  keywords:
-    "AI Interview Practice, Free AI Interview, AI Mock Interview, Online AI Interview Practice, AI Interview Preparation, Technical Mock Interview, AI Interview for Freshers, AI Job Interview Practice, PrepSpaces",
+    "Practice voice or text AI mock interviews across 10 tracks. Try Question 1 free without login and get instant 1–10 rubric feedback and model answers.",
   directDefinition:
-    "PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering 10 computer science and software engineering tracks (216 curriculum modules). Candidates select a full track or specific module, complete a 7-question spoken interview with real-time speech transcription and proctoring checks, and receive per-question 1–10 rubric ratings alongside ideal expected answers.",
+    `PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering ${generatedManifest.counts.interviewTrackCount} computer science and software engineering tracks (${generatedManifest.counts.interviewModuleCount} curriculum modules) backed by ${generatedManifest.counts.trackCount} full learning tracks (${generatedManifest.counts.moduleCount} total modules). Candidates choose a track and level in two taps, answer Question 1 free without signing in (in voice mode with optional camera preview, or zero-permission text-only mode), complete a 3-question sprint (3 min, with a Keep going option), and review per-question 1–10 rubric feedback alongside ideal expected answers.`,
   howItWorksSteps: [
     {
       step: "01",
-      title: "Select Course & Focus Scope",
+      title: "Pick Track & Level in 2 Taps",
       detail:
-        "Choose any of the 10 unlocked engineering tracks and target either a single module (for focused revision) or All Modules (for comprehensive full-track coverage).",
+        `Choose any of the ${generatedManifest.counts.interviewTrackCount} engineering interview tracks (full-track or single module) and select Entry, Mid, or Senior difficulty.`,
     },
     {
       step: "02",
-      title: "Complete Camera & Mic Preflight",
+      title: "Voice or Text-Only Mode",
       detail:
-        "Verify microphone input and webcam readiness directly in your browser before entering the timed session room, with fullscreen proctoring safeguards active.",
+        "Read a clear microphone privacy notice before speaking, optionally enable camera preview, or click Use text instead to type with zero permissions.",
     },
     {
       step: "03",
-      title: "Listen & Respond Using Spoken Voice",
+      title: "Try Question 1 Free Without Login",
       detail:
-        "Each of the 7 non-repeating technical questions is displayed cleanly as text and spoken aloud via AI voice synthesis, followed by live speech-to-text capture.",
+        "Answer Question 1 aloud or by text immediately as a guest to unlock an instant Q1 score summary, strengths, and improvement tips.",
     },
     {
       step: "04",
-      title: "Automated 1–10 Hiring Rubric Evaluation",
+      title: "Sign In Once to Continue Q2–Q3",
       detail:
-        "Your spoken transcript is evaluated against technical depth, architectural trade-offs, and key concept focus areas to generate an accurate 1–10 score.",
+        "Sign in with Google or email after Question 1 to save your answer seamlessly, finish your 3-question sprint (3 min), or Keep going for more questions.",
     },
     {
       step: "05",
-      title: "Review Your Question-by-Question Report",
+      title: "Review Your 1–10 Rubric Report",
       detail:
-        "Inspect overall rating, per-question feedback, your recorded answer, and an ideal expected answer breakdown to close knowledge gaps before real hiring loops.",
+        "Inspect overall score, per-question feedback, covered points, and ideal expected answer comparisons tied directly back to PrepSpaces courses.",
     },
   ],
   audiences: [
@@ -135,89 +173,135 @@ export const AI_INTERVIEW_PAGE = {
   ],
   differentiators: [
     {
-      title: "Tied Directly to 216 Engineering Modules",
+      title: `Tied Directly to ${generatedManifest.counts.interviewModuleCount} Interview Modules (${generatedManifest.counts.moduleCount} Course Modules)`,
       detail:
         "Unlike generic question generators, every PrepSpaces interview question maps to structured technical modules you can immediately open and study afterward.",
     },
     {
-      title: "Non-Repeating Question Diversity",
+      title: "Fast 3-Question Sprints + Keep Going",
       detail:
-        "Each 7-question session applies semantic similarity checks and session history filtering so repeated practice loops surface fresh topics and edge cases.",
+        "Focused 3-question (3-minute) sessions prevent interview fatigue while applying semantic checks so you can always Keep going up to 5 or 7 questions.",
     },
     {
-      title: "Audio + Always-Visible Text Accessibility",
+      title: "Voice OR Zero-Permission Text Mode",
       detail:
-        "Questions play aloud across desktop and mobile browsers (with neural TTS and browser speech fallback) while remaining readable on screen at every step.",
+        "Questions can play aloud with neural TTS + live speech-to-text, or you can practice silently anywhere in Text-Only Mode with zero microphone or camera setup.",
     },
     {
-      title: "Free Access After Simple Student Sign-In",
+      title: "Try Question 1 Before Signing In",
       detail:
-        "Create a free student account via Google or email to launch interviews, preserve progress reports, and review expected answers without paywalls.",
+        "Experience a real interview question and see instant Question 1 scoring before creating a free account with Google to save your full report.",
     },
   ],
   faqs: [
     {
       question: "What is an AI interview?",
       answer:
-        "An AI interview is an automated mock or screening interview led by artificial intelligence software that asks structured questions, listens to or transcribes a candidate's spoken responses, and evaluates clarity and technical accuracy against a scoring rubric.",
+        "An AI interview is an automated mock or screening interview led by artificial intelligence software that asks structured questions, evaluates spoken or written responses, and grades clarity and technical accuracy against a scoring rubric.",
     },
     {
       question: "How does an AI interview work on PrepSpaces?",
       answer:
-        "On PrepSpaces, you sign in with a free student account, choose one of 10 engineering tracks (or a specific module), run a quick browser camera and microphone check, and enter a 7-question voice interview. Each question is spoken aloud and shown on screen, your spoken answer is transcribed, and an automated evaluator scores each response from 1 to 10 with ideal answer feedback.",
+        "Choose a track and experience level in two taps, start in voice mode or text-only mode, and answer Question 1 free without signing in to see an instant Q1 feedback summary. Sign in free with Google to save your session and finish the 3-question sprint (with a Keep going option).",
     },
     {
       question: "How can I practice technical interviews online for free?",
       answer:
-        "You can study all 216 engineering modules across System Design, AI Engineering, Operating Systems, Networks, Cybersecurity, DevOps, Cloud, Machine Learning, Data Engineering, and Blockchain openly on PrepSpaces, and sign in with a free student account at prepspaces.com/interview to run voice-based AI mock interviews.",
+        "All learning modules, concepts, and guides are open without login, and you can jump straight into prepspaces.com/interview to practice Question 1 free right away (voice or text, no credit card needed).",
     },
     {
-      question: "What makes PrepSpaces useful as a free AI interview practice platform?",
+      question: "Do I need a webcam or microphone to start?",
       answer:
-        "PrepSpaces combines university-informed technical curricula directly with an interactive AI mock interviewer. Instead of disconnected trivia, candidates receive non-repeating 7-question sessions tied to concrete modules, instant 1–10 rubric feedback, and ideal expected answers they can verify in the companion lessons.",
+        "No. Webcam preview is optional and off by default, and if you do not have a microphone or prefer quiet environments you can click 'Use text instead' to run the full mock interview purely by typing.",
     },
     {
       question: "Can AI conduct mock interviews with spoken questions and evaluation?",
       answer:
-        "Yes. PrepSpaces delivers spoken interview prompts using text-to-speech playback across desktop and mobile browsers, captures spoken responses via microphone transcription, and produces structured rubric feedback and an overall session report.",
+        "Yes. PrepSpaces delivers spoken interview prompts using text-to-speech playback across desktop and mobile browsers, captures spoken responses via microphone transcription (audio is processed transiently in-session and not stored persistently), and produces structured rubric feedback.",
     },
     {
       question: "How can students and freshers practice job interviews with AI?",
       answer:
-        "Students and freshers can start by selecting foundational tracks such as Operating Systems, Computer Networks, Machine Learning, or Cloud Computing on a single-module scope to build confidence, then switch to All Modules for comprehensive mock interview rounds.",
+        "Students and freshers can start by selecting Entry level on foundational tracks such as Operating Systems, Computer Networks, Machine Learning, or System Design on a single-module scope to build confidence step by step.",
     },
     {
       question: "How should candidates prepare for technical interviews?",
       answer:
-        "Effective preparation combines understanding core mechanisms and trade-offs with practicing verbal explanations aloud. Studying a curriculum module first and immediately running a focused AI mock interview exposes whether you can recall assumptions, failure modes, and quantitative reasoning without notes.",
+        "Effective preparation combines understanding core mechanisms and trade-offs with practicing clear explanations out loud or in writing. Studying a curriculum module first and clicking 'Take a mock interview on this module' highlights blind spots right away.",
     },
     {
       question: "Which topics and courses are supported in PrepSpaces AI Mock Interviews?",
       answer:
-        "All 10 flagship PrepSpaces tracks are unlocked for AI interviews: AI Engineering & Generative AI, System Design, Operating Systems, Computer Networks, Cybersecurity, DevOps & SRE, Cloud Computing, Machine Learning, Data Engineering, and Blockchain Technology.",
+        `All ${generatedManifest.counts.interviewTrackCount} flagship engineering interview tracks (${generatedManifest.counts.interviewModuleCount} modules) have dedicated mock interview rooms: AI Engineering & Generative AI, System Design, Operating Systems, Computer Networks, Cybersecurity, DevOps & SRE, Cloud Computing, Machine Learning, Data Engineering, and Blockchain Technology.`,
     },
   ],
+  rubricCriteria: [
+    {
+      criterion: "Relevance",
+      scale: "1–10",
+      whatIsChecked: "Directly answers the interview prompt and covers expected technical focus areas rather than drifting off-topic.",
+    },
+    {
+      criterion: "Technical Correctness",
+      scale: "1–10",
+      whatIsChecked: "Accuracy of underlying computer science, systems, data, or security facts and cause-and-effect reasoning.",
+    },
+    {
+      criterion: "Depth",
+      scale: "1–10",
+      whatIsChecked: "Concrete examples, quantitative constraints, edge cases, and architectural trade-offs instead of surface buzzwords.",
+    },
+    {
+      criterion: "Clarity",
+      scale: "1–10",
+      whatIsChecked: "Logical progression from high-level definition through execution flow and failure handling.",
+    },
+    {
+      criterion: "Communication",
+      scale: "1–10",
+      whatIsChecked: "Confidence, engineering vocabulary, pacing, and low filler-word density ('um', 'uh', 'like' in spoken mode).",
+    },
+  ],
+  comparisonTable: {
+    caption: "Comparison of PrepSpaces AI Mock Interviews vs Peer Mocks vs Human Coach Sessions",
+    headers: ["Dimension", "PrepSpaces AI Mock Interview", "Peer / Friend Mock Interview", "Paid Human Coach / Agency"],
+    rows: [
+      ["Price & Trial Access", "Free ($0); open courses and Question 1 mock preview without login", "Free via mutual time-swap", "Paid per session; requires scheduling and payment"],
+      ["Availability & Session Length", "On-demand 24/7 in browser; default 3-question sprint (3 min, Keep going up to 7)", "Scheduled around partner timezone (45–60 min)", "Booked days ahead (45–60 min)"],
+      ["Mic, Webcam & Text Options", "Spoken voice mode (optional camera off by default) OR zero-permission Text-Only Mode", "Live audio/video call required", "Live audio/video call required"],
+      ["Scoring & Written Recap", "Instant 1–10 scores across 5 rubric criteria, covered/missed points, and expected answer", "Subjective verbal notes depending on peer experience", "Detailed human feedback after session ends"],
+      ["Connected Study Material", `Directly linked to ${generatedManifest.counts.trackCount} courses (${generatedManifest.counts.moduleCount} modules) & ${generatedManifest.counts.conceptCount} concept pages`, "External problem sheets", "Varies by coach notes"],
+    ],
+  },
 };
 
 export const ABOUT_PAGE = {
   route: "/about",
-  title: "About PrepSpaces — AI Interview Practice & Open Engineering Curriculum",
+  title: "About PrepSpaces: AI Interviews & Courses | PrepSpaces",
   description:
-    "Learn about PrepSpaces: our mission to make rigorous systems engineering education and realistic voice-based AI mock interview practice accessible to students and engineers.",
-  keywords:
-    "About PrepSpaces, PrepSpaces AI Interview, technical interview education, computer science curriculum platform, engineering mock interviews",
+    "Learn how PrepSpaces combines free systems engineering courses, concise concept guides, and AI mock interviews with 1–10 rubric scoring.",
   missionSummary:
-    "PrepSpaces (prepspaces.com) is a technical career learning workspace and AI interview practice platform built for computer science students, freshers, and working software engineers.",
+    "PrepSpaces (prepspaces.com) is an open technical learning workspace and live AI mock interview platform built for computer science students, freshers, and practicing engineers. Candidates read structured engineering tracks free without logging in and immediately verify spoken or written fluency across 10 interview tracks with a 5-criteria 1–10 rubric.",
+  whatIsPrepSpacesEntity: {
+    heading: "What Is PrepSpaces?",
+    summary: `PrepSpaces is a browser-based engineering interview preparation platform combining ${generatedManifest.counts.trackCount} technical courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides across ${generatedManifest.counts.conceptCategoryCount} topic hubs, ${generatedManifest.counts.guideCount} interview playbooks, and voice or text AI mock interviews.`,
+    workflowSteps: [
+      "Browse any public course module, concept guide, or interview playbook free with no registration required.",
+      "Click Start a free mock interview (2 min) or take a module-linked mock round in Voice Mode or zero-permission Text-Only Mode.",
+      "Answer Question 1 as a guest before signing in to inspect an instant 1–10 feedback card, then sign in free with Google or email to save reports and finish the 3-question sprint.",
+      "Review covered concepts, missed technical points, ideal expected answers, and study the linked course module or concept deep dive.",
+    ],
+  },
   pillars: [
     {
       title: "Depth-First Technical Curricula",
       detail:
-        "PrepSpaces publishes 10 structured engineering masterclasses spanning 216 modules across System Design, Operating Systems, Computer Networks, AI/GenAI, Machine Learning, Data Engineering, Cloud, DevOps & SRE, Cybersecurity, and Blockchain.",
+        `PrepSpaces publishes ${BRAND_INFO.trackCount} structured engineering tracks spanning ${BRAND_INFO.totalModuleCount} modules across System Design, Operating Systems, Computer Networks, AI/GenAI, Machine Learning, Data Engineering, Backend, Frontend, Data Analytics, Data Science, Cloud, DevOps & SRE, Cybersecurity, and Blockchain.`,
     },
     {
-      title: "Voice-Driven AI Mock Interviews",
+      title: "Voice & Text AI Mock Interviews",
       detail:
-        "Our live interview engine lets signed-in learners apply what they study under realistic speaking pressure: 7 distinct questions per loop, audio prompts, speech-to-text capture, proctoring awareness, and 1–10 rubric feedback with expected answer comparisons.",
+        "Our live interview engine lets learners test what they study right away: answer Question 1 free before signing in, speak aloud or type without a mic or webcam, and complete 3-question sprints (with Keep going option) graded on a 1–10 rubric.",
     },
     {
       title: "People-First & Grounded Standards",
@@ -227,9 +311,10 @@ export const ABOUT_PAGE = {
   ],
   platformFacts: [
     { label: "Official Domain", value: "https://prepspaces.com" },
-    { label: "Unlocked Interview Courses", value: "10 Technical Tracks (216 Modules)" },
-    { label: "Interview Session Format", value: "7 Non-Repeating Questions • Spoken Voice + Text • 1–10 Rubric Report" },
-    { label: "Curriculum Access", value: "Open Public Modules • Free Student Account for Interview Practice" },
+    { label: "Learning Curriculum", value: `${generatedManifest.counts.trackCount} Tracks (${generatedManifest.counts.moduleCount} Modules)` },
+    { label: "Unlocked Interview Courses", value: `${generatedManifest.counts.interviewTrackCount} Interview Tracks (${generatedManifest.counts.interviewModuleCount} Modules)` },
+    { label: "Interview Session Format", value: "3-Question Sprint (Keep Going up to 7) • Voice or Text • 1–10 Rubric" },
+    { label: "Guest Trial Access", value: "Open Public Modules • Question 1 Mock Interview Free Before Sign-In" },
     { label: "Contact & Community", value: "support@prepspaces.com • @prepspaces (Instagram)" },
   ],
 };
@@ -241,46 +326,61 @@ export const INTERVIEW_GUIDES = [
     category: "AI Interview Practice",
     readTime: "7 min read",
     publishedDate: "2026-11-25",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "How to Prepare for an AI Mock Interview (Complete Candidate Guide)",
-    metaTitle: "How to Prepare for an AI Mock Interview | PrepSpaces Guide",
+    metaTitle: "How to Prepare for an AI Mock Interview | PrepSpaces",
     description:
-      "Learn how AI interviews evaluate spoken answers, how to structure concise technical explanations for voice transcription, and how to score higher using rubric-focused practice.",
-    keywords:
-      "AI interview preparation, how to prepare for AI interview, AI mock interview tips, voice AI interview practice, technical interview rubric",
+      "Structure spoken answers cleanly for AI mock interviews, improve transcription clarity, and raise your 1–10 rubric score with targeted practice.",
     directAnswer:
-      "To prepare effectively for an AI mock interview, treat the session like a live engineering discussion: test your microphone in a quiet room, lead every answer with a 1-sentence core definition before diving into mechanisms and trade-offs, speak clearly in complete clauses for accurate transcription, and verify weak spots afterward against ideal expected answers.",
+      "To prepare effectively for an AI mock interview, treat the session like a live engineering discussion: test your microphone or choose Text-Only Mode, lead every answer with a 1-sentence core definition before explaining mechanisms and trade-offs, speak in clear clauses, and verify gaps against ideal expected answers.",
     keyTakeaways: [
       "Answer structure matters more than speed: State the definition, explain the mechanism, and name one real-world trade-off or failure mode.",
       "Avoid vague filler words when using speech-to-text—concrete nouns (e.g., 'page table', 'raft quorum', 'RAG reranker') improve rubric matching.",
       "Warm up on a single curriculum module before switching to 'All Modules' full-track sessions.",
     ],
+    steps: [
+      "Pick one focused module or track on prepspaces.com/interview and set Entry, Mid, or Senior level.",
+      "Use Voice Mode (with our pre-permission explanation) or pick 'Use text instead' in quiet environments.",
+      "Answer Question 1 free before signing in: deliver a 1-sentence definition, step-by-step mechanism, and one trade-off.",
+      "Compare covered points vs missed points on your scorecard, then review the linked concept page or module.",
+    ],
     sections: [
       {
-        heading: "1. Understand How AI Interview Evaluators Grade Responses",
+        heading: "How Do AI Interview Evaluators Grade Responses?",
         paragraphs: [
-          "Unlike multiple-choice quizzes, a modern technical AI interview evaluates unstructured spoken reasoning. Automated evaluators look for whether your answer directly addresses the question prompt, names the underlying technical mechanisms accurately, and explains why one design choice outperforms another under constraints.",
-          "Shallow keyword-dropping without explanation typically receives mid-range scores, while answers that combine accurate terminology with cause-and-effect reasoning earn top rubric scores.",
+          "Unlike multiple-choice quizzes, a modern technical AI interview evaluates unstructured spoken reasoning. Automated evaluators check Relevance, Technical Correctness, Depth, Clarity, and Communication across the 1–10 rubric scale.",
+          "Shallow keyword-dropping without explanation typically receives mid-range scores, while answers that combine accurate terminology with cause-and-effect reasoning earn higher rubric scores.",
         ],
       },
       {
-        heading: "2. Use a Repeatable 4-Part Spoken Answer Framework",
+        heading: "What Repeatable 4-Part Spoken Answer Framework Works Best?",
         paragraphs: [
-          "When answering a technical prompt out loud, silent pauses can feel longer than they are. Using a predictable verbal outline keeps your response concise and easy for both human interviewers and speech-to-text engines to parse:",
+          "When answering a technical prompt out loud, silent pauses can feel longer than they are. Using a predictable verbal outline keeps your response concise and easy for speech-to-text capture and rubric evaluation:",
           "First, give a crisp 1-sentence direct answer. Second, walk through how the mechanism works step by step. Third, highlight quantitative limits or trade-offs (latency, memory, throughput, consistency). Fourth, give a brief concrete example or failure scenario.",
         ],
       },
       {
-        heading: "3. Hardware & Audio Readiness Before Entering the Room",
+        heading: "How Should You Check Audio Readiness or Switch to Text Mode?",
         paragraphs: [
-          "Poor microphone gain, background echo, or speaker feedback can clip technical words during Whisper speech capture. Always confirm your mic signal in preflight, wear headphones when listening to spoken AI prompts, and pause briefly after finishing your thought before submitting.",
+          "Poor microphone gain or speaker echo can clip technical words during speech capture. Always confirm your mic signal in preflight, wear headphones when listening to spoken prompts, or click 'Use text instead' anytime to run a zero-permission typed session.",
         ],
       },
       {
-        heading: "4. Turn Every Report Score Into Targeted Study",
+        heading: "How Do You Turn Every Report Score Into Targeted Study?",
         paragraphs: [
-          "Your post-interview score is only half the value. Compare your spoken transcript side by side with the Ideal Expected Answer shown in the PrepSpaces report, identify missing concepts, review the matching curriculum module, and run a follow-up interview session to verify retention.",
+          "Your post-interview score is only half the value. Compare your transcript side by side with the Ideal Expected Answer shown in the PrepSpaces report, identify missed concepts, open the matching curriculum module, and run a follow-up interview session to verify retention.",
         ],
       },
+    ],
+    relatedConcepts: [
+      "/concepts/system-design/cache-aside-vs-write-through",
+      "/concepts/ai/rag-architecture-chunking-reranking",
+      "/concepts/os/processes-vs-threads",
+    ],
+    relatedModules: [
+      { title: "System Design Fundamentals & Architecture", route: "/learning/system-design/architecture" },
+      { title: "AI Engineering Foundations & Python", route: "/learning/ai" },
     ],
     recommendedTrack: { label: "Launch Live AI Mock Interview", to: "/interview", secondaryLabel: "Explore AI Interview Platform", secondaryTo: "/ai-interview" },
     citations: [
@@ -292,46 +392,204 @@ export const INTERVIEW_GUIDES = [
     slug: "how-ai-mock-interviews-work",
     route: "/guides/how-ai-mock-interviews-work",
     category: "AEO & Technology",
-    readTime: "6 min read",
+    readTime: "7 min read",
     publishedDate: "2026-11-25",
-    title: "What Is an AI Interview and How Does It Work?",
-    metaTitle: "What Is an AI Interview? How Automated Mock Interviews Work | PrepSpaces",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
+    title: "How Does the PrepSpaces AI Mock Interview Work & Get Scored?",
+    metaTitle: "How AI Mock Interviews Work & Are Scored | PrepSpaces",
     description:
-      "Clear explanation of how AI interviews work end to end: dynamic question selection, spoken audio synthesis, speech-to-text transcription, anti-repetition guards, and rubric evaluation.",
-    keywords:
-      "what is an AI interview, how does AI interview work, automated interview evaluation, AI mock interview technology, PrepSpaces",
+      "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and score answers on a 5-part rubric.",
     directAnswer:
-      "An AI interview is an interactive evaluation workflow where language and speech models conduct a structured Q&A session. On PrepSpaces, it combines dynamic non-repeating question selection across 216 technical modules, spoken voice playback, Whisper-based speech transcription, and automated rubric grading on a 1–10 scale.",
+      `PrepSpaces AI mock interviews select non-repeating questions across ${generatedManifest.counts.interviewTrackCount} engineering tracks (${generatedManifest.counts.interviewModuleCount} interview modules), deliver prompts via neural speech playback and on-screen text, capture voice or typed answers (without storing raw server audio), and grade every response from 1–10 across five rubric criteria.`,
     keyTakeaways: [
-      "Three core components power spoken AI interviews: question orchestration, audio I/O (TTS + ASR transcription), and rubric-aligned LLM evaluation.",
-      "Good platforms preserve question text visibly even if device audio is muted or interrupted.",
-      "Comparing candidate transcripts against focus-area criteria produces actionable feedback instead of opaque pass/fail scores.",
+      "Three core stages power every round: anti-repeat question allocation, dual voice/text capture, and 5-criteria rubric grading.",
+      "Question 1 is open to guests before login so candidates can verify question quality and feedback speed first.",
+      "Blank or <3-word skips record 0/10 locally without hallucinating credit, while valid answers receive covered/missed point breakdowns.",
+    ],
+    steps: [
+      "Select any of the 10 interview tracks (full-course or single module M01–M24) and difficulty level.",
+      "Choose Voice Mode (browser Web Speech API / neural TTS with optional off-by-default camera) or zero-permission Text-Only Mode.",
+      "Answer Question 1 without signing in to preview your immediate rubric summary, then sign in free with Google to complete Q2–Q3 (and optionally Keep going up to 7).",
+      "Inspect your final report with overall rating, letter grade (A/B/C/F), covered vs missed points, and ideal expected answer comparisons.",
     ],
     sections: [
       {
-        heading: "What Happens Inside an AI Interview Pipeline",
+        heading: "How Does Question Allocation Avoid Repetition?",
         paragraphs: [
-          "When a session starts, the backend selects questions mapped to the chosen course and difficulty curve while filtering against previously asked fingerprints so consecutive sessions remain fresh.",
-          "During the live loop, text-to-speech synthesis reads each prompt aloud while the full prompt and expected focus context remain visible on screen—ensuring accessibility across mobile Safari, Android Chrome, and desktop browsers.",
+          "When a session initializes, the question engine tracks previously allocated question IDs in session history (`prepspaces_allocated_question_ids`) across selected course modules (`M01–M24`) and adjusts follow-up questions conversationally based on transcribed responses.",
+          "Prompts remain visible on screen with expected focus cues while spoken playback runs, protecting comprehension on desktop and mobile browsers alike.",
         ],
       },
       {
-        heading: "From Microphone Audio to Rubric Score",
+        heading: "How Are Voice and Text Inputs Processed Privately?",
         paragraphs: [
-          "As the candidate responds verbally, audio is captured cleanly after the AI stops speaking to avoid echo feedback. Speech-to-text transcription converts spoken engineering explanations into text, which is evaluated against technical correctness, clarity, and concept coverage.",
+          "In Voice Mode, microphone capture waits until the AI prompt finishes speaking plus echo-decay headroom so speaker audio does not pollute the candidate transcript. Audio transcription runs in-session via Web Speech capture without persisting raw audio files on PrepSpaces servers.",
+          "Candidates without a working microphone or in quiet spaces can click 'Use text instead' at setup or mid-session without losing progress.",
         ],
       },
       {
-        heading: "Why AI Mock Interviews Complement Peer Practice",
+        heading: "How Does the Scoring Pipeline Grade Each Answer?",
         paragraphs: [
-          "Scheduling human peers for mock interviews across specialized topics—such as Raft consensus, Linux virtual memory, or QLoRA fine-tuning—is slow. AI mock interviews make unlimited structured repetition available immediately after studying a module.",
+          "Submitted transcripts with 3 or more words are evaluated primarily via Groq (Llama 3.3 70B Versatile, low temperature 0.2 structured JSON) with key rotation and resilient Cloudflare Workers AI / deterministic local rubric fallbacks across Relevance, Technical Correctness, Depth, Clarity, and Communication (1–10 scale).",
         ],
       },
     ],
-    recommendedTrack: { label: "See PrepSpaces AI Interview Architecture", to: "/ai-interview", secondaryLabel: "Open System Design Course", secondaryTo: "/learning/system-design" },
+    relatedConcepts: [
+      "/concepts/data-science/ab-testing-statistical-power",
+      "/concepts/ai/rag-architecture-chunking-reranking",
+      "/concepts/backend/rest-api-design",
+    ],
+    relatedModules: [
+      { title: "AI Engineering Foundations & Python", route: "/learning/ai" },
+      { title: "Backend API Design & Validation", route: "/learning/backend-engineering/http-api-design" },
+    ],
+    recommendedTrack: { label: "Read Full 1–10 Scoring Rubric", to: "/guides/ai-mock-interview-scoring-rubric", secondaryLabel: "Start Free Mock Q1", secondaryTo: "/interview" },
     citations: [
       { label: "W3C Web Speech & Media Capture Standards", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" },
       { label: "NIST AI Risk Management Framework Overview", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
+    ],
+  },
+  {
+    slug: "ai-mock-interview-scoring-rubric",
+    route: "/guides/ai-mock-interview-scoring-rubric",
+    category: "Evaluation & Scoring",
+    readTime: "6 min read",
+    publishedDate: "2026-12-03",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
+    title: "AI Mock Interview Scoring Rubric: 5 Criteria & Grade Bands",
+    metaTitle: "AI Interview Scoring Rubric (1–10 Scale) | PrepSpaces",
+    description:
+      "Understand how PrepSpaces grades mock interview answers from 1–10 across Relevance, Technical Correctness, Depth, Clarity, and Communication.",
+    directAnswer:
+      "PrepSpaces scores every mock interview answer from 1 to 10 across five unweighted criteria—Relevance, Technical Correctness, Depth, Clarity, and Communication—while skipping blank or under-3-word inputs cleanly at 0/10. Session averages map to transparent overall ratings and letter grades (A at >=8.5, B at >=7.0, C at >=5.0, F below 5.0).",
+    keyTakeaways: [
+      "Memorized buzzwords without concrete trade-offs rarely score above 6/10 because Depth is graded explicitly.",
+      "Voice Mode transcripts also check verbal pacing and filler words ('um', 'uh', 'like') inside the Communication criterion.",
+      "Every question card returns Covered Points, Missed Points, Strengths, Improvements, and an Expected Answer alongside scores.",
+    ],
+    steps: [
+      "Ensure every submitted response clearly addresses the question prompt with more than superficial keywords.",
+      "Name mechanisms and concrete trade-offs (e.g., throughput vs tail latency, consistency vs availability) to maximize Technical Correctness and Depth.",
+      "Organize points aloud cleanly (definition -> flow -> edge case) to keep Clarity and Communication at 8–10.",
+      "Audit Missed Points inside the post-session report and jump directly back to the paired PrepSpaces module.",
+    ],
+    tables: [
+      {
+        heading: "PrepSpaces 5-Criteria Interview Evaluation Rubric (1–10 Scale)",
+        caption: "Exact criteria implemented in the PrepSpaces evaluation service",
+        headers: ["Criterion", "Scale", "What Evaluators Measure"],
+        rows: [
+          ["Relevance", "1–10", "Directly answers the asked question and covers expected focus points instead of drifting."],
+          ["Technical Correctness", "1–10", "Factual accuracy across CS, architecture, database, cloud, security, or data concepts."],
+          ["Depth", "1–10", "Concrete examples, failure modes, edge cases, and quantified engineering trade-offs."],
+          ["Clarity", "1–10", "Logical progression from high-level summary to implementation detail."],
+          ["Communication", "1–10", "Confidence, crisp technical vocabulary, pacing, and low filler-word frequency in voice answers."],
+        ],
+      },
+      {
+        heading: "Overall Session Grade Mapping & Edge-Case Rules",
+        caption: "Deterministic session scoring boundaries on PrepSpaces",
+        headers: ["Score / Condition", "Outcome", "How It Is Handled"],
+        rows: [
+          ["< 3 words / skipped", "0 / 10 (Skipped Filter)", "Skips LLM call cleanly and records 'No answer provided' with missed expectations listed."],
+          ["Honest uncertainty (< 15 words)", "2 / 10 (Clarification Filter)", "Credits honest scope boundaries (Clarity/Communication 5) while flagging knowledge gap to review."],
+          ["Overall >= 8.5", "Grade A", "Strong technical accuracy, deep trade-offs, and clear delivery."],
+          ["Overall 7.0 – 8.4", "Grade B", "Solid core answer with one or two missed edge cases or optimization points."],
+          ["Overall 5.0 – 6.9", "Grade C", "Partial conceptual recall lacking depth, structure, or concrete examples."],
+          ["Overall < 5.0", "Grade F", "Major technical inaccuracies or incomplete responses requiring module revision."],
+        ],
+      },
+    ],
+    sections: [
+      {
+        heading: "Why Does Separation Into 5 Criteria Matter for Candidates?",
+        paragraphs: [
+          "Single-number feedback hides why an answer failed. Separating Technical Correctness from Clarity and Communication lets strong engineers spot rambling delivery quickly—and lets articulate speakers spot missing technical edge cases immediately.",
+        ],
+      },
+      {
+        heading: "How Does Resilient Multi-Tier Evaluation Prevent Dropped Reports?",
+        paragraphs: [
+          "During peak interview traffic, PrepSpaces rotates across configured LLM evaluation keys, falls back seamlessly to Cloudflare Workers AI, and preserves a deterministic local keyword-and-structure rubric evaluator so candidates always receive feedback without losing answers.",
+        ],
+      },
+    ],
+    relatedConcepts: [
+      "/concepts/system-design/consistent-hashing",
+      "/concepts/backend/rest-api-design",
+      "/concepts/data-analytics/kpi-trees-cohort-retention",
+    ],
+    relatedModules: [
+      { title: "System Design Databases & Storage", route: "/learning/system-design/databases" },
+      { title: "Operating Systems Concurrency & Sync", route: "/learning/os/concurrency" },
+    ],
+    recommendedTrack: { label: "Test Yourself on Question 1 Free", to: "/interview", secondaryLabel: "Compare vs Traditional Mocks", secondaryTo: "/guides/prepspaces-vs-traditional-mock-interviews" },
+    citations: [
+      { label: "PrepSpaces AI Interview Platform Overview", url: "https://prepspaces.com/ai-interview" },
+      { label: "PrepSpaces Privacy Commitments", url: "https://prepspaces.com/privacy-policy" },
+    ],
+  },
+  {
+    slug: "prepspaces-vs-traditional-mock-interviews",
+    route: "/guides/prepspaces-vs-traditional-mock-interviews",
+    category: "Platform Comparison",
+    readTime: "6 min read",
+    publishedDate: "2026-12-03",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
+    title: "PrepSpaces vs Traditional Mock Interviews: Which Should You Use?",
+    metaTitle: "PrepSpaces vs Traditional Mock Interviews | PrepSpaces",
+    description:
+      "Compare PrepSpaces free AI mock interviews with peer practice and paid human coaches across cost, scheduling, feedback rubric, and study links.",
+    directAnswer:
+      "PrepSpaces AI mock interviews replace slow scheduling and subjective notes with instant, free 3-question sprints grounded in 216 curriculum interview modules and a 5-criteria 1–10 rubric. Use PrepSpaces daily for rapid repetition and blind-spot checks, then add human peer or mentor mocks before final onsite panels for whiteboard rapport and culture calibration.",
+    keyTakeaways: [
+      "PrepSpaces removes cold-start friction: Question 1 starts immediately in browser Voice or Text-Only Mode with zero credit card or booking.",
+      "Human coaches remain valuable for company-specific cultural nuance, while PrepSpaces excels at unlimited foundational and systems repetition.",
+      "Module-linked mock rounds mean every weak score routes straight back to the exact PrepSpaces lesson explaining the gap.",
+    ],
+    steps: [
+      "Weeks 1–3: Study 2 curriculum modules per session and run single-module PrepSpaces AI sprints to verify fluency right away.",
+      "Weeks 4–5: Switch to full-track 'All Modules' interviews across System Design, OS, Networks, AI, or Data Engineering.",
+      "Final Week: Run 1–2 timed human peer or senior mentor mocks once your PrepSpaces rubric scores consistently average 8+.",
+    ],
+    tables: [
+      {
+        heading: "Side-by-Side Comparison: PrepSpaces vs Peer vs Human Coach Mocks",
+        caption: "Factual workflow comparison across mock interview formats",
+        headers: ["Comparison Dimension", "PrepSpaces AI Mock Interview", "Peer / Study Partner Mock", "Human Coach / Paid Mock"],
+        rows: AI_INTERVIEW_PAGE.comparisonTable.rows,
+      },
+    ],
+    sections: [
+      {
+        heading: "When Is PrepSpaces AI Practice Better Than Traditional Mocks?",
+        paragraphs: [
+          "Early in interview preparation, wasting a peer's or coach's 60-minute slot on forgotten OS concepts, TCP handshake states, or SQL window syntax yields low leverage. PrepSpaces lets candidates test Question 1 immediately right after finishing any lesson, fix obvious gaps privately without social pressure, and verify voice or typed fluency on demand.",
+        ],
+      },
+      {
+        heading: "When Should Candidates Still Do Human Mock Interviews?",
+        paragraphs: [
+          "Real engineering panels involve spontaneous interruptions, interactive whiteboard sketching, and team culture dynamics. Once PrepSpaces rubric reports show strong accuracy and structured clarity, running a couple of human mock sessions helps polish interpersonal rapport before final onsite rounds.",
+        ],
+      },
+    ],
+    relatedConcepts: [
+      "/concepts/os/deadlocks",
+      "/concepts/networks/tcp-vs-udp",
+      "/concepts/system-design/cap-theorem",
+    ],
+    relatedModules: [
+      { title: "Operating Systems Advanced Sync & Deadlocks", route: "/learning/os/advanced-sync" },
+      { title: "Computer Networks TCP & Congestion", route: "/learning/networks/tcp" },
+    ],
+    recommendedTrack: { label: "Start Free 2-Min Mock Interview", to: "/interview", secondaryLabel: "Inspect 1–10 Scoring Rubric", secondaryTo: "/guides/ai-mock-interview-scoring-rubric" },
+    citations: [
+      { label: "PrepSpaces AI Interview Practice", url: "https://prepspaces.com/ai-interview" },
+      { label: "MIT OpenCourseWare Systems Resources", url: "https://ocw.mit.edu/" },
     ],
   },
   {
@@ -340,18 +598,23 @@ export const INTERVIEW_GUIDES = [
     category: "Engineering Roadmap",
     readTime: "8 min read",
     publishedDate: "2026-11-25",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "How to Prepare for Technical Interviews: Structured 6-Week Roadmap",
-    metaTitle: "How to Prepare for Technical Interviews (6-Week Roadmap) | PrepSpaces",
+    metaTitle: "6-Week Technical Interview Prep Roadmap | PrepSpaces",
     description:
-      "A practical multi-domain roadmap for software, backend, cloud, and AI interviews covering OS internals, networking, system design, and AI mock interview checkpoints.",
-    keywords:
-      "how to prepare for technical interviews, technical interview preparation roadmap, software engineering study plan, system design preparation, PrepSpaces",
+      "Follow a 6-week technical interview roadmap across OS, networks, system design, cloud, and AI mock interviews before your engineering loop.",
     directAnswer:
       "To prepare for technical interviews systematically, divide your study into weekly domain blocks—Core CS Internals (OS & Networks), Distributed System Design, Domain Specialization (AI/ML, Cloud, DevOps, Security, or Data), and timed spoken mock interviews—verifying each block aloud rather than passively rereading notes.",
     keyTakeaways: [
       "Passive reading creates an illusion of mastery; explaining mechanisms out loud reveals gaps immediately.",
       "Pair every 2–3 studied modules with a targeted module-level AI mock interview before moving on.",
       "In Weeks 5–6, switch to randomized All-Modules mock sessions to build context-switching stamina.",
+    ],
+    steps: [
+      "Weeks 1–2: Study Operating Systems & Computer Networks modules and practice Entry/Mid single-module interviews.",
+      "Weeks 3–4: Master Distributed System Design, storage engines, and replication trade-offs.",
+      "Weeks 5–6: Focus on AI Engineering, ML, Cloud, DevOps, Data, or Security tracks with All-Modules mock sprints.",
     ],
     sections: [
       {
@@ -369,11 +632,20 @@ export const INTERVIEW_GUIDES = [
       {
         heading: "Weeks 5–6: Domain Mastery & Comprehensive Mock Loops",
         paragraphs: [
-          "Deepen your target specialization—AI Engineering & RAG, Machine Learning, Data Engineering lakehouses, Cloud/DevOps Kubernetes & IaC, or Cybersecurity—and run full 7-question All-Modules mock interviews on PrepSpaces every 48 hours, auditing each report's expected answers.",
+          "Deepen your target specialization—AI Engineering & RAG, Machine Learning, Data Engineering lakehouses, Cloud/DevOps Kubernetes & IaC, or Cybersecurity—and run All-Modules 3-question sprints (extending via Keep going up to 7) on PrepSpaces every 48 hours, auditing each report's expected answers.",
         ],
       },
     ],
-    recommendedTrack: { label: "Browse All 10 Masterclasses", to: "/learning", secondaryLabel: "Practice All-Modules Interview", secondaryTo: "/ai-interview" },
+    relatedConcepts: [
+      "/concepts/os/virtual-memory-paging",
+      "/concepts/system-design/raft-consensus",
+      "/concepts/cloud/vpc-subnets-nat",
+    ],
+    relatedModules: [
+      { title: "Operating Systems Virtual Memory", route: "/learning/os/virtual-memory" },
+      { title: "System Design Consensus & Raft", route: "/learning/system-design/consensus" },
+    ],
+    recommendedTrack: { label: `Browse All ${generatedManifest.counts.trackCount} Masterclasses`, to: "/learning", secondaryLabel: "Practice All-Modules Interview", secondaryTo: "/ai-interview" },
     citations: [
       { label: "MIT OpenCourseWare Systems Engineering", url: "https://ocw.mit.edu/" },
       { label: "IETF RFC Protocol Archive", url: "https://datatracker.ietf.org/" },
@@ -385,12 +657,12 @@ export const INTERVIEW_GUIDES = [
     category: "Communication & HR",
     readTime: "7 min read",
     publishedDate: "2026-11-25",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "HR & Behavioral Interview Questions: How to Structure High-Trust Answers",
-    metaTitle: "HR & Behavioral Interview Questions Guide (STAR Method) | PrepSpaces",
+    metaTitle: "HR & Behavioral Interview STAR Guide | PrepSpaces",
     description:
-      "Learn how to answer HR and behavioral interview questions clearly using the STAR framework, quantify engineering impact, and avoid common pitfalls in fresher and experienced rounds.",
-    keywords:
-      "HR interview questions, behavioral interview questions, STAR method interview answers, job interview communication, interview questions for freshers",
+      "Answer HR and behavioral interview questions with the STAR framework, quantify engineering impact, and avoid common mistakes in tech rounds.",
     directAnswer:
       "Answer HR and behavioral interview questions using the STAR method—briefly frame the Situation and Task (20%), spend most of your time on the specific Actions you personally executed and trade-offs you weighed (60%), and finish with a measurable Result or lesson learned (20%).",
     keyTakeaways: [
@@ -398,9 +670,14 @@ export const INTERVIEW_GUIDES = [
       "Prepare 4 reusable project stories that cover conflict resolution, debugging under pressure, tight deadlines, and learning from a mistake.",
       "Keep spoken answers within 90–120 seconds so interviewers stay engaged.",
     ],
+    steps: [
+      "Pick 4 concrete academic or engineering project milestones you owned personally.",
+      "Map Situation (15s), Task (15s), Action with specific choices (60s), and Result metrics (20s).",
+      "Practice speaking concisely out loud to cut filler words measured by verbal feedback.",
+    ],
     sections: [
       {
-        heading: "Core HR Questions Every Candidate Should Prepare",
+        heading: "What Core HR Questions Should Every Candidate Prepare?",
         paragraphs: [
           "1. 'Tell me about yourself' — Deliver a 60-second present-past-future summary focused on technical skills, flagship project impact, and why this engineering domain fits your trajectory.",
           "2. 'Tell me about a difficult bug, outage, or project setback' — Focus calmly on root-cause diagnostics, how you isolated variables, what fix shipped, and what guardrails prevented recurrence.",
@@ -408,11 +685,18 @@ export const INTERVIEW_GUIDES = [
         ],
       },
       {
-        heading: "Using Spoken Mock Practice to Cut Rambling",
+        heading: "How Does Spoken Mock Practice Cut Rambling?",
         paragraphs: [
           "Even though technical mock interviews test system concepts, practicing concise, structured verbal delivery out loud trains the exact pacing habit needed in HR and hiring-manager conversations. Aim for clear topic sentences and explicit transitions.",
         ],
       },
+    ],
+    relatedConcepts: [
+      "/concepts/devops/sli-slo-sla-error-budgets",
+      "/concepts/backend/clean-architecture-mvc",
+    ],
+    relatedModules: [
+      { title: "DevOps & SRE Engineering Reliability", route: "/learning/devops/sre" },
     ],
     recommendedTrack: { label: "Practice Spoken Delivery Live", to: "/ai-interview", secondaryLabel: "Read Fresher Interview Guide", secondaryTo: "/guides/interview-questions-for-freshers" },
     citations: [
@@ -425,12 +709,12 @@ export const INTERVIEW_GUIDES = [
     category: "Students & Freshers",
     readTime: "7 min read",
     publishedDate: "2026-11-25",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "Technical Interview Questions for Freshers & CS Graduates (2026 Guide)",
-    metaTitle: "Interview Questions for Freshers & CS Students | PrepSpaces",
+    metaTitle: "Technical Interview Questions for Freshers | PrepSpaces",
     description:
-      "Essential technical interview topics and sample questions for freshers and computer science graduates covering Operating Systems, Computer Networks, Databases, Cloud, and AI fundamentals.",
-    keywords:
-      "interview questions for freshers, AI interview for freshers, CS graduate technical interview questions, fresher job interview preparation, PrepSpaces",
+      "Prepare fresher CS interview answers across Operating Systems, Networks, SQL, Cloud, and AI fundamentals with free practice on PrepSpaces.",
     directAnswer:
       "Technical interviews for freshers focus less on decades of scale experience and more on rock-solid fundamentals: process vs thread scheduling, virtual memory, TCP vs UDP & DNS, database normalization & indexing, basic security hygiene, and clear reasoning about academic or capstone projects.",
     keyTakeaways: [
@@ -438,9 +722,14 @@ export const INTERVIEW_GUIDES = [
       "Practice speaking about your capstone project end-to-end: architecture, bottleneck encountered, and how you tested correctness.",
       "Use module-by-module AI mock interviews to eliminate nervousness before campus or off-campus hiring drives.",
     ],
+    steps: [
+      "Review Operating Systems (processes, deadlocks, virtual memory) and Computer Networks (DNS, TCP/UDP, HTTPS).",
+      "Master relational indexing, joins, and SQL window functions across Backend & Data modules.",
+      "Complete 3-question Entry-level mock rounds on PrepSpaces before live campus placements.",
+    ],
     sections: [
       {
-        heading: "Top Fundamental Areas Hiring Teams Ask Freshers",
+        heading: "What Fundamental Areas Do Hiring Teams Ask Freshers?",
         paragraphs: [
           "Operating Systems: Difference between processes and threads, context switching, deadlock conditions (mutual exclusion, hold-and-wait, no preemption, circular wait), and how virtual memory pages map via the MMU/TLB.",
           "Computer Networks: What happens when you type a URL in a browser (DNS lookup, TCP 3-way handshake, TLS 1.3 negotiation, HTTP request/response), plus REST vs WebSockets.",
@@ -448,11 +737,20 @@ export const INTERVIEW_GUIDES = [
         ],
       },
       {
-        heading: "Building Confidence Without Senior Industry Experience",
+        heading: "How Can Freshers Build Confidence Without Senior Work Experience?",
         paragraphs: [
           "Freshers do not need production FAANG war stories to perform strongly. Demonstrating clear structured thought, admitting boundaries honestly when unsure, and reasoning from first principles sets entry-level candidates apart.",
         ],
       },
+    ],
+    relatedConcepts: [
+      "/concepts/os/processes-vs-threads",
+      "/concepts/networks/dns-resolution-dnssec",
+      "/concepts/data-analytics/sql-window-functions",
+    ],
+    relatedModules: [
+      { title: "Operating Systems Introduction", route: "/learning/os" },
+      { title: "Computer Networks Models & Protocols", route: "/learning/networks" },
     ],
     recommendedTrack: { label: "Try Module-Focused AI Interview", to: "/interview", secondaryLabel: "Explore OS Master Course", secondaryTo: "/learning/os" },
     citations: [
@@ -466,12 +764,12 @@ export const INTERVIEW_GUIDES = [
     category: "Software Engineering",
     readTime: "8 min read",
     publishedDate: "2026-11-25",
+    updatedDate: "2026-12-03",
+    reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "Software Engineering Interview Preparation: Systems, Architecture & AI Loops",
-    metaTitle: "Software Engineering Interview Preparation Guide | PrepSpaces",
+    metaTitle: "Software Engineering Interview Prep Guide | PrepSpaces",
     description:
-      "Master modern software engineering interviews covering distributed system design, reliability, cloud security, AI integration, and clear architectural communication.",
-    keywords:
-      "software engineering interview preparation, system design interview guide, software engineer mock interview, backend engineering interview, PrepSpaces",
+      "Prepare for software engineering loops across distributed systems, reliability, security, and AI design with practical mock interview drills.",
     directAnswer:
       "Modern software engineering interviews test how you reason through constraints across the full stack—from low-level memory and database internals to distributed consensus, cloud security, and LLM/RAG trade-offs—and whether you can communicate design decisions cleanly under follow-up questioning.",
     keyTakeaways: [
@@ -479,19 +777,33 @@ export const INTERVIEW_GUIDES = [
       "Explain failure scenarios proactively—cache stampedes, split-brain quorums, backpressure, and dead-letter queues.",
       "Bridge AI and traditional systems knowledge (vector indexing, inference batching, circuit breakers) for modern engineering roles.",
     ],
+    steps: [
+      "Clarify functional and non-functional targets (read/write ratio, SLA, latency p99) before picking stores.",
+      "Sketch core write and read paths with caching, replication, and failure recovery.",
+      "Drill verbal trade-offs on PrepSpaces across System Design, Backend, and Cloud tracks.",
+    ],
     sections: [
       {
-        heading: "Think in Layers, Not Isolated Frameworks",
+        heading: "How Do Strong Engineers Think in Layers Instead of Frameworks?",
         paragraphs: [
           "Strong software engineers connect application code to transport protocols, kernel I/O, storage engines, and observability telemetry. Reviewing PrepSpaces tracks across System Design, Cloud, DevOps/SRE, and Data Engineering builds that cross-layer fluency.",
         ],
       },
       {
-        heading: "Quantify Trade-Offs Under Interview Constraints",
+        heading: "How Do You Quantify Trade-Offs Under Interview Constraints?",
         paragraphs: [
           "Every architectural choice creates a trade-off: strong consistency vs availability during network partitions, normalization vs analytical denormalization, or fine-tuning vs Retrieval-Augmented Generation (RAG). Practice stating both what you gain and what complexity you accept.",
         ],
       },
+    ],
+    relatedConcepts: [
+      "/concepts/system-design/cache-aside-vs-write-through",
+      "/concepts/backend/acid-btree-indexing",
+      "/concepts/ai/vector-databases-hnsw",
+    ],
+    relatedModules: [
+      { title: "System Design Caching & Redis", route: "/learning/system-design/caching" },
+      { title: "Backend Database Persistence", route: "/learning/backend-engineering/database-persistence" },
     ],
     recommendedTrack: { label: "Start Software Architecture Study", to: "/learning/system-design", secondaryLabel: "Try AI Interview Practice", secondaryTo: "/ai-interview" },
     citations: [

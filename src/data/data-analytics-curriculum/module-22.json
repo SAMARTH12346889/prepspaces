@@ -1,0 +1,139 @@
+{
+  "moduleNumber": "DA M22",
+  "title": "Advanced DAX, Time Intelligence & Analytical Calculations",
+  "subtitle": "Data Analytics & Business Intelligence · Power BI · Advanced Level",
+  "badges": [
+    "ALL, ALLEXCEPT & ALLSELECTED",
+    "Time Intelligence & Indian FY",
+    "RANKX, Rolling & Running Totals",
+    "Budget vs. Actual & VertiPaq"
+  ],
+  "overview": {
+    "description": "Master advanced Power BI DAX: filter modifiers (ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS), Time Intelligence (MTD, QTD, YTD, Indian FY 3/31, MoM, YoY), rolling averages and cumulative totals, dynamic RANKX and segmentation, threshold KPIs, multi-fact Budget vs. Actual variance, semi-additive closing inventory, and DAX Studio / VertiPaq optimization.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "DA M22 builds directly on DA M20 (semantic modeling) and DA M21 (DAX fundamentals) to answer executive questions: YoY/MoM growth, selected-category contribution percentages, rolling 3-month averages, financial-year cumulative revenue, Top 10 rankings, budget vs. actual variance, and semi-additive inventory balances."
+      },
+      {
+        "type": "table",
+        "headers": ["Filter Modifier", "Primary Behavior", "Common Business Use"],
+        "rows": [
+          ["ALL(Table / Col)", "Removes specified filters or returns unfiltered table", "Unrestricted company-wide denominator"],
+          ["ALLEXCEPT(Table, Col)", "Removes all filters on Table except specified columns", "Annual sales across monthly rows"],
+          ["ALLSELECTED(Table / Col)", "Removes visual row/col filters while keeping external slicers", "% contribution of selected categories"],
+          ["REMOVEFILTERS(Table / Col)", "Explicitly clears filters (does not return a table)", "Preferred filter-clearing modifier inside CALCULATE"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-time-intelligence",
+      "badge": "Section 4–5",
+      "title": "Time Intelligence: MTD, QTD, YTD, Indian FY & MoM/YoY Comparisons",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Requires a continuous, unique `DimDate` table marked as Date Table. `TOTALYTD()` returns a scalar value; `DATESYTD()` returns a date table for composable `CALCULATE()` expressions. Pass `\"3/31\"` for an April 1–March 31 Indian financial year."
+        },
+        {
+          "type": "table",
+          "headers": ["Function", "Behavior", "Key Distinction"],
+          "rows": [
+            ["TOTALMTD / TOTALQTD / TOTALYTD", "Cumulative period-to-date scalar", "Quick period-to-date totals"],
+            ["DATESYTD(DimDate[Date], \"3/31\")", "Returns FY-to-date table", "Resets on April 1 for Indian corporate FY"],
+            ["DATEADD(DimDate[Date], -1, MONTH)", "Shifts selected dates back 1 month", "Preserves partial-month selection (Apr 1-15 -> Mar 1-15)"],
+            ["PREVIOUSMONTH(DimDate[Date])", "Returns entire previous calendar month", "Always full prior month"],
+            ["SAMEPERIODLASTYEAR(DimDate[Date])", "Shifts selected dates back 1 year", "Standard YoY like-for-like comparison"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-rolling-cumulative",
+      "badge": "Section 6",
+      "title": "Rolling Averages (DATESINPERIOD) & Cumulative Running Totals",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rolling averages use a moving window (`DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -90, DAY)`) where older values leave the window; cumulative totals keep all earlier values from the start of the selected period (`ALLSELECTED`), all history (`ALL`), or the financial year (April 1)."
+        },
+        {
+          "type": "code",
+          "text": "Financial Year Running Sales =\nVAR CurrentDate = MAX(DimDate[Date])\nVAR CurrentYear = YEAR(CurrentDate)\nVAR FinancialYearStart = DATE(IF(MONTH(CurrentDate) >= 4, CurrentYear, CurrentYear - 1), 4, 1)\nRETURN\nCALCULATE(\n  [Total Sales],\n  FILTER(ALL(DimDate), DimDate[Date] >= FinancialYearStart && DimDate[Date] <= CurrentDate)\n)"
+        }
+      ]
+    },
+    {
+      "id": "part-3-ranking-segmentation-kpis",
+      "badge": "Section 7–8",
+      "title": "Dynamic Ranking (RANKX), Customer Segmentation & Threshold KPIs",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "RANKX(ALLSELECTED(DimProduct[ProductName]), [Total Sales], , DESC, DENSE): Ranks products dynamically within active slicer selections. DENSE leaves no gaps after ties (1, 2, 2, 3); SKIP leaves gaps (1, 2, 2, 4).",
+            "Dynamic Segmentation: Use `SWITCH(TRUE(), ...)` for table-row classification or a disconnected `DATATABLE` of min/max thresholds for slicer-driven customer counts.",
+            "Threshold & Selector KPIs: Compare `[Total Sales]` against targets (`Target Achieved`, `Near Target`, `Below Target`) and switch metrics via `SELECTEDVALUE('KPI Selector'[KPI])`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-budget-semi-additive",
+      "badge": "Section 9–10",
+      "title": "Multi-Fact Budget vs. Actual & Semi-Additive Inventory Measures",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Never connect `FactSales` (order-line grain) directly to `FactBudget` (Month x Region grain). Instead, connect both to conformed dimensions `DimDate` and `DimRegion` (1:* single-direction). Revenue Variance = `[Actual Sales] - [Budget Amount]`; for expenses, favorable variance = `[Budget] - [Actual]`."
+        },
+        {
+          "type": "code",
+          "text": "-- Semi-Additive Closing Inventory (never sum stock across dates!)\nClosing Inventory =\nVAR LastDateWithInventory = LASTNONBLANK(DimDate[Date], CALCULATE(SUM(FactInventory[OnHandQty])))\nRETURN CALCULATE(SUM(FactInventory[OnHandQty]), LastDateWithInventory)"
+        }
+      ]
+    },
+    {
+      "id": "part-5-optimization-tools",
+      "badge": "Section 11",
+      "title": "DAX Optimization, Performance Analyzer, DAX Studio & VertiPaq Analyzer",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Use `VAR` / `RETURN` to avoid repeating expressions and simplify debugging.",
+            "Use direct Boolean column filters inside `CALCULATE` instead of `FILTER(DimTable, ...)` wherever possible.",
+            "Avoid unnecessary `SUMX` iterators over millions of rows when `SUM()` works directly on a column.",
+            "Profile slow visuals with Power BI Performance Analyzer, inspect server timings in DAX Studio, and audit column memory/cardinality in VertiPaq Analyzer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab-resources",
+      "badge": "Section 13–18",
+      "title": "Practical Lab: 3-Page Financial & Sales Analytics Solution",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Model: Connect FactSales and FactBudget to conformed DimDate and DimRegion (1:* single-direction).",
+            "Measures: Build 7 base measures, 8 time-intelligence measures (MTD, QTD, YTD, FY YTD, MoM, YoY), 4 advanced measures (Contribution %, Rank, Rolling 90-Day, FY Running Total), and 8 budget measures.",
+            "Report Pages: Page 1 Executive Sales Dashboard, Page 2 Time Intelligence, Page 3 Financial Performance (Budget vs. Actual).",
+            "Validation: Test Region, Category, FY 2026–27, Top 10, and KPI selector slicers; confirm regional budget is not misapplied to product-level slicers."
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Microsoft Learn — DAX & Time Intelligence Reference",
+            "SQLBI — Advanced Filter Context, DAX Patterns & VertiPaq Analyzer",
+            "DAX Studio (daxstudio.org) & Power BI Performance Analyzer"
+          ]
+        }
+      ]
+    }
+  ]
+}

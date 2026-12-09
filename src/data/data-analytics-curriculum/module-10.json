@@ -1,0 +1,388 @@
+{
+  "moduleNumber": "DA M10",
+  "title": "SQL Joins, Subqueries & Business Data Analysis",
+  "subtitle": "Advanced SQL + PostgreSQL + Practical Business Analytics",
+  "badges": [
+    "University-Level Curriculum",
+    "Advanced SQL & PostgreSQL",
+    "Multi-Table Joins & CTEs",
+    "Business Data Reconciliation"
+  ],
+  "overview": {
+    "description": "Develop the ability to combine information from multiple relational database tables, perform complex analytical queries, use subqueries and CTEs, calculate business metrics, analyze dates and text, detect data-quality problems, and validate business datasets using PostgreSQL.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "DA M9 taught you how to query individual tables. DA M10 takes the next step: learning how to combine information stored across an entire relational database."
+      },
+      {
+        "type": "p",
+        "text": "In real-world e-commerce and enterprise databases, information is normalized across separate tables: Customers, Orders, Order Items, Products, Payments, and Shipping/Delivery records. Analysts must combine these tables accurately without inflating revenue through duplicate row multiplication (join fanout)."
+      },
+      {
+        "type": "h3",
+        "text": "Business Questions You Will Answer in DA M10"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Which customers generate the most revenue?",
+          "Which products and categories generate the highest sales?",
+          "Which customers have never placed an order?",
+          "Which orders have no payment records or incomplete/duplicated payments?",
+          "What is the monthly revenue trend, and how do completed vs. cancelled orders compare?"
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-relationships-cardinality",
+      "badge": "Part 1",
+      "title": "Relational Table Relationships & Cardinality",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before writing a JOIN, an analyst must understand table grain (what one row represents) and relationship cardinality. Joining tables without checking cardinality is the #1 cause of inflated revenue and duplicated rows in SQL analytics."
+        },
+        {
+          "type": "table",
+          "headers": ["Relationship", "Example", "Join Behavior & Risk"],
+          "rows": [
+            ["One-to-One (1:1)", "orders -> order_invoices", "Each row matches at most one row; row count stays <= driving table."],
+            ["One-to-Many (1:N)", "customers -> orders", "One customer can have N orders. Customer columns repeat for every order."],
+            ["Many-to-One (N:1)", "orders -> customers", "Many orders map to one customer; safe for aggregating order-level metrics."],
+            ["Many-to-Many (M:N)", "orders <-> products (via order_items)", "Must be bridged via a junction table (order_items). Joining two 1:N children directly causes Cartesian fanout!"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-sql-join-types",
+      "badge": "Part 2",
+      "title": "Core & Advanced SQL JOIN Types",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "PostgreSQL supports INNER JOIN, LEFT (OUTER) JOIN, RIGHT (OUTER) JOIN, FULL (OUTER) JOIN, CROSS JOIN, and SELF JOIN. Choosing the wrong join silently drops valid business records or introduces unexpected NULLs."
+        },
+        {
+          "type": "table",
+          "headers": ["JOIN Type", "What It Keeps", "Primary Business Use Case"],
+          "rows": [
+            ["INNER JOIN", "Only rows with matching keys in both tables", "Completed orders with valid customer records"],
+            ["LEFT JOIN", "All rows from left table + matching rows from right (NULL if unmatched)", "All customers including those with zero orders; finding missing payments"],
+            ["RIGHT JOIN", "All rows from right table + matching rows from left", "Rarely used; rewrite as LEFT JOIN for readability"],
+            ["FULL OUTER JOIN", "All rows from both tables, matched where possible", "Reconciling two systems (e.g., orders vs. payment gateway logs)"],
+            ["CROSS JOIN", "Cartesian product (M x N rows)", "Generating date x category reporting grids or pricing matrices"],
+            ["SELF JOIN", "A table joined to itself using distinct aliases", "Employee-manager hierarchies, comparing consecutive orders or same-city customers"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "-- LEFT JOIN Anti-Join Pattern: Find customers who have NEVER placed an order\nSELECT c.customer_id, c.full_name, c.city\nFROM customers c\nLEFT JOIN orders o\n  ON c.customer_id = o.customer_id\nWHERE o.order_id IS NULL;"
+        },
+        {
+          "type": "p",
+          "text": "Critical Rule: When using LEFT JOIN, filtering the right table inside the WHERE clause (e.g., WHERE o.order_status = 'completed') converts the LEFT JOIN into an INNER JOIN because unmatched NULL rows fail the WHERE test. Place right-table filters inside the ON clause if you want to keep unmatched left-table rows."
+        }
+      ]
+    },
+    {
+      "id": "part-3-multi-table-joins-fanout",
+      "badge": "Part 3",
+      "title": "Multi-Table Joins & Preventing Duplicate Row Multiplication (Fanout)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Suppose Order #101 has 3 line items in order_items (total $150) and 2 partial payments in payments ($100 + $50). If you join orders -> order_items -> payments directly, PostgreSQL produces 3 x 2 = 6 rows for Order #101. Summing item prices gives $300 (2x inflated) and summing payments gives $450 (3x inflated)!"
+        },
+        {
+          "type": "h3",
+          "text": "How to Prevent Join Fanout"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Identify the target grain of your final report (e.g., 1 row per order_id).",
+            "Pre-aggregate any 1:N child tables in separate CTEs to the target grain BEFORE joining them together.",
+            "Validate row counts before and after each JOIN using COUNT(*) and COUNT(DISTINCT primary_key)."
+          ]
+        },
+        {
+          "type": "code",
+          "text": "-- Safe Multi-Table Aggregation: Pre-aggregate to order_id grain first\nWITH item_totals AS (\n  SELECT order_id,\n         SUM(quantity) AS total_units,\n         SUM(quantity * unit_price) AS order_subtotal\n  FROM order_items\n  GROUP BY order_id\n),\npayment_totals AS (\n  SELECT order_id,\n         SUM(amount_paid) AS total_paid\n  FROM payments\n  WHERE payment_status = 'paid'\n  GROUP BY order_id\n)\nSELECT o.order_id, o.customer_id,\n       COALESCE(i.order_subtotal, 0) AS order_subtotal,\n       COALESCE(p.total_paid, 0) AS total_paid\nFROM orders o\nLEFT JOIN item_totals i ON o.order_id = i.order_id\nLEFT JOIN payment_totals p ON o.order_id = p.order_id;"
+        }
+      ]
+    },
+    {
+      "id": "part-4-subqueries",
+      "badge": "Part 4",
+      "title": "Subqueries: Scalar, Multi-Row, Correlated & Derived Tables",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A subquery is a query nested inside another SQL query. Subqueries allow dynamic filtering, per-group comparisons, and intermediate aggregations."
+        },
+        {
+          "type": "table",
+          "headers": ["Subquery Type", "Output Shape", "Where Used", "Example"],
+          "rows": [
+            ["Scalar Subquery", "Single value (1 row, 1 col)", "SELECT, WHERE, HAVING", "Compare each order to overall average order value"],
+            ["Multi-Row Subquery", "1 column, multiple rows", "WHERE with IN, NOT IN, ANY, ALL", "Customers who bought from 'Electronics'"],
+            ["EXISTS / NOT EXISTS", "Boolean (True/False)", "WHERE", "Fast existence check; immune to NULL traps"],
+            ["Correlated Subquery", "Evaluated once per outer row", "SELECT, WHERE", "Orders exceeding that customer's own average"],
+            ["Derived Table", "Virtual table (rows & cols)", "FROM", "Aggregate first, then filter or join in outer query"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "-- Scalar Subquery: Products priced above the catalog average\nSELECT product_name, unit_price\nFROM products\nWHERE unit_price > (SELECT AVG(unit_price) FROM products);"
+        },
+        {
+          "type": "p",
+          "text": "NULL Trap Warning with NOT IN: If a subquery used with NOT IN returns even a single NULL value, the entire NOT IN expression evaluates to UNKNOWN and returns 0 rows! Always use NOT EXISTS or filter WHERE col IS NOT NULL."
+        },
+        {
+          "type": "code",
+          "text": "-- Safe existence check using NOT EXISTS (immune to NULLs)\nSELECT c.customer_id, c.full_name\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id\n);"
+        }
+      ]
+    },
+    {
+      "id": "part-5-ctes",
+      "badge": "Part 5",
+      "title": "Common Table Expressions (CTEs) & Recursive CTE Intro",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A Common Table Expression (CTE) defined with WITH creates a named, readable, temporary result set for the duration of a single query. CTEs break complex business logic into modular, testable steps."
+        },
+        {
+          "type": "code",
+          "text": "-- Chained CTEs for Customer Lifetime Value (CLV) Segmentation\nWITH completed_orders AS (\n  SELECT o.order_id, o.customer_id, oi.quantity * oi.unit_price AS line_revenue\n  FROM orders o\n  JOIN order_items oi ON o.order_id = oi.order_id\n  WHERE o.order_status = 'completed'\n),\ncustomer_revenue AS (\n  SELECT customer_id,\n         COUNT(DISTINCT order_id) AS order_count,\n         SUM(line_revenue) AS total_spent\n  FROM completed_orders\n  GROUP BY customer_id\n)\nSELECT c.full_name, cr.order_count, cr.total_spent,\n       CASE\n         WHEN cr.total_spent >= 1000 THEN 'VIP'\n         WHEN cr.total_spent >= 300 THEN 'Regular'\n         ELSE 'Low Spend'\n       END AS customer_tier\nFROM customers c\nJOIN customer_revenue cr ON c.customer_id = cr.customer_id\nORDER BY cr.total_spent DESC;"
+        },
+        {
+          "type": "p",
+          "text": "Recursive CTEs (WITH RECURSIVE) are used to generate continuous calendar date series (so days with zero sales still appear in charts) or traverse hierarchical category/org trees."
+        }
+      ]
+    },
+    {
+      "id": "part-6-conditional-aggregation",
+      "badge": "Part 6",
+      "title": "Conditional Aggregation with CASE & PostgreSQL FILTER",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Conditional aggregation lets analysts pivot row-level statuses into side-by-side KPI columns in a single table scan. PostgreSQL provides both standard SQL CASE inside aggregates and the cleaner FILTER (WHERE ...) clause."
+        },
+        {
+          "type": "code",
+          "text": "-- Side-by-side status breakdown using PostgreSQL FILTER and CASE\nSELECT DATE_TRUNC('month', order_date)::DATE AS order_month,\n       COUNT(*) AS total_orders,\n       COUNT(*) FILTER (WHERE order_status = 'completed') AS completed_orders,\n       COUNT(*) FILTER (WHERE order_status = 'cancelled') AS cancelled_orders,\n       ROUND(\n         100.0 * SUM(CASE WHEN order_status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*),\n         2\n       ) AS cancellation_rate_pct\nFROM orders\nGROUP BY DATE_TRUNC('month', order_date)\nORDER BY order_month;"
+        }
+      ]
+    },
+    {
+      "id": "part-7-date-time-analysis",
+      "badge": "Part 7",
+      "title": "Date, Time & Cohort Analysis in PostgreSQL",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Business reporting depends heavily on time-series grouping, cohort retention, and SLA turnaround calculations."
+        },
+        {
+          "type": "table",
+          "headers": ["Function / Expression", "Purpose", "Example"],
+          "rows": [
+            ["DATE_TRUNC('month', ts)", "Truncates timestamp to start of month/week/quarter", "DATE_TRUNC('month', order_date)::DATE"],
+            ["EXTRACT(YEAR FROM ts)", "Pulls numeric year, month, or day-of-week", "EXTRACT(DOW FROM order_date)"],
+            ["AGE(end_ts, start_ts)", "Returns interval between two timestamps", "AGE(delivered_at, shipped_at)"],
+            ["CURRENT_DATE - INTERVAL '30 days'", "Rolling window relative to today", "WHERE order_date >= CURRENT_DATE - INTERVAL '30 days'"],
+            ["TO_CHAR(ts, 'YYYY-MM')", "Formats date as text label for display", "TO_CHAR(order_date, 'YYYY-MM')"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-8-string-numeric-null-functions",
+      "badge": "Part 8",
+      "title": "String Cleaning, Numeric Safety, COALESCE & NULLIF",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Real-world operational tables contain inconsistent casing, extra whitespace, missing values, and zero denominators. PostgreSQL provides built-in functions to normalize and protect calculations."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "TRIM(), LOWER(), UPPER(), INITCAP(): Standardize messy customer names, emails, and city strings before GROUP BY.",
+            "SPLIT_PART(email, '@', 2): Extract email domains for B2B vs. B2C segmentation.",
+            "COALESCE(a, b, 0): Returns the first non-NULL value; essential after LEFT JOINs.",
+            "NULLIF(denominator, 0): Converts 0 to NULL so division returns NULL instead of throwing a 'division by zero' error.",
+            "ROUND(val::NUMERIC, 2): Cast integers/floats to NUMERIC before rounding to avoid integer division truncation (5 / 2 = 2 vs. 5.0 / 2 = 2.5)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-9-set-operations",
+      "badge": "Part 9",
+      "title": "Set Operations: UNION, UNION ALL, INTERSECT & EXCEPT",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "While JOINs combine columns horizontally by matching keys, set operations stack rows vertically from queries with the same number of columns and compatible data types."
+        },
+        {
+          "type": "table",
+          "headers": ["Operator", "Behavior", "Performance & Use Case"],
+          "rows": [
+            ["UNION ALL", "Stacks all rows, keeping duplicates", "Fastest (no sort/dedup). Combine 2024 and 2025 archive tables."],
+            ["UNION", "Stacks rows and removes duplicates", "Slower due to deduplication sort. Merge distinct customer lists."],
+            ["INTERSECT", "Rows present in BOTH queries", "Customers who bought in both Q1 and Q2."],
+            ["EXCEPT", "Rows in first query NOT in second", "Compare staging vs. production table differences."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-10-missing-relationships-duplicates",
+      "badge": "Part 10",
+      "title": "Detecting Missing Relationships & Duplicate Records",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before building executive dashboards, analysts run diagnostic queries to surface orphan records (broken foreign keys), missing payments, and duplicate transactions."
+        },
+        {
+          "type": "code",
+          "text": "-- Detect duplicate payments on the same order\nSELECT order_id, COUNT(*) AS payment_attempts, SUM(amount_paid) AS total_paid\nFROM payments\nWHERE payment_status = 'paid'\nGROUP BY order_id\nHAVING COUNT(*) > 1;\n\n-- Detect orphan order_items whose product_id does not exist in products\nSELECT oi.order_item_id, oi.order_id, oi.product_id\nFROM order_items oi\nLEFT JOIN products p ON oi.product_id = p.product_id\nWHERE p.product_id IS NULL;"
+        }
+      ]
+    },
+    {
+      "id": "part-11-payment-reconciliation",
+      "badge": "Part 11",
+      "title": "SQL Data Validation & Order-to-Payment Reconciliation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Financial reconciliation compares expected order value (sum of order_items) against actual collected payments (sum of paid payments) at the order_id grain, classifying every order as Balanced, Underpaid, Overpaid, or Unpaid."
+        },
+        {
+          "type": "code",
+          "text": "WITH order_expected AS (\n  SELECT order_id, SUM(quantity * unit_price) AS expected_amount\n  FROM order_items\n  GROUP BY order_id\n),\norder_paid AS (\n  SELECT order_id, SUM(amount_paid) AS paid_amount\n  FROM payments\n  WHERE payment_status = 'paid'\n  GROUP BY order_id\n)\nSELECT o.order_id, o.order_status,\n       COALESCE(oe.expected_amount, 0) AS expected_amount,\n       COALESCE(op.paid_amount, 0) AS paid_amount,\n       COALESCE(op.paid_amount, 0) - COALESCE(oe.expected_amount, 0) AS variance,\n       CASE\n         WHEN COALESCE(op.paid_amount, 0) = 0 THEN 'Unpaid'\n         WHEN COALESCE(op.paid_amount, 0) < COALESCE(oe.expected_amount, 0) THEN 'Underpaid'\n         WHEN COALESCE(op.paid_amount, 0) > COALESCE(oe.expected_amount, 0) THEN 'Overpaid'\n         ELSE 'Balanced'\n       END AS reconciliation_status\nFROM orders o\nLEFT JOIN order_expected oe ON o.order_id = oe.order_id\nLEFT JOIN order_paid op ON o.order_id = op.order_id\nORDER BY o.order_id;"
+        }
+      ]
+    },
+    {
+      "id": "part-12-lab-schema",
+      "badge": "Part 12",
+      "title": "PostgreSQL Lab: retail_business_db (5-Table Schema & Seed Data)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Run the following DDL and seed script in PostgreSQL (pgAdmin or psql) to create the 5-table e-commerce database used across all DA M10 lab tasks."
+        },
+        {
+          "type": "code",
+          "text": "CREATE TABLE customers (\n  customer_id SERIAL PRIMARY KEY,\n  full_name VARCHAR(100) NOT NULL,\n  email VARCHAR(120) UNIQUE NOT NULL,\n  city VARCHAR(60),\n  signup_date DATE NOT NULL\n);\n\nCREATE TABLE products (\n  product_id SERIAL PRIMARY KEY,\n  product_name VARCHAR(100) NOT NULL,\n  category VARCHAR(50) NOT NULL,\n  unit_price NUMERIC(10,2) NOT NULL\n);\n\nCREATE TABLE orders (\n  order_id SERIAL PRIMARY KEY,\n  customer_id INT REFERENCES customers(customer_id),\n  order_date DATE NOT NULL,\n  order_status VARCHAR(20) NOT NULL\n);\n\nCREATE TABLE order_items (\n  order_item_id SERIAL PRIMARY KEY,\n  order_id INT REFERENCES orders(order_id),\n  product_id INT REFERENCES products(product_id),\n  quantity INT NOT NULL,\n  unit_price NUMERIC(10,2) NOT NULL\n);\n\nCREATE TABLE payments (\n  payment_id SERIAL PRIMARY KEY,\n  order_id INT REFERENCES orders(order_id),\n  payment_method VARCHAR(30) NOT NULL,\n  amount_paid NUMERIC(10,2) NOT NULL,\n  payment_status VARCHAR(20) NOT NULL,\n  paid_at DATE\n);"
+        },
+        {
+          "type": "code",
+          "text": "INSERT INTO customers (full_name, email, city, signup_date) VALUES\n('Aarav Sharma', 'aarav@example.com', 'Bengaluru', '2025-01-10'),\n('Priya Nair', 'priya@example.com', 'Mumbai', '2025-01-18'),\n('Rohan Verma', 'rohan@example.com', 'Delhi', '2025-02-02'),\n('Sneha Iyer', 'sneha@example.com', 'Bengaluru', '2025-02-14'),\n('Kabir Mehta', 'kabir@example.com', 'Pune', '2025-03-01');\n\nINSERT INTO products (product_name, category, unit_price) VALUES\n('Wireless Mouse', 'Electronics', 25.00),\n('Mechanical Keyboard', 'Electronics', 80.00),\n('USB-C Hub', 'Accessories', 40.00),\n('Laptop Stand', 'Accessories', 35.00),\n('27-inch Monitor', 'Electronics', 250.00);\n\nINSERT INTO orders (customer_id, order_date, order_status) VALUES\n(1, '2025-02-05', 'completed'),\n(1, '2025-03-10', 'completed'),\n(2, '2025-02-12', 'completed'),\n(3, '2025-02-20', 'cancelled'),\n(4, '2025-03-15', 'completed');\n-- Note: Kabir Mehta (customer_id = 5) has 0 orders\n\nINSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES\n(1, 1, 2, 25.00), (1, 2, 1, 80.00),\n(2, 5, 1, 250.00),\n(3, 3, 2, 40.00), (3, 4, 1, 35.00),\n(4, 2, 1, 80.00),\n(5, 1, 1, 25.00), (5, 4, 2, 35.00);\n\nINSERT INTO payments (order_id, payment_method, amount_paid, payment_status, paid_at) VALUES\n(1, 'UPI', 130.00, 'paid', '2025-02-05'),\n(2, 'Card', 150.00, 'paid', '2025-03-10'),\n(2, 'Card', 100.00, 'paid', '2025-03-11'),\n(3, 'NetBanking', 115.00, 'paid', '2025-02-12'),\n(4, 'UPI', 80.00, 'refunded', '2025-02-21');\n-- Note: Order 5 has NO payment record yet"
+        }
+      ]
+    },
+    {
+      "id": "part-13-lab-tasks",
+      "badge": "Part 13",
+      "title": "Guided Lab Tasks (Tasks 1–13) & Complete Executive Query",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Using retail_business_db, verify each analytical question below. Notice how Order 2 has two split payments ($150 + $100 = $250), Order 4 is cancelled/refunded, Order 5 has no payment record, and Customer 5 (Kabir) has zero orders."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Task 1: List all customers and their total completed orders (include Kabir with 0 orders via LEFT JOIN).",
+            "Task 2: Calculate total completed revenue per customer (Aarav: $380.00, Priya: $115.00, Sneha: $95.00).",
+            "Task 3: Identify customers with zero orders (Kabir Mehta).",
+            "Task 4: Calculate units sold and revenue per product category (Electronics vs. Accessories).",
+            "Task 5: Find products priced above the average product price (27-inch Monitor: $250.00; avg is $86.00).",
+            "Task 6: Reconcile expected order totals vs. paid amounts without fanout on Order 2.",
+            "Task 7: Flag Order 5 as 'Unpaid' and Order 4 as 'Cancelled/Refunded'.",
+            "Task 8: Compute monthly completed revenue for Feb 2025 ($245.00) and Mar 2025 ($345.00).",
+            "Task 9: Calculate overall cancellation rate (1 of 5 orders = 20.00%).",
+            "Task 10: Rank cities by completed revenue (Bengaluru: $475.00, Mumbai: $115.00)."
+          ]
+        },
+        {
+          "type": "code",
+          "text": "-- Complete Multi-Table Executive Summary Query (Zero Fanout)\nWITH item_agg AS (\n  SELECT order_id,\n         SUM(quantity) AS units,\n         SUM(quantity * unit_price) AS gross_amount\n  FROM order_items\n  GROUP BY order_id\n),\npay_agg AS (\n  SELECT order_id,\n         SUM(amount_paid) FILTER (WHERE payment_status = 'paid') AS paid_amount\n  FROM payments\n  GROUP BY order_id\n)\nSELECT c.customer_id, c.full_name, c.city,\n       COUNT(o.order_id) AS total_orders,\n       COALESCE(SUM(ia.units) FILTER (WHERE o.order_status = 'completed'), 0) AS completed_units,\n       COALESCE(SUM(ia.gross_amount) FILTER (WHERE o.order_status = 'completed'), 0) AS completed_revenue,\n       COALESCE(SUM(pa.paid_amount), 0) AS total_collected\nFROM customers c\nLEFT JOIN orders o ON c.customer_id = o.customer_id\nLEFT JOIN item_agg ia ON o.order_id = ia.order_id\nLEFT JOIN pay_agg pa ON o.order_id = pa.order_id\nGROUP BY c.customer_id, c.full_name, c.city\nORDER BY completed_revenue DESC, c.customer_id;"
+        }
+      ]
+    },
+    {
+      "id": "part-14-performance-indexes-explain",
+      "badge": "Part 14",
+      "title": "Query Performance, Grain Verification, Indexes & EXPLAIN ANALYZE",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As tables grow to millions of rows, unindexed JOINs and correlated subqueries can degrade query latency from milliseconds to minutes."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Index Foreign Keys: PostgreSQL automatically indexes PRIMARY KEYs, NOT FOREIGN KEYs. Always create indexes on foreign keys used in JOINs (e.g., CREATE INDEX idx_orders_customer_id ON orders(customer_id);).",
+            "Filter Early: Apply WHERE filters inside CTEs before joining large tables.",
+            "Avoid Functions on Indexed Columns in WHERE: WHERE DATE_TRUNC('year', order_date) = '2025-01-01' prevents index usage; prefer range predicates: WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'.",
+            "Use EXPLAIN ANALYZE: Inspect whether PostgreSQL chooses Nested Loop, Hash Join, or Merge Join and check actual vs. estimated row counts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-15-assignments",
+      "badge": "Part 15",
+      "title": "Practical Assignments (6 Business Scenarios)",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Assignment 1 (Customer Retention): Write a query finding customers who placed an order in February 2025 AND also placed an order in March 2025 using INTERSECT or CTEs.",
+            "Assignment 2 (Basket Size): Compute Average Order Value (AOV) and Average Units per Order for completed orders only.",
+            "Assignment 3 (Zero-Sale Products): Use LEFT JOIN or NOT EXISTS to list products that have never appeared in any completed order.",
+            "Assignment 4 (Payment Method Mix): Calculate share (%) of total paid revenue by payment_method (UPI, Card, NetBanking).",
+            "Assignment 5 (City Performance): Produce a city-level summary showing customers, active buyers, total revenue, and revenue per customer.",
+            "Assignment 6 (Reconciliation Audit): Flag every order where paid_amount != expected_amount or where order_status = 'completed' has 0 paid_amount."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-16-resources-summary",
+      "badge": "Part 16",
+      "title": "Official PostgreSQL Resources & Module Summary",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "PostgreSQL Official Documentation — Table Expressions & Joins (postgresql.org/docs/current/queries-table-expressions.html)",
+            "PostgreSQL Official Documentation — WITH Queries / CTEs (postgresql.org/docs/current/queries-with.html)",
+            "PostgreSQL Official Documentation — Aggregate Expressions & FILTER (postgresql.org/docs/current/sql-expressions.html)",
+            "PostgreSQL Official Documentation — EXPLAIN Query Plans (postgresql.org/docs/current/using-explain.html)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "DA M10 equips you to join normalized multi-table schemas safely, prevent fanout inflation, modularize logic with CTEs and subqueries, reconcile financial discrepancies, and optimize analytical queries in PostgreSQL."
+        }
+      ]
+    }
+  ]
+}

@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
               <span>Effective Date: November 3, 2026</span>
             </span>
             <span>•</span>
-            <span>Last Updated: November 3, 2026</span>
+            <span>Last Updated: December 3, 2026</span>
             <span>•</span>
             <span>Applies to https://prepspaces.com</span>
           </div>
@@ -268,6 +268,14 @@ export default function PrivacyPolicy() {
                 <span className="font-bold text-stone-900">Cloudflare, Inc.</span>
                 <p className="mt-1 text-stone-500">Provides edge compute (Workers), KV database storage, and CDN hosting. Governed by the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="text-[#ea580c] underline">Cloudflare Privacy Policy</a>.</p>
               </div>
+              <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
+                <span className="font-bold text-stone-900">Google Analytics 4 &amp; Google AdSense</span>
+                <p className="mt-1 text-stone-500">Measures aggregated platform usage funnels and serves advertising on supported pages with regional Consent Mode v2 controls. Governed by the <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-[#ea580c] underline">Google Partner Sites Policy</a>.</p>
+              </div>
+              <div className="p-3.5 rounded-xl border border-stone-200 bg-stone-50">
+                <span className="font-bold text-stone-900">Microsoft Clarity</span>
+                <p className="mt-1 text-stone-500">Provides anonymized session recordings and usability heatmaps only after browser idle and user consent where required. Governed by the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="text-[#ea580c] underline">Microsoft Privacy Statement</a>.</p>
+              </div>
             </div>
           </section>
 
@@ -281,9 +289,10 @@ export default function PrivacyPolicy() {
               PrepSpaces utilizes standard web storage mechanisms solely for operational functionality:
             </p>
             <ul className="list-disc list-inside space-y-1.5 pl-1 text-stone-600 text-xs sm:text-sm">
-              <li><strong>Authentication Tokens (<code className="font-mono text-stone-800">prepspaces_auth_token</code>):</strong> Stored locally to preserve your active login state between browser reloads.</li>
-              <li><strong>Local Progress Cache (<code className="font-mono text-stone-800">prepspaces_student_progress_v2</code>):</strong> Allows instant, latency-free offline/online module browsing.</li>
-              <li><strong>No Third-Party Tracking Cookies:</strong> We do not embed commercial advertising cookies or cross-site tracking pixels.</li>
+              <li><strong>Authentication Tokens (<code className="font-mono text-stone-800">prepspaces_token</code> &amp; <code className="font-mono text-stone-800">prepspaces_user</code>):</strong> Stored locally to preserve your active login state between browser reloads.</li>
+              <li><strong>Local Progress Cache (<code className="font-mono text-stone-800">prepspaces_guest_progress</code> &amp; <code className="font-mono text-stone-800">prepspaces_progress_cache</code>):</strong> Allows instant offline/online module browsing and syncs your progress cleanly if you sign up later.</li>
+              <li><strong>Consent Preference (<code className="font-mono text-stone-800">prepspaces_consent_v1</code>):</strong> Remembers whether you accepted or declined optional analytics and session recording cookies.</li>
+              <li><strong>Analytics, Advertising &amp; Session Insights:</strong> We use Google Analytics 4 (for anonymized usage funnels), Google AdSense (ad delivery), and consent-gated Microsoft Clarity (session recordings and heatmaps). In regions where prior consent is legally required, non-essential analytics cookies default to denied and Microsoft Clarity is never loaded until you grant consent.</li>
             </ul>
           </section>
 

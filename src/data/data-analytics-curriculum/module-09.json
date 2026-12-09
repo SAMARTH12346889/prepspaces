@@ -1,0 +1,261 @@
+{
+  "moduleNumber": "09",
+  "title": "DA M9 — SQL Fundamentals for Data Analysts",
+  "badges": [
+    "Module 9 — University-level curriculum",
+    "Theory + Practical SQL + PostgreSQL",
+    "Data Analytics & Business Intelligence"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "Module Objective & Learning Outcomes"
+    },
+    {
+      "type": "p",
+      "text": "Learn how relational databases organize and store information, understand SQL syntax, retrieve and filter records, perform calculations, group data, and write analytical queries to answer real business questions using PostgreSQL."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Explain relational database architecture (databases, schemas, tables, rows, columns, primary & foreign keys, 1:1 / 1:N / M:N relationships).",
+        "Choose appropriate PostgreSQL data types (`NUMERIC(p,s)`, `INTEGER`, `TEXT`, `VARCHAR`, `DATE`, `TIMESTAMPTZ`, `BOOLEAN`, `JSONB`) and connect with pgAdmin / DBeaver / psql.",
+        "Write declarative SQL queries using `SELECT`, `DISTINCT`, column/table aliases, `WHERE`, comparison & logical operators, `LIKE`/`ILIKE`, `IN`, `BETWEEN`, and `IS NULL` (three-valued logic).",
+        "Categorize records with `CASE`, summarize with `COUNT`/`SUM`/`AVG`/`MIN`/`MAX`, group with `GROUP BY`, filter groups with `HAVING`, and sort/limit with `ORDER BY` & `LIMIT`.",
+        "Understand SQL's logical query processing order and build a complete PostgreSQL retail product-performance report."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Relational Database Foundations",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–4. Databases, Schemas, Tables & Keys"
+        },
+        {
+          "type": "p",
+          "text": "A **database** (`retail_analytics`) contains **schemas** (logical namespaces like `public`, `academic`, `finance`), which organize **tables** of rows (records/tuples) and columns (attributes). A **Primary Key** uniquely identifies each row (unique, non-NULL); a **Foreign Key** references a primary/candidate key in another table to enforce referential integrity across One-to-One, One-to-Many, and Many-to-Many (junction table like `order_items`) relationships."
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Spreadsheet", "Relational Database (RDBMS)"],
+          "rows": [
+            ["Data volume", "Small to medium datasets", "Scalable management of millions of rows"],
+            ["Relationships & Integrity", "Managed manually", "Enforced via PK/FK & CHECK constraints"],
+            ["Querying & Security", "Formulas, filters, file permissions", "Declarative SQL & role-based permissions"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-3",
+      "badge": "Parts 2–3",
+      "title": "PARTS 2–3 — PostgreSQL Data Types & Environment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5–6. PostgreSQL Types, pgAdmin & Database Setup"
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Recommended PostgreSQL Types", "Analytical Use"],
+          "rows": [
+            ["Numeric (Exact / Integer)", "SMALLINT, INTEGER, BIGINT, NUMERIC(p,s) / DECIMAL", "Quantities, IDs, exact monetary prices (avoid float for money)"],
+            ["Character & Text", "CHAR(n), VARCHAR(n), TEXT", "Country codes, names, descriptions"],
+            ["Date & Time", "DATE, TIME, TIMESTAMP, TIMESTAMPTZ", "Order dates, time-zone-aware event timestamps"],
+            ["Other", "BOOLEAN, UUID, JSONB, ARRAY", "Flags, unique IDs, semi-structured attributes"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**SQL vs. PostgreSQL:** SQL is the declarative query language; PostgreSQL is the open-source RDBMS (default port `5432`) accessed via **pgAdmin 4**, **DBeaver**, VS Code, or `psql`."
+        }
+      ]
+    },
+    {
+      "id": "part-4-5",
+      "badge": "Parts 4–5",
+      "title": "PARTS 4–5 — Declarative SQL, SELECT, DISTINCT & Aliases",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7–10. SELECT, Calculations, DISTINCT & Aliases"
+        },
+        {
+          "type": "code",
+          "text": "SELECT p.product_name, p.price AS unit_price, p.price * p.stock AS inventory_value\nFROM products AS p\nWHERE p.is_active = TRUE;\n\nSELECT DISTINCT region, category FROM sales;\nSELECT COUNT(DISTINCT region) AS unique_regions FROM sales;"
+        },
+        {
+          "type": "p",
+          "text": "Note: In PostgreSQL, an output column alias (`AS revenue`) can be used in `ORDER BY`, but **not** in `WHERE` because `WHERE` is evaluated before `SELECT`."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Filtering Data (WHERE, LIKE/ILIKE, IN, BETWEEN & NULL)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11–17. Comparison, Logical Operators, Pattern Matching & Three-Valued Logic"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Operators:** `=`, `<>` (standard SQL inequality) / `!=`, `>`, `<`, `>=`, `<=`, and `AND` (higher precedence) / `OR` / `NOT` — always use parentheses when mixing `AND` and `OR`.",
+            "**LIKE vs. ILIKE:** `%` matches 0+ chars, `_` matches 1 char. `LIKE` is case-sensitive; PostgreSQL's `ILIKE` is case-insensitive (`'%mouse%'`).",
+            "**IN & BETWEEN:** `category IN ('Electronics', 'Accessories')` (avoid `NOT IN` when `NULL` may exist in the list/subquery). `BETWEEN` is inclusive; for timestamps over a month, prefer `>= TIMESTAMP '2026-01-01 00:00:00' AND < TIMESTAMP '2026-02-01 00:00:00'`.",
+            "**NULL & Three-Valued Logic:** `NULL` is unknown/missing (`TRUE`, `FALSE`, `UNKNOWN`). Never write `= NULL`—always use `IS NULL` or `IS NOT NULL`. `COUNT(*)` counts all rows; `COUNT(col)` counts non-NULL values."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-7-8",
+      "badge": "Parts 7–8",
+      "title": "PARTS 7–8 — CASE Expressions & Aggregate Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "18–19. CASE Classification & Aggregations"
+        },
+        {
+          "type": "code",
+          "text": "SELECT product_name, price,\n  CASE\n    WHEN price < 1000 THEN 'Budget'\n    WHEN price <= 5000 THEN 'Mid-Range'\n    ELSE 'Premium'\n  END AS price_category\nFROM products;\n\n-- Conditional aggregation:\nSELECT COUNT(*) AS total_products,\n       COUNT(CASE WHEN price > 5000 THEN 1 END) AS premium_products\nFROM products;"
+        },
+        {
+          "type": "p",
+          "text": "`SUM`, `AVG`, `MIN`, and `MAX` ignore `NULL` inputs (and return `NULL` on empty input, whereas `COUNT(*)` returns `0`)."
+        }
+      ]
+    },
+    {
+      "id": "part-9-10",
+      "badge": "Parts 9–10",
+      "title": "PARTS 9–10 — GROUP BY, HAVING & Logical Query Order",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "20–23. Grouping, Filtering Groups & Logical Processing Order"
+        },
+        {
+          "type": "p",
+          "text": "`WHERE` filters individual rows **before** grouping; `HAVING` filters aggregated groups **after** `GROUP BY`. Logical processing order: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `DISTINCT` → `ORDER BY` → `LIMIT`."
+        },
+        {
+          "type": "code",
+          "text": "SELECT category, SUM(quantity * unit_price) AS revenue\nFROM sales\nWHERE status = 'completed'\nGROUP BY category\nHAVING SUM(quantity * unit_price) > 10000\nORDER BY revenue DESC\nLIMIT 5;"
+        }
+      ]
+    },
+    {
+      "id": "part-11-12",
+      "badge": "Parts 11–12",
+      "title": "PARTS 11–12 — Practical Lab: PostgreSQL retail_sales Analysis",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "24–25. DDL Setup & Sample Data (12 Rows)"
+        },
+        {
+          "type": "code",
+          "text": "CREATE TABLE retail_sales (\n  sale_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  order_id BIGINT NOT NULL,\n  order_date DATE NOT NULL,\n  product_id INTEGER NOT NULL,\n  product_name TEXT NOT NULL,\n  category TEXT NOT NULL,\n  quantity INTEGER NOT NULL CHECK (quantity > 0),\n  unit_price NUMERIC(10, 2) NOT NULL CHECK (unit_price >= 0),\n  discount_amount NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (discount_amount >= 0),\n  status TEXT NOT NULL CHECK (status IN ('completed', 'cancelled')),\n  region TEXT,\n  customer_id BIGINT\n);"
+        },
+        {
+          "type": "h3",
+          "text": "26–40. Final Analytical Query & Verified Lab Results"
+        },
+        {
+          "type": "code",
+          "text": "SELECT product_id, product_name, category,\n  SUM(quantity) AS total_units_sold,\n  COUNT(*) AS completed_sales_records,\n  SUM(quantity * unit_price) AS gross_revenue,\n  SUM(discount_amount) AS total_discount,\n  SUM((quantity * unit_price) - discount_amount) AS net_revenue,\n  ROUND(AVG(unit_price), 2) AS average_unit_price,\n  CASE\n    WHEN SUM((quantity * unit_price) - discount_amount) > 5000 THEN 'High Performer'\n    WHEN SUM((quantity * unit_price) - discount_amount) >= 2000 THEN 'Moderate Performer'\n    ELSE 'Low Performer'\n  END AS performance_category\nFROM retail_sales\nWHERE status = 'completed'\nGROUP BY product_id, product_name, category\nORDER BY net_revenue DESC;"
+        },
+        {
+          "type": "table",
+          "headers": ["Verified Lab Metric / Product / Category", "Exact Result from 12 Inserted Rows"],
+          "rows": [
+            ["Completed product-line records / Completed orders / Units sold", "11 / 10 / 17"],
+            ["Gross revenue / Total discounts / Net revenue", "₹19,483 / ₹1,050 / ₹18,433"],
+            ["Unweighted avg listed unit price (11 completed lines)", "₹1,226.27"],
+            ["1. Headphones (High Performer)", "₹6,797"],
+            ["2. Keyboard (High Performer)", "₹5,796"],
+            ["3. Wireless Mouse (Moderate Performer)", "₹3,845"],
+            ["4. Water Bottle (Low Performer)", "₹1,995"],
+            ["Category Net Revenue (Accessories / Electronics / Home Appliances)", "₹9,641 / ₹6,797 / ₹1,995"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-13-14",
+      "badge": "Parts 13–14",
+      "title": "PARTS 13–14 — Common SQL Mistakes & Practical Assignments",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "41. Ten Common Beginner SQL Mistakes"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Missing single quotes around text literals (`category = 'Electronics'`) or using `= NULL` instead of `IS NULL`.",
+            "Forgetting `GROUP BY` when mixing non-aggregated columns with `SUM`/`AVG`, or filtering aggregates in `WHERE` instead of `HAVING`.",
+            "Assuming default row order without `ORDER BY`, or using `LIMIT 5` without `ORDER BY`.",
+            "Confusing `COUNT(*)` with `COUNT(column)`, accidentally including `status = 'cancelled'` rows, missing `AND`/`OR` parentheses, or mixing gross vs. net revenue definitions."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "42–46. Five Practical Assignments"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Assignment 1 — Database Exploration:** University schemas, keys, relationships, data types, and data dictionary.",
+            "**Assignment 2 — Product Data Retrieval:** Filtering (`>`, `BETWEEN`, `LIKE`, `IN`), sorting, and top-5 queries.",
+            "**Assignment 3 — Customer & Sales Analysis:** Completed orders, units, gross/net sales, min/max/avg, and distinct counts.",
+            "**Assignment 4 — Category Performance:** Grouped category totals, rankings, `HAVING > 5000`, and `CASE` classification.",
+            "**Assignment 5 — Sales Intelligence Report:** Full SQL report with executed query results and business interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-15-16",
+      "badge": "Parts 15–16",
+      "title": "PARTS 15–16 — Assessment, Resources & Summary",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "47. Multiple-Choice Knowledge Assessment (12 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 12-question SQL fundamentals quiz with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "49–50. PostgreSQL Resources & Next Steps"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "[PostgreSQL Official Tutorial](https://www.postgresql.org/docs/current/tutorial.html)",
+            "[PostgreSQL SELECT Reference](https://www.postgresql.org/docs/current/sql-select.htm)",
+            "[PostgreSQL Table Basics](https://www.postgresql.org/docs/18/ddl-basics.html)",
+            "[PostgreSQL Database Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)",
+            "[PostgreSQL Schemas & Organization](https://www.postgresql.org/docs/current/ddl.html)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Completion standard: You can now write PostgreSQL queries independently to extract, filter, group, and classify business data. Next stage: SQL JOINs across multiple related tables, subqueries, CTEs, and window functions."
+        }
+      ]
+    }
+  ]
+}

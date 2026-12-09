@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainOraclesChainlink.jsx
 import React, { useState, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import { Link } from "react-router-dom";
 import {
@@ -3218,7 +3219,7 @@ if (rewardRoll < 60) {
                       <ChevronDown className={`w-5 h-5 text-neutral-500 transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-5 border-t border-neutral-100 bg-neutral-50/50 space-y-4 text-xs font-mono">
                         <div className="p-4 rounded-xl bg-white border border-neutral-200">
                           <strong className="text-neutral-900 block mb-1">Problem Statement:</strong>
@@ -3247,7 +3248,7 @@ if (rewardRoll < 60) {
                           Final Result: {problem.finalAnswer}
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}
@@ -3370,7 +3371,7 @@ if (rewardRoll < 60) {
                       <ChevronDown className={`w-5 h-5 text-neutral-500 transition-transform duration-200 shrink-0 mt-1 ${isExpanded ? "rotate-180" : ""}`} />
                     </button>
 
-                    {isExpanded && (
+                    <AccordionPanel isOpen={Boolean(isExpanded)}>
                       <div className="p-5 border-t border-neutral-100 bg-neutral-50/50 space-y-4 text-xs font-mono">
                         <div>
                           <strong className="text-neutral-900 block mb-1">Architectural Model Answer:</strong>
@@ -3382,7 +3383,7 @@ if (rewardRoll < 60) {
                           Key Architectural Takeaway: {item.takeaway}
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}

@@ -1,4 +1,5 @@
 import useModuleContent from "../hooks/useModuleContent";
+import AccordionPanel from "./AccordionPanel";
 import ModuleLoadingSkeleton from "./ModuleLoadingSkeleton";
 import ModuleErrorState from "./ModuleErrorState";
 import React, { useState } from "react";
@@ -37,6 +38,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import {
   TransportComparisonDiagram,
   PresenceLeaseDiagram,
@@ -1082,11 +1084,21 @@ WHERE read_at IS NULL;`}</pre>
                       {expandedQA[qa.id] ? "Collapse" : "Expand"}
                     </span>
                   </button>
-                  {expandedQA[qa.id] && (
+                  <AccordionPanel isOpen={Boolean(expandedQA[qa.id])}>
                     <div className="p-4 border-t border-stone-100 bg-[#faf8f4] text-xs text-stone-800 leading-relaxed font-mono whitespace-pre-wrap">
                       {qa.answer}
                     </div>
-                  )}
+                  </AccordionPanel>
+                  <div className="px-4 pb-3">
+                    <PracticeCTA
+                      topic="system-design"
+                      role="backend"
+                      question={qa.question}
+                      ctaId={`module_q_systemdesignrealtime_${qa.id}`}
+                      variant="inline-question"
+                      label="Practice this question out loud with AI"
+                    />
+                  </div>
                 </div>
               ))}
             </div>

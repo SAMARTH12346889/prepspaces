@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import {
   ShieldCheck,
   Award,
@@ -682,7 +683,7 @@ export default function AISystemDesign() {
                     </button>
                   </div>
 
-                  {expandedTaskSol[task.id] && (
+                  <AccordionPanel isOpen={Boolean(expandedTaskSol[task.id])}>
                     <div className="relative mt-4 rounded-xl border border-stone-800 bg-[#1c1917] p-4 font-mono text-xs text-emerald-400 overflow-x-auto">
                       <button
                         onClick={() =>
@@ -704,7 +705,7 @@ export default function AISystemDesign() {
                         {task.solutionCode || task.solution}
                       </pre>
                     </div>
-                  )}
+                  </AccordionPanel>
                 </div>
               ))}
             </div>

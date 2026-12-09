@@ -76,12 +76,26 @@ async function runSecurityAndLiveTests() {
   assert(statusBefore.success === true, "Live /api/interviews/system-status responded HTTP 200");
   assert(statusBefore.distributedCoordinator === true, "Live backend confirmed running distributed Durable Object InterviewCoordinatorDO");
 
+  // Register a fresh authenticated load-test user so DO slot concurrency runs cleanly without hitting guest 3/hr limits
+  const liveEmail = `live_do_${Date.now().toString(36)}@test.prepspaces.com`;
+  const regRes = await fetch(`${BASE}/api/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Live DO Runner", email: liveEmail, password: "TestPass123!" }),
+  }).then((r) => r.json());
+  const liveToken = regRes.token;
+  assert(Boolean(liveToken), "Registered authenticated candidate for live DO concurrency test");
+  const liveAuthHeaders = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${liveToken}`,
+  };
+
   // Create 10 sessions on live Worker
   const createdIds = [];
   for (let i = 0; i < 10; i++) {
     const r = await fetch(`${BASE}/api/interviews`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: liveAuthHeaders,
       body: JSON.stringify({ candidateId: `live_cand_${i + 1}`, moduleId: "M01" }),
     });
     const d = await r.json();
@@ -91,7 +105,10 @@ async function runSecurityAndLiveTests() {
   // Start all 10 simultaneously against live Wrangler DO
   const startResults = await Promise.all(
     createdIds.map(async (sid) => {
-      const r = await fetch(`${BASE}/api/interviews/${sid}/start`, { method: "POST" });
+      const r = await fetch(`${BASE}/api/interviews/${sid}/start`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${liveToken}` },
+      });
       return { httpStatus: r.status, data: await r.json(), sid };
     })
   );
@@ -105,25 +122,30 @@ async function runSecurityAndLiveTests() {
   assert(liveFull.length === 1, `Live DO rejected 10th candidate with HTTP 429 QUEUE_FULL (got ${liveFull.length})`);
 
   // Test Heartbeat on an active candidate
-  const hbRes = await fetch(`${BASE}/api/interviews/${liveAdmitted[0].sid}/heartbeat`, { method: "POST" }).then((r) => r.json());
+  const hbRes = await fetch(`${BASE}/api/interviews/${liveAdmitted[0].sid}/heartbeat`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${liveToken}` },
+  }).then((r) => r.json());
   assert(hbRes.found === true && hbRes.location === "ACTIVE_SLOT", "Live heartbeat refreshed active slot lease");
 
   // End Slot 1 -> verify Queue #1 is auto-admitted on live DO!
   const q1Sid = liveQueued.find((x) => x.data.queuePosition === 1).sid;
   await fetch(`${BASE}/api/interviews/${liveAdmitted[0].sid}/end`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: liveAuthHeaders,
     body: JSON.stringify({ reason: "USER_ENDED", answers: [] }),
   });
 
-  const q1Poll = await fetch(`${BASE}/api/interviews/${q1Sid}/queue-status`).then((r) => r.json());
+  const q1Poll = await fetch(`${BASE}/api/interviews/${q1Sid}/queue-status`, {
+    headers: { Authorization: `Bearer ${liveToken}` },
+  }).then((r) => r.json());
   assert(q1Poll.status === "ADMITTED", "Live DO automatically promoted Queue #1 when active interview ended");
 
   // Clean up all test active & queued sessions so live dev server returns to 0/4 active
   for (const x of [...liveAdmitted.slice(1), ...liveQueued]) {
     await fetch(`${BASE}/api/interviews/${x.sid}/end`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: liveAuthHeaders,
       body: JSON.stringify({ reason: "TEST_CLEANUP", answers: [] }),
     });
   }

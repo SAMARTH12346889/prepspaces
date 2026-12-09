@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Coins,
@@ -14,6 +15,7 @@ import {
   Award
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 
 // 26 Persistent Checklist Items
 const CHECKLIST_ITEMS = [
@@ -2815,13 +2817,23 @@ npx hardhat verify --network sepolia <DEPLOYED_TOKEN_ADDRESS>`}
                           </span>
                         </button>
 
-                        {isOpen && (
+                        <AccordionPanel isOpen={Boolean(isOpen)}>
                           <div className="p-4 sm:p-6 bg-white border-t border-stone-200 text-xs text-stone-700 space-y-3 leading-relaxed">
                             <div className="whitespace-pre-line font-sans">
                               {iq.answer}
                             </div>
                           </div>
-                        )}
+                        </AccordionPanel>
+                        <div className="px-4 pb-3 sm:px-5">
+                          <PracticeCTA
+                            topic="blockchain"
+                            role="blockchain"
+                            question={iq.question}
+                            ctaId={`module_q_blockchain_tokens_${iq.id}`}
+                            variant="inline-question"
+                            label="Practice this question out loud with AI"
+                          />
+                        </div>
                       </div>
                     );
                   })}

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
+import TrackedLink from "../Componets/TrackedLink";
 import { CONCEPT_CATEGORIES, ALL_CONCEPTS, getConceptsByCategory } from "../data/conceptsIndex";
 import { BRAND_INFO } from "../data/seoContent";
 import { ArrowLeft, ArrowRight, BookOpen, Layers, Mic, Search } from "lucide-react";
@@ -18,8 +19,9 @@ export default function ConceptsHub() {
       return (
         c.title.toLowerCase().includes(q) ||
         c.description.toLowerCase().includes(q) ||
+        (c.directAnswer || "").toLowerCase().includes(q) ||
         c.subcategory.toLowerCase().includes(q) ||
-        c.keywords.toLowerCase().includes(q)
+        (c.keywords || "").toLowerCase().includes(q)
       );
     });
   }, [selectedCategory, query]);
@@ -43,18 +45,19 @@ export default function ConceptsHub() {
 
           <nav aria-label="Concepts header navigation" className="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
             <Link to="/learning" className="hidden md:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
-              10 Courses
+              {BRAND_INFO.trackCount} Courses
             </Link>
             <Link to="/guides" className="hidden md:inline text-stone-600 hover:text-[#ea580c] px-2.5 py-1.5">
               Guides
             </Link>
-            <Link
+            <TrackedLink
+              ctaId="concepts_hub_ai_interview"
               to="/ai-interview"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 font-bold text-white transition shrink-0"
             >
               <Mic size={14} />
               <span>AI Interview</span>
-            </Link>
+            </TrackedLink>
           </nav>
         </div>
       </header>
@@ -77,7 +80,7 @@ export default function ConceptsHub() {
               PrepSpaces Concept Knowledge Library
             </h1>
             <p className="mt-3 max-w-3xl text-sm sm:text-base text-stone-600 leading-relaxed">
-              Direct, example-driven engineering lessons covering Java, Operating Systems, Computer Networks, Cybersecurity, AI Engineering, Cloud, DevOps &amp; SRE, and System Design—publicly accessible without login and linked directly to full courses, modules, and AI mock interviews.
+              Direct, example-driven engineering lessons across {CONCEPT_CATEGORIES.length} technical hubs—Java, Operating Systems, Networks, Security, AI, Cloud, DevOps &amp; SRE, System Design, Backend, Frontend, Data Engineering, Machine Learning, and Blockchain—open without login and connected to full courses and AI mock interviews.
             </p>
           </div>
 
@@ -103,7 +106,7 @@ export default function ConceptsHub() {
         {/* Topic Clusters Grid */}
         <section aria-labelledby="topic-clusters-heading" className="space-y-4">
           <h2 id="topic-clusters-heading" className="text-xl sm:text-2xl font-extrabold text-[#18181b]">
-            Explore 8 Engineering Topic Hubs
+            Explore {CONCEPT_CATEGORIES.length} Engineering Topic Hubs
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CONCEPT_CATEGORIES.map((cat) => {

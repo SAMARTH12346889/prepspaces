@@ -1,0 +1,305 @@
+{
+  "moduleNumber": "08",
+  "title": "DA M8 — Statistical Inference, Hypothesis Testing & Experimentation",
+  "badges": [
+    "Module 8 — University-level curriculum",
+    "Theory + Mathematics + Practical Application",
+    "Data Analytics & Business Intelligence"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "Module Objective & Learning Outcomes"
+    },
+    {
+      "type": "p",
+      "text": "Learn how data analysts use a sample of data to make reliable conclusions about a larger population, evaluate whether observed differences are statistically meaningful, design controlled experiments, and make evidence-based business decisions. Builds directly on DA M7."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Understand populations, samples, parameters, statistics, sampling methods, and sampling bias.",
+        "Calculate and interpret point estimates, confidence intervals, standard errors, and sampling uncertainty.",
+        "Formulate null and alternative hypotheses, interpret alpha and p-values, and balance Type I/Type II errors and statistical power.",
+        "Distinguish statistical significance from practical significance.",
+        "Select and interpret one-sample, independent two-sample (Welch's), and paired t-tests, chi-square tests, and one-way ANOVA with post-hoc tests.",
+        "Design controlled experiments and A/B tests (randomization, blocking, sample size, MDE, SRM, optional stopping) and communicate recommendations."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Foundations of Statistical Inference",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. Population, Sample, Parameter & Statistic"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Meaning", "Symbol"],
+          "rows": [
+            ["Population mean / Sample mean", "All units vs. selected subset", "μ / x̄"],
+            ["Population proportion / Sample proportion", "True rate vs. sample rate", "p / p̂"],
+            ["Population SD / Sample SD", "Population spread vs. sample spread", "σ / s"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Descriptive statistics summarizes the data you already have; inferential statistics uses sample data to draw conclusions about a larger population while quantifying sampling uncertainty."
+        },
+        {
+          "type": "h3",
+          "text": "3–4. Sampling Methods & Sampling Bias"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Selection approach", "Typical application"],
+          "rows": [
+            ["Simple random", "Equal-probability random individuals", "General surveys"],
+            ["Stratified", "Proportional random samples within subgroups (strata)", "Customer segments / departments"],
+            ["Cluster", "Randomly selected entire groups (stores/cities)", "Geographic studies"],
+            ["Systematic", "Every kth observation after random start (k = N/n)", "Production inspection"],
+            ["Convenience", "Easily accessible observations", "Preliminary research only"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Sampling biases:** Watch for Selection Bias, Non-response Bias, Voluntary Response Bias, Survivorship Bias, and Coverage Bias. A larger sample does **not** automatically correct a biased sampling process."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Estimation, Confidence Intervals & Standard Errors",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5–7. Point Estimates, Confidence Intervals & Standard Error"
+        },
+        {
+          "type": "p",
+          "text": "A **95% confidence level** describes the long-run coverage of the interval-producing method (~95 of 100 repeated intervals cover the true fixed parameter)—not a 95% probability that a fixed parameter lies inside one specific interval."
+        },
+        {
+          "type": "code",
+          "text": "Standard Error of Mean:       SE = s / √n    (halving SE requires 4× sample size)\nCI for Population Mean:       x̄ ± t* · (s / √n)\n  Example (x̄=₹2,500, s=₹500, n=100, t*=1.984): SE = 50, ME = 99.20 → (₹2,400.80, ₹2,599.20)\n\nCI for Population Proportion: p̂ ± z* · √(p̂(1 - p̂) / n)\n  Example (p̂=0.65, n=1000, z*=1.96): SE ≈ 0.0151, ME ≈ 0.0296 → (62.04%, 67.96%)"
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Hypothesis Testing",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8–12. Hypotheses, Alpha, P-Values, Errors, Power & Practical Significance"
+        },
+        {
+          "type": "p",
+          "text": "**H₀** represents no difference/no effect (`p_B - p_A = 0`); **H₁** represents the competing claim (two-tailed `≠`, right-tailed `>`, left-tailed `<`). A **p-value** measures how unusual the observed (or more extreme) result would be assuming H₀ and the model are true—it is **not** the probability that H₀ is true or that a business lift is economically important (ASA guidance)."
+        },
+        {
+          "type": "table",
+          "headers": ["Actual situation", "Reject H₀", "Fail to reject H₀"],
+          "rows": [
+            ["H₀ is true", "Type I error (False positive, controlled by α)", "Correct decision"],
+            ["H₀ is false", "Correct detection (Power = 1 − β)", "Type II error (False negative, β)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Statistical vs. Practical Significance:** A huge sample (10M visitors) can make a tiny 0.02 pp lift statistically significant yet commercially worthless, whereas a small sample (200/group) may miss a meaningful 1 pp lift due to low power."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Statistical Tests (T-Tests, Chi-Square & ANOVA)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13–14. One-Sample, Independent (Welch's) & Paired T-Tests"
+        },
+        {
+          "type": "code",
+          "text": "One-sample t-test:  t = (x̄ - μ₀) / (s / √n)      df = n - 1  (e.g., 3.4 vs 3.0 days, n=30 → t ≈ 2.74, p ≈ 0.011)\nWelch's two-sample: t = (x̄₁ - x̄₂) / √(s₁²/n₁ + s₂²/n₂)       (does not assume equal variances)\nPaired t-test:      t = d̄ / (s_d / √n)                       (same subjects before/after or matched pairs)"
+        },
+        {
+          "type": "h3",
+          "text": "15. Chi-Square Tests (Categorical Data)"
+        },
+        {
+          "type": "p",
+          "text": "**Goodness-of-Fit** compares observed vs. expected category counts (`χ² = Σ(Oᵢ - Eᵢ)² / Eᵢ`, `df = k - 1`, e.g., `χ²(3) = 5.04, p = 0.169`). **Test of Independence** evaluates association in a contingency table (`df = (r - 1)(c - 1)`, expected counts generally ≥ 5; remember association ≠ causation)."
+        },
+        {
+          "type": "h3",
+          "text": "16. Analysis of Variance (ANOVA) & Post-Hoc Testing"
+        },
+        {
+          "type": "p",
+          "text": "Comparing 3+ group means with multiple t-tests inflates Type I error. One-way ANOVA tests `H₀: μ_A = μ_B = μ_C` using `F = Between-group variation / Within-group variation` (use Welch's ANOVA if variances are unequal). After a significant F-test, run **post-hoc tests** (Tukey HSD, Bonferroni, or Games-Howell) to identify which pairs differ."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Experimental Design",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "17–21. Control/Treatment, Randomization, Confounding, Blocking & Experiment Metrics"
+        },
+        {
+          "type": "p",
+          "text": "**Random sampling** improves population representativeness; **random assignment** makes Control and Experimental (Treatment) groups comparable on average to isolate causal effects and prevent **confounding**. Use **blocking** (e.g., Mobile vs. Desktop) before random assignment to balance key segments."
+        },
+        {
+          "type": "table",
+          "headers": ["Metric type", "Purpose", "Example"],
+          "rows": [
+            ["Primary metric", "Measures main objective", "Purchase conversion rate"],
+            ["Secondary metric", "Provides additional insight", "Average order value"],
+            ["Guardrail metric", "Detects unwanted side effects", "Payment failure rate"],
+            ["Diagnostic metric", "Explains outcomes", "Checkout-step completion"],
+            ["Data-quality metric", "Verifies reliability", "Missing events, Sample Ratio Mismatch"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — A/B Testing",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "22–24. A/B Workflow, SRM, MDE, Sample Size & Optional Stopping"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Experimental unit:** Randomize consistently at the user level (not page view) so returning users see a consistent variant.",
+            "**Sample Ratio Mismatch (SRM):** If a 50/50 split yields 60,000 vs. 40,000, stop and debug tracking/randomization before trusting results.",
+            "**Sample Size & MDE:** Baseline 5% + 10% relative lift = 5.5% target (MDE = 0.5 pp) at α=5%, power=80% requires ~31,235/group (~62,470 total).",
+            "**No Optional Stopping:** Never stop a fixed-sample test early just because p < 0.05; pre-commit to sample size/duration covering behavioral cycles."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Practical Lab: E-Commerce Checkout Redesign A/B Test",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "25. End-to-End A/B Test Analysis (80,000 Users)"
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Checkout A (Control)", "Checkout B (Treatment)"],
+          "rows": [
+            ["Eligible Users", "40,000", "40,000"],
+            ["Purchases / Non-purchases", "2,000 / 38,000", "2,180 / 37,820"],
+            ["Conversion Rate", "5.00%", "5.45%"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "Absolute Lift:  5.45% - 5.00% = +0.45 percentage points\nRelative Lift:  (5.45 - 5.00) / 5.00 × 100 = +9.00%\nPooled Rate:    p̂ = (2000 + 2180) / 80000 = 0.05225\nNull SE:        SE₀ = √(0.05225 × 0.94775 × (1/40000 + 1/40000)) ≈ 0.001573\nTest Statistic: z = (0.0545 - 0.0500) / 0.001573 ≈ 2.86  →  two-sided p ≈ 0.0042 (< 0.05)\n95% CI (Lift):  0.0045 ± 1.96(0.001573) = (0.00142, 0.00758) → +0.14 pp to +0.76 pp"
+        },
+        {
+          "type": "p",
+          "text": "**Business recommendation:** Statistically significant +9% relative lift (~4,500 extra purchases per 1M eligible users; CI: 1,416–7,584). Recommend a **gradual rollout** subject to zero SRM, healthy payment-failure/refund guardrails, and profitability exceeding implementation cost."
+        }
+      ]
+    },
+    {
+      "id": "part-8-9",
+      "badge": "Parts 8–9",
+      "title": "PARTS 8–9 — Business Interpretation & Analytical Tools (Python)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "26. Four Experimental Decision Scenarios & Python Two-Proportion Z-Test"
+        },
+        {
+          "type": "table",
+          "headers": ["Situation", "Statistical result", "Business interpretation"],
+          "rows": [
+            ["A", "Significant positive effect", "Consider gradual rollout if ROI > cost & guardrails hold"],
+            ["B", "Significant negative effect", "Do not launch; investigate root cause"],
+            ["C", "Not significant, potentially meaningful", "Check power/CI; consider larger follow-up test"],
+            ["D", "Significant but tiny effect", "Evaluate whether gain justifies engineering/ops cost"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "import numpy as np\nfrom statsmodels.stats.proportion import proportions_ztest\n\npurchases = np.array([2000, 2180])\nusers = np.array([40000, 40000])\n\nz_stat, p_value = proportions_ztest(count=purchases, nobs=users, alternative=\"two-sided\")\nconversion_rates = purchases / users\ndifference = conversion_rates[1] - conversion_rates[0]\nrelative_lift = difference / conversion_rates[0] * 100\n\nprint(\"Z-statistic:\", z_stat, \"P-value:\", p_value, \"Relative lift (%):\", relative_lift)"
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Knowledge Assessment & Practical Assignments",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "27. Multiple-Choice Assessment (10 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 10-question assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "28. Five Practical Assignments"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Assignment 1 — Customer Sampling Analysis:** Design a stratified vs. simple random sampling strategy for 50,000 customers and mitigate 4+ biases.",
+            "**Assignment 2 — Confidence Interval Analysis:** Compute satisfaction %, SE, and 95% CI for 1,300/2,000 satisfied customers.",
+            "**Assignment 3 — Hypothesis Testing:** Test 100 deliveries (mean 3.2 days, SD 0.9) against claimed 3.0 days at α=0.05.",
+            "**Assignment 4 — Compare Marketing Campaigns Using ANOVA:** Run one-way ANOVA + post-hoc comparison across 3 campaigns.",
+            "**Assignment 5 — End-to-End A/B Testing Project:** Hypothesis, primary + 3 guardrails, randomization, MDE, sample size, test, CI, and rollout recommendation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Checklist, University Resources & Final Summary",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29–30. Recommended University-Level Study Resources"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "[Penn State — STAT 200](https://online.stat.psu.edu/stat200/) — Sampling, confidence intervals, hypothesis testing, ANOVA, and chi-square.",
+            "[American Statistical Association — Statement on P-Values](https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf) — Correct interpretation of p-values and statistical significance.",
+            "[Microsoft Research — Patterns of Trustworthy Experimentation](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/) — Pre-experiment hypotheses and metric design.",
+            "[Microsoft Research — Data Quality in A/B Testing](https://www.microsoft.com/en-us/research/articles/data-quality-fundamental-building-blocks-for-trustworthy-a-b-testing-analysis/) — Sample ratio mismatch and trustworthy experimentation.",
+            "[NIST — Engineering Statistics Handbook](https://itl.nist.gov/div898/handbook/pri/section5/pri5971.htm) — Statistical inference, experimental design, and ANOVA."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Final Module Summary: A data analyst must understand not only what the data shows, but also how reliable the evidence is, how uncertain the conclusion remains, and whether the finding is valuable enough to justify a business decision."
+        }
+      ]
+    }
+  ]
+}

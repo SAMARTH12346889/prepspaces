@@ -1,0 +1,179 @@
+{
+  "moduleNumber": "DA M27",
+  "title": "Data Storytelling, Decision Intelligence & AI-Assisted Analytics",
+  "subtitle": "Executive Communication, Storytelling Frameworks, ROI/NPV/EMV, Scenarios, Linear Optimization & Responsible AI",
+  "badges": [
+    "Data Analytics & BI",
+    "Decision Intelligence & AI",
+    "Module 27"
+  ],
+  "overview": {
+    "description": "Bridge the gap between technical analysis and executive action using storytelling frameworks, financial evaluation (ROI, Payback, NPV), decision trees, optimization, automation, and responsible AI.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A great analyst does not stop at 'Revenue decreased by 12%.' In DA M27, you learn how to build executive business narratives, prioritize insights, model financial investments and uncertainty, automate repetitive pipelines, and leverage AI assistants for SQL/Python/DAX without falling prey to hallucinations or data-privacy breaches."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Business Narrative & Communication: Data -> Information -> Insight -> Decision & Action; tailoring messages for CEO, CFO, COO, CMO; What-So What-Now What, SCQA, Pyramid Principle, and Problem-Evidence-Solution.",
+          "Insight Prioritization & Uncertainty: Impact-Priority Scoring (Impact, Urgency, Confidence, Actionability, Reach), Confidence Intervals, Correlation vs. Causation, and honest reporting of limitations.",
+          "Financial & Decision Modeling: Cost-Benefit Analysis, ROI, Payback Period, Net Present Value (NPV), Best/Base/Worst Scenarios, One-Way & Two-Way Sensitivity, Monte Carlo Simulation, Decision Trees (EMV), and Linear Programming.",
+          "Analytical Automation & AI Assistance: Idempotent SQL/Python pipelines, prompt engineering for SQL/Python/DAX, 6-stage AI hallucination/confabulation validation, and confidential data protection.",
+          "Capstone Board Recommendation: NovaRetail Technologies executive paper, financial model, decision tree, sensitivity test, and 12-question assessment."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "narrative-and-stakeholders",
+      "badge": "01 · Executive Narrative",
+      "title": "Data -> Information -> Insight -> Decision & Stakeholder Communication",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Stage", "Core Question", "Example"],
+          "rows": [
+            ["Data", "What was recorded?", "180 cancelled orders out of 2,000 in West region"],
+            ["Information", "What does it represent?", "9% cancellation rate in October (up from 4%)"],
+            ["Insight", "Why does it matter?", "Cancellations concentrate in orders taking >5 days to deliver"],
+            ["Recommendation", "What should we do?", "Pilot improved delivery allocation in West & measure margin impact"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tailor emphasis to your stakeholder without changing the underlying facts: the CFO focuses on financial return and risk, the COO focuses on operational feasibility, and the CEO focuses on strategic impact and the required decision."
+        }
+      ]
+    },
+    {
+      "id": "storytelling-and-prioritization",
+      "badge": "02 · Frameworks & Priority",
+      "title": "Storytelling Frameworks & Insight Prioritization",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Framework", "Structure", "Best Used For"],
+          "rows": [
+            ["What-So What-Now What", "Observation -> Business Implication -> Action", "Quick management updates"],
+            ["SCQA", "Situation -> Complication -> Question -> Answer", "Complex business problems"],
+            ["Pyramid Principle", "Lead with Recommendation -> Supporting Arguments -> Evidence", "Time-constrained board presentations"],
+            ["Problem-Evidence-Solution", "Problem -> Evidence -> Cause -> Solution -> Impact -> Measurement", "Investment & pilot proposals"]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Impact-Priority Score (1-5 scale):\nP = 0.30*Impact + 0.20*Urgency + 0.20*Confidence + 0.20*Actionability + 0.10*Reach"
+        }
+      ]
+    },
+    {
+      "id": "uncertainty-and-recommendations",
+      "badge": "03 · Uncertainty & Evidence",
+      "title": "Communicating Uncertainty, Limitations & Measurable Recommendations",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Types of Uncertainty: Measurement, Sampling, Model, Data Quality, Future Conditions, and Causal uncertainty.",
+            "Confidence Intervals: A 95% confidence interval (e.g., 4.5 to 5.1 days) reflects repeated-sampling estimation uncertainty under model assumptions—not a 95% guarantee on a single fixed point.",
+            "Measurable Recommendations: Replace vague advice ('Improve satisfaction') with testable pilots ('60-day onboarding pilot targeting high-dropoff users, measured via 90-day retention vs. a comparison group')."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost-benefit-roi-npv",
+      "badge": "04 · Financial Evaluation",
+      "title": "Cost-Benefit Analysis, ROI, Payback Period & NPV",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Net Benefit = Total Benefits - Total Costs\nROI = (Net Benefit / Investment Cost) * 100\nPayback Period = Initial Investment / Annual Net Cash Inflow\nNPV = Sum(CF_t / (1 + r)^t) - C_0\n\nExample (C_0 = 30L, CF = 15L/yr for 3 yrs, r = 10%):\nPayback = 30 / 15 = 2.0 years\n3-Yr Undiscounted ROI = ((45 - 30) / 30) * 100 = 50%\nNPV = 15/1.1 + 15/1.21 + 15/1.331 - 30 = ~7.30 lakh"
+        },
+        {
+          "type": "p",
+          "text": "Always include hidden costs (training, integration, productivity disruption), avoid double-counting benefits, and document qualitative benefits separately."
+        }
+      ]
+    },
+    {
+      "id": "scenarios-sensitivity-simulation",
+      "badge": "05 · Scenarios & Simulation",
+      "title": "Scenario Analysis, Sensitivity Testing & Monte Carlo Simulation",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Scenario Analysis: Evaluate Best-case (+25% growth), Base-case (+12%), and Worst-case (-5%) futures to prepare contingency plans.",
+            "Sensitivity Analysis: Vary one input (one-way) or two inputs simultaneously (two-way, e.g., Customer Growth vs. CAC) to find break-even thresholds.",
+            "Monte Carlo Simulation: Sample uncertain inputs thousands of times from probability distributions to estimate expected profit, loss probability, and outcome spread."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decision-trees-optimization",
+      "badge": "06 · Decision Trees & LP",
+      "title": "Decision Trees (EMV) & Linear Programming Optimization",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "Expected Monetary Value (EMV) = Sum(P_i * V_i)\nLaunch Example: EMV = (0.55 * 10L) + (0.45 * -3L) = 5.5 - 1.35 = +4.15 lakh\n\nLinear Programming Example:\nMaximize Z = 50x + 40y\nSubject to: 2x + y <= 100 (Labor), x + 2y <= 80 (Machine), x >= 0, y >= 0\nOptimal corner: x = 40, y = 20 -> Max Profit Z = 2,800"
+        },
+        {
+          "type": "p",
+          "text": "Decision trees evaluate choices under uncertainty using rollback (backward induction), while optimization finds the best feasible allocation of scarce resources subject to constraints."
+        }
+      ]
+    },
+    {
+      "id": "automation-and-ai-coding",
+      "badge": "07 · Automation & AI",
+      "title": "Analytical Automation & AI-Assisted SQL, Python & DAX",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Automation Best Practices: Input validation, structured logging, error handling, monitoring, idempotency (re-runs do not duplicate records), least-privilege credentials, and human review.",
+            "Effective AI Coding Prompts: Specify objective, SQL dialect/Python/DAX environment, exact schema & types, edge-case rules, and validation checks.",
+            "6-Stage AI Validation Framework: (1) Verify source/period, (2) Verify join/aggregation logic, (3) Execute in approved environment, (4) Reconcile against trusted totals, (5) Check interpretations against evidence, (6) Remove any fabricated stats or citations (confabulations)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsible-ai-capstone",
+      "badge": "08 · Responsible AI & Capstone",
+      "title": "Confidential Data Protection & NovaRetail Board Capstone",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Confidential Data Rules: Never paste passwords, API keys, customer PII, employee records, or unreleased financials into unapproved external AI tools. Use classification, redaction, aggregation, synthetic data, and approved enterprise environments.",
+            "NovaRetail Board Capstone: Investigate declining retention, rising cancellations, and higher delivery costs; prioritize 5+ insights; compare 3 strategic options with ROI/Payback/NPV, Decision Tree EMV, Best/Base/Worst scenarios, sensitivity tests, an executive dashboard, and an AI Validation Log."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Recommended Official & Institutional References"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "World Bank — A Guide to Data Storytelling in the Public Sector: https://cfrr.worldbank.org/index.php/publications/data-guide",
+            "United Nations — Practical Guide to Data Storytelling: https://unstats.un.org/sdgs/data-storytelling/documents/Practical_Guide_to_Data_Storytelling_in_VNRs_and_SDG_Reporting.pdf",
+            "Inter-American Development Bank — Cost-Benefit Analysis: https://www.iadb.org/en/results-and-effectiveness/development-effectiveness/project-evaluation/cost-benefit-cost-effectiveness/cost-benefit-analysis",
+            "NIST — Generative AI Risk Management Profile: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+            "OAIC — Guidance on Commercially Available AI Products: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products/_nocache"
+          ]
+        }
+      ]
+    }
+  ]
+}

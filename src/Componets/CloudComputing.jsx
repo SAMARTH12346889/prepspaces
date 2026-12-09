@@ -42,6 +42,7 @@ import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import { autoCompleteModule } from "../services/unlockingService";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -299,7 +300,6 @@ return (
                 {cloudTopics.map((topic, index) => {
                   const Icon = getLucideIcon(topic.icon, Globe);
                   const active = selectedTopic === index;
-                  const { isUnlocked, requiresAuth, requiredTopicName } = getTopicLockStatus(index);
                   const isDone = completedTopicIds.includes(topic.id);
 
                   return (
@@ -531,6 +531,14 @@ return (
                           <span className="text-stone-400 font-mono">A:</span>
                           <span>{qa.a}</span>
                         </div>
+                        <PracticeCTA
+                          topic="cloud"
+                          role="cloud"
+                          question={qa.q}
+                          ctaId={`module_q_cloudcomputing_${index}`}
+                          variant="inline-question"
+                          label="Practice this question out loud with AI"
+                        />
                       </div>
                     ))}
                   </div>

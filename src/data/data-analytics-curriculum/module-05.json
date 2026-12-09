@@ -1,0 +1,472 @@
+{
+  "moduleNumber": "05",
+  "title": "DA M5 — Excel for Data Analysis",
+  "badges": [
+    "Phase 1 — Business, Data & Analytics Foundations",
+    "Beginner to Intermediate",
+    "Practical, university-level curriculum"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "In DA M1–M4, you learned how to understand business problems, select KPIs, identify data sources, examine datasets, and evaluate data quality. Now we move towards practical data analysis using Microsoft Excel—one of the most widely used tools for organizing, cleaning, calculating, investigating and presenting business data."
+    },
+    {
+      "type": "p",
+      "text": "Recommended software: Microsoft Excel 365, Excel 2021, or Excel 2024. Most functions work in Excel 2016+; `XLOOKUP` requires Microsoft 365 or Excel 2021+, and `IFS` requires Excel 2019+. Formulas use English function names and comma separators."
+    },
+    {
+      "type": "h3",
+      "text": "Learning Objectives"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Understand the Excel interface, workbooks, worksheets and structured Excel Tables (`Ctrl + T`).",
+        "Enter, format, sort and filter datasets without damaging record relationships, and apply Data Validation.",
+        "Use relative (`A1`), absolute (`$A$1`) and mixed (`$A1`, `A$1`) cell references.",
+        "Apply essential mathematical/statistical functions (`SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`).",
+        "Build logical conditions (`IF`, `IFS`, `AND`, `OR`, `IFERROR`) and clean text (`LEFT`, `RIGHT`, `MID`, `TRIM`, `SUBSTITUTE`, `TEXT`).",
+        "Perform date/time calculations (`TODAY`, `NOW`, `DATE`, `DATEVALUE`, `DAY`, `MONTH`, `YEAR`, `DAYS`, `EOMONTH`, `NETWORKDAYS`) and Conditional Formatting.",
+        "Use `XLOOKUP`, `VLOOKUP` and `INDEX`/`MATCH`, plus conditional aggregation (`SUMIF`, `SUMIFS`, `COUNTIF`, `COUNTIFS`).",
+        "Clean flawed datasets and produce an Excel-based sales performance dashboard (`ShopSphere_DA_M5.xlsx`)."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Module objective: Estimated learning time is 12–15 hours, including practical exercises and the final lab."
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Excel Fundamentals",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–4. Interface, Shortcuts, Workbooks & Structured Excel Tables"
+        },
+        {
+          "type": "p",
+          "text": "Excel organizes information in a grid of rows and columns (cells like `A1`, ranges like `A1:C10`). A **workbook** (`.xlsx`, `.xlsm`) contains multiple **worksheets** (e.g., `Raw_Sales`, `Clean_Sales`, `Products`, `Summary`, `Dashboard`)."
+        },
+        {
+          "type": "table",
+          "headers": ["Shortcut", "Function"],
+          "rows": [
+            ["Ctrl + T", "Create a structured Excel Table"],
+            ["Ctrl + Shift + L", "Toggle filters"],
+            ["Ctrl + H", "Find and Replace"],
+            ["Ctrl + 1", "Format Cells"],
+            ["Alt + =", "AutoSum"],
+            ["F4", "Cycle cell reference types (A1 → $A$1 → A$1 → $A1) on Windows"],
+            ["Ctrl + ; / Ctrl + Shift + ;", "Insert current date / current time"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Structured Excel Tables:** Press `Ctrl + T`, name the table (e.g., `Sales` without spaces), and use structured references like `=SUM(Sales[Amount])` or `=[@Quantity]*[@Price]` that automatically expand as rows are added."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Data Entry, Sorting, Filtering & Validation",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5–8. Formatting, Safe Sorting, Filtering & Data Validation"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Formatting:** Store IDs, postal codes, and phone numbers as **Text** so leading zeros are preserved. Keep one clear header row and no merged cells in raw data.",
+            "**Sorting:** Never sort a single column in isolation—always sort the complete table or expand selection so rows stay aligned.",
+            "**Filtering:** Temporarily displays matching records without deleting data (Text, Number, and Date filters).",
+            "**Data Validation:** Restricts cell entry (List dropdowns, Whole Number ranges, Date bounds, or custom formulas like `=COUNTIF($A$2:$A$1000,A2)=1` for unique IDs). Note: Pasted/imported data can bypass input validation, so always profile imported data."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Cell References",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Relative, Absolute and Mixed References"
+        },
+        {
+          "type": "table",
+          "headers": ["Reference", "Type", "What stays fixed?", "Example use"],
+          "rows": [
+            ["A1", "Relative", "Nothing (adjusts when copied)", "=A2*B2"],
+            ["$A$1", "Absolute", "Both column and row", "=B2*$F$1 (fixed commission rate)"],
+            ["$A1", "Mixed", "Column A fixed; row changes", "=$A2*B$1"],
+            ["A$1", "Mixed", "Row 1 fixed; column changes", "=$A2*B$1"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Essential Mathematical & Statistical Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10–11. SUM, AVERAGE, MIN, MAX, COUNT & COUNTA"
+        },
+        {
+          "type": "table",
+          "headers": ["Function", "Purpose", "Example"],
+          "rows": [
+            ["SUM", "Add numerical values", "=SUM(B2:B100)"],
+            ["AVERAGE", "Arithmetic mean (compare with median if skewed)", "=AVERAGE(B2:B100)"],
+            ["MIN / MAX", "Smallest / largest numerical value", "=MIN(B2:B100) / =MAX(B2:B100)"],
+            ["COUNT", "Count cells containing numbers (ignores text/blanks)", "=COUNT(B2:B100)"],
+            ["COUNTA", "Count non-empty cells (includes text and \"\" formulas)", "=COUNTA(A2:A100)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Logical Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12–17. IF, IFS, AND, OR & IFERROR"
+        },
+        {
+          "type": "code",
+          "text": "IF:      =IF(B2>=50000, \"Target Achieved\", \"Target Not Achieved\")\nIFS:     =IFS(B2>=100000, \"Excellent\", B2>=75000, \"Very Good\", B2>=50000, \"Good\", TRUE, \"Needs Improvement\")\nAND:     =IF(AND(B2>=50000, C2>=20), \"Bonus Eligible\", \"Not Eligible\")\nOR:      =IF(OR(B2>100000, C2>50), \"Review Eligible\", \"Not Eligible\")\nIFERROR: =IFERROR(XLOOKUP(A2, Products[ProductID], Products[ProductName]), \"Not Found\")"
+        },
+        {
+          "type": "p",
+          "text": "Caution: Do not use `IFERROR(..., 0)` to silently hide unexpected financial calculation errors—use visible flags like `\"Check Input\"` when appropriate."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Text Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "18–24. LEFT, RIGHT, MID, TRIM, SUBSTITUTE & TEXT"
+        },
+        {
+          "type": "code",
+          "text": "LEFT:       =LEFT(\"ORD1001\", 3)                       → \"ORD\"\nRIGHT:      =RIGHT(\"ORD1001\", 4)                      → \"1001\"\nMID:        =MID(\"EMP2026105\", 4, 4)                  → \"2026\"\nTRIM:       =TRIM(\" Rahul Sharma \")                   → \"Rahul Sharma\"\nSUBSTITUTE: =SUBSTITUTE(\"Paid_Search\", \"_\", \" \")      → \"Paid Search\"\nTEXT:       =TEXT(25000, \"₹#,##0\")                    → \"₹25,000\" (text string!)"
+        },
+        {
+          "type": "p",
+          "text": "Important: `TEXT()` converts a number into a text string. Keep original numeric values in separate cells for downstream math. Also, `TRIM()` removes excess ordinary spaces, though non-breaking spaces may require `SUBSTITUTE` or `CLEAN`."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Date and Time Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "25. Excel Date Serials & Date Calculations"
+        },
+        {
+          "type": "table",
+          "headers": ["Function", "Purpose", "Example"],
+          "rows": [
+            ["TODAY / NOW", "Current date / current date & time (volatile)", "=TODAY() / =NOW()"],
+            ["DATE / DATEVALUE", "Construct valid date / parse recognized date text", "=DATE(2026,11,30)"],
+            ["DAY / MONTH / YEAR", "Extract day, month number, or year", "=YEAR(A2)"],
+            ["DAYS", "Days between end and start dates", "=DAYS(B2, A2)"],
+            ["EOMONTH", "Final day of month (0 = current, 1 = next)", "=EOMONTH(A2, 0)"],
+            ["NETWORKDAYS", "Working days excluding weekends & optional holidays", "=NETWORKDAYS(A2, B2)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Conditional Formatting",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "26. Highlighting Rules, Bars, Scales, Icons & Formulas"
+        },
+        {
+          "type": "p",
+          "text": "Use Highlight Cell Rules (e.g., `< 10000`, Duplicate Values), Data Bars, Color Scales, Icon Sets, and formula-based row highlighting (e.g., `=$J2=\"Cancelled\"` with absolute column and relative row). Avoid relying solely on colour to convey critical meaning."
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Data Cleaning in Excel",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "27–28. Cleaning Techniques & Workflow"
+        },
+        {
+          "type": "p",
+          "text": "Preserve raw data in a separate sheet (`Raw_Sales`), then clean systematically: Remove Duplicates (`Data → Remove Duplicates` on the true record key, not Customer ID alone), Find & Replace (`Ctrl + H`), `TRIM()`, `PROPER()`, `=VALUE(SUBSTITUTE(SUBSTITUTE(A2,\"₹\",\"\"),\",\",\"\"))` for currency text, date conversion, rule validation, and documentation."
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Lookup Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29–32. XLOOKUP, VLOOKUP and INDEX/MATCH"
+        },
+        {
+          "type": "code",
+          "text": "XLOOKUP:     =XLOOKUP(A2, Products[ProductID], Products[ProductName], \"Not Found\")\nVLOOKUP:     =VLOOKUP(A2, Products!$A$2:$C$4, 2, FALSE)\nINDEX/MATCH: =IFERROR(INDEX(Products[ProductName], MATCH(A2, Products[ProductID], 0)), \"Not Found\")"
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "XLOOKUP", "VLOOKUP", "INDEX / MATCH"],
+          "rows": [
+            ["Exact match default", "Yes", "No (must pass FALSE)", "No (specify 0 in MATCH)"],
+            ["Lookup direction", "Both directions (left or right)", "First column to right only", "Both directions"],
+            ["Missing handling", "Built-in [if_not_found]", "Requires IFERROR / IFNA", "Requires IFERROR / IFNA"],
+            ["Compatibility", "Excel 365 / 2021+", "All versions", "All versions"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Conditional Aggregation Functions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "33–37. SUMIF, SUMIFS, COUNTIF and COUNTIFS"
+        },
+        {
+          "type": "code",
+          "text": "SUMIF:    =SUMIF(Sales[Region], \"North\", Sales[NetAmount])\nSUMIFS:   =SUMIFS(Sales[NetAmount], Sales[OrderDate], \">=\"&DATE(2026,11,1), Sales[OrderDate], \"<\"&DATE(2026,12,1))\nCOUNTIF:  =COUNTIF(Sales[Status], \"Delivered\")\nCOUNTIFS: =COUNTIFS(Sales[Region], \"North\", Sales[Status], \"Delivered\")"
+        },
+        {
+          "type": "p",
+          "text": "Tip: Using `< DATE(2026, 12, 1)` as an exclusive upper boundary cleanly captures November dates even if cells include time components."
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Practical Lab: ShopSphere_DA_M5.xlsx",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "38–49. Clean and Analyze the ShopSphere Sales Dataset"
+        },
+        {
+          "type": "p",
+          "text": "**Workbook structure:** `Raw_Sales` (untouched), `Clean_Sales` (Excel Table `Sales`), `Products` (Excel Table `Products`), `Summary`, and `Dashboard`."
+        },
+        {
+          "type": "code",
+          "text": "OrderID,OrderDate,SalespersonID,ProductID,Region,Channel,Units,UnitPrice,DiscountPct,Status\nO1001,2026-11-01,SP01,P101,North,Online,2,25000,5%,Delivered\nO1002,02/11/2026,SP02,P102,south,Retail,3,1200,0%,Delivered\nO1003,2026/11/03,SP01,P103,West,online,1,4500,10%,Delivered\nO1004,2026-11-04,SP03,P104,East,Online,5,800,5%,Pending\nO1005,2026-11-05,SP02,P101,North,Online,1,25000,,Delivered\nO1006,2026-11-05,SP04,P102,South,retail,4,1200,5%,Returned\nO1007,2026-11-06,SP03,P105,West,Online,2,3500,10%,Delivered\nO1008,2026-11-07,SP01,P103,North,Online,2,4500,5%,Cancelled\nO1009,2026-11-08,SP02,P104,East,Retail,10,800,0%,Delivered\nO1010,2026-11-09,SP04,P105,South,Online,1,3500,5%,Delivered\nO1010,2026-11-09,SP04,P105,South,Online,1,3500,5%,Delivered\nO1011,2026-11-10,SP99,P999,Central,Online,-2,\"₹1,200\",10%,Delivered"
+        },
+        {
+          "type": "p",
+          "text": "**Cleaning actions:** Remove duplicate `O1010` export; quarantine erroneous test record `O1011` (`SP99`, `P999`, `Central`, `-2` units, `\"₹1,200\"`); standardize dates (`O1002` = 2 Nov 2026), casing (`south` → `South`, `online`/`retail` → `Online`/`Retail`), and fill `O1005` discount (`0%` per source). Result: **10 unique valid orders**."
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Lab Solution & Reconciled Results",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "50–53. Order Calculations, Summary & Regional/Channel Reconciliation"
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Result"],
+          "rows": [
+            ["Total Valid Orders / Delivered Orders", "10 / 7"],
+            ["Gross Amount", "₹1,19,400"],
+            ["Discount Amount", "₹4,715"],
+            ["All-Status Net Order Amount", "₹1,14,685 (Avg: ₹11,468.50; Max O1001: ₹47,500; Min O1010: ₹3,325)"],
+            ["Delivered Net Sales", "₹97,775"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Region", "All-Status Net Amount", "Delivered Net Amount"],
+          "rows": [
+            ["North", "₹81,050", "₹72,500"],
+            ["South", "₹11,485", "₹6,925"],
+            ["West", "₹10,350", "₹10,350"],
+            ["East", "₹11,800", "₹8,000"],
+            ["Total (Reconciled)", "₹1,14,685", "₹97,775"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Channel / Status", "All-Status Net Amount", "Delivered Net Amount"],
+          "rows": [
+            ["Online (Channel)", "₹98,525", "₹86,175"],
+            ["Retail (Channel)", "₹16,160", "₹11,600"],
+            ["Delivered (7) / Pending (1) / Returned (1) / Cancelled (1)", "₹97,775 / ₹3,800 / ₹4,560 / ₹8,550", "—"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-14",
+      "badge": "Part 14",
+      "title": "PART 14 — Final Excel Dashboard",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "54. Dashboard Design (4 Sections)"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Section 1 — KPI Cards:** Total Orders (`10`), Gross Amount (`₹1,19,400`), Discount Amount (`₹4,715`), Net Order Amount (`₹1,14,685`), Delivered Orders (`7`), Delivered Net Amount (`₹97,775`).",
+            "**Section 2 — Regional Performance:** Delivered net amount by North, South, West, East.",
+            "**Section 3 — Channel Performance:** Online vs. Retail delivered net amount.",
+            "**Section 4 — Order Status:** Delivered, Pending, Returned, Cancelled (doughnut or bar chart)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-15",
+      "badge": "Part 15",
+      "title": "PART 15 — Additional Excel Practice Exercises",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "55. Six Function Mastery Exercises"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Basic calculations:** Compute total, average, max, min, numeric count, and non-empty count on the 5-employee sales table.",
+            "**Logical functions:** Classify performance with `IFS` (>40k Excellent, 25k–40k Good, <25k Needs Improvement) and reward eligibility with `IF(AND(...))`.",
+            "**Text functions:** Clean `\" Rahul Sharma \"`, `\"PAID_SEARCH\"`, `\" NORTH \"`, and `\"ORD2026101\"` using `TRIM`, `SUBSTITUTE`, `LEFT`, `RIGHT`, `MID`.",
+            "**Lookup functions:** Retrieve product prices using `XLOOKUP`, `VLOOKUP`, and `INDEX/MATCH`.",
+            "**Conditional aggregation:** Practice `SUMIF`, `SUMIFS`, `COUNTIF`, `COUNTIFS`.",
+            "**Data quality:** Create and clean a flawed dataset with duplicates, missing values, bad dates, casing issues, and negative quantities."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-16",
+      "badge": "Part 16",
+      "title": "PART 16 — Knowledge Assessment & Assignment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "56. Multiple-Choice Knowledge Assessment (20 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 20-question multiple-choice assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "57. Independent Practical Assignment & Rubric"
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: Build a complete Excel-Based Business Sales Analysis System (`Raw` + `Clean` + `Excel Table` + formatting, sorting/filtering, validation, references, basic/logical/text/date functions, conditional formatting, `XLOOKUP`/`VLOOKUP`/`INDEX+MATCH`, `SUMIF`/`SUMIFS`/`COUNTIF`/`COUNTIFS`, and summary dashboard)."
+        },
+        {
+          "type": "table",
+          "headers": ["Component", "Weight"],
+          "rows": [
+            ["Workbook organization", "10%"],
+            ["Data cleaning", "15%"],
+            ["Basic formulas and references", "15%"],
+            ["Logical and text functions", "15%"],
+            ["Date calculations", "10%"],
+            ["Lookup functions", "10%"],
+            ["Conditional aggregation", "10%"],
+            ["Data validation and formatting", "5%"],
+            ["Final report and accuracy", "10%"],
+            ["Total", "100%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-17",
+      "badge": "Part 17",
+      "title": "PART 17 — Microsoft Excel Learning Resources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "58. Official Documentation"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Microsoft Excel Learning Center:** [Explore Excel Support](https://support.microsoft.com/en-us/excel)",
+            "**Excel Functions Reference:** [Browse Excel functions](https://support.microsoft.com/en-us/excel/excel-functions-by-category)",
+            "**Lookup Functions:** [Microsoft lookup guide](https://support.microsoft.com/en-us/excel/look-up-values-with-vlookup-index-or-match) & [XLOOKUP documentation](https://support.microsoft.com/en-gb/excel/functions/xlookup-function)",
+            "**Tables, Sorting & Filtering:** [Create Excel tables](https://support.microsoft.com/en-us/excel/get-started/create-and-format-tables), [Sort data](https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel), [Filter data](https://support.microsoft.com/en-us/excel/get-started/filter-data-in-a-range-or-table-in-excel)",
+            "**Validation & Conditional Formatting:** [Data Validation](https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells) & [Conditional Formatting](https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-18",
+      "badge": "Part 18",
+      "title": "PART 18 — Module Completion",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "59–60. Learning Outcome Checklist & Final Conceptual Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Area", "What you should remember"],
+          "rows": [
+            ["Workbook / Worksheet / Table", "Entire file / Individual sheet / Structured expandable dataset (Ctrl + T)"],
+            ["Relative / Absolute / Mixed", "A1 changes / $A$1 fixed / $A1 or A$1 locks column or row"],
+            ["SUM / AVERAGE / MIN / MAX / COUNT / COUNTA", "Total, mean, min, max, numeric count, non-empty count"],
+            ["IF / IFS / AND / OR / IFERROR", "Logical conditions, multi-branching, combining tests, error handling"],
+            ["LEFT / RIGHT / MID / TRIM / SUBSTITUTE / TEXT", "Text extraction, space cleaning, replacement, text formatting"],
+            ["Date & Conditional Formatting", "Serial date math (EOMONTH, NETWORKDAYS) & rule-based highlighting"],
+            ["XLOOKUP / VLOOKUP / INDEX-MATCH", "Flexible lookup / vertical lookup / position-based lookup"],
+            ["SUMIF / SUMIFS / COUNTIF / COUNTIFS", "Single- and multi-criteria conditional summation and counting"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: You have completed the ShopSphere Excel sales-analysis workflow from raw-data cleaning to dashboard reporting. Next module: DA M6 — Exploratory Data Analysis (EDA) & Descriptive Analytics."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "data-science",
+  "title": "Data Science & Statistical Computing",
+  "tagline": "Statistical Thinking, Data Analysis, Research Design & Scientific Reasoning",
+  "description": "Master Statistical Thinking and Data Analysis from formulating research questions, populations, and measurement scales to observational vs experimental studies, bias detection, and evaluating statistical claims.",
+  "icon": "LineChart",
+  "route": "/learning/data-science",
+  "tag": "Data Science & Statistics",
+  "modulesCount": "16 Comprehensive Modules",
+  "totalModules": 16,
+  "color": "from-stone-900 via-orange-950 to-orange-600",
+  "badgeColor": "text-orange-700 bg-orange-50 border-orange-200",
+  "highlights": [
+    "Statistical Reasoning & PPDAC Investigation Framework",
+    "Populations, Samples, Sampling Frames & Observational Units",
+    "Variable Classification & Nominal, Ordinal, Interval, Ratio Scales",
+    "Descriptive, Comparative, Associational, Causal & Predictive Questions",
+    "Observational vs Experimental Studies, Bias & Confounding Labs"
+  ]
+}

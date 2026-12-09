@@ -1,0 +1,183 @@
+{
+  "moduleNumber": "12",
+  "title": "DS12 — Nonparametric & Robust Statistical Methods",
+  "badges": [
+    "Statistical Inference · University-Level Study",
+    "Intermediate to Advanced",
+    "Core Nonparametric Module · Rank Tests + Permutations + Robust Regression + SciPy"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Real-world datasets frequently contain skewed distributions, extreme outliers, small samples, ordinal ratings, or heavy tails where classical parametric assumptions (like normality) are questionable. Nonparametric statistics reduces reliance on specific population distributions (using ranks, signs, permutations), while robust statistics develops estimators less sensitive to outliers and model departures."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Differentiate parametric vs nonparametric methods and understand distribution-free inference, ranking, and midranks for ties.",
+        "Apply Sign tests, Mann–Whitney U (two independent groups + rank-biserial correlation), and Wilcoxon signed-rank tests (paired data).",
+        "Compare 3+ independent groups (Kruskal–Wallis + Dunn's post hoc) vs 3+ related/repeated conditions (Friedman + Kendall's W).",
+        "Perform exact and Monte Carlo permutation tests (p = (b + 1)/(B + 1)) respecting exchangeability.",
+        "Apply robust estimators (median, trimmed mean, winsorized mean, MAD_normal = 1.4826×MAD, IQR, Huber M-estimator) and robust regression (Huber, Theil–Sen, Quantile regression).",
+        "Compute Spearman (ρ_s) and Kendall (τ_b) rank correlations and implement all methods in Python (SciPy)."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "2–4. Foundations of Nonparametric & Rank-Based Inference",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–4. Parametric vs Nonparametric, Distribution-Free & Midranks"
+        },
+        {
+          "type": "p",
+          "text": "Nonparametric does NOT mean assumption-free: Mann–Whitney U still requires independent observations, Wilcoxon signed-rank assumes symmetric difference distributions for location-shift interpretations, and permutation tests require exchangeability under H₀. Tied observations receive average midranks (e.g., two 20s at positions 2 and 3 both get rank 2.5)."
+        },
+        {
+          "type": "table",
+          "headers": ["Situation", "Parametric Equivalent", "Nonparametric / Robust Choice"],
+          "rows": [
+            ["One-sample / Paired direction", "One-sample / Paired t-test", "Sign test (Binomial(n, 0.5)) or Wilcoxon signed-rank"],
+            ["Two independent groups", "Independent t-test", "Mann–Whitney U (Wilcoxon rank-sum)"],
+            ["Three+ independent groups", "One-way ANOVA", "Kruskal–Wallis H test (+ Dunn's post hoc)"],
+            ["Three+ repeated conditions", "Repeated-measures ANOVA", "Friedman Q test (+ Kendall's W)"],
+            ["Linear vs Monotonic/Ordinal assoc.", "Pearson r", "Spearman ρ_s / Kendall τ_b"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "5–10. Nonparametric Hypothesis Tests & Permutation Inference",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5–7. Sign Test, Mann–Whitney U & Wilcoxon Signed-Rank"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sign Test: Counts non-zero signs under X ~ Binomial(n, 0.5) (e.g., 10 positive, 2 negative → exact two-sided p ≈ 0.0386). Ignores difference magnitudes.",
+            "Mann–Whitney U: Combines & ranks both independent groups; U_A = R_A − n_A(n_A+1)/2 with U_A + U_B = n_A n_B (example: U_A=22, U_B=3, exact p=0.0556). Effect size: rank-biserial correlation r_rb = 2U_A/(n_A n_B) − 1 = 0.76.",
+            "Wilcoxon Signed-Rank: Ranks |D_i| (excluding zeros), sums positive/negative ranks W⁺ and W⁻, T = min(W⁺, W⁻) (example: W⁺=24.5, W⁻=3.5 → T=3.5)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "8–10. Kruskal–Wallis, Friedman & Permutation Tests"
+        },
+        {
+          "type": "p",
+          "text": "**Kruskal–Wallis:** Ranks across all k independent groups: H = [12/(N(N+1))] Σ(R_j²/n_j) − 3(N+1) ≈ χ²_(k−1) (e.g., H=9.80, df=2, p=0.0074 → follow with Dunn's post hoc + Holm correction). **Friedman:** Ranks WITHIN each block/subject: Q = [12/(nk(k+1))] Σ R_j² − 3n(k+1) ≈ χ²_(k−1), with effect size Kendall's W = Q / (n(k−1)). **Permutation Tests:** Shuffle exchangeable labels B times and compute Monte Carlo p = (b + 1) / (B + 1)."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "11–12. Robust Estimators & Robust Regression",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11. Median, Trimmed/Winsorized Mean, MAD & Huber Loss"
+        },
+        {
+          "type": "p",
+          "text": "For [10, 11, 12, 13, 14, 15, 1000], Mean = 153.57 vs Median = 13. Robust measures include Trimmed mean (removes k% from both tails), Winsorized mean (caps extremes at boundary values), IQR = Q₃ − Q₁, and MAD = Median(|xᵢ − Median(X)|) with normal-consistent scaling MAD_normal = 1.4826 × MAD. The Huber M-estimator uses quadratic loss ½r² for |r| ≤ δ and linear loss δ(|r| − ½δ) for |r| > δ."
+        },
+        {
+          "type": "h3",
+          "text": "12. Robust Regression (Huber, Theil–Sen & Quantile)"
+        },
+        {
+          "type": "p",
+          "text": "Ordinary Least Squares squares residuals and is sensitive to extreme y-outliers. Huber regression limits large-residual influence; Theil–Sen regression sets the slope to the median of all pairwise slopes m_ij = (y_j − y_i)/(x_j − x_i); Quantile regression models conditional percentiles (25th, 50th median, 75th) rather than only the conditional mean."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "13–14. Rank Correlation & Non-Normal Data Analysis",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13. Spearman (ρ_s) vs Kendall (τ_b) Rank Correlation"
+        },
+        {
+          "type": "p",
+          "text": "Spearman ρ_s = 1 − (6 Σ dᵢ²) / (n(n² − 1)) (without ties; uses midrank Pearson correlation with ties) measures monotonic association. Kendall τ_b = (C − D) / √((C + D + T_x)(C + D + T_y)) compares concordant vs discordant pairs with explicit tie adjustments. Neither proves causation."
+        },
+        {
+          "type": "h3",
+          "text": "14. Assessing & Analysing Non-Normal Data"
+        },
+        {
+          "type": "p",
+          "text": "Combine histograms, boxplots, and Q-Q plots with Shapiro–Wilk or KS checks (do not rely solely on normality p-values). Match the test to the design: Sign / Wilcoxon for paired, Mann–Whitney / Kruskal–Wallis for independent, Friedman for repeated measures, Permutation for randomization-based inference, and Huber / Theil–Sen for outlier-resistant regression."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "15–16. Python SciPy Implementations & Industry Applications",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "15. SciPy Nonparametric & Robust Computing"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\nfrom scipy import stats\n\n# Sign test, Mann-Whitney U, Wilcoxon, Kruskal-Wallis, Friedman\nprint(\"Sign p:\", stats.binomtest(k=10, n=12, p=0.5).pvalue)\nprint(\"MWU p:\", stats.mannwhitneyu([12,15,17,19,22], [8,10,11,13,16], method=\"exact\").pvalue)\nprint(\"Wilcoxon:\", stats.wilcoxon([22,29,35,27,25,33,46], [20,25,30,28,22,35,40]).pvalue)\nprint(\"Kruskal:\", stats.kruskal([60,65,70,75,80], [55,58,62,66,69], [75,80,85,90,95]).pvalue)\nprint(\"Friedman:\", stats.friedmanchisquare([7,8,6,9,7], [9,10,8,10,8], [6,7,9,7,6]).pvalue)\n\n# Permutation test, Rank correlations, MAD & Theil-Sen\nga, gb = np.array([70,75,80,85]), np.array([60,65,70,75])\nperm = stats.permutation_test((ga, gb), lambda x, y: np.mean(x) - np.mean(y), n_resamples=9999, rng=np.random.default_rng(42))\nprint(\"Perm p:\", perm.pvalue)\nprint(\"Spearman:\", stats.spearmanr([2,4,5,7,9], [45,55,60,75,90]).statistic)\nprint(\"Kendall:\", stats.kendalltau([2,4,5,7,9], [45,55,60,75,90]).statistic)\nprint(\"Theil-Sen slope:\", stats.theilslopes([10,12,14,17,19,100], [1,2,3,4,5,6]).slope)"
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "17–22. Practical Labs, Assignments & Key Formulas Reference",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "17–18. Six Practical Labs & Three University Assignments"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Labs 1–6: Non-normal distribution analysis, Independent groups (MWU & Kruskal–Wallis), Paired analysis (Sign & Wilcoxon), Permutation testing, Robust estimation & Theil–Sen regression, and Rank correlation (Spearman & Kendall).",
+            "Assignments 1–3: Parametric vs Nonparametric on skewed groups, Repeated-measures across 4 platforms (Friedman + post hoc + Kendall's W), and Financial heavy-tail robust modelling (OLS vs Theil–Sen)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "20. Key Formulas — DS12 Reference Sheet"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Formula"],
+          "rows": [
+            ["Sign test", "X ~ Binomial(n, 0.5)"],
+            ["Mann–Whitney U", "U_A = R_A − n_A(n_A + 1)/2  |  r_rb = 2U_A/(n_A n_B) − 1"],
+            ["Wilcoxon signed-rank", "T = min(W⁺, W⁻)"],
+            ["Kruskal–Wallis", "H = [12/(N(N+1))] Σ(R_j²/n_j) − 3(N+1)"],
+            ["Friedman & Kendall's W", "Q = [12/(nk(k+1))] Σ R_j² − 3n(k+1)  |  W = Q/(n(k−1))"],
+            ["Permutation p-value & MAD", "p = (b + 1)/(B + 1)  |  MAD = Median(|xᵢ − Median(X)|)"],
+            ["Spearman & Kendall τ_b", "ρ_s = 1 − 6Σdᵢ²/(n(n²−1))  |  τ_b = (C−D)/√((C+D+T_x)(C+D+T_y))"],
+            ["Theil–Sen slope", "Median of pairwise slopes (y_j − y_i)/(x_j − x_i)"]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "moduleNumber": "13",
+  "title": "DS13 — Multivariate & Categorical Data Analysis",
+  "badges": [
+    "Statistical Inference & Multivariate Statistics",
+    "Intermediate to Advanced",
+    "Core Multivariate Module · Categorical + ANOVA/MANOVA + PCA/FA + Python"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "In real-world data science, datasets rarely contain only a single numerical variable. Consider an HR analytics study collecting Department (Engineering, Sales, Marketing), Employment Type (Full-time, Part-time, Contract), Experience (years), Salary, Performance Score, Training Completion (Yes/No), and Satisfaction Score. Analyzing these variables in isolation misses how categories, continuous predictors, and multiple correlated outcomes interact."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Summarize categorical data with frequency distributions and contingency tables (joint, marginal, and conditional probabilities).",
+        "Apply Pearson's Chi-Square test of independence/homogeneity, Fisher's Exact Test, Cramér's V, Relative Risk (RR), and Odds Ratios (OR).",
+        "Compare group means with One-Way ANOVA (+ Tukey HSD & η²), Two-Way ANOVA (+ interaction effects), Repeated-Measures ANOVA (+ Sphericity), ANCOVA, and MANOVA (Wilks' Λ & Pillai's Trace).",
+        "Analyze covariance/correlation matrices, compute partial correlations r_{XY·Z}, and guard against Simpson's Paradox.",
+        "Perform dimensionality reduction and latent construct modeling using standardized PCA and Factor Analysis (EFA/CFA, KMO, Bartlett's test, Varimax/oblique rotation).",
+        "Implement all multivariate and categorical workflows in Python (SciPy, Statsmodels, Scikit-Learn)."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part1-categorical-foundations",
+      "badge": "Part 1",
+      "title": "1–3. Foundations of Multivariate & Categorical Data",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1. Introduction to Multivariate & Categorical Data Analysis"
+        },
+        {
+          "type": "p",
+          "text": "In real-world data science, datasets rarely contain only a single numerical variable. Consider an HR analytics study collecting Department (Engineering, Sales, Marketing), Employment Type (Full-time, Part-time, Contract), Experience (years), Salary, Performance Score, Training Completion (Yes/No), and Satisfaction Score. Analyzing these variables in isolation misses how categories, continuous predictors, and multiple correlated outcomes interact."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Categorical Variables: Represent qualitative groups or labels (nominal with no natural order, such as Department; or ordinal with ordered levels, such as Satisfaction Tier).",
+            "Univariate vs. Multivariate Analysis: Univariate studies one variable at a time; bivariate studies two; multivariate analyzes three or more variables simultaneously—either multiple predictors, multiple outcomes, or latent dimensions.",
+            "Core Questions: Does training completion associate with promotion? Do mean performance scores differ across departments after controlling for experience? Which latent dimensions summarize 20 correlated survey items?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "2. Categorical Variables & Frequency Distributions"
+        },
+        {
+          "type": "p",
+          "text": "Categorical data are summarized using counts (absolute frequencies), proportions (relative frequencies), and percentages rather than means or standard deviations."
+        },
+        {
+          "type": "table",
+          "headers": ["Category", "Count (n)", "Proportion (p = n/N)", "Percentage (%)"],
+          "rows": [
+            ["Engineering", "120", "0.40", "40.0%"],
+            ["Sales", "105", "0.35", "35.0%"],
+            ["Marketing", "75", "0.25", "25.0%"],
+            ["Total (N)", "300", "1.00", "100.0%"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "3. Contingency Tables & Cross-Tabulation"
+        },
+        {
+          "type": "p",
+          "text": "A contingency table (cross-tabulation) displays the joint frequency distribution of two or more categorical variables. From a 2×2 or R×C table we compute three key distributions:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Joint Distribution: P(A = i, B = j) = n_ij / N — proportion of all observations falling into cell (i, j).",
+            "Marginal Distribution: Row totals divided by N or column totals divided by N — distribution of a single variable ignoring the other.",
+            "Conditional Distribution: P(B = j | A = i) = n_ij / R_i — distribution of B within a fixed level of A. Comparing conditional distributions across rows reveals whether the variables are associated."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Training \\ Outcome", "Promoted", "Not Promoted", "Row Total"],
+          "rows": [
+            ["Completed", "48 (40%)", "72 (60%)", "120"],
+            ["Not Completed", "36 (20%)", "144 (80%)", "180"],
+            ["Column Total", "84", "216", "300"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part2-categorical-inference",
+      "badge": "Part 2",
+      "title": "4–6. Categorical Hypothesis Tests & Association Measures",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Chi-Square Test of Independence & Homogeneity"
+        },
+        {
+          "type": "p",
+          "text": "Pearson's Chi-Square test evaluates whether two categorical variables are statistically independent (Test of Independence, one sample cross-classified by two variables) or whether multiple populations share the same categorical distribution (Test of Homogeneity, independent samples from separate populations). Both use the same test statistic."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Expected Cell Count under H0: E_ij = (Row Total_i × Column Total_j) / N.",
+            "Test Statistic: χ² = Σ (O_ij − E_ij)² / E_ij, summed over all R × C cells.",
+            "Degrees of Freedom: df = (R − 1)(C − 1).",
+            "Validity Condition: All expected counts E_ij ≥ 1, and at least 80% of cells have E_ij ≥ 5. If violated (especially in sparse 2×2 tables), use Fisher's Exact Test.",
+            "Effect Size (Cramér's V): V = √(χ² / (N × min(R − 1, C − 1))), bounded between 0 (no association) and 1 (perfect association)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "5. Fisher's Exact Test"
+        },
+        {
+          "type": "p",
+          "text": "When sample sizes are small or expected cell counts fall below 5 in a 2×2 contingency table, the chi-square approximation breaks down. Fisher's Exact Test computes the exact hypergeometric probability of observing a table as extreme as or more extreme than the observed table, given fixed row and column marginals."
+        },
+        {
+          "type": "p",
+          "text": "Exact probability of cell counts (a, b, c, d): P = [(a+b)!(c+d)!(a+c)!(b+d)!] / [N! a! b! c! d!]. It requires no large-sample normality or expected-count assumptions."
+        },
+        {
+          "type": "h3",
+          "text": "6. Relative Risk, Odds Ratios & Log-Odds"
+        },
+        {
+          "type": "p",
+          "text": "In 2×2 tables (Exposed vs. Unexposed; Event vs. No Event), hypothesis tests tell us whether an association exists, whereas Relative Risk (RR) and Odds Ratio (OR) quantify its magnitude and direction."
+        },
+        {
+          "type": "table",
+          "headers": ["Measure", "Formula", "Interpretation", "Best Use Case"],
+          "rows": [
+            ["Risk (Probability)", "p1 = a/(a+b), p2 = c/(c+d)", "Absolute probability of event in each group", "Cohort studies & A/B tests"],
+            ["Relative Risk (RR)", "RR = p1 / p2", "Ratio of event probabilities (RR = 1 means no difference)", "Prospective studies & experiments"],
+            ["Odds", "Odds1 = a/b, Odds2 = c/d", "Ratio of event to non-event counts", "Logistic modeling"],
+            ["Odds Ratio (OR)", "OR = (a × d) / (b × c)", "Multiplicative change in odds (OR = 1 means independence)", "Case-control studies & logistic regression"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "When the outcome is rare (e.g., incidence < 10%), OR ≈ RR. When the outcome is common, OR exaggerates the magnitude compared to RR (always farther from 1). Standard errors for OR are computed on the log scale: SE(ln OR) = √(1/a + 1/b + 1/c + 1/d), giving 95% CI = exp(ln(OR) ± 1.96 × SE)."
+        }
+      ]
+    },
+    {
+      "id": "part3-anova-ancova-manova",
+      "badge": "Part 3",
+      "title": "7–11. Comparing Groups: ANOVA, ANCOVA & MANOVA",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. One-Way ANOVA, Post-Hoc Tests & Effect Sizes"
+        },
+        {
+          "type": "p",
+          "text": "One-Way Analysis of Variance (ANOVA) tests whether the population means of k ≥ 2 independent groups are equal (H0: μ1 = μ2 = ... = μk) without inflating Type I error from multiple pairwise t-tests."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Variance Partitioning: SS_Total = SS_Between + SS_Within.",
+            "Mean Squares: MS_Between = SS_Between / (k − 1) and MS_Within = SS_Within / (N − k).",
+            "F-Statistic: F = MS_Between / MS_Within. Under H0, F follows an F(k − 1, N − k) distribution.",
+            "Assumptions: Independence of observations, approximate normality of residuals within groups, and homogeneity of variance (checked via Levene's test; if violated, use Welch's ANOVA).",
+            "Post-Hoc Comparisons: When ANOVA is significant, Tukey's HSD (Honestly Significant Difference) controls the family-wise error rate across all pairwise group comparisons.",
+            "Effect Size (Eta-Squared): η² = SS_Between / SS_Total (proportion of variance explained by group membership)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "8. Two-Way ANOVA & Interaction Effects"
+        },
+        {
+          "type": "p",
+          "text": "Two-Way ANOVA evaluates the effect of two categorical factors (Factor A with a levels, Factor B with b levels) on a continuous outcome, partitioning variation into Main Effect A, Main Effect B, and the A × B Interaction."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Main Effect: Average effect of one factor across all levels of the other factor.",
+            "Interaction Effect (A × B): Occurs when the effect of Factor A depends on the level of Factor B (non-parallel lines in an interaction plot). When a strong interaction is present, interpret simple effects rather than main effects alone."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "9. Repeated-Measures ANOVA"
+        },
+        {
+          "type": "p",
+          "text": "When the same subjects are measured repeatedly across time or experimental conditions (within-subjects design), observations are correlated. Repeated-Measures ANOVA separates between-subject variability from within-subject error, increasing statistical power. It requires Sphericity (equal variances of pairwise condition differences, tested via Mauchly's test and corrected with Greenhouse-Geisser if violated)."
+        },
+        {
+          "type": "h3",
+          "text": "10. ANCOVA (Analysis of Covariance)"
+        },
+        {
+          "type": "p",
+          "text": "ANCOVA combines ANOVA and linear regression by comparing group means on a continuous outcome while statistically controlling for one or more continuous covariates (e.g., comparing post-training scores across departments while adjusting for pre-training baseline score)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Benefits: Reduces unexplained within-group error variance (higher power) and adjusts group means for baseline covariate imbalances.",
+            "Critical Assumption — Homogeneity of Regression Slopes: The relationship (slope) between the covariate and outcome must be parallel across all groups (no Group × Covariate interaction)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "11. MANOVA (Multivariate Analysis of Variance)"
+        },
+        {
+          "type": "p",
+          "text": "MANOVA extends ANOVA to multiple correlated continuous dependent variables simultaneously (e.g., testing whether teaching method affects Exam Score, Project Score, and Retention together). Running separate ANOVAs ignores inter-outcome correlations and inflates Type I error."
+        },
+        {
+          "type": "table",
+          "headers": ["MANOVA Test Statistic", "Formula / Idea", "Properties"],
+          "rows": [
+            ["Wilks' Lambda (Λ)", "det(W) / det(B + W)", "Proportion of variance NOT explained by group differences; smaller Λ = stronger effect"],
+            ["Pillai's Trace (V)", "tr[B(B + W)⁻¹]", "Most robust to violations of multivariate normality and covariance homogeneity"],
+            ["Hotelling-Lawley Trace (T)", "tr(BW⁻¹)", "Sensitive to a single large discriminant dimension"],
+            ["Roy's Largest Root (Θ)", "Largest eigenvalue of BW⁻¹", "Most powerful when groups differ mainly along one dimension"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part4-covariance-pca-fa",
+      "badge": "Part 4",
+      "title": "12–18. Covariance Structure, PCA, Factor Analysis & Synthesis",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12. Covariance Matrix, Correlation Matrix & Partial Correlation"
+        },
+        {
+          "type": "p",
+          "text": "Multivariate methods operate on the joint variability structure of p variables, captured by the p × p Covariance Matrix Σ (or sample S) and the standardized Correlation Matrix R."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Covariance Matrix Σ: Diagonal entries are variances Var(X_i); off-diagonal entries are covariances Cov(X_i, X_j). Sensitive to variable scale.",
+            "Correlation Matrix R: Standardized covariance matrix where diagonal entries are 1 and off-diagonal entries are Pearson correlations r_ij ∈ [−1, 1]. Scale-invariant.",
+            "Partial Correlation r_{XY·Z}: Measures the linear association between X and Y after removing the linear effect of a control variable Z from both: r_{XY·Z} = (r_{XY} − r_{XZ}r_{YZ}) / √((1 − r_{XZ}²)(1 − r_{YZ}²)). Essential for separating direct links from spurious confounding."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "13. Principal Component Analysis (PCA)"
+        },
+        {
+          "type": "p",
+          "text": "PCA is an unsupervised dimensionality reduction technique that transforms p correlated numerical variables into p uncorrelated orthogonal Principal Components (PC1, PC2, ..., PCp) ordered by the amount of total variance they explain."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Mathematical Foundation: Eigendecomposition of the correlation (or covariance) matrix: R v_k = λ_k v_k, where v_k is the k-th loading vector (direction) and eigenvalue λ_k is the variance along PC_k.",
+            "Standardization Rule: Always standardize variables (z-scores, i.e., use Correlation Matrix R) when features have different units or scales (e.g., salary in dollars vs. age in years).",
+            "Choosing Number of Components: Kaiser criterion (eigenvalues λ > 1 for standardized data), Scree plot elbow, and Cumulative Explained Variance threshold (commonly 80%–90%)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "14. Exploratory & Confirmatory Factor Analysis (EFA & CFA)"
+        },
+        {
+          "type": "p",
+          "text": "Unlike PCA, which forms linear combinations of observed variables to maximize variance, Factor Analysis models observed variables as linear functions of underlying unobservable latent factors plus unique error: X_j = λ_{j1}F_1 + ... + λ_{jm}F_m + ε_j."
+        },
+        {
+          "type": "table",
+          "headers": ["Dimension", "PCA", "Factor Analysis (EFA / CFA)"],
+          "rows": [
+            ["Goal", "Data compression & orthogonal variance capture", "Identify latent constructs causing observed correlations"],
+            ["Variance Modeled", "Total variance (common + unique)", "Shared (common) variance only (communalities h²)"],
+            ["Direction of Causality", "Observed X → Components PC", "Latent Factors F → Observed X"],
+            ["Rotation", "Usually unrotated (orthogonal PCs)", "Varimax (orthogonal) or Promax/Oblimin (oblique) for interpretability"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Suitability Diagnostics: Kaiser-Meyer-Olkin (KMO) measure of sampling adequacy (KMO ≥ 0.60 acceptable, ≥ 0.80 meritorious) and Bartlett's Test of Sphericity (p < 0.05 rejects an identity correlation matrix).",
+            "EFA vs. CFA: Exploratory Factor Analysis (EFA) discovers factor structure from data; Confirmatory Factor Analysis (CFA) tests a pre-specified measurement model using fit indices (CFI, TLI, RMSEA, SRMR)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "15. Multidimensional Interpretation & Simpson's Paradox"
+        },
+        {
+          "type": "p",
+          "text": "Analyzing aggregated tables or marginal relationships without conditioning on confounding variables can reverse conclusions—a phenomenon known as Simpson's Paradox. For example, Treatment A may appear worse overall than Treatment B when pooled across hospitals, yet outperform Treatment B in both mild and severe patient subgroups because Treatment A was disproportionately assigned to severe cases."
+        },
+        {
+          "type": "p",
+          "text": "Always stratify contingency tables by potential confounders (Cochran-Mantel-Haenszel test for stratified 2×2 tables) and inspect partial correlations or ANCOVA/regression adjustments before making causal or operational claims."
+        },
+        {
+          "type": "h3",
+          "text": "16. Python Implementation (SciPy, Statsmodels & Scikit-Learn)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\nimport pandas as pd\nfrom scipy import stats\nimport statsmodels.api as sm\nfrom statsmodels.formula.api import ols\nfrom statsmodels.stats.multicomp import pairwise_tukeyhsd\nfrom statsmodels.multivariate.manova import MANOVA\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\n# 1. Contingency Table, Chi-Square & Fisher's Exact\ntable = np.array([[48, 72], [36, 144]])\nchi2, p_chi, dof, expected = stats.chi2_contingency(table, correction=False)\nodds_ratio, p_fisher = stats.fisher_exact(table)\n\n# Cramér's V\nn = table.sum()\ncramers_v = np.sqrt(chi2 / (n * (min(table.shape) - 1)))\nprint(f'Chi2={chi2:.3f}, p={p_chi:.4f}, Cramers V={cramers_v:.3f}, OR={odds_ratio:.3f}')\n\n# 2. Two-Way ANOVA & Tukey HSD\ndf = pd.DataFrame({\n    'score': [78, 82, 85, 80, 91, 94, 88, 90, 72, 75, 79, 74],\n    'dept': ['Eng']*4 + ['Sales']*4 + ['Mkt']*4,\n    'training': ['Yes', 'Yes', 'No', 'No'] * 3\n})\nmodel = ols('score ~ C(dept) * C(training)', data=df).fit()\nprint(sm.stats.anova_lm(model, typ=2))\nprint(pairwise_tukeyhsd(df['score'], df['dept']))\n\n# 3. PCA on Standardized Features\nX = np.random.default_rng(42).normal(size=(100, 5))\nX_scaled = StandardScaler().fit_transform(X)\npca = PCA(n_components=3)\nZ = pca.fit_transform(X_scaled)\nprint('Explained variance ratio:', pca.explained_variance_ratio_)"
+        },
+        {
+          "type": "h3",
+          "text": "17. Integrated Lab & Practice Assignments"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Integrated Lab: Build an end-to-end multivariate & categorical pipeline on an HR dataset—compute contingency tables with Cramér's V and Odds Ratios, run Two-Way ANOVA + ANCOVA (controlling for baseline experience), test MANOVA across Salary & Satisfaction, and extract standardized PCA components.",
+            "Assignment 1 (Categorical Inference): Test whether customer churn differs across 3 subscription tiers using Chi-Square, verify expected-count assumptions, compute Cramér's V, and inspect stratified 2×2 tables for Simpson's Paradox.",
+            "Assignment 2 (ANOVA & ANCOVA): Compare marketing campaign lift across 4 regions with One-Way ANOVA + Tukey HSD, then fit an ANCOVA adjusting for prior-month spend after verifying homogeneity of regression slopes.",
+            "Assignment 3 (MANOVA): Evaluate whether product onboarding flow affects both Time-to-First-Value and 30-Day Engagement simultaneously using Pillai's Trace and Wilks' Lambda.",
+            "Assignment 4 (PCA & Factor Analysis): Compute the correlation matrix, partial correlations, KMO/Bartlett diagnostics, and standardized PCA loadings on a 10-item survey; interpret rotated factors."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "18. Key Formulas Reference"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Core Formula", "Degrees of Freedom / Notes"],
+          "rows": [
+            ["Chi-Square Statistic", "χ² = Σ (O_ij − E_ij)² / E_ij", "df = (R − 1)(C − 1); E_ij = R_i × C_j / N"],
+            ["Cramér's V", "V = √(χ² / (N · min(R−1, C−1)))", "0 ≤ V ≤ 1"],
+            ["Odds Ratio", "OR = (a · d) / (b · c)", "SE(ln OR) = √(1/a + 1/b + 1/c + 1/d)"],
+            ["One-Way ANOVA F", "F = MS_Between / MS_Within", "df1 = k − 1, df2 = N − k"],
+            ["Eta-Squared", "η² = SS_Between / SS_Total", "Proportion of total variance explained"],
+            ["Partial Correlation", "r_{XY·Z} = (r_{XY} − r_{XZ}r_{YZ}) / √((1−r_{XZ}²)(1−r_{YZ}²))", "Linear association controlling for Z"],
+            ["PCA Variance Share", "Explained_k = λ_k / Σ λ_j", "λ_k = k-th eigenvalue of R (standardized)"]
+          ]
+        }
+      ]
+    }
+  ]
+}

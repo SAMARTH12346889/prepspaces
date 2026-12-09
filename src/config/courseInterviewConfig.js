@@ -1,7 +1,46 @@
 /**
- * Course and Module Registry for PrepSpaces Mock Interviews
- * Synchronized directly from PrepSpaces learning course catalogs (10 courses, all unlocked).
+ * Course, Category, Interview Mode, and Company Simulation Registry for PrepSpaces Mock Interviews.
+ * Synchronized directly from PrepSpaces learning course catalogs (10 core courses preserved verbatim)
+ * plus 60 technical categories, 11 general/role modes, and 30 company practice profiles.
  */
+
+import {
+  INTERVIEW_SUBTYPES,
+  EXPERIENCE_LEVELS,
+  DIFFICULTY_LEVELS,
+  INTERVIEW_ROUNDS,
+  COMMON_JOB_ROLES,
+  EVALUATION_RUBRICS,
+  normalizeExperienceLevel,
+  toLegacyLevel,
+  normalizeDifficulty,
+  normalizeRoundId,
+  getRubricForConfig,
+} from "../../backend/src/config/interviewTaxonomy.js";
+import {
+  TECHNICAL_CATEGORIES,
+  GENERAL_ROLE_MODES,
+  COMPANY_PROFILES,
+  COMPANY_SPECIFIC_CATEGORY,
+} from "../../backend/src/config/expandedInterviewCatalog.js";
+
+export {
+  INTERVIEW_SUBTYPES,
+  EXPERIENCE_LEVELS,
+  DIFFICULTY_LEVELS,
+  INTERVIEW_ROUNDS,
+  COMMON_JOB_ROLES,
+  EVALUATION_RUBRICS,
+  TECHNICAL_CATEGORIES,
+  GENERAL_ROLE_MODES,
+  COMPANY_PROFILES,
+  COMPANY_SPECIFIC_CATEGORY,
+  normalizeExperienceLevel,
+  toLegacyLevel,
+  normalizeDifficulty,
+  normalizeRoundId,
+  getRubricForConfig,
+};
 
 export const PREPSPACES_COURSES = [
   {
@@ -1523,28 +1562,124 @@ const AI_SLUG_MAP = {
   "FINAL-CAPSTONE": "M24",
 };
 
-export function isValidCourseId(courseId) {
+const CORE_COURSE_META = {
+  "ai-engineering": {
+    subtype: "core-engineering",
+    roles: ["AI Engineer", "Machine Learning Engineer", "Python Developer", "Backend Developer", "Software Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "advanced-technical", "system-design", "project-discussion", "final-mock"],
+  },
+  "system-design": {
+    subtype: "core-engineering",
+    roles: ["Software Development Engineer", "Backend Developer", "Full Stack Developer", "Cloud Engineer", "Site Reliability Engineer", "Product/Engineering Manager"],
+    rounds: ["screening", "technical", "system-design", "advanced-technical", "problem-solving", "final-mock"],
+  },
+  "operating-systems": {
+    subtype: "core-engineering",
+    roles: ["Software Engineer", "Software Development Engineer", "Site Reliability Engineer", "DevOps Engineer", "Intern / Graduate Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "advanced-technical", "problem-solving", "final-mock"],
+  },
+  "computer-networks": {
+    subtype: "core-engineering",
+    roles: ["Software Engineer", "Cloud Engineer", "Site Reliability Engineer", "DevOps Engineer", "Cybersecurity Engineer", "Technical Support Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "problem-solving", "advanced-technical", "final-mock"],
+  },
+  "cybersecurity": {
+    subtype: "core-engineering",
+    roles: ["Cybersecurity Engineer", "Cloud Engineer", "Backend Developer", "DevOps Engineer", "Site Reliability Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "advanced-technical", "problem-solving", "final-mock"],
+  },
+  "devops": {
+    subtype: "core-engineering",
+    roles: ["DevOps Engineer", "Site Reliability Engineer", "Cloud Engineer", "Backend Developer"],
+    rounds: ["screening", "fundamentals", "technical", "problem-solving", "system-design", "final-mock"],
+  },
+  "cloud": {
+    subtype: "core-engineering",
+    roles: ["Cloud Engineer", "DevOps Engineer", "Site Reliability Engineer", "Backend Developer", "Data Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "system-design", "advanced-technical", "final-mock"],
+  },
+  "machine-learning": {
+    subtype: "core-engineering",
+    roles: ["Machine Learning Engineer", "AI Engineer", "Data Analyst", "Python Developer", "Data Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "problem-solving", "advanced-technical", "project-discussion", "final-mock"],
+  },
+  "data-engineering": {
+    subtype: "core-engineering",
+    roles: ["Data Engineer", "Database Engineer", "Python Developer", "Backend Developer", "Data Analyst"],
+    rounds: ["screening", "fundamentals", "technical", "coding", "system-design", "problem-solving", "final-mock"],
+  },
+  "blockchain": {
+    subtype: "core-engineering",
+    roles: ["Software Engineer", "Backend Developer", "Full Stack Developer", "Cybersecurity Engineer"],
+    rounds: ["screening", "fundamentals", "technical", "coding", "advanced-technical", "final-mock"],
+  },
+};
+
+export const CORE_INTERVIEW_CATEGORIES = PREPSPACES_COURSES.map((course) => {
+  const meta = CORE_COURSE_META[course.id] || {};
+  return {
+    ...course,
+    subtype: meta.subtype || "core-engineering",
+    isMode: false,
+    roles: meta.roles || ["Software Engineer"],
+    rounds: meta.rounds || ["screening", "fundamentals", "technical", "final-mock"],
+  };
+});
+
+export const ALL_INTERVIEW_CATEGORIES = [
+  ...CORE_INTERVIEW_CATEGORIES,
+  ...TECHNICAL_CATEGORIES,
+  ...GENERAL_ROLE_MODES,
+  COMPANY_SPECIFIC_CATEGORY,
+];
+
+function resolveCompanyFromIdentifiers(courseId, companyId) {
+  if (companyId) {
+    const cid = String(companyId).trim().toLowerCase();
+    const match = COMPANY_PROFILES.find((p) => p.id === cid);
+    if (match) return match;
+  }
+  if (courseId && typeof courseId === "string") {
+    const norm = courseId.trim().toLowerCase().replace(/^company-/, "");
+    const match = COMPANY_PROFILES.find((p) => p.id === norm);
+    if (match) return match;
+  }
+  return null;
+}
+
+export function getCompanyProfileById(companyId) {
+  if (!companyId || typeof companyId !== "string") return null;
+  const norm = companyId.trim().toLowerCase().replace(/^company-/, "");
+  return COMPANY_PROFILES.find((c) => c.id === norm) || null;
+}
+
+export function isValidCourseId(courseId, companyId = null) {
   if (!courseId || typeof courseId !== "string") return false;
-  return PREPSPACES_COURSES.some((c) => c.id === courseId.trim().toLowerCase());
+  const norm = courseId.trim().toLowerCase();
+  if (norm === "company-specific") {
+    return companyId ? Boolean(getCompanyProfileById(companyId)) : true;
+  }
+  if (ALL_INTERVIEW_CATEGORIES.some((c) => c.id === norm)) return true;
+  if (resolveCompanyFromIdentifiers(norm, companyId)) return true;
+  return false;
 }
 
 /**
- * Normalizes any module input identifier within a course context.
- * Preserves legacy AI Engineering aliases (M01-M24 / module-1 / slugs) while resolving real slugs across all courses.
+ * Normalizes any module input identifier within a course, mode, or company context.
  */
-export function normalizeModuleId(moduleId, courseId = "ai-engineering") {
+export function normalizeModuleId(moduleId, courseId = "ai-engineering", companyId = null) {
   if (!moduleId || String(moduleId).trim().toLowerCase() === "all") return "all";
   const raw = String(moduleId).trim();
   const upper = raw.toUpperCase();
-  const course = PREPSPACES_COURSES.find((c) => c.id === courseId);
+  const course = getCourseById(courseId, companyId);
 
   if (course && course.id !== "ai-engineering") {
     const lower = raw.toLowerCase();
-    const direct = course.modules.find(
-      (m) => m.id.toLowerCase() === lower || (m.slug && m.slug.toLowerCase() === lower)
+    const direct = (course.modules || []).find(
+      (m) => m.id.toLowerCase() === lower || (m.slug && m.slug.toLowerCase() === lower) || m.title.toLowerCase() === lower
     );
     if (direct) return direct.id;
-    const modNumMatch = raw.match(/^(?:M|MODULE[-_]?)?0?(d+)$/i);
+    const modNumMatch = raw.match(/^(?:M|MODULE[-_]?)?0?(\d+)$/i);
     if (modNumMatch) {
       const idx = parseInt(modNumMatch[1], 10);
       if (idx >= 1 && idx < course.modules.length) {
@@ -1566,31 +1701,69 @@ export function normalizeModuleId(moduleId, courseId = "ai-engineering") {
   return AI_SLUG_MAP[upper] || raw;
 }
 
-export function isValidModuleId(courseId, moduleId) {
-  const course = PREPSPACES_COURSES.find((c) => c.id === courseId);
+export function isValidModuleId(courseId, moduleId, companyId = null) {
+  if (!isValidCourseId(courseId, companyId)) return false;
+  const course = getCourseById(courseId, companyId);
   if (!course) return false;
   if (!moduleId || String(moduleId).trim().toLowerCase() === "all") return true;
-  const norm = normalizeModuleId(moduleId, courseId);
-  return course.modules.some(
+  const norm = normalizeModuleId(moduleId, course.id, companyId);
+  return (course.modules || []).some(
     (m) => m.id.toLowerCase() === String(norm).toLowerCase() || (m.slug && m.slug.toLowerCase() === String(norm).toLowerCase())
   );
 }
 
 /**
- * Returns course by ID with safe fallback
+ * Returns category, mode, or company profile by ID with safe fallback
  */
-export function getCourseById(courseId) {
-  return PREPSPACES_COURSES.find((c) => c.id === courseId) || PREPSPACES_COURSES[0];
+export function getCourseById(courseId, companyId = null) {
+  const norm = String(courseId || "").trim().toLowerCase();
+  if (norm === "company-specific") {
+    const comp = getCompanyProfileById(companyId) || COMPANY_PROFILES[0];
+    return {
+      ...COMPANY_SPECIFIC_CATEGORY,
+      companyId: comp.id,
+      companyName: comp.name,
+      companyGroup: comp.group,
+      simulationDisclaimer: comp.simulationDisclaimer,
+      title: comp.name ? `${comp.name} Interview Simulation` : COMPANY_SPECIFIC_CATEGORY.title,
+      description: `${comp.simulationDisclaimer} Focus: ${comp.hiringFocus}.`,
+      roles: comp.supportedRoles,
+      roleRounds: comp.roleRounds,
+      modules: comp.modules,
+    };
+  }
+
+  const directCompany = resolveCompanyFromIdentifiers(norm, companyId);
+  if (directCompany) {
+    return {
+      ...COMPANY_SPECIFIC_CATEGORY,
+      id: "company-specific",
+      companyId: directCompany.id,
+      companyName: directCompany.name,
+      companyGroup: directCompany.group,
+      simulationDisclaimer: directCompany.simulationDisclaimer,
+      title: `${directCompany.name} Interview Simulation`,
+      description: `${directCompany.simulationDisclaimer} Focus: ${directCompany.hiringFocus}.`,
+      roles: directCompany.supportedRoles,
+      roleRounds: directCompany.roleRounds,
+      modules: directCompany.modules,
+    };
+  }
+
+  return (
+    ALL_INTERVIEW_CATEGORIES.find((c) => c.id === norm) ||
+    CORE_INTERVIEW_CATEGORIES[0]
+  );
 }
 
 /**
- * Returns module by course ID and module ID with intelligent normalization
+ * Returns module by category/company ID and module ID with intelligent normalization
  */
-export function getModuleById(courseId, moduleId) {
-  const course = getCourseById(courseId);
+export function getModuleById(courseId, moduleId, companyId = null) {
+  const course = getCourseById(courseId, companyId);
   if (!course || !course.modules || course.modules.length === 0) return null;
   const targetId = moduleId || "all";
-  const normalized = normalizeModuleId(targetId, course.id);
+  const normalized = normalizeModuleId(targetId, course.id, companyId);
 
   let found = course.modules.find(
     (m) => m.id === targetId || m.id === normalized || (m.slug && (m.slug === targetId || m.slug === normalized))
@@ -1605,4 +1778,39 @@ export function getModuleById(courseId, moduleId) {
   if (found) return found;
 
   return course.modules[0];
+}
+
+export function getRolesForConfig(courseId, companyId = null) {
+  const comp = (String(courseId || "").toLowerCase() === "company-specific" || companyId || String(courseId || "").startsWith("company-"))
+    ? (getCompanyProfileById(companyId || courseId) || COMPANY_PROFILES[0])
+    : null;
+  if (comp) return comp.supportedRoles;
+  const cat = getCourseById(courseId, companyId);
+  return cat?.roles || COMMON_JOB_ROLES;
+}
+
+export function getRoundsForConfig(courseId, companyId = null, role = null) {
+  const comp = (String(courseId || "").toLowerCase() === "company-specific" || companyId || String(courseId || "").startsWith("company-"))
+    ? (getCompanyProfileById(companyId || courseId) || COMPANY_PROFILES[0])
+    : null;
+
+  let roundIds = null;
+  if (comp) {
+    const resolvedRole = role && comp.supportedRoles.includes(role) ? role : comp.supportedRoles[0];
+    roundIds = comp.roleRounds?.[resolvedRole] || COMPANY_SPECIFIC_CATEGORY.rounds;
+  } else {
+    const cat = getCourseById(courseId, companyId);
+    roundIds = [...(cat?.rounds || ["screening", "fundamentals", "technical", "final-mock"])];
+    if (role) {
+      const rLower = String(role).toLowerCase();
+      if (rLower.includes("intern") || rLower.includes("graduate")) {
+        roundIds = roundIds.filter((r) => r !== "system-design" && r !== "managerial");
+      } else if (rLower.includes("manager")) {
+        if (!roundIds.includes("managerial")) roundIds.push("managerial");
+        if (!roundIds.includes("behavioral")) roundIds.push("behavioral");
+      }
+    }
+  }
+
+  return INTERVIEW_ROUNDS.filter((r) => roundIds.includes(r.id));
 }

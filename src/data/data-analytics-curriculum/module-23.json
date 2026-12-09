@@ -1,0 +1,245 @@
+{
+  "moduleNumber": "DA M23",
+  "title": "Power BI Data Visualization, Reports & Dashboard Design",
+  "subtitle": "Executive Storytelling, Visual Selection, Interactivity, Dynamic UX, AI Visuals & Report QA",
+  "badges": [
+    "Data Analytics & BI",
+    "Power BI Visualization",
+    "Module 23"
+  ],
+  "overview": {
+    "description": "Transform complex DAX measures and semantic models into clear, interactive, accessible, and executive-ready Power BI reports and dashboards.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "In M19–M22, you connected data sources, built star-schema models, and wrote foundational and advanced DAX calculations. In M23, you learn how to communicate those analytical results visually so executives and operational teams can immediately answer what is happening, where problems exist, and what actions to take."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Visual Analytics Principles: Simplicity, Visual Hierarchy, Consistency, and Analytical Accuracy (zero-baseline bar/column charts, eliminating 3D distortion and chartjunk).",
+          "Core & Analytical Visuals: Selecting between Bar/Column, Line/Area, Combo, Scatter, Card/New Card/KPI, Table/Matrix with conditional formatting, Waterfall, Ribbon, Decomposition Tree, Key Influencers, and Small Multiples.",
+          "Interactivity & Navigation: Slicers, Sync Slicers, Edit Interactions (Cross-Filter vs. Cross-Highlight vs. None), Drill-down vs. Expand, Drill-through pages, and Report Page Tooltips.",
+          "Dynamic UX & Storytelling: Bookmarks, Buttons, Page & Bookmark Navigators, Dynamic Titles via SELECTEDVALUE(), and Field Parameters for self-service metric/dimension switching.",
+          "Governance, Accessibility & Delivery: Mobile Layouts, 4.5:1 contrast, Alt Text, Tab Order, Reports vs. Power BI Service Dashboards, the 4-page Retail_Executive_Sales_Analytics.pbix lab, and the 18-item QA Checklist."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "visual-analytics-principles",
+      "badge": "01 · Design Foundations",
+      "title": "Visual Analytics & the Four Core Design Principles",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Data visualization is not decoration—it is the primary interface between a semantic model and business decisions. Great Power BI reports reduce cognitive load so decision-makers grasp insights within seconds."
+        },
+        {
+          "type": "table",
+          "headers": ["Principle", "Core Meaning", "Practical Power BI Application"],
+          "rows": [
+            ["Simplicity", "Remove clutter so only decision-relevant signals remain", "Limit pages to 5–7 visuals; disable unnecessary gridlines, borders, and redundant axis titles"],
+            ["Visual Hierarchy", "Guide the eye from high-level KPIs to detailed drivers", "Place summary KPI cards at the top-left (F/Z-pattern), trends in the middle, and granular tables at the bottom"],
+            ["Consistency", "Use uniform colors, typography, and layout grids", "Apply a JSON Report Theme; keep one semantic color per concept (e.g., green = favorable, red = unfavorable)"],
+            ["Analytical Accuracy", "Represent magnitudes honestly without visual distortion", "Start bar/column Y-axes at zero; avoid 3D charts, dual-axis traps, and truncated scales that exaggerate differences"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Executive vs. Operational Reports vs. Power BI Service Dashboards"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Executive Summary Reports: High-level KPIs, YoY/MoM trends, target variance, and regional/category drivers designed for rapid C-suite scanning.",
+            "Operational Reports: Detailed tables, matrices, conditional formatting alerts, and drill-through pages used by managers for daily exception handling.",
+            "Power BI Report (.pbix): Multi-page, interactive analytical canvas built in Power BI Desktop and published to the Service.",
+            "Power BI Service Dashboard: A single-page canvas created in the Power BI Service by pinning tiles from one or more reports/datasets for at-a-glance monitoring."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chart-selection-guide",
+      "badge": "02 · Visual Selection",
+      "title": "Choosing the Right Visual for Every Business Question",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Selecting the wrong chart obscures trends or misleads stakeholders. Match each analytical question to the visual built for that encoding."
+        },
+        {
+          "type": "table",
+          "headers": ["Analytical Question", "Recommended Visual(s)", "Avoid / Watch Out For"],
+          "rows": [
+            ["Compare categories (e.g., Revenue by Category)", "Clustered Bar or Clustered Column Chart", "Pie/Donut charts with >5 slices; horizontal bars work best for long category names"],
+            ["Track change over time (e.g., Monthly Sales)", "Line Chart or Area Chart", "Using bar charts for long continuous time series; unsorted month names (sort by MonthNumber)"],
+            ["Show part-to-whole composition over time", "Stacked Column/Bar (<=4 series) or 100% Stacked", "Overloaded stacked charts with 8+ categories where middle segments cannot be compared"],
+            ["Show relationship between two numeric metrics", "Scatter Chart (add Size for 3rd metric)", "Requires unaggregated grain or explicit Details field (e.g., Product or Customer)"],
+            ["Compare two metrics with different scales", "Line and Clustered Column (Combo) Chart", "Use secondary Y-axis carefully and label both axes clearly"],
+            ["Explain sequential positive/negative bridges", "Waterfall Chart", "Ideal for Profit Bridge or YoY Variance breakdown by region/category"],
+            ["Track rank changes across periods", "Ribbon Chart", "Shows both value height and rank shifts over time"],
+            ["Display headline KPIs & target status", "Card (New), Multi-row Card, or KPI Visual", "Gauge visuals waste space; prefer KPI visual or New Card with reference labels"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tables-matrices-formatting",
+      "badge": "03 · Tables & Matrices",
+      "title": "Tables, Matrices & Conditional Formatting",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When stakeholders need exact numbers alongside visual cues, Tables and Matrices outperform charts."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Table Visual: Flat, two-dimensional list of columns (e.g., Top 10 Customers or Order Exception Log). Best for transaction-level or unpivoted lookups.",
+            "Matrix Visual: Cross-tabulation supporting Rows, Columns, and Values with +/- expand/collapse hierarchies (e.g., Category -> Subcategory on Rows, Year -> Quarter on Columns).",
+            "Conditional Formatting Modes: Background color (heatmaps), Font color (red/green variances), Data bars (in-cell magnitude comparison), Icons (KPI status indicators), and Web URL links.",
+            "Field Value Formatting: Drive colors dynamically from a DAX measure returning hex codes (e.g., \"#16A34A\" for positive YoY growth, \"#DC2626\" for negative)."
+          ]
+        },
+        {
+          "type": "code",
+          "language": "dax",
+          "code": "Margin Status Color =\nVAR _Margin = [Profit Margin %]\nRETURN\nSWITCH(\n    TRUE(),\n    _Margin >= 0.25, \"#16A34A\",   -- Green: Healthy\n    _Margin >= 0.15, \"#D97706\",   -- Amber: Watch\n    \"#DC2626\"                     -- Red: Action Required\n)"
+        }
+      ]
+    },
+    {
+      "id": "slicers-interactions",
+      "badge": "04 · Slicers & Interactions",
+      "title": "Slicers, Sync Slicers & Visual Interactions",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Interactive filtering lets users slice one semantic model from multiple angles without duplicating pages."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Slicer Styles: Dropdown (saves canvas space), Tile/Button (touch-friendly for 2–5 options like Year or Region), Between/Relative Date (for time windows), and Hierarchy Slicers.",
+            "Sync Slicers (View -> Sync slicers): Synchronize a slicer's selection across multiple pages while independently controlling whether the slicer is visible on each page.",
+            "Edit Interactions (Format -> Edit interactions): Control how clicking a data point in Visual A affects Visual B: Cross-Filter (reduces Visual B to matching rows), Cross-Highlight (dims non-matching portions while keeping total context), or None (immune to selection, useful for benchmark KPI cards)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drill-and-tooltips",
+      "badge": "05 · Drill & Tooltips",
+      "title": "Drill-Down, Expand, Drill-Through & Report Page Tooltips",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Feature", "User Action", "Analytical Behavior"],
+          "rows": [
+            ["Drill Down (Single Arrow)", "Click a specific bar/point after turning on Drill Mode", "Filters to that single parent item and steps down one hierarchy level (e.g., 2026 -> Q1..Q4 of 2026)"],
+            ["Go to Next Level (Double Arrow)", "Click double-down arrow in visual header", "Moves all data to the next level without filtering by parent (e.g., all Q1s combined across years)"],
+            ["Expand All Down (Fork Arrow)", "Click forked-down arrow in visual header", "Keeps parent labels concatenated with child labels (e.g., 2026 Q1, 2026 Q2)"],
+            ["Drill-Through Page", "Right-click a data point -> Drill through -> Target Page", "Navigates to a dedicated detail page filtered by the selected entity (automatically adds a Back button)"],
+            ["Report Page Tooltip", "Hover over a visual data point", "Displays a miniature custom Power BI report page (e.g., mini trendline + margin breakdown) filtered to the hovered point"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "To build a Report Page Tooltip: create a new page, set Canvas settings -> Type = Tooltip, enable Allow use as tooltip under Page information, design compactly (e.g., 320x240 px), and bind it under Visual -> General -> Tooltips -> Type = Report page."
+        }
+      ]
+    },
+    {
+      "id": "bookmarks-parameters-dynamic-ux",
+      "badge": "06 · Dynamic UX",
+      "title": "Bookmarks, Buttons, Dynamic Titles & Field Parameters",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Modern Power BI reports behave like lightweight analytical web apps using bookmarks, navigators, dynamic DAX text, and Field Parameters."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bookmarks (View -> Bookmarks): Capture page state—including Data (filters/slicers), Display (visual visibility via Selection pane), and Current Page. Disable 'Data' when using bookmarks purely to toggle chart-vs-table views so user filters are preserved.",
+            "Page & Bookmark Navigators (Insert -> Buttons -> Navigator): Automatically generate synced navigation tabs without manually wiring individual buttons.",
+            "Dynamic Titles: Bind a visual's Title text (fx button) to a DAX measure using SELECTEDVALUE() and ISFILTERED() so titles always reflect active filters.",
+            "Field Parameters (Modeling -> New parameter -> Fields): Allow report consumers to dynamically swap the metric (Revenue vs. Profit vs. Orders) or axis dimension (Region vs. Category vs. Segment) inside a single visual."
+          ]
+        },
+        {
+          "type": "code",
+          "language": "dax",
+          "code": "Dynamic Sales Title =\nVAR _Region = SELECTEDVALUE(DimRegion[RegionName], \"All Regions\")\nVAR _Year = SELECTEDVALUE(DimDate[Year], \"All Years\")\nRETURN\n\"Revenue & Profit Performance — \" & _Region & \" (\" & _Year & \")\""
+        }
+      ]
+    },
+    {
+      "id": "ai-visuals-small-multiples",
+      "badge": "07 · AI & Analytical Visuals",
+      "title": "Decomposition Tree, Key Influencers & Small Multiples",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Decomposition Tree: Interactive root-cause visual that breaks down a measure (e.g., Total Profit) across multiple dimensions in any order, with AI Splits (High Value / Low Value) highlighting the strongest driver.",
+            "Key Influencers: Runs statistical regression/decision-tree analysis to identify which factors most strongly drive a metric or category (e.g., what increases High-Discount Orders or Customer Churn).",
+            "Small Multiples: Splits a single chart (e.g., Monthly Revenue Line Chart) into a synchronized grid of mini-charts—one per Region or Category—sharing the same Y-axis scale for honest comparison."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility-mobile-performance",
+      "badge": "08 · Accessibility & Performance",
+      "title": "Mobile Layouts, Accessibility & Visual Performance",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Mobile Layout (View -> Mobile layout): Design a dedicated portrait grid of key KPIs and concise visuals for executives viewing reports in the Power BI Mobile app.",
+            "Accessibility Standards: Maintain at least a 4.5:1 text-to-background contrast ratio, never rely on color alone (pair red/green with icons or +/- signs), write descriptive Alt Text for every visual, and configure logical Tab Order in the Selection pane.",
+            "Report Performance Optimization: Use Performance Analyzer (Optimize -> Performance analyzer) to measure DAX query time vs. visual display time. Keep visuals per page <= 6–8, avoid high-cardinality unaggregated tables, and prefer built-in visuals over heavy custom visuals when possible."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone-lab-qa",
+      "badge": "09 · Lab & QA Checklist",
+      "title": "4-Page Retail Executive Lab & 18-Item QA Checklist",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Apply all M23 concepts by building Retail_Executive_Sales_Analytics.pbix on top of your M20–M22 star schema:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Page 1 — Executive Overview: 4 KPI cards (Revenue, Profit, Margin %, YoY Growth %), Monthly Revenue vs. LY Line/Combo chart, Revenue by Category bar chart, Region slicer, and dynamic title.",
+            "Page 2 — Product & Category Profitability: Matrix with Category/Subcategory hierarchy, conditional formatting icons & data bars, Scatter chart (Revenue vs. Margin %), and Field Parameter metric switcher.",
+            "Page 3 — Regional & Customer Insights: Map/Bar regional comparison, Top 10 Customers table, Decomposition Tree for Profit drivers, and Bookmark toggle (Chart View vs. Table View).",
+            "Page 4 — Drill-Through Product Detail + Custom Report Page Tooltip: Dedicated drill-through target page with Back button, plus a 320x240px hover tooltip page showing mini monthly trend and margin breakdown."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Microsoft Learn Official References"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Power BI Visualizations Overview: https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a",
+            "Create Report Page Tooltips: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-tooltips",
+            "Set Up Drill-Through in Power BI: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough",
+            "Use Field Parameters: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters",
+            "Design Accessible Power BI Reports: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Database,
@@ -37,6 +38,7 @@ import {
   Network
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import DataEngineeringSqlSections from "./DataEngineeringSqlSections";
 
 export default function DataEngineeringSql() {
@@ -1181,11 +1183,21 @@ Execution Time: 0.068 ms`,
                           )}
                         </button>
 
-                        {isExpanded && (
+                        <AccordionPanel isOpen={Boolean(isExpanded)}>
                           <div className="p-4 pt-0 text-xs sm:text-sm text-stone-700 leading-relaxed border-t border-stone-100 bg-white">
                             <p className="mt-2">{q.answer}</p>
                           </div>
-                        )}
+                        </AccordionPanel>
+                        <div className="px-4 pb-3">
+                          <PracticeCTA
+                            topic="data-engineering"
+                            role="data-engineering"
+                            question={q.question}
+                            ctaId={`module_q_dataengineeringsql_${q.id}`}
+                            variant="inline-question"
+                            label="Practice this question out loud with AI"
+                          />
+                        </div>
                       </div>
                     );
                   })}

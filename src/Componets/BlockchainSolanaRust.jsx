@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainSolanaRust.jsx
 import React, { useState, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import { Link } from "react-router-dom";
 import {
@@ -3378,11 +3379,11 @@ pub struct PauseToggled {
                         />
                       </div>
                     </button>
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-4 bg-white border-t border-[#e7e3da] text-xs sm:text-sm text-neutral-700 leading-relaxed whitespace-pre-line font-sans">
                         {item.answer}
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })

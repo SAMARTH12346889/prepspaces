@@ -15,9 +15,12 @@ import {
   Award,
   X,
   BookOpen,
+  Mic,
 } from "lucide-react";
 import { ALL_CONCEPTS } from "../data/conceptsIndex";
-import { getLocalProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
+import TrackedLink from "./TrackedLink";
+import { buildInterviewUrl } from "../utils/interviewParams";
+import { PROGRESS_UPDATED_EVENT, recordLastOpenedModule } from "../services/progressService";
 import {
   getCourseAccess,
   getCachedCourseAccess,
@@ -25,7 +28,7 @@ import {
   autoCompleteModule,
   UNLOCK_UPDATED_EVENT,
 } from "../services/unlockingService";
-import { useSafeBack } from "../utils/navigation";
+import { resolveTrackContext } from "../utils/navigation";
 import { SHOW_NOVA_AI } from "../config/features";
 import { useAuth } from "../context/AuthContext";
 import Logo from "./Logo";
@@ -56,7 +59,7 @@ export const DEVOPS_MODULES = [
   { id: "deployment", name: "Deployment Strategies", route: "/learning/devops/deployment" },
   { id: "sre", name: "Site Reliability (SRE)", route: "/learning/devops/sre" },
   { id: "reliability", name: "Production Reliability", route: "/learning/devops/reliability" },
-  { id: "secops", name: "DevSecOps", route: "/learning/devops/secops" },
+  { id: "secops", name: "DevSecOps", route: "/learning/devops/devsecops" },
   { id: "platform", name: "Platform Engineering", route: "/learning/devops/platform" },
   { id: "capstone", name: "Capstone Project", route: "/learning/devops/capstone" },
 ];
@@ -197,7 +200,7 @@ export const CYBERSECURITY_MODULES = [
 ];
 
 export const DATA_ENGINEERING_MODULES = [
-  { id: "intro", name: "1. Intro to Data Engineering & Data Systems", route: "/learning/data-engineering" },
+  { id: "intro", name: "1. Intro to Data Engineering & Data Systems", route: "/courses/data-engineering" },
   { id: "python", name: "2. Python Programming for Data Engineering", route: "/learning/data-engineering/python" },
   { id: "sql", name: "3. Advanced SQL & Relational Databases", route: "/learning/data-engineering/sql" },
   { id: "data-modeling", name: "4. Data Modeling & Database Design", route: "/learning/data-engineering/data-modeling" },
@@ -223,7 +226,7 @@ export const DATA_ENGINEERING_MODULES = [
 ];
 
 export const BLOCKCHAIN_MODULES = [
-  { id: "intro", name: "1. Intro to Blockchain Technology", route: "/learning/blockchain" },
+  { id: "intro", name: "1. Intro to Blockchain Technology", route: "/courses/blockchain" },
   { id: "cryptography", name: "2. Cryptography Fundamentals", route: "/learning/blockchain/cryptography" },
   { id: "consensus", name: "3. Distributed Systems & Consensus", route: "/learning/blockchain/consensus" },
   { id: "bitcoin-utxo", name: "4. Bitcoin Mechanics & UTXO", route: "/learning/blockchain/bitcoin-utxo" },
@@ -240,7 +243,7 @@ export const BLOCKCHAIN_MODULES = [
   { id: "ipfs-storage", name: "15. IPFS & Decentralized Storage", route: "/learning/blockchain/ipfs-storage" },
   { id: "defi-protocols", name: "16. Decentralized Finance (DeFi) Protocol Architecture", route: "/learning/blockchain/defi-protocols" },
   { id: "dex-lending", name: "17. Decentralized Exchanges & Lending Protocols", route: "/learning/blockchain/dex-lending" },
-  { id: "security-auditing", name: "18. Blockchain Security & Smart Contract Auditing", route: "/learning/blockchain/security-auditing" },
+  { id: "security-auditing", name: "18. Blockchain Security & Smart Contract Auditing", route: "/learning/blockchain/security-vulnerabilities" },
   { id: "layer-2-scaling", name: "19. Layer 2 & Blockchain Scaling", route: "/learning/blockchain/layer-2-scaling" },
   { id: "oracles-chainlink", name: "20. Oracles & Chainlink", route: "/learning/blockchain/oracles-chainlink" },
   { id: "daos-governance", name: "21. DAOs & Blockchain Governance", route: "/learning/blockchain/daos-governance" },
@@ -250,7 +253,7 @@ export const BLOCKCHAIN_MODULES = [
 ];
 
 export const MACHINE_LEARNING_MODULES = [
-  { id: "environment-workflow", name: "1. ML Environment & Workflow", route: "/learning/machine-learning" },
+  { id: "environment-workflow", name: "1. ML Environment & Workflow", route: "/courses/machine-learning" },
   { id: "numpy", name: "2. Numerical Computing with NumPy", route: "/learning/machine-learning/numpy" },
   { id: "pandas", name: "3. Data Analysis & Manipulation with Pandas", route: "/learning/machine-learning/pandas" },
   { id: "eda", name: "4. Exploratory Data Analysis & Visualization", route: "/learning/machine-learning/eda" },
@@ -277,7 +280,7 @@ export const MACHINE_LEARNING_MODULES = [
 ];
 
 export const BACKEND_ENGINEERING_MODULES = [
-  { id: "foundations", name: "1. Backend Engineering Foundations", route: "/learning/backend-engineering" },
+  { id: "foundations", name: "1. Backend Engineering Foundations", route: "/courses/backend-engineering" },
   { id: "http-api-design", name: "2. HTTP Protocol and API Design", route: "/learning/backend-engineering/http-api-design" },
   { id: "spring-boot", name: "3. Java Backend Development with Spring Boot", route: "/learning/backend-engineering/spring-boot" },
   { id: "database-persistence", name: "4. Database Engineering and Backend Persistence", route: "/learning/backend-engineering/database-persistence" },
@@ -291,7 +294,7 @@ export const BACKEND_ENGINEERING_MODULES = [
 ];
 
 export const FRONTEND_ENGINEERING_MODULES = [
-  { id: "web-architecture-foundations", name: "1. Web Architecture and Frontend Engineering Foundations", route: "/learning/frontend-engineering" },
+  { id: "web-architecture-foundations", name: "1. Web Architecture and Frontend Engineering Foundations", route: "/courses/frontend-engineering" },
   { id: "semantic-html", name: "2. Semantic HTML and Modern Document Engineering", route: "/learning/frontend-engineering/semantic-html" },
   { id: "css-engineering-layout", name: "3. CSS Engineering and Modern Layout Systems", route: "/learning/frontend-engineering/css-engineering-layout" },
   { id: "responsive-accessibility-ui", name: "4. Responsive Design, Accessibility and UI Engineering", route: "/learning/frontend-engineering/responsive-accessibility-ui" },
@@ -305,6 +308,56 @@ export const FRONTEND_ENGINEERING_MODULES = [
   { id: "frontend-testing-quality", name: "12. Frontend Testing and Quality Engineering", route: "/learning/frontend-engineering/frontend-testing-quality" },
   { id: "frontend-performance-security-seo", name: "13. Frontend Performance, Web Security and Technical SEO", route: "/learning/frontend-engineering/frontend-performance-security-seo" },
   { id: "frontend-production-capstone", name: "14. Frontend Production Engineering and Industry Capstone", route: "/learning/frontend-engineering/frontend-production-capstone" },
+];
+
+export const DATA_ANALYTICS_MODULES = [
+  { id: "intro-data-analytics-bi", name: "DA M1. Introduction to Data Analytics & Business Intelligence", route: "/learning/data-analytics" },
+  { id: "business-problem-solving-kpi-frameworks", name: "DA M2. Business Problem Solving, Metrics & KPI Frameworks", route: "/learning/data-analytics/business-problem-solving-kpi-frameworks" },
+  { id: "data-fundamentals-sources-collection", name: "DA M3. Data Fundamentals, Sources & Collection", route: "/learning/data-analytics/data-fundamentals-sources-collection" },
+  { id: "data-quality-governance-privacy-ethics", name: "DA M4. Data Quality, Governance, Privacy & Ethics", route: "/learning/data-analytics/data-quality-governance-privacy-ethics" },
+  { id: "excel-for-data-analysis", name: "DA M5. Excel for Data Analysis", route: "/learning/data-analytics/excel-for-data-analysis" },
+  { id: "advanced-excel-pivot-tables-dashboards", name: "DA M6. Advanced Excel, Pivot Tables & Spreadsheet Dashboards", route: "/learning/data-analytics/advanced-excel-pivot-tables-dashboards" },
+  { id: "statistics-probability-for-data-analysts", name: "DA M7. Statistics & Probability for Data Analysts", route: "/learning/data-analytics/statistics-probability-for-data-analysts" },
+  { id: "statistical-inference-hypothesis-testing-experimentation", name: "DA M8. Statistical Inference, Hypothesis Testing & Experimentation", route: "/learning/data-analytics/statistical-inference-hypothesis-testing-experimentation" },
+  { id: "sql-fundamentals-for-data-analysts", name: "DA M9. SQL Fundamentals for Data Analysts", route: "/learning/data-analytics/sql-fundamentals-for-data-analysts" },
+  { id: "sql-joins-subqueries-business-data-analysis", name: "DA M10. SQL Joins, Subqueries & Business Data Analysis", route: "/learning/data-analytics/sql-joins-subqueries-business-data-analysis" },
+  { id: "advanced-sql-analytical-querying", name: "DA M11. Advanced SQL & Analytical Querying", route: "/learning/data-analytics/advanced-sql-analytical-querying" },
+  { id: "python-programming-essentials-for-analysts", name: "DA M12. Python Programming Essentials for Analysts", route: "/learning/data-analytics/python-programming-essentials-for-analysts" },
+  { id: "numpy-pandas-data-manipulation", name: "DA M13. NumPy, Pandas & Data Manipulation", route: "/learning/data-analytics/numpy-pandas-data-manipulation" },
+  { id: "exploratory-data-analysis-data-visualization-python", name: "DA M14. Exploratory Data Analysis & Data Visualization with Python", route: "/learning/data-analytics/exploratory-data-analysis-data-visualization-python" },
+  { id: "business-analytics-techniques-forecasting", name: "DA M15. Business Analytics Techniques & Forecasting", route: "/learning/data-analytics/business-analytics-techniques-forecasting" },
+  { id: "business-intelligence-architecture-analytics-systems", name: "DA M16. Business Intelligence Architecture & Analytics Systems", route: "/learning/data-analytics/business-intelligence-architecture-analytics-systems" },
+  { id: "dimensional-modeling-analytical-data-design", name: "DA M17. Dimensional Modeling & Analytical Data Design", route: "/learning/data-analytics/dimensional-modeling-analytical-data-design" },
+  { id: "data-preparation-transformation-power-query", name: "DA M18. Data Preparation & Transformation with Power Query", route: "/learning/data-analytics/data-preparation-transformation-power-query" },
+  { id: "power-bi-fundamentals-data-connectivity", name: "DA M19. Power BI Fundamentals & Data Connectivity", route: "/learning/data-analytics/power-bi-fundamentals-data-connectivity" },
+  { id: "power-bi-data-modeling-relationships", name: "DA M20. Power BI Data Modeling & Relationships", route: "/learning/data-analytics/power-bi-data-modeling-relationships" },
+  { id: "dax-fundamentals-business-calculations", name: "DA M21. DAX Fundamentals & Business Calculations", route: "/learning/data-analytics/dax-fundamentals-business-calculations" },
+  { id: "advanced-dax-time-intelligence-analytical-calculations", name: "DA M22. Advanced DAX, Time Intelligence & Analytical Calculations", route: "/learning/data-analytics/advanced-dax-time-intelligence-analytical-calculations" },
+  { id: "power-bi-data-visualization-reports-dashboard-design", name: "DA M23. Power BI Data Visualization, Reports & Dashboard Design", route: "/learning/data-analytics/power-bi-data-visualization-reports-dashboard-design" },
+  { id: "power-bi-service-deployment-security-administration", name: "DA M24. Power BI Service, Deployment, Security & Administration", route: "/learning/data-analytics/power-bi-service-deployment-security-administration" },
+  { id: "tableau-modern-bi-ecosystem", name: "DA M25. Tableau & Modern BI Ecosystem", route: "/learning/data-analytics/tableau-modern-bi-ecosystem" },
+  { id: "industry-specific-business-functional-analytics", name: "DA M26. Industry-Specific Business & Functional Analytics", route: "/learning/data-analytics/industry-specific-business-functional-analytics" },
+  { id: "data-storytelling-decision-intelligence-ai-analytics", name: "DA M27. Data Storytelling, Decision Intelligence & AI-Assisted Analytics", route: "/learning/data-analytics/data-storytelling-decision-intelligence-ai-analytics" },
+  { id: "capstone-projects-portfolio-professional-readiness", name: "DA M28. Capstone Projects, Portfolio & Professional Readiness", route: "/learning/data-analytics/capstone-projects-portfolio-professional-readiness" },
+];
+
+export const DATA_SCIENCE_MODULES = [
+  { id: "statistical-thinking-data-analysis", name: "DS01. Statistical Thinking & Data Analysis", route: "/learning/data-science" },
+  { id: "data-quality-statistical-preprocessing", name: "DS02. Data Quality & Statistical Preprocessing", route: "/learning/data-science/data-quality-statistical-preprocessing" },
+  { id: "exploratory-data-analysis-descriptive-statistics", name: "DS03. Exploratory Data Analysis & Descriptive Statistics", route: "/learning/data-science/exploratory-data-analysis-descriptive-statistics" },
+  { id: "statistical-visualization-analytical-interpretation", name: "DS04. Statistical Visualization & Analytical Interpretation", route: "/learning/data-science/statistical-visualization-analytical-interpretation" },
+  { id: "probability-theory-random-variables", name: "DS05. Probability Theory & Random Variables", route: "/learning/data-science/probability-theory-random-variables" },
+  { id: "probability-distributions-statistical-simulation", name: "DS06. Probability Distributions & Statistical Simulation", route: "/learning/data-science/probability-distributions-statistical-simulation" },
+  { id: "sampling-theory-estimation-confidence-intervals", name: "DS07. Sampling Theory, Estimation & Confidence Intervals", route: "/learning/data-science/sampling-theory-estimation-confidence-intervals" },
+  { id: "hypothesis-testing-statistical-decision-making", name: "DS08. Hypothesis Testing & Statistical Decision-Making", route: "/learning/data-science/hypothesis-testing-statistical-decision-making" },
+  { id: "experimental-design-ab-testing", name: "DS09. Experimental Design & A/B Testing", route: "/learning/data-science/experimental-design-ab-testing" },
+  { id: "causal-inference-observational-studies", name: "DS10. Causal Inference & Observational Studies", route: "/learning/data-science/causal-inference-observational-studies" },
+  { id: "regression-analysis-generalized-linear-models", name: "DS11. Regression Analysis & Generalized Linear Models", route: "/learning/data-science/regression-analysis-generalized-linear-models" },
+  { id: "nonparametric-robust-statistical-methods", name: "DS12. Nonparametric & Robust Statistical Methods", route: "/learning/data-science/nonparametric-robust-statistical-methods" },
+  { id: "multivariate-categorical-data-analysis", name: "DS13. Multivariate & Categorical Data Analysis", route: "/learning/data-science/multivariate-categorical-data-analysis" },
+  { id: "time-series-analysis-statistical-forecasting", name: "DS14. Time Series Analysis & Statistical Forecasting", route: "/learning/data-science/time-series-analysis-statistical-forecasting" },
+  { id: "bayesian-statistics-computational-inference", name: "DS15. Bayesian Statistics & Computational Inference", route: "/learning/data-science/bayesian-statistics-computational-inference" },
+  { id: "monte-carlo-simulation-reproducible-research", name: "DS16. Monte Carlo Methods, Simulation & Reproducible Research", route: "/learning/data-science/monte-carlo-simulation-reproducible-research" },
 ];
 
 export default function ModuleNav({
@@ -340,9 +393,13 @@ export default function ModuleNav({
       if (rawTrack === "machine-learning" || rawTrack === "ml") return "machine-learning";
       if (rawTrack === "backend-engineering" || rawTrack === "backend") return "backend-engineering";
       if (rawTrack === "frontend-engineering" || rawTrack === "frontend") return "frontend-engineering";
+      if (rawTrack === "data-analytics" || rawTrack === "da") return "data-analytics";
+      if (rawTrack === "data-science" || rawTrack === "ds") return "data-science";
       return rawTrack;
     }
     const path = (location?.pathname || "").toLowerCase();
+    if (path.includes("/learning/data-science") || path.includes("/courses/data-science") || path.includes("/learn/data-science")) return "data-science";
+    if (path.includes("/learning/data-analytics") || path.includes("/courses/data-analytics") || path.includes("/learn/data-analytics")) return "data-analytics";
     if (path.includes("/learning/frontend-engineering") || path.includes("/learning/frontend") || path.includes("/courses/frontend-engineering") || path.includes("/courses/frontend") || path.includes("/learn/frontend-engineering")) return "frontend-engineering";
     if (path.includes("/learning/backend-engineering") || path.includes("/learning/backend") || path.includes("/courses/backend-engineering") || path.includes("/courses/backend") || path.includes("/learn/backend-engineering")) return "backend-engineering";
     if (path.includes("/learning/machine-learning") || path.includes("/learning/ml") || path.includes("/courses/machine-learning") || path.includes("/courses/ml") || path.includes("/learn/machine-learning")) return "machine-learning";
@@ -375,6 +432,10 @@ export default function ModuleNav({
     backend: "backend-engineering",
     "frontend-engineering": "frontend-engineering",
     frontend: "frontend-engineering",
+    "data-analytics": "data-analytics",
+    da: "data-analytics",
+    "data-science": "data-science",
+    ds: "data-science",
   };
   const resolvedCourseId = courseIdMap[track] || track;
 
@@ -406,6 +467,12 @@ export default function ModuleNav({
       case "frontend-engineering":
       case "frontend":
         return FRONTEND_ENGINEERING_MODULES;
+      case "data-analytics":
+      case "da":
+        return DATA_ANALYTICS_MODULES;
+      case "data-science":
+      case "ds":
+        return DATA_SCIENCE_MODULES;
       case "cloud":
         return CLOUD_MODULES;
       default:
@@ -608,47 +675,58 @@ export default function ModuleNav({
     return () => clearTimeout(timer);
   }, [currentModuleId, resolvedCourseId, modules, isAuthenticated, completedModuleIds]);
 
-  const defaultFallback =
-    currentModuleId === (
-      track === "devops" ? "linux" :
-      track === "system-design" ? "intro" :
-      track === "os" ? "intro" :
-      track === "networks" ? "intro" :
-      track === "cybersecurity" ? "intro" :
-      track === "blockchain" ? "intro" :
-      track === "ai" || track === "ai-engineering" ? "foundations" :
-      track === "data-engineering" ? "intro" :
-      track === "machine-learning" || track === "ml" ? "environment-workflow" :
-      track === "backend-engineering" || track === "backend" ? "foundations" :
-      track === "frontend-engineering" || track === "frontend" ? "web-architecture-foundations" :
-      "intro"
-    )
-      ? "/learning"
-      : track === "backend-engineering" || track === "backend"
-      ? "/learning/backend-engineering"
-      : track === "frontend-engineering" || track === "frontend"
-      ? "/learning/frontend-engineering"
-      : track === "devops"
-      ? "/learning/devops/linux"
-      : track === "system-design"
-      ? "/learning/system-design"
-      : track === "os"
-      ? "/learning/os"
-      : track === "networks"
-      ? "/learning/networks"
-      : track === "cybersecurity"
-      ? "/learning/cybersecurity"
-      : track === "blockchain"
-      ? "/learning/blockchain"
-      : track === "ai" || track === "ai-engineering"
-      ? "/learning/ai"
-      : track === "data-engineering"
-      ? "/learning/data-engineering"
-      : track === "machine-learning" || track === "ml"
-      ? "/learning/machine-learning"
-      : "/learning";
+  const activeModuleObj = useMemo(
+    () => modules.find((m) => m.id === currentModuleId) || modules[0] || null,
+    [modules, currentModuleId]
+  );
 
-  const { goBack } = useSafeBack(defaultFallback);
+  // Immediately record last opened module on mount / switch so Course page highlights it even on quick Back
+  useEffect(() => {
+    if (!resolvedCourseId || !currentModuleId) return;
+    recordLastOpenedModule(resolvedCourseId, {
+      moduleId: currentModuleId,
+      moduleName: activeModuleObj?.name || currentModuleId,
+      moduleRoute: activeModuleObj?.route || location.pathname,
+    });
+  }, [resolvedCourseId, currentModuleId, activeModuleObj?.name, activeModuleObj?.route, location.pathname]);
+
+  const trackContext = useMemo(
+    () => resolveTrackContext(location?.pathname || activeModuleObj?.route || "/"),
+    [location?.pathname, activeModuleObj?.route]
+  );
+
+  const canonicalCourseUrl = "/learning";
+  const canonicalTrackEntryUrl = trackContext?.canonicalTrackRoute || modules?.[0]?.route || "/learning";
+  const courseDisplayLabel =
+    track === "machine-learning" || track === "ml"
+      ? "Machine Learning"
+      : track === "data-engineering"
+      ? "Data Engineering"
+      : track === "ai" || track === "ai-engineering"
+      ? "AI Engineering"
+      : track === "devops"
+      ? "DevOps & SRE"
+      : track === "system-design"
+      ? "System Design"
+      : track === "os"
+      ? "Operating Systems"
+      : track === "networks"
+      ? "Computer Networks"
+      : track === "cybersecurity"
+      ? "Cybersecurity"
+      : track === "blockchain"
+      ? "Blockchain"
+      : track === "backend-engineering" || track === "backend"
+      ? "Backend Engineering"
+      : track === "frontend-engineering" || track === "frontend"
+      ? "Frontend Engineering"
+      : track === "data-analytics" || track === "da"
+      ? "Data Analytics"
+      : track === "data-science" || track === "ds"
+      ? "Data Science"
+      : track === "cloud"
+      ? "Cloud Computing"
+      : trackContext?.track?.title || "Course";
 
   const scroll = (direction) => {
     if (scrollRef.current) {
@@ -691,12 +769,12 @@ export default function ModuleNav({
       } else if (res.nextUnlockedModule) {
         const targetMod = modules.find((m) => m.id === res.nextUnlockedModule);
         if (targetMod && targetMod.route) {
-          navigate(targetMod.route);
+          navigate(targetMod.route, { replace: true });
         } else if (nextMod && nextMod.route) {
-          navigate(nextMod.route);
+          navigate(nextMod.route, { replace: true });
         }
       } else if (nextMod && nextMod.route) {
-        navigate(nextMod.route);
+        navigate(nextMod.route, { replace: true });
       }
     } finally {
       setAdvancing(false);
@@ -708,30 +786,51 @@ export default function ModuleNav({
   // =========================================================================
   return (
     <div className="w-full max-w-6xl mx-auto mb-4 sm:mb-8 flex flex-col gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8 pt-2 sm:pt-6">
-      {/* Top Breadcrumb & User Actions */}
+      {/* Top Breadcrumb, Back to Course & User Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-[#e7e3da] pb-3 sm:pb-4">
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => goBack(defaultFallback)}
-            className="flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-3.5 py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs backdrop-blur-md cursor-pointer shrink-0 touch-manipulation select-none"
-            title="Go back to previous page"
-            aria-label="Go back"
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+          <Link
+            to={canonicalCourseUrl}
+            state={{ restoreCourseScroll: true }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white/90 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs backdrop-blur-md shrink-0 touch-manipulation select-none"
+            title="Back to course"
           >
             <ArrowLeft size={15} />
-            <span>Back</span>
-          </button>
+            <span>Back to course</span>
+          </Link>
 
-          <span className="hidden sm:inline text-stone-300 select-none">/</span>
-
-          <button
-            type="button"
-            onClick={() => navigate("/learning")}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-semibold text-stone-500 hover:text-[#f97316] transition cursor-pointer shrink-0 touch-manipulation"
-            title="Jump to Curriculum Overview"
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500 min-w-0"
           >
-            <span>Curriculum Overview</span>
-          </button>
+            <Link to="/" className="font-semibold text-stone-600 hover:text-[#f97316] transition">
+              Home
+            </Link>
+            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
+            <Link
+              to={canonicalCourseUrl}
+              state={{ restoreCourseScroll: true }}
+              className="font-semibold text-stone-600 hover:text-[#f97316] transition"
+            >
+              Course
+            </Link>
+            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
+            <Link
+              to={canonicalTrackEntryUrl}
+              replace
+              className="font-semibold text-[#ea580c] hover:underline truncate max-w-[150px] sm:max-w-[200px]"
+            >
+              {courseDisplayLabel}
+            </Link>
+            <ChevronRight size={12} className="text-stone-400 shrink-0" aria-hidden="true" />
+            <span
+              aria-current="page"
+              className="font-bold text-stone-900 truncate max-w-[180px] sm:max-w-[260px]"
+              title={activeModuleObj?.name || currentModuleId}
+            >
+              {activeModuleObj?.name || currentModuleId}
+            </span>
+          </nav>
         </div>
 
         {/* Right Header Status / Brand or User Actions */}
@@ -822,6 +921,10 @@ export default function ModuleNav({
                   ? "Backend Engineering"
                   : track === "frontend-engineering" || track === "frontend"
                   ? "Frontend Engineering"
+                  : track === "data-analytics" || track === "da"
+                  ? "Data Analytics & BI"
+                  : track === "data-science" || track === "ds"
+                  ? "Data Science & Statistical Computing"
                   : ""
               }
             />
@@ -829,7 +932,47 @@ export default function ModuleNav({
         </div>
       </div>
 
-      {/* Module Tabs Bar with Locks & Completed Badges */}
+      {/* Track & Module Primary CTA Bar (Visible Above the Fold on 375px + Desktop) */}
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e7e3da] bg-white/95 px-3 py-2 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <TrackedLink
+            ctaId="module_nav_mock_cta"
+            ctaTopic={currentModuleId || track}
+            ctaRole={track}
+            to={buildInterviewUrl({ target: "/interview", topic: currentModuleId || track, role: track })}
+            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition"
+          >
+            <Mic size={13} />
+            <span>Start a free mock interview (2 min)</span>
+            <ArrowRight size={13} />
+          </TrackedLink>
+
+          {modules?.[0]?.route && modules[0].id !== currentModuleId && (
+            <Link
+              to={modules[0].route}
+              replace
+              className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-bold text-stone-800 transition"
+            >
+              <span>Start module 1</span>
+            </Link>
+          )}
+
+          <Link
+            to="/learning"
+            state={{ restoreCourseScroll: true }}
+            className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-white hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-semibold text-stone-700 transition"
+          >
+            <BookOpen size={13} className="text-[#f97316]" />
+            <span>Browse free courses</span>
+          </Link>
+        </div>
+
+        <span className="hidden lg:inline text-[11px] font-medium text-stone-500">
+          Free, no card needed • Voice or text Q1 preview
+        </span>
+      </div>
+
+      {/* Module Tabs Bar with Real Links & Completed Badges */}
       <div className="relative flex items-center w-full min-w-0 gap-1">
         <button
           type="button"
@@ -850,11 +993,12 @@ export default function ModuleNav({
             const isCompleted = completedModuleIds.includes(mod.id);
 
             return (
-              <button
+              <Link
                 key={mod.id}
-                type="button"
+                to={mod.route}
+                replace
                 data-active={isActive ? "true" : undefined}
-                onClick={() => navigate(mod.route)}
+                aria-current={isActive ? "page" : undefined}
                 title={mod.name}
                 className={`shrink-0 whitespace-nowrap rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold transition-all duration-200 cursor-pointer min-h-[34px] sm:min-h-[38px] inline-flex items-center gap-1.5 touch-manipulation select-none ${
                   isActive
@@ -875,7 +1019,7 @@ export default function ModuleNav({
                     <span>Done</span>
                   </span>
                 )}
-              </button>
+              </Link>
             );
           })}
         </div>

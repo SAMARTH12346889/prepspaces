@@ -1,11 +1,17 @@
-import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState, useEffect, useMemo } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
   getStudentDashboardProgress,
   getSynchronousInitialProgress,
   PROGRESS_UPDATED_EVENT,
 } from "../services/progressService";
+import {
+  fetchUserInterviewReports,
+  getCachedUserInterviewReports,
+  getPendingGuestInterview,
+} from "../services/interviewGuestService";
+import { buildInterviewUrl } from "../utils/interviewParams";
 import { getLucideIcon } from "../utils/iconMap";
 import Logo from "../Componets/Logo";
 import {
@@ -38,20 +44,26 @@ import {
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { user, token, isAuthenticated, logout } = useAuth();
+  const location = useLocation();
+  const { user, token, logout } = useAuth();
 
   const [dashboardData, setDashboardData] = useState(() => getSynchronousInitialProgress());
-  const [loading, setLoading] = useState(false);
+  const [interviewReports, setInterviewReports] = useState(() => getCachedUserInterviewReports());
   const [syncStatus, setSyncStatus] = useState("syncing"); // 'synced' | 'syncing' | 'failed' | 'local'
   const [activeTab, setActiveTab] = useState("overview"); // 'overview' | 'interviews' | 'settings'
   const [filter, setFilter] = useState("all"); // 'all' | 'in-progress' | 'completed'
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Load progress data from service
   const loadProgress = async () => {
     setSyncStatus("syncing");
     try {
-      const data = await getStudentDashboardProgress(token);
+      const [data, reports] = await Promise.all([
+        getStudentDashboardProgress(token),
+        fetchUserInterviewReports(token),
+      ]);
+      if (Array.isArray(reports)) {
+        setInterviewReports(reports);
+      }
       if (data && data.success) {
         setDashboardData(data);
         setSyncStatus(token ? "synced" : "local");
@@ -61,8 +73,6 @@ export default function Dashboard() {
     } catch (err) {
       console.error("[Dashboard] Failed to load progress:", err);
       setSyncStatus("failed");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -106,41 +116,76 @@ export default function Dashboard() {
   const studentDisplayName = user?.name || "Student Scholar";
   const studentEmail = user?.email || "";
   const avatarUrl = user?.picture;
-  const isGoogle = user?.authProvider === "google" || user?.provider === "google";
-  const authProviderLabel = isGoogle ? "Google Account" : "Email & Password";
-  const accountCreatedDate = user?.createdAt
-    ? new Date(user.createdAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      })
-    : "Active Member";
+  const pendingGuestSession = getPendingGuestInterview();
 
-  // Mock interview reports data
-  const interviewReports = [
-    {
-      id: "rpt-os-01",
-      topic: "Operating Systems Internals & Memory Architecture",
-      date: "Recent Session",
-      duration: "18 mins",
-      score: 92,
-      status: "Passed with Distinction",
-      communication: 95,
-      technicalDepth: 90,
-      feedback: "Demonstrated thorough knowledge of virtual memory, page replacement algorithms, and TLB shootdowns.",
-    },
-    {
-      id: "rpt-net-02",
-      topic: "Computer Networks & TCP Congestion Control",
-      date: "Completed",
-      duration: "15 mins",
-      score: 88,
-      status: "Strong Pass",
-      communication: 90,
-      technicalDepth: 86,
-      feedback: "Clear explanation of TCP slow-start and cubic vs BBR algorithms. Recommended deeper focus on TLS 1.3 handshake.",
-    },
-  ];
+  const isWelcomeOnboarding =
+    new URLSearchParams(location.search || "").get("welcome") === "1" ||
+    (interviewReports.length === 0 && (summary.totalCompletedModules || 0) === 0);
+
+  const nextBestAction = useMemo(() => {
+    if (pendingGuestSession?.sessionId) {
+      return {
+        badge: "Resume Interview",
+        title: "Continue Your In-Progress Mock Interview",
+        description:
+          "Your Question 1 response is saved to your account. Pick up right where you paused.",
+        ctaLabel: "Resume Interview",
+        to: "/interview?resumeGuest=1",
+        mode: "interview",
+      };
+    }
+
+    const latestReport = interviewReports[0];
+    if (latestReport && Number(latestReport.weakestScore) > 0 && Number(latestReport.weakestScore) < 7) {
+      return {
+        badge: "Retry Weak Topic",
+        title: `Strengthen ${latestReport.topic} (${latestReport.weakestTopic})`,
+        description: `Your recent attempt scored ${latestReport.weakestScore}/10 on this concept. Run a focused 3-question retry.`,
+        ctaLabel: "Retry Weak Topic",
+        to: buildInterviewUrl({
+          target: "/interview",
+          topic: latestReport.courseId || "ai-engineering",
+          moduleId: latestReport.moduleId && latestReport.moduleId !== "all" ? latestReport.moduleId : "",
+        }),
+        mode: "interview",
+      };
+    }
+
+    if (interviewReports.length === 0 || isWelcomeOnboarding) {
+      return {
+        badge: "Start Here",
+        title: "Start your first interview.",
+        description:
+          "Take a 3-question AI mock interview in voice or text mode and see your personalized 1–10 rubric feedback.",
+        ctaLabel: "Start a free mock interview (2 min)",
+        to: "/interview",
+        mode: "interview",
+      };
+    }
+
+    if (summary.recentlyStudied) {
+      return {
+        badge: "Continue Course",
+        title: `Continue ${summary.recentlyStudied.title}`,
+        description: summary.recentlyStudied.currentModuleName
+          ? `Pick up right at ${summary.recentlyStudied.currentModuleName}.`
+          : summary.recentlyStudied.tagline,
+        ctaLabel: "Continue Course",
+        to: summary.recentlyStudied.currentModuleRoute || summary.recentlyStudied.route,
+        mode: "course",
+      };
+    }
+
+    return {
+      badge: "Next Practice",
+      title: "Start your first interview.",
+      description:
+        "Choose your engineering track and experience level for a 3-question AI mock interview.",
+      ctaLabel: "Start Mock Interview",
+      to: "/interview",
+      mode: "interview",
+    };
+  }, [pendingGuestSession, interviewReports, isWelcomeOnboarding, summary.recentlyStudied]);
 
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#1c1917] flex antialiased font-sans selection:bg-[#f97316] selection:text-white">
@@ -350,22 +395,56 @@ export default function Dashboard() {
           {/* TAB 1: OVERVIEW & LEARNING PROGRESS */}
           {activeTab === "overview" && (
             <>
+              {/* ================= NEXT BEST ACTION (SINGLE FOCUS HERO CARD) ================= */}
+              <section className="relative overflow-hidden rounded-3xl bg-[#18181b] border border-stone-800 p-6 sm:p-8 text-white shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+                <div className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 rounded-full border border-orange-500/10 bg-orange-500/[0.04] blur-2xl" />
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="max-w-2xl">
+                    <div className="inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-400 mb-3">
+                      <Sparkles size={12} />
+                      <span>Next Best Action • {nextBestAction.badge}</span>
+                    </div>
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight">
+                      {nextBestAction.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-stone-300 mt-2 leading-relaxed">
+                      {nextBestAction.description}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0">
+                    <button
+                      onClick={() => navigate(nextBestAction.to)}
+                      className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] text-white px-6 py-3.5 text-sm font-bold shadow-[0_4px_20px_rgba(249,115,22,0.4)] transition active:scale-95 cursor-pointer"
+                    >
+                      {nextBestAction.mode === "interview" ? (
+                        <Mic size={16} />
+                      ) : (
+                        <Play size={16} fill="currentColor" />
+                      )}
+                      <span>{nextBestAction.ctaLabel}</span>
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                </div>
+              </section>
+
               {/* ================= 4 KPI METRICS CARDS ================= */}
               <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-                {/* 1. Courses Enrolled */}
+                {/* 1. Active Tracks */}
                 <div className="rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/90 p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] backdrop-blur-xl">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                      Enrolled Tracks
+                      Started Tracks
                     </span>
                     <div className="p-2 rounded-xl bg-orange-100 text-[#ea580c]">
                       <BookOpen size={16} />
                     </div>
                   </div>
                   <div className="text-2xl sm:text-3xl font-black text-stone-900">
-                    {summary.enrolledCourses || 6}
+                    {summary.enrolledCourses || 0}
                   </div>
-                  <p className="text-[11px] text-stone-500 mt-1">Available learning tracks</p>
+                  <p className="text-[11px] text-stone-500 mt-1">Out of {summary.totalCourses || 14} tracks</p>
                 </div>
 
                 {/* 2. Modules Completed */}
@@ -755,47 +834,73 @@ export default function Dashboard() {
               <div className="space-y-4 pt-4">
                 <h3 className="text-lg font-extrabold text-stone-900 tracking-tight flex items-center gap-2">
                   <FileText size={18} className="text-[#f97316]" />
-                  <span>Recent Interview Reports & Scorecards</span>
+                  <span>Saved Interview Reports &amp; Scorecards</span>
                 </h3>
 
-                <div className="space-y-3">
-                  {interviewReports.map((rpt) => (
-                    <div
-                      key={rpt.id}
-                      className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+                {interviewReports.length === 0 ? (
+                  <div className="rounded-2xl border border-dashed border-stone-300 bg-white/80 p-6 text-center space-y-3">
+                    <p className="text-sm font-bold text-stone-800">
+                      No saved interview reports yet
+                    </p>
+                    <p className="text-xs text-stone-500 max-w-md mx-auto">
+                      Complete a quick 3-question mock interview in voice or text mode to save your first 1–10 scorecard here.
+                    </p>
+                    <button
+                      onClick={() => navigate("/interview")}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white px-4 py-2.5 text-xs font-bold shadow-xs cursor-pointer"
                     >
-                      <div className="space-y-1 max-w-xl">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-stone-900 text-sm">{rpt.topic}</span>
-                          <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                            {rpt.status}
-                          </span>
+                      <Mic size={14} />
+                      <span>Start Your First Interview</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {interviewReports.map((rpt) => (
+                      <div
+                        key={rpt.id}
+                        className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1 max-w-xl">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-stone-900 text-sm">{rpt.topic}</span>
+                            <span className="rounded-full bg-orange-50 border border-orange-200 px-2 py-0.5 text-[10px] font-bold text-[#ea580c]">
+                              Grade {rpt.grade || "B"}
+                            </span>
+                          </div>
+                          <p className="text-xs text-stone-500">
+                            {rpt.date} • {rpt.answeredCount || 1} answered
+                          </p>
+                          {rpt.weakestTopic && (
+                            <p className="text-xs text-stone-600 mt-1">
+                              Focus area to revisit: <strong>{rpt.weakestTopic}</strong> ({rpt.weakestScore}/10)
+                            </p>
+                          )}
                         </div>
-                        <p className="text-xs text-stone-500">
-                          {rpt.date} • Duration: {rpt.duration}
-                        </p>
-                        <p className="text-xs text-stone-600 italic mt-1 bg-stone-50 p-2.5 rounded-xl border border-stone-100">
-                          "{rpt.feedback}"
-                        </p>
-                      </div>
 
-                      <div className="flex items-center gap-6 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-stone-100">
-                        <div className="text-center">
-                          <div className="text-xl font-black text-stone-900">{rpt.score}%</div>
-                          <div className="text-[10px] font-semibold text-stone-400 uppercase">Overall</div>
-                        </div>
-                        <div className="text-center">
-                          <div className="text-xl font-black text-emerald-600">{rpt.communication}%</div>
-                          <div className="text-[10px] font-semibold text-stone-400 uppercase">Clarity</div>
-                        </div>
-                        <div className="text-center">
-                          <div className="text-xl font-black text-blue-600">{rpt.technicalDepth}%</div>
-                          <div className="text-[10px] font-semibold text-stone-400 uppercase">Depth</div>
+                        <div className="flex items-center gap-5 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-stone-100">
+                          <div className="text-center">
+                            <div className="text-xl font-black text-stone-900">{rpt.overallRating ?? (rpt.overallScore / 10).toFixed(1)}/10</div>
+                            <div className="text-[10px] font-semibold text-stone-400 uppercase">Overall</div>
+                          </div>
+                          <button
+                            onClick={() =>
+                              navigate(
+                                buildInterviewUrl({
+                                  target: "/interview",
+                                  topic: rpt.courseId || "ai-engineering",
+                                  moduleId: rpt.moduleId && rpt.moduleId !== "all" ? rpt.moduleId : "",
+                                })
+                              )
+                            }
+                            className="rounded-xl border border-orange-200 bg-orange-50 hover:bg-[#f97316] hover:text-white text-[#ea580c] px-3.5 py-2 text-xs font-bold transition cursor-pointer"
+                          >
+                            Practice Again
+                          </button>
                         </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}

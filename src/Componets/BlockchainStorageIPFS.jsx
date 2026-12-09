@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainStorageIPFS.jsx
 import React, { useState, useEffect, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import { Link } from "react-router-dom";
 
@@ -3547,7 +3548,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
                       </span>
                     </button>
 
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-4 sm:p-6 border-t border-neutral-200 bg-neutral-50/50 space-y-4">
                         <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed whitespace-pre-line font-sans">
                           {item.answer}
@@ -3571,7 +3572,7 @@ export async function registerCIDOnSepolia(cid: string): Promise<string> {
                           </div>
                         )}
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}

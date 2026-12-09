@@ -1,0 +1,216 @@
+{
+  "moduleNumber": "08",
+  "title": "DS08 — Hypothesis Testing & Statistical Decision-Making",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Advanced",
+    "Core Inferential Module · Hypothesis Tests + Power + Multiple Testing + SciPy Labs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "DS08 brings together probability (DS05), distributions & CLT (DS06), and sampling & confidence intervals (DS07) to answer: How can we use statistical evidence to determine whether an observed result represents a genuine effect or could reasonably have occurred through random variation?"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Formulate null (H₀) and alternative (H₁) hypotheses, and distinguish one-tailed vs two-tailed tests (direction must be chosen before seeing data).",
+        "Calculate test statistics, critical values, and p-values, and avoid common p-value misconceptions.",
+        "Explain Type I (α) and Type II (β) errors, statistical power (1 − β), and effect sizes (Cohen's d, Cohen's h, Cramér's V, odds ratio).",
+        "Perform z-tests, one-sample/Welch/paired t-tests, F-tests, one-way/two-way ANOVA with post hoc tests, and chi-square goodness-of-fit tests.",
+        "Control false positives in multiple testing (Bonferroni, Holm, Benjamini–Hochberg FDR) and distinguish statistical vs practical significance.",
+        "Implement hypothesis tests in Python (SciPy) and avoid p-hacking or selective reporting."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Hypotheses, One/Two-Tailed Tests, Test Statistics & P-Values",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–6. Statistical Hypotheses & Test Direction"
+        },
+        {
+          "type": "p",
+          "text": "The null hypothesis H₀ expresses the default reference model (no difference, no effect, equality boundary: μ = μ₀, μ ≤ μ₀, or μ ≥ μ₀). The alternative hypothesis H₁ competes with H₀. One-tailed tests (right-tailed H₁: μ > μ₀ or left-tailed H₁: μ < μ₀) test a pre-specified direction; two-tailed tests (H₁: μ ≠ μ₀) split α across both tails (e.g., α/2 = 0.025, z = ±1.96 for α = 0.05). Never switch from two-tailed to one-tailed after viewing data."
+        },
+        {
+          "type": "h3",
+          "text": "7–10. Test Statistics, Significance Level & P-Values"
+        },
+        {
+          "type": "p",
+          "text": "A test statistic measures (Observed estimate − Null value) / Standard error under the null (e.g., (520 − 500)/10 = 2). The significance level α (e.g., 0.05) bounds the Type I error rate under H₀. A p-value is P(test statistic at least as extreme as observed | H₀ is true). If p ≤ α, reject H₀; if p > α, fail to reject H₀ (this does NOT prove H₀ is true). A p-value is NOT the probability that H₀ is true and does NOT measure effect size."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Type I/II Errors, Statistical Power & Effect Sizes",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11–12. Decision Errors & Statistical Power"
+        },
+        {
+          "type": "table",
+          "headers": ["Actual state", "Reject H₀", "Fail to reject H₀"],
+          "rows": [
+            ["H₀ is true", "Type I error (False Positive, prob α)", "Correct decision (prob 1 − α)"],
+            ["H₀ is false", "Correct detection (Power = 1 − β)", "Type II error (False Negative, prob β)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Statistical power (1 − β, commonly planned at 80% or 90% a priori) increases with larger sample size n, larger true effect size, higher α, lower population variability, and paired/blocked designs. Post hoc observed power is largely a restatement of the p-value and not a substitute for CIs."
+        },
+        {
+          "type": "h3",
+          "text": "13. Effect Sizes & Statistical vs Practical Significance"
+        },
+        {
+          "type": "p",
+          "text": "Conversion rising from 8% to 9% is a +1 percentage point absolute difference and +12.5% relative increase. Cohen's d = (X̄₁ − X̄₂) / s_p (0.2 small, 0.5 medium, 0.8 large rough benchmarks). A massive sample (n = 100,000) can make a tiny 0.2% effect statistically significant (p = 0.001) while remaining commercially unimportant; define a minimum practically important effect beforehand."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Parametric Tests: Z-Tests, T-Tests, F-Tests & ANOVA",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "14–20. Z-Tests & T-Tests"
+        },
+        {
+          "type": "table",
+          "headers": ["Test", "Statistic", "Use case / Example"],
+          "rows": [
+            ["One-sample z-test", "z = (x̄ − μ₀) / (σ/√n)", "Known σ (e.g., (54−50)/(10/√100) = 4, p ≈ 0.000063)"],
+            ["Two-proportion z-test", "z = (p̂_A − p̂_B) / √(p̂(1−p̂)(1/n_A + 1/n_B))", "100/1000 vs 130/1000 → p̂=0.115, z ≈ −1.87, p ≈ 0.061"],
+            ["One-sample t-test", "t = (x̄ − μ₀) / (s/√n), df = n − 1", "Unknown σ (e.g., (34−30)/(10/√25) = 2 < 2.064 at df=24)"],
+            ["Welch's independent t-test", "t = (X̄₁ − X̄₂) / √(s₁²/n₁ + s₂²/n₂)", "Default for two independent means without equal-variance assumption"],
+            ["Paired-sample t-test", "t = D̄ / (s_D / √n), df = n − 1", "Before-and-after on same subjects; normality applies to differences D_i"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "21–24. F-Tests, ANOVA & Parametric vs Non-Parametric"
+        },
+        {
+          "type": "p",
+          "text": "An F-test compares variance ratios (F = s₁²/s₂², though Levene's/Brown–Forsythe is more robust to non-normality). One-way ANOVA tests H₀: μ_A = μ_B = μ_C using F = MS_between / MS_within. A significant ANOVA shows at least one mean differs — use post hoc tests (Tukey HSD, Bonferroni) to locate which pairs differ. Classical parametric assumptions: independence, appropriate scale, normality of residuals/differences, and homogeneity of variance (where required). Non-parametric alternatives (Mann–Whitney U, Wilcoxon) still carry assumptions."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Multiple Hypothesis Testing & Goodness-of-Fit",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "25–29. Multiple Testing Corrections"
+        },
+        {
+          "type": "p",
+          "text": "Testing m = 20 independent true nulls at α = 0.05 gives P(≥1 false positive) = 1 − (1 − 0.05)²⁰ ≈ 64.2%."
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Error Controlled", "Rule / Threshold"],
+          "rows": [
+            ["Bonferroni", "FWER (Family-Wise Error Rate)", "α_adj = α / m (e.g., 0.05 / 10 = 0.005); conservative"],
+            ["Holm", "FWER", "Step-down: compare sorted p_(i) against α / (m − i + 1); at least as powerful as Bonferroni"],
+            ["Benjamini–Hochberg", "FDR (False Discovery Rate)", "Compare sorted p_(i) ≤ (i / m) · q; ideal for large-scale screening"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "31–32. Chi-Square Goodness-of-Fit vs Independence"
+        },
+        {
+          "type": "p",
+          "text": "Chi-square goodness-of-fit χ² = Σ (O_i − E_i)² / E_i with df = k − 1 − m (where m is estimated parameters). For [60, 45, 55, 40] vs expected [50, 50, 50, 50]: χ² = 2 + 0.5 + 0.5 + 2 = 5, df = 3, p ≈ 0.172 (fail to reject). Goodness-of-fit tests one categorical variable against expected proportions; Chi-square test of independence tests whether two categorical variables are associated."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Test Selection & Python Practical Labs (Labs 1–7)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "35. Statistical Test Selection Guide"
+        },
+        {
+          "type": "table",
+          "headers": ["Objective", "Suitable Test"],
+          "rows": [
+            ["1 mean vs reference (known σ / unknown σ)", "One-sample z-test / One-sample t-test"],
+            ["2 independent means / paired before-after", "Welch's t-test (or pooled) / Paired t-test"],
+            ["2 independent proportions / ≥3 means", "Two-proportion z-test / One-way ANOVA (+ post hoc)"],
+            ["1 categorical vs expected / 2 categorical", "Chi-square goodness-of-fit / Chi-square independence"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "36–42. SciPy Hypothesis Testing & Multiple Testing Labs"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\nfrom scipy import stats\n\nrng = np.random.default_rng(42)\n\n# Lab 1 & 2: One-sample & Welch two-sample t-test\ns1 = rng.normal(520, 100, 60)\nprint(\"1-samp t:\", stats.ttest_1samp(s1, popmean=500))\nga, gb = rng.normal(500, 100, 100), rng.normal(530, 110, 100)\nprint(\"Welch t:\", stats.ttest_ind(ga, gb, equal_var=False))\n\n# Lab 3: Paired t-test\nbefore = rng.normal(50, 10, 40)\nafter = before + rng.normal(5, 5, 40)\nprint(\"Paired t:\", stats.ttest_rel(after, before))\n\n# Lab 5 & 6: One-way ANOVA & Chi-square GoF\nprint(\"ANOVA:\", stats.f_oneway(rng.normal(500,50,50), rng.normal(530,50,50), rng.normal(570,50,50)))\nprint(\"Chi2 GoF:\", stats.chisquare([60, 45, 55, 40], [50, 50, 50, 50]))\n\n# Lab 7: Bonferroni vs Benjamini-Hochberg\np_vals = np.array([0.001, 0.008, 0.015, 0.030, 0.040, 0.080, 0.120, 0.250, 0.400, 0.700])\nm, alpha = len(p_vals), 0.05\nbonf = p_vals <= (alpha / m)\norder = np.argsort(p_vals)\npassed = p_vals[order] <= (np.arange(1, m + 1) / m) * alpha\nprint(\"Bonferroni rejected:\", bonf, \"BH count:\", (np.where(passed)[0].max() + 1) if np.any(passed) else 0)"
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Assignments, Enterprise Project & Formula Summary",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "43–48. Assignments 1–5 & Enterprise Experimentation Project"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Assignment 1 (A/B Testing): 450/5000 vs 500/5000 conversions; z-test, CI for difference, effect size & recommendation.",
+            "Assignment 2 (Employee Training): Paired t-test, paired Cohen's d, CI, and statistical vs practical improvement.",
+            "Assignment 3 (5 Marketing Campaigns): One-way ANOVA, assumptions, post hoc comparisons with multiple-testing correction.",
+            "Assignment 4 (Manufacturing QC): Left-tailed test for <5 defects/batch, Type I/II risks, and statistical power.",
+            "Assignment 5 (Goodness-of-Fit): Chi-square GoF across 4 categories, expected-frequency checks, and residual analysis.",
+            "Industry Project: Enterprise Experimentation & Statistical Decision Intelligence (Phases 1–7: design, tests, power, Bonferroni/Holm/BH, practical significance, executive report)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "50. DS08 Formula Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Formula"],
+          "rows": [
+            ["Errors & Power", "Type I = α  |  Type II = β  |  Power = 1 − β"],
+            ["Z-test & T-tests", "z = (x̄−μ₀)/(σ/√n)  |  t = (x̄−μ₀)/(s/√n)  |  Welch = (x̄₁−x̄₂)/√(s₁²/n₁+s₂²/n₂)  |  Paired = d̄/(s_d/√n)"],
+            ["ANOVA & Effect Size", "F = MS_between / MS_within  |  Cohen's d = (X̄₁ − X̄₂) / s_p"],
+            ["Sample Size (2-group equal)", "n = 2σ²(z_(α/2) + z_(1−β))² / δ²"],
+            ["Multiple Testing", "FWER ≥ 1 − (1−α)ᵐ  |  Bonferroni: α/m  |  BH: p_(i) ≤ iq/m"],
+            ["Chi-square GoF", "χ² = Σ (O_i − E_i)² / E_i"]
+          ]
+        }
+      ]
+    }
+  ]
+}

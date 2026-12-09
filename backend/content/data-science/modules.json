@@ -1,0 +1,178 @@
+[
+  {
+    "id": "statistical-thinking-data-analysis",
+    "courseId": "data-science",
+    "index": 1,
+    "name": "DS01. Statistical Thinking & Data Analysis",
+    "route": "/learning/data-science",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": false,
+    "hasScenarios": true
+  },
+  {
+    "id": "data-quality-statistical-preprocessing",
+    "courseId": "data-science",
+    "index": 2,
+    "name": "DS02. Data Quality & Statistical Preprocessing",
+    "route": "/learning/data-science/data-quality-statistical-preprocessing",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "exploratory-data-analysis-descriptive-statistics",
+    "courseId": "data-science",
+    "index": 3,
+    "name": "DS03. Exploratory Data Analysis & Descriptive Statistics",
+    "route": "/learning/data-science/exploratory-data-analysis-descriptive-statistics",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "statistical-visualization-analytical-interpretation",
+    "courseId": "data-science",
+    "index": 4,
+    "name": "DS04. Statistical Visualization & Analytical Interpretation",
+    "route": "/learning/data-science/statistical-visualization-analytical-interpretation",
+    "questionCount": 15,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "probability-theory-random-variables",
+    "courseId": "data-science",
+    "index": 5,
+    "name": "DS05. Probability Theory & Random Variables",
+    "route": "/learning/data-science/probability-theory-random-variables",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "probability-distributions-statistical-simulation",
+    "courseId": "data-science",
+    "index": 6,
+    "name": "DS06. Probability Distributions & Statistical Simulation",
+    "route": "/learning/data-science/probability-distributions-statistical-simulation",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "sampling-theory-estimation-confidence-intervals",
+    "courseId": "data-science",
+    "index": 7,
+    "name": "DS07. Sampling Theory, Estimation & Confidence Intervals",
+    "route": "/learning/data-science/sampling-theory-estimation-confidence-intervals",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "hypothesis-testing-statistical-decision-making",
+    "courseId": "data-science",
+    "index": 8,
+    "name": "DS08. Hypothesis Testing & Statistical Decision-Making",
+    "route": "/learning/data-science/hypothesis-testing-statistical-decision-making",
+    "questionCount": 12,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "experimental-design-ab-testing",
+    "courseId": "data-science",
+    "index": 9,
+    "name": "DS09. Experimental Design & A/B Testing",
+    "route": "/learning/data-science/experimental-design-ab-testing",
+    "questionCount": 8,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "causal-inference-observational-studies",
+    "courseId": "data-science",
+    "index": 10,
+    "name": "DS10. Causal Inference & Observational Studies",
+    "route": "/learning/data-science/causal-inference-observational-studies",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "regression-analysis-generalized-linear-models",
+    "courseId": "data-science",
+    "index": 11,
+    "name": "DS11. Regression Analysis & Generalized Linear Models",
+    "route": "/learning/data-science/regression-analysis-generalized-linear-models",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "nonparametric-robust-statistical-methods",
+    "courseId": "data-science",
+    "index": 12,
+    "name": "DS12. Nonparametric & Robust Statistical Methods",
+    "route": "/learning/data-science/nonparametric-robust-statistical-methods",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "multivariate-categorical-data-analysis",
+    "courseId": "data-science",
+    "index": 13,
+    "name": "DS13. Multivariate & Categorical Data Analysis",
+    "route": "/learning/data-science/multivariate-categorical-data-analysis",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "time-series-analysis-statistical-forecasting",
+    "courseId": "data-science",
+    "index": 14,
+    "name": "DS14. Time Series Analysis & Statistical Forecasting",
+    "route": "/learning/data-science/time-series-analysis-statistical-forecasting",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "bayesian-statistics-computational-inference",
+    "courseId": "data-science",
+    "index": 15,
+    "name": "DS15. Bayesian Statistics & Computational Inference",
+    "route": "/learning/data-science/bayesian-statistics-computational-inference",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  },
+  {
+    "id": "monte-carlo-simulation-reproducible-research",
+    "courseId": "data-science",
+    "index": 16,
+    "name": "DS16. Monte Carlo Methods, Simulation & Reproducible Research",
+    "route": "/learning/data-science/monte-carlo-simulation-reproducible-research",
+    "questionCount": 10,
+    "hasTopics": true,
+    "hasCommands": true,
+    "hasScenarios": true
+  }
+]

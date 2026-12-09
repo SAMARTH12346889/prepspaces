@@ -1,0 +1,160 @@
+{
+  "moduleNumber": "16",
+  "title": "DS16 — Monte Carlo Methods, Simulation & Reproducible Research",
+  "badges": [
+    "Data Science & Statistical Computing · Final Module",
+    "Advanced · DS16 of 16",
+    "Core Computational Module · Monte Carlo + Variance Reduction + Bootstrap + Reproducibility"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Monte Carlo methods, stochastic simulation, and reproducible research form the computational foundation of modern statistical science. When closed-form mathematical derivations are intractable or analytical assumptions fail, computational statistics transforms mathematical problems into controlled numerical experiments."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Generate reproducible pseudorandom numbers (PCG64, Mersenne Twister, Philox, SeedSequence) and sample distributions via inverse transform and acceptance-rejection.",
+        "Estimate expectations, probabilities, and high-dimensional definite integrals via Monte Carlo (SE ∝ 1/√n, LLN, CLT) and importance sampling.",
+        "Improve simulation efficiency using variance reduction: antithetic variates, control variates, stratified sampling, common random numbers, and Rao–Blackwellization.",
+        "Implement nonparametric, parametric, percentile, and BCa bootstrap alongside jackknife, permutation, and block bootstrap resampling.",
+        "Design rigorous statistical simulation studies (DGP, Bias, Variance, MSE/RMSE, coverage, Type I error, power) and propagate correlated input uncertainties.",
+        "Perform local & global sensitivity analysis (Morris, Sobol), evaluate numerical conditioning & stability, and build reproducible Git/YAML/SeedSequence workflows."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part1-prng-monte-carlo",
+      "badge": "Phases 1–4",
+      "title": "1–5. Computational Statistics, PRNGs, Monte Carlo Estimation & Integration",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1. Pseudorandom Number Generation (PRNGs) & Sampling"
+        },
+        {
+          "type": "p",
+          "text": "Deterministic computers imitate randomness using PRNGs initialized by a seed. NumPy's modern default_rng() uses PCG64; for parallel workers, derive independent streams with np.random.SeedSequence(master_seed).spawn(k). Note that statistical PRNGs are NOT cryptographically secure."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Inverse Transform Sampling: If U ~ Uniform(0, 1) and F⁻¹ is the inverse CDF, then X = F⁻¹(U) follows the target distribution.",
+            "Acceptance-Rejection Sampling: Draw candidates from an easy proposal distribution and accept/reject according to a target-to-proposal ratio."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "2. Monte Carlo Estimation, Error & High-Dimensional Integration"
+        },
+        {
+          "type": "p",
+          "text": "By the Law of Large Numbers, θ̂_n = (1/n) Σ f(X_i) converges to E[f(X)], with standard error SE(θ̂_n) = s_f / √n (Central Limit Theorem). Reducing SE by 10× requires 100× more independent simulations. For definite integrals I = ∫_a^b f(x) dx = (b − a) E[f(X)] with X ~ U(a, b), Monte Carlo converges at O(n⁻¹/²) without requiring an exponential grid in high dimensions."
+        }
+      ]
+    },
+    {
+      "id": "part2-variance-reduction-bootstrap",
+      "badge": "Phases 5–6",
+      "title": "6–7. Variance Reduction Methods & Bootstrap Resampling",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3. Variance Reduction Techniques"
+        },
+        {
+          "type": "table",
+          "headers": ["Technique", "Core Mechanism", "Best Use Case"],
+          "rows": [
+            ["Antithetic Variates", "Pair negatively correlated draws (U, 1 − U)", "Monotonic integrands"],
+            ["Control Variates", "θ̂_CV = X̄ − c(Ȳ − E[Y]) with c* = Cov(X,Y)/Var(Y)", "Strongly correlated auxiliary variable with known mean"],
+            ["Stratified Sampling", "Partition domain into strata and sample each", "Varying behavior across domain regions"],
+            ["Importance Sampling", "Sample from g(x) and weight by f(x)/g(x); check ESS = (Σ w_i)² / Σ w_i²", "Rare events or concentrated integrand mass"],
+            ["Common Random Numbers", "Share identical random streams across competing systems", "Comparing alternative policies/models"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "4. Bootstrap & Resampling Procedures"
+        },
+        {
+          "type": "p",
+          "text": "The nonparametric bootstrap draws B resamples of size n WITH replacement from the observed sample to approximate sampling distributions, standard errors, and confidence intervals (percentile, basic, or BCa adjusting for bias and skewness). For dependent time-series data, use block bootstrap; for hypothesis testing under H0, use permutation testing (without replacement)."
+        }
+      ]
+    },
+    {
+      "id": "part3-simulation-uncertainty-stability",
+      "badge": "Phases 7–9",
+      "title": "8–11. Simulation Studies, Uncertainty Propagation, Sensitivity & Numerical Stability",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Designing Statistical Simulation Studies"
+        },
+        {
+          "type": "p",
+          "text": "A simulation study specifies a controlled Data-Generating Process (DGP) with known true parameters θ, varies experimental scenarios (sample size, skewness, heavy tails, correlation), and evaluates estimators via Bias = E[θ̂] − θ, Variance, MSE = Var(θ̂) + Bias², RMSE, empirical 95% confidence interval coverage, Type I error, and statistical power."
+        },
+        {
+          "type": "h3",
+          "text": "6. Uncertainty Propagation, Sensitivity & Numerical Stability"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Uncertainty Propagation: Monte Carlo simulation propagates correlated input distributions through nonlinear models Y = f(X), complementing first-order Delta-method approximations Var(Y) ≈ ∇f(μ)ᵀ Σ ∇f(μ).",
+            "Sensitivity Analysis: Local sensitivity measures ∂f/∂X_i; global sensitivity (One-at-a-Time, Morris screening, Sobol variance indices, Tornado diagrams) quantifies input influence and interactions across ranges.",
+            "Numerical Conditioning & Stability: Conditioning measures problem sensitivity to input perturbations; stability measures whether an algorithm amplifies finite-precision floating-point errors (e.g., catastrophic cancellation, overflow/underflow)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part4-reproducibility-ethics-labs",
+      "badge": "Phases 10–12",
+      "title": "12–17. Reproducible Workflows, Ethics, Python & Integrated Lab",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Reproducible Research, Documentation & Statistical Ethics"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Computational Reproducibility vs. Replicability: Reproducibility means another researcher can re-run your code and data to obtain the same results; replicability means independent new data confirm the findings.",
+            "Reproducible Stack: Git version control, pinned environments (requirements/lockfile), YAML configuration files, SeedSequence parallel streams, automated unit tests with justified tolerances, and clean top-to-bottom notebook execution.",
+            "Ethics & Reporting: Distinguish Monte Carlo error (reducible by larger n) from model misspecification (not fixed by larger n). Never selectively report favorable scenarios; document data provenance, limitations, and privacy safeguards."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "8. Python Implementation (Monte Carlo, Antithetic, Bootstrap & SeedSequence)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\n\n# 1. Parallel-safe SeedSequence\nss = np.random.SeedSequence(42)\nrng_main, rng_boot, rng_sim = [np.random.default_rng(s) for s in ss.spawn(3)]\n\n# 2. Ordinary vs Antithetic Monte Carlo for I = ∫_0^1 x^2 dx = 1/3\nn = 100_000\nu = rng_main.uniform(0, 1, n)\niest_mc = np.mean(u**2)\niest_anti = np.mean(0.5 * (u**2 + (1 - u)**2))\nprint(f'Ordinary MC: {est_mc:.6f}, Antithetic: {est_anti:.6f}, Exact: {1/3:.6f}')\n\n# 3. Nonparametric Bootstrap 95% Percentile CI\ndata = np.array([12, 15, 14, 18, 20, 21, 19, 16, 17, 23, 25, 22, 18, 20, 24])\nboot_means = np.array([np.mean(rng_boot.choice(data, size=len(data), replace=True)) for _ in range(10_000)])\nprint('Bootstrap 95% CI:', np.quantile(boot_means, [0.025, 0.975]))\n\n# 4. Simulation Study: Mean vs Median RMSE under Normal vs Heavy-Tailed t(df=3)\nR, sample_n = 5_000, 50\nnorm_samples = rng_sim.normal(0, 1, size=(R, sample_n))\nt3_samples = rng_sim.standard_t(df=3, size=(R, sample_n))\nprint('Normal RMSE  - Mean:', np.sqrt(np.mean(norm_samples.mean(axis=1)**2)),\n      'Median:', np.sqrt(np.mean(np.median(norm_samples, axis=1)**2)))\nprint('t(df=3) RMSE - Mean:', np.sqrt(np.mean(t3_samples.mean(axis=1)**2)),\n      'Median:', np.sqrt(np.mean(np.median(t3_samples, axis=1)**2)))"
+        },
+        {
+          "type": "h3",
+          "text": "9. Integrated 7-Experiment Lab & Research Assignment"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Experiment A & B (Integration & Variance Reduction): Estimate ∫_0^1 x² dx at n=10k and 100k, then compare ordinary MC vs antithetic variates at equal evaluation counts.",
+            "Experiment C & D (Bootstrap & Simulation Study): Run 5,000+ bootstrap resamples for 95% CIs, then compare Mean vs Median across Normal and heavy-tailed t(df=3) DGPs on Bias, Variance, RMSE, and runtime.",
+            "Experiment E & F (Uncertainty Propagation & Sensitivity): Propagate 3+ correlated inputs through a nonlinear model (100,000 draws), run local & global sensitivity analysis, and check floating-point stability.",
+            "Experiment G & Research Assignment: Package code, YAML config, pinned dependencies, SeedSequence streams, tests, figures, and a full reproducible research report."
+          ]
+        }
+      ]
+    }
+  ]
+}

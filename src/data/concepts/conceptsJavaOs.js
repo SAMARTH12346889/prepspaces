@@ -15,10 +15,9 @@ export const CONCEPTS_JAVA_OS = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Java Virtual Machine (JVM) Architecture, ClassLoader & Runtime Memory",
-    metaTitle: "Java Virtual Machine (JVM) Architecture Explained | PrepSpaces Concepts",
+    metaTitle: "Java Virtual Machine (JVM) Architecture | PrepSpaces",
     description:
-      "Learn how the Java Virtual Machine (JVM) loads bytecode, organizes Heap, Stack, and Metaspace memory, executes JIT compilation, and answers core interview questions.",
-    keywords: "JVM architecture, Java Virtual Machine, ClassLoader, JVM Heap vs Stack, JIT compiler, Metaspace, bytecode execution",
+      "Learn how the Java Virtual Machine (JVM) loads bytecode, organizes Heap, Stack, and Metaspace memory, and executes JIT compilation.",
     directAnswer:
       "The Java Virtual Machine (JVM) is an abstract execution engine that loads compiled .class bytecode, verifies type safety, manages runtime memory (Heap, JVM Stacks, Metaspace, PC Registers), and executes instructions using an interpreter paired with Just-In-Time (JIT) native machine code compilation.",
     sections: [
@@ -133,10 +132,9 @@ export const CONCEPTS_JAVA_OS = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Garbage Collection in Java: Generational Hypothesis, G1GC & ZGC",
-    metaTitle: "Java Garbage Collection (G1GC, ZGC & Generational Heap) | PrepSpaces Concepts",
+    metaTitle: "Java Garbage Collection: G1GC & ZGC | PrepSpaces",
     description:
-      "Understand how Java Garbage Collection works: GC roots, mark-and-sweep, generational Eden/Survivor/Old regions, G1GC, ZGC low-latency pauses, and memory leak troubleshooting.",
-    keywords: "Java garbage collection, G1GC, ZGC, generational GC, GC roots, Stop-The-World, OutOfMemoryError",
+      "Understand how Java Garbage Collection works: GC roots, mark-and-sweep, generational Eden/Survivor/Old regions, G1GC, and ZGC low-latency pauses.",
     directAnswer:
       "Java Garbage Collection automatically reclaims heap objects that are no longer reachable from GC Roots (active stack frames, static fields, JNI references). Modern JVMs partition the heap generationally so short-lived objects are collected rapidly in Young Generation while long-lived objects move to Old Generation via G1GC or low-pause ZGC.",
     sections: [
@@ -246,10 +244,9 @@ public class GcReferenceDemo {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "How HashMap Works Internally in Java (Hashing, Resizing & Treeification)",
-    metaTitle: "Java HashMap Internals: Hashing, Collisions & Treeify | PrepSpaces Concepts",
+    metaTitle: "Java HashMap Internals & Treeify | PrepSpaces",
     description:
-      "Deep dive into Java HashMap internals: hash perturbation, bucket index bitmasking, equals/hashCode contract, load factor 0.75 resizing, and Java 8 Red-Black treeification.",
-    keywords: "Java HashMap internals, hashCode equals contract, load factor 0.75, HashMap treeification, Red-Black tree bucket",
+      "Deep dive into Java HashMap internals: hash perturbation, bucket index bitmasking, equals/hashCode contract, and load factor 0.75 resizing.",
     directAnswer:
       "Java's HashMap stores key-value entries in a power-of-two array of buckets (`Node<K,V>[]`). It mixes `key.hashCode()` via `(h = key.hashCode()) ^ (h >>> 16)`, maps buckets with `(n - 1) & hash`, resolves collisions via linked lists or balanced Red-Black trees (`TREEIFY_THRESHOLD = 8`), and resizes at `capacity * 0.75`.",
     sections: [
@@ -374,10 +371,9 @@ public final class CacheKey {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Java Multithreading: Thread Pools, synchronized vs ReentrantLock & Virtual Threads",
-    metaTitle: "Java Multithreading, Locks & ExecutorService | PrepSpaces Concepts",
+    metaTitle: "Java Multithreading, Locks & ExecutorService | PrepSpaces",
     description:
-      "Master Java concurrency: platform vs virtual threads, synchronized monitor locks vs ReentrantLock, ExecutorService thread pools, and preventing race conditions and deadlocks.",
-    keywords: "Java multithreading, synchronized vs ReentrantLock, ExecutorService, Java concurrency, race condition, virtual threads",
+      "Master Java concurrency: platform vs virtual threads, synchronized monitor locks vs ReentrantLock, and ExecutorService thread pools.",
     directAnswer:
       "Java achieves concurrent execution via OS-backed platform threads (`ThreadPoolExecutor` / `ExecutorService`) and lightweight JVM-scheduled Virtual Threads (Java 21+). Shared mutable state must be guarded with `synchronized`, `ReentrantLock`, or lock-free `Atomic*` primitives to prevent race conditions and visibility bugs.",
     sections: [
@@ -496,10 +492,9 @@ public class SafeLockService {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Java Memory Model (JMM), `volatile` & Happens-Before Guarantees",
-    metaTitle: "Java Memory Model (JMM), volatile & Happens-Before | PrepSpaces Concepts",
+    metaTitle: "Java Memory Model & Happens-Before | PrepSpaces",
     description:
-      "Learn how the Java Memory Model governs visibility, instruction reordering, volatile memory barriers, atomic operations, and happens-before guarantees across CPU cores.",
-    keywords: "Java Memory Model, JMM, volatile keyword Java, happens-before Java, instruction reordering, double-checked locking",
+      "Learn how the Java Memory Model governs visibility, instruction reordering, volatile memory barriers, and atomic operations.",
     directAnswer:
       "The Java Memory Model (JMM) defines when writes made by one thread to shared heap memory are guaranteed visible to another thread, despite CPU L1/L2 caches and compiler/CPU instruction reordering, via formal happens-before rules enforced by `volatile`, `synchronized`, `final`, and `java.util.concurrent.atomic`.",
     sections: [
@@ -622,10 +617,9 @@ public class MetricsRegistry {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Process vs Thread: Address Space, Context Switching & Linux Internals",
-    metaTitle: "Process vs Thread in Operating Systems | PrepSpaces Concepts",
+    metaTitle: "Process vs Thread in Operating Systems | PrepSpaces",
     description:
-      "Compare processes and threads in depth: isolated virtual address spaces, shared heap vs private stacks, context-switching TLB overhead, and Linux task_struct internals.",
-    keywords: "process vs thread, operating systems, context switch, PCB task_struct, multithreading vs multiprocessing",
+      "Compare processes and threads in depth: isolated virtual address spaces, shared heap vs private stacks, and context-switching TLB overhead.",
     directAnswer:
       "A process is an executing program isolated in its own virtual address space, file descriptor table, and Process Control Block (PCB), whereas threads are lightweight execution units inside a process that share code, heap, and open files while keeping separate registers, program counter, and call stack.",
     sections: [
@@ -738,10 +732,9 @@ int main(void) {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Virtual Memory, Page Tables & TLB Address Translation Explained",
-    metaTitle: "Virtual Memory, Page Tables & TLB Explained | PrepSpaces Concepts",
+    metaTitle: "Virtual Memory, Page Tables & TLB Explained | PrepSpaces",
     description:
-      "Learn how operating systems and the hardware MMU translate virtual addresses to physical frames using multi-level page tables, TLB caching, demand paging, and page faults.",
-    keywords: "virtual memory, page tables, TLB translation lookaside buffer, MMU, page fault, demand paging, Effective Access Time",
+      "Learn how operating systems and the hardware MMU translate virtual addresses to physical frames using multi-level page tables and TLB caching.",
     directAnswer:
       "Virtual memory gives every process a contiguous, private logical address space decoupled from physical RAM fragmentation. During execution, the CPU's Memory Management Unit (MMU) translates Virtual Page Numbers into Physical Frame Numbers via hierarchical page tables accelerated by an on-chip hardware cache called the TLB.",
     sections: [
@@ -845,10 +838,9 @@ ps -eo pid,comm,min_flt,maj_flt --sort=-maj_flt | head -n 10`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Deadlock in Operating Systems: The 4 Coffman Conditions & Prevention",
-    metaTitle: "Deadlock & 4 Coffman Conditions Explained | PrepSpaces Concepts",
+    metaTitle: "Deadlock & 4 Coffman Conditions Explained | PrepSpaces",
     description:
-      "Master deadlock in OS and databases: all 4 Coffman conditions, resource allocation graphs, lock ordering prevention, Banker's avoidance algorithm, and recovery strategies.",
-    keywords: "deadlock operating systems, 4 Coffman conditions, deadlock prevention vs avoidance, Banker's algorithm, lock ordering",
+      "Master deadlock in OS and databases: all 4 Coffman conditions, resource allocation graphs, lock ordering prevention, and Banker's avoidance algorithm.",
     directAnswer:
       "Deadlock is a permanent stall where two or more threads or transactions block indefinitely waiting for locks held by each other. It occurs if and only if four Coffman conditions hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait—breaking any one prevents deadlock.",
     sections: [
@@ -964,10 +956,9 @@ def transfer(src: Account, dst: Account, amount: int):
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "CPU Scheduling Algorithms: FCFS, SJF, Round Robin, MLFQ & Linux EEVDF",
-    metaTitle: "CPU Scheduling Algorithms (FCFS, SJF, RR, MLFQ, EEVDF) | PrepSpaces Concepts",
+    metaTitle: "CPU Scheduling: MLFQ, RR & EEVDF | PrepSpaces",
     description:
-      "Compare CPU scheduling policies including FCFS, Shortest Job First (SJF/SRTF), Round Robin, Multilevel Feedback Queues (MLFQ), and modern Linux EEVDF scheduling.",
-    keywords: "CPU scheduling algorithms, FCFS, SJF, Round Robin, MLFQ, Linux EEVDF CFS, turnaround time vs response time",
+      "Compare CPU scheduling policies including FCFS, Shortest Job First (SJF/SRTF), Round Robin, and Multilevel Feedback Queues (MLFQ).",
     directAnswer:
       "CPU schedulers choose which runnable thread runs next on each CPU core, balancing conflicting goals: high throughput and short turnaround time (batch work) against low response latency (interactive UI/requests). Modern kernels evolve from FCFS/SJF/Round Robin principles into Multilevel Feedback Queues (MLFQ) and Linux EEVDF.",
     sections: [
@@ -1070,10 +1061,9 @@ nice -n 15 make -j4`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Mutex vs Semaphore: Ownership, Signaling & Priority Inversion",
-    metaTitle: "Mutex vs Semaphore in Operating Systems | PrepSpaces Concepts",
+    metaTitle: "Mutex vs Semaphore in Operating Systems | PrepSpaces",
     description:
-      "Understand the core differences between a Mutex and a Semaphore: ownership semantics, binary lock vs counting permit pool, producer-consumer signaling, and priority inversion.",
-    keywords: "mutex vs semaphore, binary semaphore, counting semaphore, priority inversion, producer consumer synchronization",
+      "Understand the core differences between a Mutex and a Semaphore: ownership semantics, binary lock vs counting permit pool, and producer-consumer signaling.",
     directAnswer:
       "A Mutex (Mutual Exclusion) is a strict ownership lock guarding a critical section—only the thread that locked it may unlock it. A Semaphore is a non-owned signaling counter (`wait/P` and `post/V`) controlling access across N concurrent permits or notifying another thread that an event occurred.",
     sections: [

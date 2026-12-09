@@ -73,11 +73,15 @@ function collectLocalGuestContext() {
 /**
  * Authenticate with Google ID token
  */
-export async function loginWithGoogle(credential) {
+export async function loginWithGoogle(credential, options = {}) {
   const res = await fetch(`${API_BASE_URL}/api/auth/google`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ credential, ...collectLocalGuestContext() }),
+    body: JSON.stringify({
+      credential,
+      emailConsent: Boolean(options?.emailConsent),
+      ...collectLocalGuestContext(),
+    }),
   });
 
   const data = await res.json().catch(() => ({}));
@@ -113,11 +117,17 @@ export async function loginWithEmail(email, password) {
 /**
  * Register a new student with Email & Password
  */
-export async function registerWithEmail(name, email, password) {
+export async function registerWithEmail(name, email, password, options = {}) {
   const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email, password, ...collectLocalGuestContext() }),
+    body: JSON.stringify({
+      name,
+      email,
+      password,
+      emailConsent: Boolean(options?.emailConsent),
+      ...collectLocalGuestContext(),
+    }),
   });
 
   const data = await res.json().catch(() => ({}));

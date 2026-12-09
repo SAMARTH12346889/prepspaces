@@ -15,10 +15,9 @@ export const CONCEPTS_BACKEND_DATA = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "REST API Design: HTTP Methods (PUT vs PATCH), Idempotency & Status Codes",
-    metaTitle: "REST API Design, PUT vs PATCH & Idempotency | PrepSpaces Concepts",
+    metaTitle: "REST API Design, PUT vs PATCH & Idempotency | PrepSpaces",
     description:
       "Learn production REST API design: resource naming, GET/POST/PUT/PATCH/DELETE semantics, idempotency, pagination, and standard HTTP status codes.",
-    keywords: "REST API design, PUT vs PATCH, HTTP idempotency, HTTP status codes, API pagination, API versioning",
     directAnswer:
       "REST APIs model server capabilities around noun-based resource URLs and standard HTTP verbs—where GET, PUT, and DELETE are idempotent, PUT replaces a resource representation while PATCH applies partial updates, and accurate HTTP status codes communicate outcomes clearly to clients.",
     sections: [
@@ -92,7 +91,7 @@ Content-Type: application/json
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Master HTTP, REST API design, Spring Boot, databases, security, caching, and observability.",
     },
     relatedModules: [
@@ -110,10 +109,9 @@ Content-Type: application/json
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Layered, MVC, Clean Architecture & Repository Pattern",
-    metaTitle: "Clean Architecture, MVC & Repository Pattern | PrepSpaces Concepts",
+    metaTitle: "Clean Architecture, MVC & Repository Pattern | PrepSpaces",
     description:
       "Learn how backend services separate HTTP controllers, business domain logic, and database repositories using Dependency Inversion.",
-    keywords: "Clean Architecture, MVC, Layered Architecture, Repository Pattern, Dependency Injection, Spring Boot",
     directAnswer:
       "Layered and Clean Architecture separate HTTP transport (Controllers), core business rules (Services/Use Cases), and persistence (Repositories) so business logic stays independent of frameworks and databases, with dependencies pointing inward toward domain abstractions.",
     sections: [
@@ -190,11 +188,11 @@ public class EnrollmentService {
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Design maintainable Java/Spring Boot backends with clean architecture and testing.",
     },
     relatedModules: [
-      { title: "Backend Module 1: Backend Engineering Foundations", route: "/learning/backend-engineering" },
+      { title: "Backend Module 1: Backend Engineering Foundations", route: "/courses/backend-engineering" },
       { title: "Backend Module 3: Java Backend with Spring Boot", route: "/learning/backend-engineering/spring-boot" },
     ],
     practiceAction: { label: "Practice Backend Architecture Interview", to: "/ai-interview" },
@@ -208,10 +206,9 @@ public class EnrollmentService {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Database Indexing (B-Tree), Query Plans & ACID Transactions",
-    metaTitle: "Database B-Tree Indexing & ACID Transactions | PrepSpaces Concepts",
+    metaTitle: "Database B-Tree Indexing & ACID Transactions | PrepSpaces",
     description:
       "Understand how B-Tree indexes accelerate lookups, how EXPLAIN detects full table scans, ACID isolation levels, and fixing N+1 queries.",
-    keywords: "Database indexing, B-Tree index, ACID transactions, SQL EXPLAIN, N+1 query problem, isolation levels",
     directAnswer:
       "Database B-Tree indexes organize sorted key pointers to turn O(N) full table scans into O(log N) lookups at the cost of extra write overhead, while ACID transactions (Atomicity, Consistency, Isolation, Durability) guarantee reliable concurrent data mutations.",
     sections: [
@@ -278,7 +275,7 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Master database engineering, indexing, transactions, and persistence optimization.",
     },
     relatedModules: [
@@ -296,10 +293,9 @@ LIMIT 10;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Redis Caching Patterns: Cache-Aside, TTL, Stampede & Queues",
-    metaTitle: "Redis Caching Patterns & Cache Stampede Defense | PrepSpaces Concepts",
+    metaTitle: "Redis Caching Patterns & Cache Stampede Defense | PrepSpaces",
     description:
       "Learn Cache-Aside, Write-Through, TTL jitter, cache stampede prevention, and asynchronous job queues with Redis.",
-    keywords: "Redis caching, Cache-Aside, Write-Through, Cache Stampede, TTL jitter, asynchronous queues",
     directAnswer:
       "Redis stores hot data in sub-millisecond in-memory structures using patterns like Cache-Aside (read cache -> fallback to DB -> populate with TTL), while preventing cache stampedes with single-flight locks and randomized TTL jitter.",
     sections: [
@@ -369,7 +365,7 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Implement Redis caching, background workers, and event-driven messaging.",
     },
     relatedModules: [
@@ -387,10 +383,9 @@ LIMIT 10;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "API Rate Limiting, Timeouts, Retries & Circuit Breakers",
-    metaTitle: "API Rate Limiting & Circuit Breakers | PrepSpaces Concepts",
+    metaTitle: "API Rate Limiting & Circuit Breakers | PrepSpaces",
     description:
       "Protect backend APIs from abuse and cascading failures using Token Bucket rate limiting, bounded timeouts, exponential backoff, and Circuit Breakers.",
-    keywords: "API rate limiting, Token Bucket, Circuit Breaker, Exponential Backoff, HTTP 429, backend resilience",
     directAnswer:
       "Resilient APIs combine rate limiting (Token Bucket or Sliding Window returning HTTP 429) to prevent overload with strict timeouts, jittered exponential backoff retries, and Circuit Breakers that fail fast when a downstream dependency is unhealthy.",
     sections: [
@@ -465,7 +460,7 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Build fault-tolerant APIs with validation, rate limiting, and reliability patterns.",
     },
     relatedModules: [
@@ -483,10 +478,9 @@ LIMIT 10;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Backend Observability: Structured Logs, Metrics & OpenTelemetry Tracing",
-    metaTitle: "Observability: Logs, Metrics & OpenTelemetry Tracing | PrepSpaces Concepts",
+    metaTitle: "Observability, Metrics & OpenTelemetry | PrepSpaces",
     description:
       "Learn the three pillars of observability—structured JSON logs, RED metrics, and OpenTelemetry distributed trace propagation across microservices.",
-    keywords: "Observability, OpenTelemetry, Distributed Tracing, Structured Logging, RED Metrics, Health Checks",
     directAnswer:
       "Observability combines three telemetry signals—structured JSON logs (discrete events with `traceId`), metrics (aggregated counters and p95/p99 latency histograms), and distributed traces (OpenTelemetry spans propagated via `traceparent` headers)—to diagnose production failures quickly.",
     sections: [
@@ -555,12 +549,12 @@ LIMIT 10;`,
     ],
     relatedCourse: {
       title: "Backend Engineering Master Course",
-      route: "/learning/backend-engineering",
+      route: "/courses/backend-engineering",
       description: "Deploy, monitor, and debug production backend services.",
     },
     relatedModules: [
       { title: "Backend Module 10: Production Backend & Observability", route: "/learning/backend-engineering/production-observability" },
-      { title: "DevOps Module 9: Monitoring, Logging & Observability", route: "/learning/devops" },
+      { title: "DevOps Module 9: Monitoring, Logging & Observability", route: "/learning/devops/reliability" },
     ],
     practiceAction: { label: "Practice Observability Interview", to: "/ai-interview" },
   },
@@ -575,10 +569,9 @@ LIMIT 10;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "ETL vs ELT Pipelines, OLTP vs OLAP & Idempotent Backfills",
-    metaTitle: "ETL vs ELT & OLTP vs OLAP Architecture | PrepSpaces Concepts",
+    metaTitle: "ETL vs ELT & OLTP vs OLAP Architecture | PrepSpaces",
     description:
       "Compare ETL and ELT data pipelines, OLTP transactional databases vs OLAP analytical warehouses, and how to design idempotent batch backfills.",
-    keywords: "ETL vs ELT, OLTP vs OLAP, data pipelines, idempotent backfill, data warehousing",
     directAnswer:
       "ETL transforms data in an intermediate engine before loading into a warehouse, whereas ELT loads raw data into cloud warehouses/lakehouses first and runs scalable SQL/dbt transformations inside the warehouse—bridging row-oriented OLTP operational systems with columnar OLAP analytics.",
     sections: [
@@ -651,11 +644,11 @@ COMMIT;`,
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Master data pipelines, SQL, Spark, Kafka, Airflow, dbt, and Lakehouse architectures.",
     },
     relatedModules: [
-      { title: "Data Engineering Module 1: Intro to Data Engineering", route: "/learning/data-engineering" },
+      { title: "Data Engineering Module 1: Intro to Data Engineering", route: "/courses/data-engineering" },
       { title: "Data Engineering Module 10: ETL, ELT & Batch Processing", route: "/learning/data-engineering/etl-batch" },
     ],
     practiceAction: { label: "Practice Data Engineering Interview", to: "/ai-interview" },
@@ -669,10 +662,9 @@ COMMIT;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Apache Kafka: Topics, Partitions, Consumer Groups & Offsets",
-    metaTitle: "Apache Kafka Architecture, Partitions & Offsets | PrepSpaces Concepts",
+    metaTitle: "Apache Kafka Architecture, Partitions & Offsets | PrepSpaces",
     description:
       "Understand Apache Kafka distributed event logs: topics, partition ordering guarantees, consumer groups, offset commits, and delivery semantics.",
-    keywords: "Apache Kafka, Kafka partitions, consumer groups, offsets, event streaming, at-least-once delivery",
     directAnswer:
       "Apache Kafka is a distributed append-only commit log where topics are split into ordered partitions replicated across brokers, allowing independent consumer groups to scale parallel reads while tracking progress via durable offsets.",
     sections: [
@@ -741,12 +733,12 @@ for msg in consumer:
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Build real-time ingestion and streaming pipelines with Kafka and CDC.",
     },
     relatedModules: [
       { title: "Data Engineering Module 9: Ingestion & CDC", route: "/learning/data-engineering/ingestion-cdc" },
-      { title: "Data Engineering Module 16: Apache Kafka & Streaming", route: "/learning/data-engineering/kafka-streaming" },
+      { title: "Data Engineering Module 16: Apache Kafka & Streaming", route: "/learning/data-engineering/kafka-event-driven" },
     ],
     practiceAction: { label: "Practice Streaming & Kafka Interview", to: "/ai-interview" },
   },
@@ -759,10 +751,9 @@ for msg in consumer:
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Apache Spark: Lazy Evaluation, Catalyst Optimizer, Shuffles & Skew",
-    metaTitle: "Apache Spark Architecture, Shuffles & Skew | PrepSpaces Concepts",
+    metaTitle: "Apache Spark Architecture, Shuffles & Skew | PrepSpaces",
     description:
       "Master Apache Spark execution: Driver vs Executors, narrow vs wide transformations, Catalyst query optimization, broadcast joins, and handling data skew.",
-    keywords: "Apache Spark, Spark shuffle, Catalyst optimizer, broadcast join, data skew, lazy evaluation",
     directAnswer:
       "Apache Spark executes distributed transformations lazily via a DAG optimized by Catalyst and Tungsten, distinguishing cheap narrow transformations (`map`, `filter`) from expensive wide shuffles (`groupBy`, `join`) that redistribute data across cluster nodes.",
     sections: [
@@ -830,7 +821,7 @@ result = (
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Process terabyte-scale datasets with PySpark, Catalyst, and Lakehouse formats.",
     },
     relatedModules: [
@@ -848,10 +839,9 @@ result = (
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Dimensional Modeling: Star Schema, Fact/Dimension Tables & SCD Type 2",
-    metaTitle: "Dimensional Modeling: Star Schema & SCD Type 2 | PrepSpaces Concepts",
+    metaTitle: "Dimensional Modeling: Star Schema & SCD Type 2 | PrepSpaces",
     description:
       "Master Kimball dimensional modeling: grain definition, fact vs dimension tables, Star vs Snowflake schemas, and Slowly Changing Dimensions (SCD Type 2).",
-    keywords: "Dimensional Modeling, Star Schema, Fact Table, Dimension Table, SCD Type 2, Kimball",
     directAnswer:
       "Dimensional modeling structures analytical warehouses into Star Schemas—central Fact tables storing measurable events at a clear grain, surrounded by descriptive Dimension tables—using Slowly Changing Dimensions (SCD Type 2) to preserve historical attribute changes accurately.",
     sections: [
@@ -919,7 +909,7 @@ GROUP BY c.category;`,
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Design analytical Star Schemas, warehouses, and dbt models.",
     },
     relatedModules: [
@@ -937,10 +927,9 @@ GROUP BY c.category;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Data Lakehouse Architecture: Parquet, Apache Iceberg & Delta Lake",
-    metaTitle: "Data Lakehouse, Parquet & Apache Iceberg | PrepSpaces Concepts",
+    metaTitle: "Data Lakehouse, Parquet & Apache Iceberg | PrepSpaces",
     description:
-      "Understand how Data Lakehouses combine low-cost object storage and columnar Parquet files with ACID transactions, time travel, and schema evolution via Apache Iceberg and Delta Lake.",
-    keywords: "Data Lakehouse, Apache Iceberg, Delta Lake, Apache Parquet, ACID transactions, time travel",
+      "Understand how Data Lakehouses combine low-cost object storage and columnar Parquet files with ACID transactions and time travel.",
     directAnswer:
       "A Data Lakehouse brings warehouse ACID transactions, schema evolution, and time-travel versioning directly onto low-cost cloud object storage (S3/GCS/ADLS) using open table formats like Apache Iceberg or Delta Lake layered over columnar Parquet files.",
     sections: [
@@ -1006,7 +995,7 @@ ADD COLUMN device_type STRING;`,
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Architect modern Lakehouse tables with Parquet, Iceberg, Delta Lake, and Spark.",
     },
     relatedModules: [
@@ -1024,10 +1013,9 @@ ADD COLUMN device_type STRING;`,
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Apache Airflow DAGs & dbt Analytics Engineering Models",
-    metaTitle: "Apache Airflow DAGs & dbt Models Guide | PrepSpaces Concepts",
+    metaTitle: "Apache Airflow DAGs & dbt Models Guide | PrepSpaces",
     description:
       "Learn how Apache Airflow orchestrates Directed Acyclic Graphs (DAGs) with retries and backfills while dbt structures modular SQL transformations and tests.",
-    keywords: "Apache Airflow, Airflow DAG, dbt models, incremental models, data quality testing, analytics engineering",
     directAnswer:
       "Apache Airflow schedules and monitors end-to-end pipeline dependencies as Directed Acyclic Graphs (DAGs) with retries and backfills, while dbt (data build tool) brings software engineering practices—modular `SELECT` models, `ref()` lineage, incremental loads, and automated data tests—to in-warehouse SQL transformations.",
     sections: [
@@ -1098,7 +1086,7 @@ FROM {{ ref('stg_lesson_completions') }}
     ],
     relatedCourse: {
       title: "Data Engineering Master Course",
-      route: "/learning/data-engineering",
+      route: "/courses/data-engineering",
       description: "Orchestrate production pipelines with Airflow, dbt, and automated data quality.",
     },
     relatedModules: [

@@ -650,9 +650,90 @@ export function resetAllocationHistory() {
 /**
  * Dynamically generates a single technical interview question for a given course and module
  */
+const OFFLINE_INQUIRY_TEMPLATES = [
+  (focusTopic, courseTitle, companyTag) =>
+    `In ${courseTitle}${companyTag}, what core principles govern ${focusTopic}, and why do they matter in practice?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `How would you implement or configure ${focusTopic} cleanly in ${courseTitle}${companyTag}, and what common bug should engineers watch for?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `Suppose ${focusTopic} degrades under load in a ${courseTitle}${companyTag} project. Which signals would you inspect first to isolate the root cause?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `How does ${focusTopic} impact latency, concurrency, or reliability at scale inside ${courseTitle}${companyTag}?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `When building in ${courseTitle}${companyTag}, when would ${focusTopic} be the wrong choice compared to a simpler alternative?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `What validation boundaries, fault recovery steps, or security checks protect ${focusTopic} in ${courseTitle}${companyTag}?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `How would you test and monitor ${focusTopic} reliably before pushing ${courseTitle}${companyTag} changes to users?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `What operational metrics or logging signals would you instrument around ${focusTopic} in ${courseTitle}${companyTag} to detect silent regressions early?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `How would you refactor a tightly coupled ${focusTopic} implementation inside ${courseTitle}${companyTag} without introducing breaking API changes?`,
+  (focusTopic, courseTitle, companyTag) =>
+    `Walk through a step-by-step migration or rollout plan for upgrading ${focusTopic} safely across a live ${courseTitle}${companyTag} codebase.`,
+];
+
+function buildDynamicCategoryFallbackQuestion({
+  courseId = "ai-engineering",
+  companyId = null,
+  moduleId = "all",
+  subtopicId = null,
+  index = 0,
+  difficulty = "medium",
+}) {
+  const courseObj = getCourseById(courseId, companyId);
+  const mods = (courseObj?.modules || []).filter((m) => m.id !== "all");
+  const modObj = moduleId && moduleId !== "all"
+    ? getModuleById(courseId, moduleId, companyId)
+    : mods[index % Math.max(1, mods.length)] || mods[0];
+  const modTitle = modObj?.title || courseObj?.title || "Engineering";
+  const subList = modObj?.subtopics || [];
+  const chosenSub = subtopicId
+    ? subList.find((s) => s.id === subtopicId) || subList[0]
+    : subList[index % Math.max(1, subList.length)];
+  const focusTopic = chosenSub?.title || modTitle;
+  const courseTitle = courseObj?.title || modTitle;
+  const companyTag = courseObj?.companyName ? ` (${courseObj.companyName} simulation)` : "";
+  const buildTemplate = OFFLINE_INQUIRY_TEMPLATES[index % OFFLINE_INQUIRY_TEMPLATES.length];
+  const stem = buildTemplate(focusTopic, courseTitle, companyTag);
+
+  return {
+    id: `DYN-${courseObj?.id || courseId}-${modObj?.id || "all"}-${Date.now().toString(36)}-${index + 1}`,
+    courseId: courseObj?.id || courseId,
+    companyId: courseObj?.companyId || companyId || null,
+    moduleId: modObj?.id || moduleId || "all",
+    moduleTitle: modTitle,
+    questionNumber: index + 1,
+    questionType: modTitle.toUpperCase(),
+    topic: focusTopic,
+    subtopic: focusTopic,
+    difficulty,
+    type: "concept",
+    question: stem,
+    questionText: stem,
+    context: `Expected focus areas: Core accuracy, edge cases, and practical decisions in ${focusTopic} (${courseTitle}).`,
+    expectedPoints: [
+      `Explain foundational concepts in ${focusTopic}`,
+      `Identify edge cases, bottlenecks, or failure risks in ${modTitle}`,
+      "Discuss concrete trade-offs and real-world decision criteria",
+    ],
+    expected_points: [
+      `Explain foundational concepts in ${focusTopic}`,
+      `Identify edge cases, bottlenecks, or failure risks in ${modTitle}`,
+      "Discuss concrete trade-offs and real-world decision criteria",
+    ],
+    keywords: [focusTopic.toLowerCase(), modTitle.toLowerCase(), "trade-off", "architecture", "edge"],
+    generationSource: "client-offline-fallback",
+    timeLimitSec: 45,
+    active: true,
+  };
+}
+
 export function generateDynamicQuestion({
   courseId = "ai-engineering",
+  companyId = null,
   moduleId = "M01",
+  subtopicId = null,
   index = 0,
   difficulty = "medium",
 }) {
@@ -680,6 +761,17 @@ export function generateDynamicQuestion({
       timeLimitSec: 45,
       active: true,
     };
+  }
+
+  if (courseId !== "ai-engineering") {
+    return buildDynamicCategoryFallbackQuestion({
+      courseId,
+      companyId,
+      moduleId,
+      subtopicId,
+      index,
+      difficulty,
+    });
   }
 
   const normMod = normalizeModuleId(moduleId, courseId);
@@ -720,12 +812,44 @@ export function generateDynamicQuestion({
 export function allocateInterviewQuestions({
   count = 7,
   courseId = "ai-engineering",
+  companyId = null,
   moduleId = "all",
+  subtopicId = null,
   allowReuse = false,
 } = {}) {
-  const normMod = normalizeModuleId(moduleId, courseId);
+  const normMod = normalizeModuleId(moduleId, courseId, companyId);
   const previouslyAllocated = allowReuse ? new Set() : new Set(getAllocatedQuestionIds());
   const questions = [];
+
+  if (courseId !== "ai-engineering" && !MULTI_COURSE_FALLBACK_POOL[courseId]) {
+    const seenStems = new Set();
+    const startOffset = allowReuse ? 0 : previouslyAllocated.size;
+    let attempts = 0;
+    while (questions.length < count && attempts < Math.max(count * 4, 24)) {
+      const idx = startOffset + attempts;
+      attempts += 1;
+      const item = buildDynamicCategoryFallbackQuestion({
+        courseId,
+        companyId,
+        moduleId: normMod,
+        subtopicId,
+        index: idx,
+        difficulty: questions.length < 2 ? "easy" : questions.length < 5 ? "medium" : "hard",
+      });
+      const normStem = String(item.questionText || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+      if (seenStems.has(normStem)) {
+        continue;
+      }
+      if (!allowReuse && previouslyAllocated.has(normStem) && attempts <= OFFLINE_INQUIRY_TEMPLATES.length) {
+        continue;
+      }
+      seenStems.add(normStem);
+      item.questionNumber = questions.length + 1;
+      questions.push(item);
+    }
+    markQuestionsAllocated(questions.map((q) => String(q.questionText || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim()));
+    return questions;
+  }
 
   if (courseId !== "ai-engineering" && MULTI_COURSE_FALLBACK_POOL[courseId]) {
     const pool = MULTI_COURSE_FALLBACK_POOL[courseId];
@@ -819,18 +943,38 @@ export function allocateInterviewQuestions({
  * Dynamic Follow-up Generator
  * Takes candidate's answer and asks a natural, deeper spoken follow-up.
  */
-export function generateDynamicFollowUp(question, candidateAnswer) {
+export function generateDynamicFollowUp(question, candidateAnswer, priorQuestions = []) {
   const text = (candidateAnswer || "").trim().toLowerCase();
-  
+  const baseTopic = question?.topic || question?.moduleTitle || "this concept";
+  const normPrior = new Set(
+    [question?.questionText, question?.question, ...(Array.isArray(priorQuestions) ? priorQuestions : [])]
+      .filter(Boolean)
+      .map((q) => String(q).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim())
+  );
+
   if (text.includes("i don't understand") || text.includes("can you clarify") || text.includes("what do you mean") || text.includes("hint")) {
-    return `No problem. Let me break that down simply: think about ${question.topic}. In a real system, what is the primary bottleneck or trade-off you need to manage? Take your time and share your thoughts.`;
+    return `No problem. Let me break that down simply: think about ${baseTopic}. In a real system, what is the primary bottleneck or trade-off you need to manage? Take your time and share your thoughts.`;
   }
 
-  if (question.followUp) {
-    return question.followUp;
+  if (question?.followUp) {
+    const normFollow = String(question.followUp).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    if (normFollow && !normPrior.has(normFollow)) {
+      return question.followUp;
+    }
   }
 
-  return `That makes sense. Going one level deeper into your explanation of ${question.topic}, how would you test or measure that trade-off in a high-scale production system?`;
+  const candidates = [
+    `Going one level deeper into your explanation of ${baseTopic}, how would you test or measure that trade-off in a high-scale production system?`,
+    `If an edge case or spike caused your approach to ${baseTopic} to degrade, which failure signal would surface first and how would you recover?`,
+    `What concrete boundary or alternative architecture would make your design for ${baseTopic} simpler for another team to maintain?`,
+  ];
+  for (const c of candidates) {
+    const normC = c.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    if (!normPrior.has(normC)) {
+      return c;
+    }
+  }
+  return candidates[0];
 }
 
 /**

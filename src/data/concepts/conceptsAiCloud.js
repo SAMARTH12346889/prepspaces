@@ -13,10 +13,9 @@ export const CONCEPTS_AI_CLOUD = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Retrieval-Augmented Generation (RAG): Chunking, Hybrid Search & Reranking",
-    metaTitle: "Retrieval-Augmented Generation (RAG) Architecture | PrepSpaces Concepts",
+    metaTitle: "RAG Architecture & Hybrid Search | PrepSpaces",
     description:
-      "Master Retrieval-Augmented Generation (RAG): recursive/semantic chunking, dense embeddings + BM25 hybrid retrieval, Reciprocal Rank Fusion, cross-encoder reranking, and hallucination grounding.",
-    keywords: "RAG architecture, Retrieval-Augmented Generation, hybrid search BM25, cross-encoder reranking, RAG chunking strategies",
+      "Master Retrieval-Augmented Generation (RAG): recursive/semantic chunking, dense embeddings + BM25 hybrid retrieval, and Reciprocal Rank Fusion.",
     directAnswer:
       "Retrieval-Augmented Generation (RAG) grounds an LLM's response in external, up-to-date knowledge by indexing chunked documents into dense vector and keyword stores, retrieving the top relevant passages at query time (ideally via hybrid vector + BM25 search and cross-encoder reranking), and injecting them with source citations into the prompt context.",
     sections: [
@@ -118,10 +117,9 @@ export const CONCEPTS_AI_CLOUD = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Transformer Self-Attention & Multi-Head Attention Explained",
-    metaTitle: "Transformer Self-Attention Mechanism Explained | PrepSpaces Concepts",
+    metaTitle: "Transformer Self-Attention Mechanism Explained | PrepSpaces",
     description:
-      "Learn Scaled Dot-Product Self-Attention (Q, K, V matrices), why dividing by sqrt(d_k) prevents softmax saturation, causal masking, Multi-Head subspaces, and O(N^2) complexity.",
-    keywords: "Transformer self-attention, Query Key Value QKV, Multi-Head Attention, scaled dot product attention, causal mask",
+      "Learn Scaled Dot-Product Self-Attention (Q, K, V matrices), why dividing by sqrt(d_k) prevents softmax saturation, and causal masking.",
     directAnswer:
       "Self-Attention lets every token in a sequence directly weigh relevance against every other token in parallel by projecting embeddings into Query (`Q`), Key (`K`), and Value (`V`) matrices and computing `softmax((Q * K^T) / sqrt(d_k)) * V`, capturing long-range dependencies without RNN sequential bottlenecks.",
     sections: [
@@ -229,10 +227,9 @@ def scaled_dot_product_attention(q, k, v, causal=True):
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "LoRA & QLoRA Fine-Tuning: Low-Rank Adaptation & 4-Bit Quantization",
-    metaTitle: "LoRA & QLoRA Fine-Tuning Explained | PrepSpaces Concepts",
+    metaTitle: "LoRA & QLoRA Fine-Tuning Explained | PrepSpaces",
     description:
-      "Understand Parameter-Efficient Fine-Tuning (PEFT): how LoRA freezes base weights and injects trainable A*B rank matrices (`r`), `lora_alpha` scaling, and QLoRA 4-bit NF4 memory savings.",
-    keywords: "LoRA fine tuning, QLoRA 4-bit NF4, PEFT parameter efficient fine tuning, low rank adaptation LLM",
+      "Understand Parameter-Efficient Fine-Tuning (PEFT): how LoRA freezes base weights, injects trainable A*B rank matrices (`r`), and `lora_alpha` scaling.",
     directAnswer:
       "LoRA (Low-Rank Adaptation) freezes pretrained LLM weights `W_0` and injects tiny trainable rank-decomposition matrices `B * A` alongside linear attention projections—cutting trainable parameters by >99% with zero inference latency once merged. QLoRA adds 4-bit NormalFloat (`NF4`) base weight quantization and paged optimizers so 70B+ models fit onto single GPUs.",
     sections: [
@@ -329,10 +326,9 @@ lora_cfg = LoraConfig(
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Vector Embeddings, Cosine Similarity & HNSW Indexing Explained",
-    metaTitle: "Vector Embeddings & HNSW Approximate Nearest Neighbor | PrepSpaces Concepts",
+    metaTitle: "Vector Embeddings & HNSW Search | PrepSpaces",
     description:
-      "Learn how dense embeddings represent semantics, when to pick Cosine vs Dot Product vs L2 metrics, and how HNSW graphs accelerate million-scale Approximate Nearest Neighbor search.",
-    keywords: "vector embeddings, cosine similarity vs dot product, HNSW index, approximate nearest neighbor ANN, vector database",
+      "Learn how dense embeddings represent semantics and when to pick Cosine vs Dot Product vs L2 metrics.",
     directAnswer:
       "Vector embeddings map text, images, or code into dense floating-point coordinates (e.g., 768–3072 dimensions) where semantic similarity aligns with geometric proximity. Vector databases use **HNSW (Hierarchical Navigable Small World)** multi-layer proximity graphs to retrieve nearest neighbors in logarithmic time (`O(log N)`) instead of slow exact brute-force scans.",
     sections: [
@@ -436,10 +432,9 @@ top_5_indices = np.argsort(-(docs @ query))[:5]`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "KV Cache, Prefill vs Decode & PagedAttention in LLM Inference",
-    metaTitle: "KV Cache & PagedAttention in LLM Serving | PrepSpaces Concepts",
+    metaTitle: "KV Cache & PagedAttention in LLM Serving | PrepSpaces",
     description:
-      "Understand why LLM decoding is memory-bandwidth bound, how KV Caching eliminates quadratic token recomputation, TTFT vs TPOT metrics, Continuous Batching, and PagedAttention.",
-    keywords: "KV cache LLM, PagedAttention vLLM, Prefill vs Decode, TTFT TPOT latency, continuous batching",
+      "Understand why LLM decoding is memory-bandwidth bound, how KV Caching eliminates quadratic token recomputation, and TTFT vs TPOT metrics.",
     directAnswer:
       "During autoregressive LLM generation, Key and Value tensors for every previously processed token stay unchanged across steps. **KV Caching** stores those `(K, V)` tensors in GPU VRAM so each new token skips redundant attention projections (`O(N)` per step instead of `O(N^2)`), while **PagedAttention** stores KV blocks in non-contiguous fixed pages like OS virtual memory to eliminate fragmentation.",
     sections: [
@@ -536,10 +531,9 @@ print(f"Per token: {per_tok / 1024:.0f} KB | 8192-tok request: {(per_tok * 8192)
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Cloud VPC Networking: Public vs Private Subnets, Route Tables & NAT Gateways",
-    metaTitle: "Cloud VPC Networking Explained (Subnets, NAT, Routes) | PrepSpaces Concepts",
+    metaTitle: "Cloud VPC Subnets, NAT & Gateways | PrepSpaces",
     description:
-      "Master cloud Virtual Private Cloud (VPC) architecture: public vs private subnets, Internet Gateways vs NAT Gateways, Stateful Security Groups vs Stateless NACLs, and VPC Endpoints.",
-    keywords: "cloud VPC networking, public vs private subnet, NAT Gateway vs Internet Gateway, Security Group vs NACL, VPC peering",
+      "Master cloud Virtual Private Cloud (VPC) architecture: public vs private subnets and Internet Gateways vs NAT Gateways.",
     directAnswer:
       "A Virtual Private Cloud (VPC) is an isolated software-defined private IPv4/IPv6 network inside AWS, Azure, or GCP. Workloads sit in Availability-Zone subnets governed by Route Tables: **Public Subnets** route `0.0.0.0/0` to an Internet Gateway, while **Private Subnets** hide backend servers and databases from inbound internet traffic while optionally allowing outbound patching via a NAT Gateway.",
     sections: [
@@ -646,10 +640,9 @@ resource "aws_route" "private_nat" {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Cloud IAM & Least-Privilege Policy Design (Roles, STS & Explicit Deny)",
-    metaTitle: "Cloud IAM & Least Privilege Explained | PrepSpaces Concepts",
+    metaTitle: "Cloud IAM & Least Privilege Explained | PrepSpaces",
     description:
-      "Master cloud Identity and Access Management (IAM): explicit Deny vs Allow evaluation logic, ephemeral STS Roles vs static long-lived IAM keys, OIDC CI/CD federation, and resource policies.",
-    keywords: "cloud IAM least privilege, IAM evaluation logic, explicit deny vs allow, IAM roles STS vs access keys, OIDC GitHub Actions AWS",
+      "Master cloud Identity and Access Management (IAM): explicit Deny vs Allow evaluation logic and ephemeral STS Roles vs static long-lived IAM keys.",
     directAnswer:
       "Cloud IAM enforces authentication and authorization across API calls using **default deny**: every request starts denied unless matched by an explicit `Allow` and **never** overridden by an explicit `Deny`. Least-privilege design grants temporary scoped IAM Roles (STS / Workload Identity) rather than long-lived static API keys, scoped strictly to exact actions (`s3:GetObject`) and resource ARNs.",
     sections: [
@@ -753,10 +746,9 @@ resource "aws_route" "private_nat" {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Serverless Compute & Cold Starts: Execution Contexts & Optimization",
-    metaTitle: "Serverless Cold Starts Explained & Mitigations | PrepSpaces Concepts",
+    metaTitle: "Serverless Cold Starts Explained & Mitigations | PrepSpaces",
     description:
-      "Understand FaaS & Edge Worker execution lifecycles: what causes Lambda cold starts (sandbox boot, runtime init, handler setup), Warm vs Cold paths, Provisioned Concurrency, and V8 isolates.",
-    keywords: "serverless cold starts, AWS Lambda lifecycle, V8 isolates Cloudflare Workers, provisioned concurrency, connection pooling RDS Proxy",
+      "Understand FaaS & Edge Worker execution lifecycles: what causes Lambda cold starts, Warm vs Cold paths, Provisioned Concurrency, and V8 isolates.",
     directAnswer:
       "A Serverless Cold Start occurs when a cloud FaaS platform (such as AWS Lambda) receives a request with no idle warm execution container ready, forcing it to allocate a microVM, load code dependencies, boot the language runtime, and run module-level initialization before invoking your handler. Reduce cold starts with smaller bundles, lightweight runtimes, V8 isolates (Cloudflare Workers), or Provisioned Concurrency.",
     sections: [
@@ -853,10 +845,9 @@ export const handler = async (event) => {
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Object vs Block vs File Storage in Cloud (S3, EBS, EFS Compared)",
-    metaTitle: "Object vs Block vs File Storage (S3, EBS, EFS) | PrepSpaces Concepts",
+    metaTitle: "Object vs Block vs File Storage (S3, EBS, EFS) | PrepSpaces",
     description:
-      "Compare Object Storage (AWS S3, R2, GCS), Block Storage (EBS, NVMe), and Shared File Storage (EFS, NFS): POSIX semantics, IOPS latency, durability, cost, and when to use each.",
-    keywords: "object vs block vs file storage, AWS S3 vs EBS vs EFS, cloud storage architecture, IOPS vs HTTP object API",
+      "Compare Object Storage (AWS S3, R2, GCS), Block Storage (EBS, NVMe), and Shared File Storage (EFS, NFS): POSIX semantics, IOPS latency, and durability.",
     directAnswer:
       "Cloud storage splits into three primitives: **Block Storage (EBS)** delivers raw low-latency NVMe volumes formatted by one VM's filesystem (`OS/DB disks`); **File Storage (EFS/NFS)** offers shared hierarchical folders mounted across many compute nodes simultaneously; **Object Storage (S3/R2)** stores immutable blobs + metadata accessed over HTTP APIs with unmatched scale, durability (`99.999999999%`), and low cost.",
     sections: [
@@ -951,10 +942,9 @@ Hot session counters & leaderboards --> In-Memory Cache (Redis / KV)`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Multi-Region Cloud Architecture: Active-Active vs Active-Passive & RTO/RPO",
-    metaTitle: "Multi-Region Failover: Active-Active vs Active-Passive & RTO/RPO | PrepSpaces",
+    metaTitle: "Multi-Region Failover & RTO/RPO | PrepSpaces",
     description:
-      "Design resilient cloud disaster recovery: Recovery Time Objective (RTO) vs Recovery Point Objective (RPO), Backup & Restore, Pilot Light, Warm Standby, and Active-Active topologies.",
-    keywords: "multi-region cloud failover, RTO vs RPO, active-active vs active-passive, disaster recovery patterns, DNS health checks",
+      "Design resilient cloud disaster recovery: Recovery Time Objective (RTO) vs Recovery Point Objective (RPO), Backup & Restore, Pilot Light, and Warm Standby.",
     directAnswer:
       "Disaster recovery planning quantifies acceptable downtime via **RTO (Recovery Time Objective)** and acceptable data loss via **RPO (Recovery Point Objective)**. Teams choose progressively faster, higher-cost patterns from Backup & Restore (hours), Pilot Light / Warm Standby (minutes), up to **Multi-Region Active-Active** (near-zero RTO/RPO) trading off cross-region database replication complexity.",
     sections: [

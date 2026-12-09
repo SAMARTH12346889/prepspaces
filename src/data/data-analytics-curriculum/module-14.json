@@ -1,0 +1,162 @@
+{
+  "moduleNumber": "DA M14",
+  "title": "Exploratory Data Analysis & Data Visualization with Python",
+  "subtitle": "Data Analytics & Business Intelligence · Module 14",
+  "badges": [
+    "University-Level Curriculum",
+    "Matplotlib, Seaborn & Plotly",
+    "Univariate, Bivariate & Multivariate EDA",
+    "Time-Series & Visual Storytelling"
+  ],
+  "overview": {
+    "description": "Learn to systematically explore, summarize, and visualize business datasets in Python using Matplotlib, Seaborn, and Plotly—uncovering distributions, correlations, subgroup paradoxes, temporal trends, and anomalies while avoiding misleading charts.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Exploratory Data Analysis (EDA) is the process of examining, investigating, summarizing, and visualizing a dataset to understand its structure, identify patterns, discover unusual observations, and generate meaningful analytical questions before modeling or presenting recommendations."
+      },
+      {
+        "type": "h3",
+        "text": "Exploratory vs. Confirmatory Analysis"
+      },
+      {
+        "type": "table",
+        "headers": ["Exploratory Data Analysis (EDA)", "Confirmatory Analysis"],
+        "rows": [
+          ["Discovers possible patterns", "Tests predefined hypotheses"],
+          ["Examines data from multiple perspectives", "Uses formal statistical inference procedures"],
+          ["Generates questions & hypotheses", "Evaluates whether evidence supports hypotheses"],
+          ["Encourages visual & summary exploration", "Assesses statistical significance"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-eda-workflow",
+      "badge": "Section 1–3",
+      "title": "The 8-Step EDA Workflow & Data Preparation",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Define the analytical objective (specific business questions, not generic 'analyze sales').",
+            "Understand dataset dimensions, variable types (Identifier, Temporal, Categorical, Numerical), and meanings.",
+            "Inspect data quality (missing values via isna().mean() * 100, duplicates, coerced dates).",
+            "Perform univariate analysis on individual numerical and categorical variables.",
+            "Perform bivariate analysis between variable pairs.",
+            "Perform multivariate analysis across 3+ variables.",
+            "Explore temporal patterns (trends, seasonality, moving averages).",
+            "Document and communicate evidence-supported findings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-univariate-distributions",
+      "badge": "Section 4–5",
+      "title": "Univariate Analysis, Distributions & Dispersion",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Examine numerical variables with histograms (bin count matters), KDE density plots, and box plots, and categorical variables with value_counts(normalize=True) and countplots."
+        },
+        {
+          "type": "code",
+          "text": "IQR = Q3 - Q1\nLower Outlier Fence = Q1 - 1.5 * IQR\nUpper Outlier Fence = Q3 + 1.5 * IQR"
+        },
+        {
+          "type": "p",
+          "text": "Distribution Shapes: Symmetric (mean ≈ median), Right-skewed (high-value tail pulls mean > median), Left-skewed (low-value tail pulls mean < median), and Bimodal (two peaks suggesting distinct subgroups). Always inspect both central tendency (mean, median, mode) and dispersion (range, variance, std, IQR)."
+        }
+      ]
+    },
+    {
+      "id": "part-3-bivariate-correlation",
+      "badge": "Section 6",
+      "title": "Bivariate Analysis, Correlation (Pearson, Spearman, Kendall) & Simpson's Paradox",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Variable Pair", "Recommended Tools"],
+          "rows": [
+            ["Numerical vs. Numerical", "Scatter plot (sns.scatterplot), Pearson / Spearman / Kendall correlation"],
+            ["Categorical vs. Numerical", "Grouped box plot (sns.boxplot) or violin plot (sns.violinplot)"],
+            ["Categorical vs. Categorical", "Contingency table (pd.crosstab) + Heatmap (sns.heatmap)"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Pearson measures linear association; Spearman and Kendall measure monotonic rank-based association.",
+            "Correlation != Causation: Confounding variables, outliers, and nonlinear relationships can mislead.",
+            "Simpson's Paradox: An aggregate trend can reverse when split into meaningful subgroups (e.g., device type or customer segment)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-multivariate-viz-libraries",
+      "badge": "Section 7–11",
+      "title": "Multivariate EDA & Python Visualization Stack (Matplotlib, Seaborn, Plotly)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Explore 3+ dimensions using groupby aggregations, sns.pairplot(), hue/style encodings, and faceted sns.relplot(col=...). Choose the right library for the task:"
+        },
+        {
+          "type": "table",
+          "headers": ["Library", "Primary Purpose", "Best Used For"],
+          "rows": [
+            ["Matplotlib (plt / fig, ax)", "Foundational static plotting", "Custom figures, subplots, fine-grained axis/annotation control"],
+            ["Seaborn (sns)", "High-level statistical graphics", "Histograms+KDE, box/violin plots, correlation heatmaps, regplot, pairplot"],
+            ["Plotly Express (px)", "Interactive web/notebook charts", "Hover tooltips, zoom/pan, interactive legend filtering in dashboards"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5-time-series-chart-ethics",
+      "badge": "Section 12–14",
+      "title": "Time-Series Exploration, Avoiding Misleading Charts & Evidence Framework",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Decompose time series into Trend, Seasonality, Cyclic, and Irregular components. Resample daily transactions to monthly totals (`df.set_index('Order_Date').resample('MS')['Revenue'].sum()`) and overlay a `.rolling(window=3, min_periods=1).mean()` moving average."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Avoid truncated y-axes on conventional bar charts (use a zero baseline).",
+            "Avoid pie charts for many categories; bar charts compare lengths more accurately than angles.",
+            "Account for sample sizes (10 orders vs. 10,000 orders) and define percentage denominators clearly.",
+            "5-Element Evidence Framework: 1. Observation -> 2. Evidence -> 3. Interpretation -> 4. Limitation -> 5. Next Step."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-6-practical-lab",
+      "badge": "Section 15–17",
+      "title": "Retail Sales EDA Lab (Parts 1–7), Report Structure & Assignments",
+      "blocks": [
+        {
+          "type": "ol",
+          "items": [
+            "Lab Part 1 — Dataset inspection: shape, head, info(), describe(), missingness, duplicates.",
+            "Lab Part 2 — Univariate exploration: Revenue histplot+KDE, Category countplot, mean vs. median.",
+            "Lab Part 3 — Bivariate exploration: Discount vs. Revenue scatter, Region vs. Revenue box plot, Pearson/Spearman.",
+            "Lab Part 4 — Multivariate analysis: Discount vs. Revenue with hue='Region', style='Category', and Region-Category groupby.",
+            "Lab Part 5 — Correlation matrix heatmap on numeric columns.",
+            "Lab Part 6 — Monthly time-series resampling + 3-month rolling average.",
+            "Lab Part 7 — Interactive Plotly Express scatter with hover_data=['Category', 'Quantity', 'Order_ID']."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Evaluation Weights: Dataset & Quality (15%), Univariate & Distribution (15%), Bivariate & Multivariate (20%), Visualization Quality (15%), Time-Series (10%), Evidence-Supported Interpretation (15%), Documentation & Reproducibility (10%)."
+        }
+      ]
+    }
+  ]
+}

@@ -14,10 +14,9 @@ export const CONCEPTS_FRONTEND = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Critical Rendering Path: DOM, CSSOM, Render Tree, Layout & Paint",
-    metaTitle: "Critical Rendering Path (DOM, CSSOM, Layout, Paint) | PrepSpaces Concepts",
+    metaTitle: "Critical Rendering Path (DOM, CSSOM, Layout | PrepSpaces",
     description:
       "Understand how browsers convert HTML, CSS, and JavaScript into pixels: DOM and CSSOM construction, Render Tree, Reflow vs Repaint, and script deferral.",
-    keywords: "Critical Rendering Path, DOM, CSSOM, Render Tree, Reflow vs Repaint, browser rendering pipeline, defer scripts",
     directAnswer:
       "The Critical Rendering Path is the sequence of steps a browser executes to convert HTML, CSS, and JavaScript into rendered pixels: parsing HTML into the DOM, parsing CSS into the CSSOM, combining visible nodes into the Render Tree, calculating geometry (Layout/Reflow), drawing pixels (Paint), and merging layers (Compositing).",
     sections: [
@@ -102,7 +101,7 @@ export const CONCEPTS_FRONTEND = [
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master browser internals, HTML5, CSS layout systems, React, Next.js, and production optimization.",
     },
     relatedModules: [
@@ -120,10 +119,9 @@ export const CONCEPTS_FRONTEND = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Semantic HTML5, ARIA & WCAG 2.2 Accessibility Engineering",
-    metaTitle: "Semantic HTML5 & WCAG 2.2 Accessibility Guide | PrepSpaces Concepts",
+    metaTitle: "Semantic HTML5 & WCAG 2.2 Accessibility Guide | PrepSpaces",
     description:
       "Learn how semantic landmarks, native form labels, keyboard navigation, and WCAG 2.2 POUR principles build accessible, SEO-friendly interfaces.",
-    keywords: "Semantic HTML5, WCAG 2.2, ARIA, web accessibility, a11y, keyboard navigation, screen readers",
     directAnswer:
       "Semantic HTML uses elements that convey structural meaning (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`) rather than generic `<div>` tags, enabling assistive technologies and search engines to interpret pages reliably under WCAG 2.2 POUR (Perceivable, Operable, Understandable, Robust) principles.",
     sections: [
@@ -199,7 +197,7 @@ export const CONCEPTS_FRONTEND = [
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Build accessible, semantic, standards-compliant web documents and UI systems.",
     },
     relatedModules: [
@@ -217,10 +215,9 @@ export const CONCEPTS_FRONTEND = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "CSS Cascade, Specificity, Flexbox & CSS Grid Layout Systems",
-    metaTitle: "CSS Cascade, Flexbox & CSS Grid Guide | PrepSpaces Concepts",
+    metaTitle: "CSS Cascade, Flexbox & CSS Grid Guide | PrepSpaces",
     description:
       "Master CSS cascade, specificity rules, one-dimensional Flexbox alignment, two-dimensional CSS Grid tracks, and modern container queries.",
-    keywords: "CSS Flexbox, CSS Grid, CSS Specificity, Cascade, Responsive Layout, Container Queries",
     directAnswer:
       "Flexbox is a one-dimensional layout algorithm optimized for distributing items along a single row or column axis, while CSS Grid is a two-dimensional layout system for coordinating rows and columns simultaneously—both governed by CSS cascade, specificity, and box-model rules.",
     sections: [
@@ -290,7 +287,7 @@ export const CONCEPTS_FRONTEND = [
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Engineer responsive, maintainable CSS architectures and design systems.",
     },
     relatedModules: [
@@ -308,10 +305,9 @@ export const CONCEPTS_FRONTEND = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "JavaScript Closures, Lexical Scope & Event Loop Execution",
-    metaTitle: "JavaScript Closures & Event Loop Explained | PrepSpaces Concepts",
+    metaTitle: "JavaScript Closures & Event Loop Explained | PrepSpaces",
     description:
       "Master JavaScript lexical scope, closures, memory retention, call stack, Web APIs, microtask queue (Promises), and macrotask scheduling.",
-    keywords: "JavaScript closures, lexical scope, event loop, microtask queue, Promises, call stack, stale closure",
     directAnswer:
       "A closure is created when a JavaScript function retains access to variables from its outer lexical scope even after the outer function has finished executing—working alongside the single-threaded Call Stack and Event Loop (which drains microtasks like Promise callbacks before the next macrotask).",
     sections: [
@@ -386,7 +382,7 @@ Promise.resolve().then(() => console.log("microtask"));
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master modern ECMAScript, asynchronous JavaScript, Browser APIs, and React.",
     },
     relatedModules: [
@@ -404,10 +400,9 @@ Promise.resolve().then(() => console.log("microtask"));
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "TypeScript Type System: Generics, Discriminated Unions & Zod",
-    metaTitle: "TypeScript Generics, Discriminated Unions & Zod | PrepSpaces Concepts",
+    metaTitle: "TypeScript Generics, Discriminated Unions & Zod | PrepSpaces",
     description:
       "Learn how TypeScript static types, generics, exhaustive discriminated unions, and Zod runtime schema validation prevent production bugs.",
-    keywords: "TypeScript, Generics, Discriminated Unions, Type Narrowing, Zod validation, safeParse",
     directAnswer:
       "TypeScript adds compile-time static type checking with generics and discriminated unions to catch contract bugs before code runs; because TypeScript types are erased at runtime, pairing them with Zod schemas validates untrusted external API and form payloads at execution time.",
     sections: [
@@ -490,7 +485,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Build strictly typed, runtime-validated React and Next.js applications.",
     },
     relatedModules: [
@@ -508,10 +503,9 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "React Reconciliation, Component Identity & Hooks Lifecycle",
-    metaTitle: "React Reconciliation, Keys & Hooks Lifecycle | PrepSpaces Concepts",
+    metaTitle: "React Reconciliation, Keys & Hooks Lifecycle | PrepSpaces",
     description:
       "Understand React's Trigger -> Render -> Commit cycle, reconciliation with stable keys, Rules of Hooks, immutable state, useReducer, and useEffect cleanup.",
-    keywords: "React reconciliation, React keys, useState snapshot, useEffect cleanup, useReducer, Rules of Hooks",
     directAnswer:
       "React updates interfaces in three stages—Trigger, Render, and Commit—using reconciliation (matching element types, tree positions, and `key` props) to preserve or reset component identity and apply minimal DOM updates, while Hooks rely on consistent top-level call order across renders.",
     sections: [
@@ -585,7 +579,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master React component engineering, reconciliation, Context, reducers, and performance.",
     },
     relatedModules: [
@@ -603,10 +597,9 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "React Router: Nested Layouts, Dynamic Params & Protected Routes",
-    metaTitle: "React Router Nested & Protected Routes Guide | PrepSpaces Concepts",
+    metaTitle: "React Router Nested & Protected Routes Guide | PrepSpaces",
     description:
-      "Learn client-side SPA routing with React Router: BrowserRouter, Outlet nested layouts, useParams dynamic routes, lazy splitting, and auth-aware route guards.",
-    keywords: "React Router, Outlet, useParams, ProtectedRoute, Nested Routes, SPA routing, code splitting",
+      "Learn client-side SPA routing with React Router: BrowserRouter, Outlet nested layouts, useParams dynamic routes, and lazy splitting.",
     directAnswer:
       "React Router maps browser URLs to React components without full page reloads using `BrowserRouter`, nested layout routes with `<Outlet />`, dynamic `:param` segments read via `useParams()`, and auth-aware wrapper routes—while relying on backend authorization for actual data security.",
     sections: [
@@ -676,7 +669,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Design scalable multi-page React applications with routing, layouts, and auth.",
     },
     relatedModules: [
@@ -694,10 +687,9 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "TanStack Query: Server State, Caching, Invalidation & Optimistic UI",
-    metaTitle: "TanStack Query Caching & Optimistic Updates | PrepSpaces Concepts",
+    metaTitle: "TanStack Query Caching & Optimistic Updates | PrepSpaces",
     description:
       "Master server state vs client state, structured query keys, staleTime vs gcTime, keepPreviousData pagination, query invalidation, and optimistic rollbacks.",
-    keywords: "TanStack Query, React Query, staleTime vs gcTime, invalidateQueries, optimistic updates, server state",
     directAnswer:
       "TanStack Query manages asynchronous server state in React applications—providing structured query-key caching, request deduplication, background refetching (`staleTime` vs `gcTime`), mutation invalidation (`invalidateQueries`), and optimistic updates with rollback.",
     sections: [
@@ -774,7 +766,7 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Master REST API service layers, TanStack Query, Zod, React Hook Form, and WebSockets.",
     },
     relatedModules: [
@@ -792,10 +784,9 @@ export function parseCourse(raw: unknown): ApiState<Course> {
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Next.js App Router: Server Components, SSR, SSG, ISR & Hydration",
-    metaTitle: "Next.js App Router, RSC, SSR, SSG & ISR Guide | PrepSpaces Concepts",
+    metaTitle: "Next.js App Router, RSC, SSR, SSG & ISR Guide | PrepSpaces",
     description:
       "Master Next.js App Router architecture: Server vs Client Components, RSC Payload, hydration, SSR vs SSG vs ISR, streaming Suspense, and generateMetadata.",
-    keywords: "Next.js App Router, Server Components, Client Components, SSR, SSG, ISR, Hydration, generateMetadata",
     directAnswer:
       "The Next.js App Router defaults to React Server Components that fetch data on the server without shipping component code to the browser, combining static generation (SSG), Incremental Static Regeneration (ISR), request-time SSR, streaming `<Suspense>`, and interactive `\"use client\"` hydration boundaries.",
     sections: [
@@ -884,7 +875,7 @@ export default async function CoursePage({
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Build production Next.js App Router platforms with SSR, SSG, ISR, streaming, and SEO.",
     },
     relatedModules: [
@@ -902,10 +893,9 @@ export default async function CoursePage({
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     title: "Core Web Vitals: LCP, INP, CLS & Real User Monitoring",
-    metaTitle: "Core Web Vitals (LCP, INP, CLS) Optimization Guide | PrepSpaces Concepts",
+    metaTitle: "Core Web Vitals (LCP, INP, CLS) Optimization | PrepSpaces",
     description:
-      "Measure and optimize Google Core Web Vitals—Largest Contentful Paint (LCP <= 2.5s), Interaction to Next Paint (INP <= 200ms), and Cumulative Layout Shift (CLS <= 0.1).",
-    keywords: "Core Web Vitals, LCP, INP, CLS, Lighthouse, PageSpeed Insights, web-vitals RUM",
+      "Measure and optimize Google Core Web Vitals—Largest Contentful Paint (LCP <= 2.5s) and Interaction to Next Paint (INP <= 200ms).",
     directAnswer:
       "Core Web Vitals measure real-world user experience at the 75th percentile across three dimensions: Largest Contentful Paint (LCP <= 2.5 s for loading), Interaction to Next Paint (INP <= 200 ms for responsiveness), and Cumulative Layout Shift (CLS <= 0.1 for visual stability).",
     sections: [
@@ -975,7 +965,7 @@ onCLS(sendMetric);`,
     ],
     relatedCourse: {
       title: "Frontend Engineering Master Course",
-      route: "/learning/frontend-engineering",
+      route: "/courses/frontend-engineering",
       description: "Measure and optimize bundle size, caching, Core Web Vitals, security, and technical SEO.",
     },
     relatedModules: [

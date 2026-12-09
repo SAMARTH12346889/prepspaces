@@ -1,0 +1,166 @@
+{
+  "moduleNumber": "DA M28",
+  "title": "Capstone Projects, Portfolio & Professional Readiness",
+  "subtitle": "3 End-to-End Capstones, GitHub Portfolio, Case Studies, SQL/Python/DAX Interviews, PL-300 & Career Readiness",
+  "badges": [
+    "Data Analytics & BI",
+    "Capstones & Career",
+    "Module 28"
+  ],
+  "overview": {
+    "description": "Integrate Excel, Power Query, SQL, Python, Statistics, Power BI, DAX, and Decision Intelligence across three substantial capstone projects, a GitHub portfolio, case studies, and interview/PL-300 preparation.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Learning individual tools does not make an analyst job-ready. DA M28 bridges the gap between coursework and employment through three complementary end-to-end capstones, a structured GitHub portfolio, standalone written case studies, timed SQL/Excel/Python/Power BI interview drills, business case frameworks, and Microsoft PL-300 certification readiness."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "10-Step Professional Analytics Lifecycle: Business Understanding -> Requirements -> Data Acquisition -> Preparation -> Modeling -> EDA -> Advanced Analysis -> Visualization -> Recommendations -> Presentation.",
+          "Capstone 1 — Enterprise Sales & Business Performance Intelligence: Excel/Power Query consolidation, SQL validation, Star Schema grain, DAX semantic model, and Executive/Sales/Financial dashboards.",
+          "Capstone 2 — E-Commerce Customer & Product Analytics: Multi-table events/orders/returns, Python RFM scoring, Monthly Cohort Retention, CLV vs. CAC, 5-stage Conversion Funnel, and Market Basket (Apriori/Lift).",
+          "Capstone 3 — Enterprise Executive Decision Intelligence System: Balanced Scorecard KPI dictionary, Budget Variance, Workforce/Ops & Supply Chain Risk Register, Forecasting (MAE/RMSE/MAPE), Scenarios, and RLS/OLS governance.",
+          "Portfolio & Career Readiness: GitHub repo structure, README & Case Study templates, SQL/Excel/Python/DAX/Stats interview prep, 5 Business Cases, Junior/Mid/Senior expectations, and PL-300 (100 min, 700/1000)."
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "capstone-1-enterprise-sales",
+      "badge": "01 · Capstone 1",
+      "title": "Enterprise Sales & Business Performance Intelligence",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Consolidate multi-store, online, inventory, and target files into a single authoritative Power BI solution so departments stop reporting conflicting revenue and margin figures."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Phase 1–3 (Requirements, Power Query & SQL Validation): Gather BRD requirements (BR-01..BR-07), append monthly files, merge product/customer dimensions, and run SQL checks for duplicate transaction_ids, orphan foreign keys, and monthly net sales.",
+            "Phase 4–5 (Dimensional Modeling & DAX): Define FactSales grain ('one row = one product line in one transaction'), connect DimCustomer, DimProduct, DimDate, and DimStore, and build core DAX measures (Total Revenue, Gross Margin %, Total Orders, AOV, Target Achievement %).",
+            "Phase 6–8 (Dashboards & Recommendations): Deliver Dashboard A (Executive Overview), Dashboard B (Sales Performance), and Dashboard C (Financial Performance) with evidence-backed discount and margin recommendations."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone-2-ecommerce-customer-product",
+      "badge": "02 · Capstone 2",
+      "title": "E-Commerce Customer & Product Analytics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Investigate why rising website traffic is not translating into repeat purchases and long-term customer value across Customers, Orders, Order Items, Products, Website Events, and Returns."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "RFM Segmentation (Python/SQL): Score Recency (reversed quantile), Frequency, and Monetary value (1–5) to classify Champions, Loyal Customers, Potential Loyalists, At-Risk, and Hibernating segments.",
+            "Cohort Retention & CLV: Group customers by first-purchase month to build a Month 0..N retention matrix and compare contribution-based CLV against CAC (e.g., 6:1 ratio) alongside payback period.",
+            "Funnel & Basket Analysis: Segment the 5-stage funnel (Visit -> Product View -> Cart -> Checkout -> Payment) by device and channel; run Market Basket Analysis (Support, Confidence, Lift) and deliver Customer, Product, and Retention dashboards."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capstone-3-executive-decision-intelligence",
+      "badge": "03 · Capstone 3",
+      "title": "Enterprise Executive Decision Intelligence System",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Integrate Finance, Sales, HR, Operations, Supply Chain, and Customer data into one executive decision platform governed by a unified KPI Dictionary and Balanced Scorecard."
+        },
+        {
+          "type": "table",
+          "headers": ["Perspective", "Focus", "Core Enterprise KPIs"],
+          "rows": [
+            ["Financial", "Health, margins & budget control", "Revenue Growth, Gross Margin, Budget Variance, Cash Flow"],
+            ["Customer", "Retention & satisfaction", "Customer Retention, Churn, Complaints"],
+            ["Internal Processes", "Operational speed & reliability", "Productivity, Median TAT, SLA Compliance, Inventory Turnover, Supplier OTD"],
+            ["Learning & Growth", "Workforce stability & capability", "Employee Turnover, Retention, Training Completion"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Evaluate forecasts with MAE, RMSE, and MAPE (avoiding MAPE near zero actuals), model Base/Downside/Upside scenarios, enforce RLS/OLS security, and deliver 4 integrated dashboards (Executive, Financial, Workforce/Ops, Supply Chain & Risk)."
+        }
+      ]
+    },
+    {
+      "id": "github-portfolio-and-case-studies",
+      "badge": "04 · GitHub & Case Studies",
+      "title": "GitHub Portfolio Architecture, READMEs & Case Studies",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "enterprise-sales-intelligence/\n├── README.md\n├── data/ (raw/, processed/, data_dictionary.md)\n├── sql/ (data_validation.sql, revenue_analysis.sql, profitability.sql)\n├── notebooks/ (01_exploration.ipynb, 02_cleaning.ipynb, 03_analysis.ipynb)\n├── powerbi/ (sales_dashboard.pbix, dashboard_screenshots/)\n├── reports/ (business_analysis.pdf, executive_summary.pdf)\n├── documentation/ (business_requirements.md, data_model.md, kpi_dictionary.md)\n└── requirements.txt & LICENSE"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Git Workflow: git init -> git add . -> git commit -m \"...\" -> git branch -M main -> git remote add origin URL -> git push -u origin main. Never commit API keys, passwords, or real PII.",
+            "11-Section Case Study: Business Context -> Challenge -> Objective -> Data Sources -> Preparation -> Methodology -> Key Findings -> Visualization -> Recommendations -> Limitations -> Future Improvements."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-and-case-interviews",
+      "badge": "05 · Interview Prep",
+      "title": "SQL, Excel, Python, DAX, Statistics & Business Case Interviews",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "sql",
+          "code": "-- Second-highest distinct salary\nSELECT MAX(salary) AS second_highest_salary\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);\n\n-- Department salary rank\nSELECT employee_id, department, salary,\n       DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS salary_rank\nFROM employees;"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Excel & Python: Master XLOOKUP, INDEX/MATCH, SUMIFS, PivotTables, Power Query; Pandas groupby, missing-value handling, and schema validation.",
+            "Power BI & DAX: Clearly explain Calculated Columns (row-evaluated at refresh, stored in model) vs. Measures (evaluated at query time under Filter Context).",
+            "5 Core Business Cases: (1) Revenue declining (-15%), (2) Traffic up but sales flat, (3) Employee turnover rising, (4) High CAC, (5) Revenue up while profit falls. Always clarify objective -> KPI -> period -> segment -> validate -> recommend."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career-levels-pl300-and-roadmap",
+      "badge": "06 · PL-300 & Career",
+      "title": "Analyst Career Levels, PL-300 Exam & 14-Week Roadmap",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["PL-300 Domain", "Exam Weight", "Key Skills Measured"],
+          "rows": [
+            ["Prepare the Data", "25–30%", "Power Query, Import/DirectQuery/DirectLake, profiling, merge/append, star schema prep"],
+            ["Model the Data", "25–30%", "Relationships, cardinality, DAX CALCULATE, time intelligence, calculation groups, DAX query view"],
+            ["Visualize & Analyze", "25–30%", "Visual selection, themes, bookmarks, tooltips, drill-through, Copilot authoring, AI visuals"],
+            ["Manage & Secure", "15–20%", "Workspaces, roles, apps, gateways, scheduled refresh, RLS, endorsement, sensitivity labels"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "PL-300 requires 700/1000 to pass (100 minutes). Follow the 14-week roadmap: Capstone 1 (3 wks) -> Capstone 2 (3 wks) -> Capstone 3 (4 wks) -> GitHub & Case Studies (1 wk) -> Resume & Mock Interviews (1 wk) -> PL-300 Prep (2 wks)."
+        },
+        {
+          "type": "h3",
+          "text": "Official PL-300 Preparation Resources"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "PL-300 Official Study Guide: https://learn.microsoft.com/certifications/resources/study-guides/pl-300",
+            "Microsoft Power BI Data Analyst Associate: https://learn.microsoft.com/en-us/credentials/exams/pl-300/",
+            "Microsoft Learn Power BI Training: https://learn.microsoft.com/training/powerplatform/power-bi/"
+          ]
+        }
+      ]
+    }
+  ]
+}

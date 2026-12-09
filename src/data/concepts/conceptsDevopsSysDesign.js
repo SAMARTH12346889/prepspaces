@@ -13,10 +13,9 @@ export const CONCEPTS_DEVOPS_SYSDESIGN = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Docker Containers vs Virtual Machines: Namespaces, Cgroups & Image Layers",
-    metaTitle: "Docker Containers vs Virtual Machines Explained | PrepSpaces Concepts",
+    metaTitle: "Docker Containers vs Virtual Machines Explained | PrepSpaces",
     description:
-      "Compare Docker Containers and Virtual Machines: shared host Linux kernel via Namespaces + cgroups v2 + OverlayFS vs full Hypervisor guest OS boots, security isolation, and multi-stage Dockerfiles.",
-    keywords: "Docker vs Virtual Machines, Linux namespaces and cgroups, OverlayFS image layers, multi-stage Dockerfile, container isolation",
+      "Compare Docker Containers and Virtual Machines: shared host Linux kernel via Namespaces + cgroups v2 + OverlayFS vs full Hypervisor guest OS boots.",
     directAnswer:
       "Virtual Machines emulate virtual hardware via a Hypervisor (`KVM`/`Xen`) so each VM boots an entire independent Guest OS kernel (`GBs`, seconds-to-minutes boot). Docker Containers share the **host OS kernel** cleanly in isolation using Linux **Namespaces** (visibility: PID, net, mount), **Control Groups / cgroups** (resource caps: CPU, RAM), and **OverlayFS** layered filesystems—booting in milliseconds.",
     sections: [
@@ -125,10 +124,9 @@ CMD ["node", "dist/server.js"]`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Kubernetes Pod Lifecycle, Health Probes, Services & Graceful Shutdown",
-    metaTitle: "Kubernetes Pod Lifecycle, Probes & Services Explained | PrepSpaces Concepts",
+    metaTitle: "Kubernetes Pod Lifecycle, Probes & Services | PrepSpaces",
     description:
-      "Master Kubernetes Pod scheduling and lifecycle: Pending/Running/Succeeded/Failed/CrashLoopBackOff phases, Liveness vs Readiness vs Startup probes, Services, and zero-downtime SIGTERM drains.",
-    keywords: "Kubernetes Pod lifecycle, liveness vs readiness probe, CrashLoopBackOff, Kubernetes Service ClusterIP, SIGTERM graceful shutdown",
+      "Master Kubernetes Pod scheduling and lifecycle: Pending/Running/Succeeded/Failed/CrashLoopBackOff phases and Liveness vs Readiness vs Startup probes.",
     directAnswer:
       "In Kubernetes, a **Pod** is the smallest deployable scheduling unit—wrapping one or more closely coupled containers sharing one network namespace IP and localhost loopback. Controllers (`Deployment`) reconcile desired replica state continuously while **Startup, Readiness, and Liveness probes** control traffic routing and automatic restarts cleanly.",
     sections: [
@@ -241,10 +239,9 @@ CMD ["node", "dist/server.js"]`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Blue-Green vs Canary Deployments: Zero-Downtime Rollout Strategies",
-    metaTitle: "Blue-Green vs Canary Deployments Explained | PrepSpaces Concepts",
+    metaTitle: "Blue-Green vs Canary Deployments Explained | PrepSpaces",
     description:
-      "Compare Recreate, Rolling, Blue-Green, and Canary deployment strategies: instant rollback mechanics, blast radius limits, database schema backward compatibility, and feature flags.",
-    keywords: "Blue-Green vs Canary deployment, zero downtime deployment, expand and contract schema migration, rolling update",
+      "Compare Recreate, Rolling, Blue-Green, and Canary deployment strategies: instant rollback mechanics and blast radius limits.",
     directAnswer:
       "Both **Blue-Green** and **Canary** strategies avoid downtime during releases. **Blue-Green** runs a full duplicate Green environment alongside live Blue and flips 100% traffic atomically for instant rollback (at 2x temporary infra cost). **Canary** gradually shifts 1% -> 5% -> 25% -> 100% of live traffic onto the new build while watching golden error/latency metrics to limit blast radius.",
     sections: [
@@ -345,10 +342,9 @@ CMD ["node", "dist/server.js"]`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Terraform Infrastructure as Code, Remote State & State Locking Explained",
-    metaTitle: "Terraform Remote State, Drift & Locking Explained | PrepSpaces Concepts",
+    metaTitle: "Terraform Remote State, Drift & Locking | PrepSpaces",
     description:
-      "Understand declarative Terraform Infrastructure as Code: why terraform.tfstate exists, remote encrypted backends (S3 + native lockfiles), drift detection, and plan/apply workflows.",
-    keywords: "Terraform state locking, remote backend S3, Infrastructure as Code IaC, terraform plan vs apply, drift detection",
+      "Understand declarative Terraform Infrastructure as Code: why terraform.tfstate exists, remote encrypted backends, and drift detection.",
     directAnswer:
       "Terraform manages cloud infrastructure declaratively using `.tf` HCL definitions tracked against a JSON state snapshot (`terraform.tfstate`) mapping HCL resource IDs to real cloud IDs. Production teams store state remotely in encrypted, versioned object backends with **atomic State Locking** so concurrent CI runs cannot corrupt infrastructure state.",
     sections: [
@@ -446,10 +442,9 @@ CMD ["node", "dist/server.js"]`,
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "SLI, SLO, SLA & Error Budgets in Site Reliability Engineering (SRE)",
-    metaTitle: "SLI vs SLO vs SLA & Error Budgets Explained | PrepSpaces Concepts",
+    metaTitle: "SLI vs SLO vs SLA & Error Budgets Explained | PrepSpaces",
     description:
       "Master Google SRE reliability metrics: Service Level Indicators (SLI), Objectives (SLO), contractual Agreements (SLA), Error Budgets, and alert burn rates.",
-    keywords: "SLI SLO SLA difference, SRE error budget, burn rate alerting, four golden signals SRE",
     directAnswer:
       "An **SLI** (Indicator) is a measured metric (e.g., percentage of HTTP requests returning `< 500ms`), an **SLO** (Objective) is the internal target threshold (`99.9%` over 30 days), and an **SLA** (Agreement) is the stricter external business contract carrying customer credits (`99.5%`). The gap `100% - SLO` forms your **Error Budget** balancing feature velocity against stability.",
     sections: [
@@ -549,10 +544,9 @@ print(f"30-day Error Budget: {allowed_bad_minutes:.1f} minutes (~43.2m)")
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Consistent Hashing & Virtual Nodes in Distributed Systems",
-    metaTitle: "Consistent Hashing & Virtual Nodes Explained | PrepSpaces Concepts",
+    metaTitle: "Consistent Hashing & Virtual Nodes Explained | PrepSpaces",
     description:
-      "Understand why naive `hash(key) % N` fails when cluster nodes scale, how Consistent Hashing rings limit key remapping to ~K/N keys, and how Virtual Nodes prevent uneven hot shards.",
-    keywords: "consistent hashing, virtual nodes vnodes, distributed caching sharding, hash ring system design, Cassandra Dynamo ring",
+      "Understand why naive `hash(key) % N` fails when cluster nodes scale and how Consistent Hashing rings limit key remapping to ~K/N keys.",
     directAnswer:
       "Consistent Hashing maps both server nodes and data keys onto a circular `0..2^32 - 1` hash ring, routing each key clockwise to the first node encountered. Unlike `hash(key) % N`—which remaps almost 100% of keys whenever `N` changes—consistent hashing moves only **~K/N** keys on node additions or failures, while **Virtual Nodes** ensure uniform load balance.",
     sections: [
@@ -660,10 +654,9 @@ class ConsistentHashRing:
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "CAP Theorem & PACELC Explained: Consistency, Availability & Partitions",
-    metaTitle: "CAP Theorem & PACELC Explained Clearly | PrepSpaces Concepts",
+    metaTitle: "CAP Theorem & PACELC Explained Clearly | PrepSpaces",
     description:
-      "Understand Eric Brewer's CAP Theorem and PACELC extension accurately: why P is non-optional, CP vs AP during network splits, and why latency vs consistency still trades off when healthy.",
-    keywords: "CAP theorem, PACELC theorem, CP vs AP distributed systems, eventual consistency, linearizability",
+      "Understand Eric Brewer's CAP Theorem and PACELC extension accurately: why P is non-optional and CP vs AP during network splits.",
     directAnswer:
       "The CAP Theorem proves that during a network Partition (`P`) splitting distributed nodes apart, a datastore must choose between returning strictly up-to-date **Consistency (`C`)** (by rejecting writes/stale reads on the isolated minority side) or remaining **Available (`A`)** for every reachable node at the risk of stale/divergent state. **PACELC** adds that even *Else* (when no partition exists), systems trade off **Latency (`L`)** vs **Consistency (`C`)**.",
     sections: [
@@ -757,10 +750,9 @@ class ConsistentHashRing:
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "API Rate Limiting Algorithms: Token Bucket, Leaky Bucket & Sliding Window",
-    metaTitle: "Rate Limiting Algorithms Explained (Token Bucket, Sliding Window) | PrepSpaces Concepts",
+    metaTitle: "Rate Limiting Algorithms Explained (Token | PrepSpaces",
     description:
-      "Compare API rate limiting algorithms: Token Bucket, Leaky Bucket, Fixed Window Counter, Sliding Window Log/Counter, Redis atomic Lua scripts, and HTTP 429 Retry-After headers.",
-    keywords: "API rate limiting algorithms, token bucket vs leaky bucket, sliding window counter Redis, HTTP 429 Retry-After",
+      "Compare API rate limiting algorithms: Token Bucket, Leaky Bucket, Fixed Window Counter, Sliding Window Log/Counter, and Redis atomic Lua scripts.",
     directAnswer:
       "API Rate Limiters throttle abusive bursts, prevent brute-force login probes, and enforce fair tenant quotas before downstream services saturate. **Token Bucket** allows controlled bursts cleanly with minimal memory (`2` fields per key), **Leaky Bucket** smooths output to a steady rate, and **Sliding Window Counter** prevents Fixed-Window boundary 2x spike exploits.",
     sections: [
@@ -869,10 +861,9 @@ class ConsistentHashRing:
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Distributed Caching Strategies: Cache-Aside, Write-Through & Stampede Protection",
-    metaTitle: "Cache-Aside vs Write-Through & Cache Stampede | PrepSpaces Concepts",
+    metaTitle: "Cache-Aside vs Write-Through & Cache Stampede | PrepSpaces",
     description:
-      "Compare Cache-Aside (Lazy Loading), Read-Through, Write-Through, and Write-Behind caching strategies, LRU/LFU eviction, and stopping Thundering Herd cache stampedes.",
-    keywords: "cache aside vs write through, write behind cache, cache stampede thundering herd, Redis distributed caching, LRU vs LFU",
+      "Compare Cache-Aside (Lazy Loading), Read-Through, Write-Through, and Write-Behind caching strategies, and LRU/LFU eviction.",
     directAnswer:
       "**Cache-Aside** lets the application query Redis first, loading from the database and populating cache only on misses (simple, resilient if Redis dies). **Write-Through** updates cache and DB synchronously together so reads stay hot and fresh at slower write latency, while **Write-Behind** buffers writes asynchronously in cache for high write throughput.",
     sections: [
@@ -975,10 +966,9 @@ class ConsistentHashRing:
     publishedAt: "2026-11-26",
     updatedAt: "2026-11-26",
     title: "Raft Consensus Algorithm: Leader Election, Log Replication & Safety",
-    metaTitle: "Raft Consensus Algorithm Explained Clearly | PrepSpaces Concepts",
+    metaTitle: "Raft Consensus Algorithm Explained Clearly | PrepSpaces",
     description:
-      "Understand how Raft powers etcd, Consul, and Kafka KRaft: Terms, Randomized Election Timeouts, majority quorum Leader Election, AppendEntries log replication, and Split-Brain safety.",
-    keywords: "Raft consensus algorithm, leader election quorum, Raft log replication, etcd Kubernetes Raft, split brain safety",
+      "Understand how Raft powers etcd, Consul, and Kafka KRaft: Terms, Randomized Election Timeouts, and majority quorum Leader Election.",
     directAnswer:
       "Raft is a fault-tolerant distributed consensus algorithm (used in `etcd`, Consul, CockroachDB, and Kafka KRaft) ensuring a replicated cluster agrees on one ordered log of commands even if minority nodes crash. It decomposes consensus cleanly into **Leader Election** (using monotonically increasing **Terms** and randomized timeouts), **Log Replication**, and strict majority-quorum **Safety** (`N/2 + 1`).",
     sections: [

@@ -310,3 +310,123 @@ progressRouter.get("/", async (c) => {
     );
   }
 });
+
+/**
+ * 5. Sync localStorage guest course progress into authenticated account
+ * POST /api/progress/sync
+ */
+progressRouter.post("/sync", async (c) => {
+  const user = await authenticateUser(c);
+  if (!user) {
+    return c.json({ error: "Unauthorized", message: "Authentication required to sync progress." }, 401);
+  }
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const localProgress = body.localProgress && typeof body.localProgress === "object" ? body.localProgress : {};
+    const synced = {};
+
+    for (const [courseId, lp] of Object.entries(localProgress)) {
+      if (!isValidIdentifier(courseId) || !lp || typeof lp !== "object") continue;
+      const serverProg = (await getCourseProgress(user.userId, courseId, c.env)) || {
+        courseId,
+        completedModuleIds: [],
+      };
+
+      const mergedIds = Array.from(
+        new Set([
+          ...(Array.isArray(serverProg.completedModuleIds) ? serverProg.completedModuleIds : []),
+          ...(Array.isArray(lp.completedModuleIds) ? lp.completedModuleIds : []),
+        ])
+      );
+
+      const serverTs = serverProg.lastAccessedAt ? new Date(serverProg.lastAccessedAt).getTime() : 0;
+      const localTs = lp.lastAccessedAt ? new Date(lp.lastAccessedAt).getTime() : 0;
+      const preferLocalCursor = localTs > serverTs;
+
+      const merged = {
+        ...serverProg,
+        courseId,
+        completedModuleIds: mergedIds,
+        currentModuleId: (preferLocalCursor ? lp.currentModuleId : serverProg.currentModuleId) || lp.currentModuleId || serverProg.currentModuleId || null,
+        currentModuleName: (preferLocalCursor ? lp.currentModuleName : serverProg.currentModuleName) || lp.currentModuleName || serverProg.currentModuleName || null,
+        currentModuleRoute: (preferLocalCursor ? lp.currentModuleRoute : serverProg.currentModuleRoute) || lp.currentModuleRoute || serverProg.currentModuleRoute || null,
+        lastAccessedAt: new Date(Math.max(serverTs, localTs, Date.now())).toISOString(),
+        status: mergedIds.length > 0 || lp.currentModuleId || serverProg.currentModuleId ? "in-progress" : "not-started",
+      };
+
+      await saveCourseProgress(user.userId, courseId, merged, c.env);
+      synced[courseId] = merged;
+    }
+
+    return c.json({ success: true, synced });
+  } catch (error) {
+    console.error("[Progress Sync] Exception:", error);
+    return c.json({ error: "Internal Server Error", message: "Failed to sync local progress." }, 500);
+  }
+});
+
+/**
+ * 6. Get single course progress
+ * GET /api/progress/:courseId
+ */
+progressRouter.get("/:courseId", async (c) => {
+  const courseId = c.req.param("courseId");
+  if (!isValidIdentifier(courseId)) {
+    return c.json({ error: "Invalid course identifier", courseId }, 400);
+  }
+  const userOrGuest = await resolveUserOrGuest(c);
+  const progress = userOrGuest.isGuest
+    ? await getGuestCourseProgress(userOrGuest.guestId, courseId, c.env)
+    : await getCourseProgress(userOrGuest.userId, courseId, c.env);
+  return c.json({
+    success: true,
+    progress: progress || { courseId, completedModuleIds: [] },
+  });
+});
+
+/**
+ * 7. Record module visit or toggle completion status
+ * POST /api/progress/:courseId
+ */
+progressRouter.post("/:courseId", async (c) => {
+  const courseId = c.req.param("courseId");
+  if (!isValidIdentifier(courseId)) {
+    return c.json({ error: "Invalid course identifier", courseId }, 400);
+  }
+
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const { moduleId, moduleName, moduleRoute, completed } = body;
+    const userOrGuest = await resolveUserOrGuest(c);
+
+    const existing = userOrGuest.isGuest
+      ? (await getGuestCourseProgress(userOrGuest.guestId, courseId, c.env)) || { courseId, completedModuleIds: [] }
+      : (await getCourseProgress(userOrGuest.userId, courseId, c.env)) || { courseId, completedModuleIds: [] };
+
+    const completedSet = new Set(Array.isArray(existing.completedModuleIds) ? existing.completedModuleIds : []);
+    if (completed === true && moduleId) completedSet.add(moduleId);
+    else if (completed === false && moduleId) completedSet.delete(moduleId);
+
+    const updated = {
+      ...existing,
+      courseId,
+      completedModuleIds: Array.from(completedSet),
+      currentModuleId: moduleId || existing.currentModuleId || null,
+      currentModuleName: moduleName || existing.currentModuleName || null,
+      currentModuleRoute: moduleRoute || existing.currentModuleRoute || null,
+      lastAccessedAt: new Date().toISOString(),
+    };
+
+    if (userOrGuest.isGuest) {
+      await saveGuestCourseProgress(userOrGuest.guestId, courseId, updated, c.env);
+      c.header("x-guest-session-id", userOrGuest.guestId);
+    } else {
+      await saveCourseProgress(userOrGuest.userId, courseId, updated, c.env);
+    }
+
+    return c.json({ success: true, progress: updated });
+  } catch (error) {
+    console.error(`[Progress POST ${courseId}] Exception:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to record progress." }, 500);
+  }
+});

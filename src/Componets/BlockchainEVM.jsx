@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import AccordionPanel from "./AccordionPanel";
 import { useNavigate } from "react-router-dom";
 import {
   Layers,
@@ -2932,11 +2933,11 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
                         <span>{item.q}</span>
                         {isOpen ? <ChevronUp size={16} className="text-orange-600" /> : <ChevronDown size={16} className="text-neutral-400" />}
                       </button>
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-white text-xs leading-relaxed text-neutral-700 border-t border-[#ece8de]">
                           {item.a}
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}
@@ -3015,11 +3016,11 @@ cast send $CONTRACT "setNumber(uint256)" 99 \
                         <span>{item.q}</span>
                         {isOpen ? <ChevronUp size={16} className="text-orange-600" /> : <ChevronDown size={16} className="text-neutral-400" />}
                       </button>
-                      {isOpen && (
+                      <AccordionPanel isOpen={Boolean(isOpen)}>
                         <div className="p-4 bg-white text-xs leading-relaxed text-neutral-700 border-t border-[#ece8de]">
                           {item.a}
                         </div>
-                      )}
+                      </AccordionPanel>
                     </div>
                   );
                 })}

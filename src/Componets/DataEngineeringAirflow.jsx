@@ -1860,7 +1860,7 @@ def sales_summary(cleaned_orders):
           </button>
 
           <button
-            onClick={() => navigate("/learning/data-engineering")}
+            onClick={() => navigate("/courses/data-engineering")}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all shadow-sm"
           >
             <span>Next: Module 13 · Real-Time Streaming with Apache Kafka</span>

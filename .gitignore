@@ -31,4 +31,8 @@ dist
 scratch/
 __pycache__/
 *.pyc
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 

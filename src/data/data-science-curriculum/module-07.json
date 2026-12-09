@@ -1,0 +1,210 @@
+{
+  "moduleNumber": "07",
+  "title": "DS07 — Sampling Theory, Estimation & Confidence Intervals",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Advanced",
+    "Core Inferential Module · Sampling + MLE/MoM + Confidence Intervals + Python Labs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Building on DS05 (Probability) and DS06 (Distributions, LLN, CLT), DS07 answers the central question of statistical inference: How can we use a relatively small sample of data to make reliable conclusions about a much larger population while quantifying uncertainty?"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Differentiate target vs accessible populations, sampling frames, sampling units, parameters (μ, σ², p, ρ), and sample statistics (x̄, s², p̂, r).",
+        "Design probability samples (simple random, systematic, proportional/Neyman stratified, one/two-stage cluster) and identify sampling bias vs sampling error.",
+        "Understand sampling distributions, standard errors, and the finite population correction (FPC).",
+        "Evaluate estimator properties: unbiasedness, consistency, efficiency (Cramér–Rao bound), MSE = Variance + Bias², sufficiency, and robustness.",
+        "Implement Maximum Likelihood Estimation (MLE) and Method of Moments (MoM).",
+        "Construct z-based, t-based, and proportion (Wald/Wilson) confidence intervals, calculate margins of error, and determine sample sizes (mean, proportion, FPC, nonresponse, and design effect DEFF)."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Populations, Samples, Parameters & Sampling Methods",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–4. Populations, Sampling Frames, Parameters vs Statistics"
+        },
+        {
+          "type": "p",
+          "text": "Distinguish Target population (intended scope) from Accessible population (reachable portion) and Sampling frame (operational selection list; coverage gaps occur if e.g. only mobile-app users are listed). Population parameters (μ, σ², σ, p, ρ) are fixed but typically unknown; sample statistics (x̄, s², s, p̂, r) vary across samples and estimate those parameters."
+        },
+        {
+          "type": "h3",
+          "text": "5–10. Probability Sampling Methods"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Mechanism / Formula", "Key advantage / limitation"],
+          "rows": [
+            ["Simple Random (SRS)", "Equal selection probability P = n / N", "Reduces selection bias; requires complete frame"],
+            ["Systematic", "Every k = N/n item from random start", "Efficient on ordered lists; fails if list has periodicity matching k"],
+            ["Stratified", "Sample from EVERY homogeneous stratum; Proportional n_h = n(N_h/N) or Neyman n_h = n(N_h S_h)/Σ(N_h S_h)", "Guarantees subgroup representation & lowers variance"],
+            ["Cluster", "Randomly select SOME clusters, survey all (1-stage) or subset (2-stage)", "Reduces fieldwork cost; higher sampling variance if clusters are homogeneous"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Sampling Bias, Survey Weights & Sampling Distributions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "11–12. Sampling Bias vs Sampling Error & Survey Weights"
+        },
+        {
+          "type": "p",
+          "text": "Sampling bias (selection, undercoverage, nonresponse, voluntary response, survivorship, time-related) is a systematic distortion that does NOT disappear as sample size increases. Sampling error is random variation across subsets and decreases with larger n. When selection probabilities π_i differ, inverse-probability survey weights w_i = 1 / π_i and weighted mean x̄_w = Σ w_i x_i / Σ w_i adjust estimates (with design-appropriate variance estimation)."
+        },
+        {
+          "type": "h3",
+          "text": "13–14. Sampling Distributions & Standard Error"
+        },
+        {
+          "type": "p",
+          "text": "A sampling distribution is the distribution of a statistic across repeated samples of size n. For independent sampling: E[X̄] = μ, Var(X̄) = σ²/n, and Standard Error SE(X̄) = σ/√n (estimated by s/√n). When sampling without replacement from a finite population of size N, apply Finite Population Correction √((N − n)/(N − 1)). For proportions: SE(p̂) = √(p(1 − p)/n)."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Point/Interval Estimation, Estimator Properties, MLE & MoM",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "15–22. Estimators, Bias-Variance Trade-off & Properties"
+        },
+        {
+          "type": "table",
+          "headers": ["Property", "Mathematical Definition / Meaning"],
+          "rows": [
+            ["Unbiasedness", "E[θ̂] = θ; Bias(θ̂) = E[θ̂] − θ (S² uses n−1 for unbiasedness; MLE σ̂² uses n and is biased downward)"],
+            ["Consistency", "θ̂_n →^P θ as n → ∞ (a biased estimator can still be consistent)"],
+            ["Efficiency", "Lower variance among unbiased estimators; Cramér–Rao bound Var(θ̂) ≥ 1 / (n I₁(θ))"],
+            ["Mean Squared Error", "MSE(θ̂) = E[(θ̂ − θ)²] = Var(θ̂) + Bias(θ̂)² (captures bias-variance trade-off)"],
+            ["Sufficiency & Robustness", "Sufficient statistic preserves all sample info about θ; robust estimators resist outliers (e.g., median)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "23–29. Maximum Likelihood Estimation (MLE) & Method of Moments (MoM)"
+        },
+        {
+          "type": "p",
+          "text": "**MLE:** Maximizes L(θ) = ∏ f(xᵢ; θ) or log-likelihood ℓ(θ) = Σ log f(xᵢ; θ). For Bernoulli (7 successes in 10 trials): ℓ(p) = 7 log p + 3 log(1−p) → p̂_MLE = 0.70. Also: Poisson λ̂_MLE = X̄; Normal μ̂_MLE = X̄ and σ̂²_MLE = Σ(Xᵢ − X̄)² / n. Under regularity conditions, MLEs are consistent, asymptotically normal, and asymptotically efficient."
+        },
+        {
+          "type": "p",
+          "text": "**Method of Moments:** Matches theoretical moments to sample moments (e.g., Poisson E[X] = λ → λ̂_MoM = x̄; Exponential E[X] = 1/λ → λ̂_MoM = 1/x̄). Often simpler than MLE but not generally as efficient."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Confidence Intervals, Margin of Error & Sample Size Planning",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "30–35. Confidence Intervals & Margin of Error"
+        },
+        {
+          "type": "p",
+          "text": "A 95% frequentist confidence interval means ~95% of intervals generated by the repeated sampling procedure capture the fixed population parameter (it does NOT mean a 95% probability that a fixed parameter lies in one already-computed interval). Critical z values: 90% → 1.645, 95% → 1.960, 99% → 2.576."
+        },
+        {
+          "type": "table",
+          "headers": ["Parameter", "Interval Formula", "Worked Example"],
+          "rows": [
+            ["Mean (known σ)", "x̄ ± z_(α/2) (σ / √n)", "x̄=500, σ=100, n=100 → SE=10, ME=19.60 → [480.40, 519.60]"],
+            ["Mean (unknown σ)", "x̄ ± t_(α/2, n−1) (s / √n)", "x̄=40,000, s=5,000, n=25, df=24, t=2.064 → [37,936, 42,064]"],
+            ["Proportion p", "p̂ ± z_(α/2) √(p̂(1−p̂)/n) (Wald) or Wilson score (preferred default)", "280/400 = 0.70 → Wald ME ≈ 4.50%; Wilson 95% CI ≈ [65.4%, 74.3%]"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "36–42. Sample Size Determination & Precision"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Mean sample size: n = (z_(α/2) σ / E)² rounded up (e.g., σ=500, E=50, 95% → 384.16 → 385).",
+            "Proportion sample size: n = z²_(α/2) p(1−p) / E² rounded up; use conservative p = 0.5 when unknown (e.g., E=0.05, 95% → 385).",
+            "Finite population adjustment: n = n₀ / (1 + (n₀ − 1)/N) (e.g., n₀=385, N=1000 → 278).",
+            "Nonresponse adjustment: n_invite = n_required / r (e.g., 500 / 0.80 = 625 invitations).",
+            "Complex designs & Precision vs Accuracy: n_adjusted = n_SRS × DEFF, where cluster DEFF ≈ 1 + (m − 1)ρ. High precision (narrow CI) does not guarantee accuracy if bias exists."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Python Practical Labs (Labs 1–6)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "43–48. Sampling, Sampling Distributions, t-CI, MLE & Sample Size"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import math, numpy as np\nfrom scipy.stats import t, norm\n\nrng = np.random.default_rng(42)\n\n# Lab 1 & 4: SRS + 95% t-Confidence Interval\npop = rng.normal(loc=500, scale=100, size=100_000)\nsample = rng.choice(pop, size=50, replace=False)\nn = len(sample)\nm, s = sample.mean(), sample.std(ddof=1)\nse = s / np.sqrt(n)\nme = t.ppf(0.975, df=n - 1) * se\nprint(\"95% t-CI:\", (m - me, m + me))\n\n# Lab 5: Bernoulli MLE\ndata = np.array([1, 1, 0, 1, 0, 1, 1, 1, 0, 1])\np_mle = data.mean()\nprint(\"Bernoulli MLE:\", p_mle)\n\n# Lab 6: Sample Size (Mean & Proportion at 95%)\nz = norm.ppf(0.975)\nprint(\"n_mean:\", math.ceil((z * 500 / 50) ** 2))\nprint(\"n_prop:\", math.ceil((z ** 2 * 0.5 * 0.5) / (0.05 ** 2)))"
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Assignments, Capstone Project & Formula Summary",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "49–54. Assignments 1–5 & Customer Population Survey Project"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Assignment 1: Compare SRS, systematic, proportional stratified, and cluster sampling on 20,000 students.",
+            "Assignment 2: Sampling bias audit (7-day recent-buyer survey) with weighting & non-sampling error recommendations.",
+            "Assignment 3: Estimator evaluation (bias, variance, MSE, mean vs median robustness under outliers).",
+            "Assignment 4: Derive & implement Bernoulli/Poisson MLE and Method of Moments in Python.",
+            "Assignment 5: Compare 90%, 95%, and 99% CIs and sample-size sensitivity for satisfaction proportions.",
+            "Industry Project: 5-million-customer E-Commerce Survey Intelligence Framework (Phases 1–7)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "56. DS07 Formula Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Formula"],
+          "rows": [
+            ["Sampling interval & Stratified", "k = N / n  |  n_h = n(N_h / N)  |  w_i = 1 / π_i"],
+            ["Standard errors & FPC", "SE(X̄) = σ/√n  |  SE(p̂) = √(p(1−p)/n)  |  FPC = √((N−n)/(N−1))"],
+            ["Bias & MSE", "Bias = E[θ̂] − θ  |  MSE = Var(θ̂) + Bias(θ̂)²"],
+            ["MLEs", "Bernoulli p̂ = X̄  |  Poisson λ̂ = X̄  |  Normal μ̂ = X̄, σ̂² = Σ(Xᵢ − X̄)² / n"],
+            ["Confidence intervals", "x̄ ± z σ/√n  |  x̄ ± t_(α/2,n−1) s/√n  |  p̂ ± z √(p̂(1−p̂)/n)"],
+            ["Sample size & adjustments", "n_mean = (zσ/E)²  |  n_prop = z²p(1−p)/E²  |  n_invite = n/r  |  n_adj = n_SRS × DEFF"]
+          ]
+        }
+      ]
+    }
+  ]
+}

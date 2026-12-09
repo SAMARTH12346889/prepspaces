@@ -1,0 +1,131 @@
+{
+  "moduleNumber": "DA M17",
+  "title": "Dimensional Modeling & Analytical Data Design",
+  "subtitle": "Data Analytics & Business Intelligence · Module 17",
+  "badges": [
+    "Star & Snowflake Schemas",
+    "Grain, Facts & SCD Type 2",
+    "Role-Playing & Conformed Dimensions",
+    "SQL & Power BI Semantic Models"
+  ],
+  "overview": {
+    "description": "Master dimensional modeling for analytical warehouses and BI tools: defining fact table grain, designing star schemas, choosing transactional/snapshot fact types, managing surrogate keys and Slowly Changing Dimensions (SCD), configuring filter direction, and building reusable DAX measures.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Dimensional modeling organizes business data around two core concepts: Facts (measurable business events—sales, quantity, cost, profit) and Dimensions (descriptive business context—who, what, where, when: Customer, Product, Store, Date)."
+      },
+      {
+        "type": "table",
+        "headers": ["Feature", "Fact Table", "Dimension Table"],
+        "rows": [
+          ["Purpose", "Records measurable business events", "Describes business entities & context"],
+          ["Contents", "Numeric measures & surrogate foreign keys", "Descriptive text/date attributes & surrogate PK"],
+          ["Size", "Very large (millions of rows)", "Smaller (hundreds to thousands of rows)"],
+          ["Common Use", "SUM, COUNT, Profit aggregations", "Report filters, slicers, and GROUP BY labels"]
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "part-1-grain-schemas",
+      "badge": "Section 3–4",
+      "title": "Defining Grain & Star vs. Snowflake Schemas",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Golden Rule: Always define the exact grain (what one row represents) before choosing dimensions or measures. Storing an order-level discount (₹5,000) on every order-line row inflates total discounts when summed."
+        },
+        {
+          "type": "table",
+          "headers": ["Schema", "Dimension Design", "Joins & BI Usability"],
+          "rows": [
+            ["Star Schema", "Denormalized dimensions connected directly to central fact", "Fewer joins, simpler, faster, ideal default for Power BI"],
+            ["Snowflake Schema", "Dimensions normalized into sub-tables (Product -> Category -> Dept)", "More tables & joins; reduces repeated text but adds complexity"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2-fact-types-keys",
+      "badge": "Section 5–6",
+      "title": "Fact Table Types & Natural vs. Surrogate Keys",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Fact Table Type", "Row Behavior", "Example & Measure Rule"],
+          "rows": [
+            ["Transactional", "New row per business event", "Individual retail sales line (additive measures)"],
+            ["Periodic Snapshot", "New row per regular interval (daily/monthly)", "Closing stock balance (semi-additive: do NOT sum across dates)"],
+            ["Accumulating Snapshot", "Existing row updated across milestones", "Order placed -> paid -> shipped -> delivered (duration tracking)"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Natural keys (e.g., C101 from an operational CRM) can collide across acquired systems or overwrite history. Surrogate keys (warehouse-generated integers like CustomerKey 101 and 205) isolate the warehouse from source collisions and enable historical versioning."
+        }
+      ]
+    },
+    {
+      "id": "part-3-relationships-dates-scd",
+      "badge": "Section 7–11",
+      "title": "Cardinality, Filter Direction, Date/Role-Playing Dimensions & SCDs",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Cardinality & Filtering: Prefer 1:M single-direction filtering (Dimension -> Fact). Use Bridge tables for genuine M:M relationships (e.g., Products <-> Promotions) and avoid unnecessary bidirectional filters.",
+            "Date Dimension (DimDate): Continuous calendar table with Month, Quarter, CalendarYear, FiscalYear (e.g., April–March), IsWeekend, IsHoliday.",
+            "Role-Playing Dimension: One physical DimDate reused in multiple logical roles (OrderDateKey active, ShipDateKey inactive activated via DAX USERELATIONSHIP).",
+            "SCD Type 0 (keep original), Type 1 (overwrite, loses history), Type 2 (add new row with EffectiveFrom/EffectiveTo/IsCurrent & new surrogate key), Type 3 (add Previous_City column)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4-measures-semantic-perf",
+      "badge": "Section 12–14",
+      "title": "Measures vs. Calculated Columns, Semantic Models & Performance",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Aspect", "Measure (DAX)", "Calculated Column"],
+          "rows": [
+            ["Evaluation Time", "At query time (Filter Context)", "During model refresh (Row Context)"],
+            ["Storage", "Dynamic (not stored per row)", "Stored in table memory"],
+            ["Responds to Slicers", "Yes", "Row values stay fixed"],
+            ["Use Case", "Total Revenue, Profit Margin %, AOV", "Row-level tiering or grouping key"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Measure Additivity: Additive (Revenue, Quantity—sum across all dimensions), Semi-Additive (Closing Inventory—sum across stores/products, NOT across dates), Non-Additive (Profit Margin %—recalculate via DIVIDE([Gross Profit], [Net Sales], 0))."
+        }
+      ]
+    },
+    {
+      "id": "part-5-practical-lab",
+      "badge": "Section 15–17",
+      "title": "Retail Sales Star Schema Lab (SQL DDL, DAX & Verified Totals)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Design `FactSales` at order-line grain (`UNIQUE (OrderNumber, OrderLineNumber)`) connected to 7 conformed dimensions (`DimDate` in 2 roles, `DimCustomer` with SCD Type 2 fields, `DimProduct`, `DimStore`, `DimPromotion`, `DimSalesperson`, `DimChannel`), plus `OrderNumber` as a degenerate dimension."
+        },
+        {
+          "type": "code",
+          "text": "CREATE TABLE FactSales (\n  SalesLineKey BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  OrderNumber VARCHAR(50) NOT NULL,\n  OrderLineNumber INT NOT NULL,\n  OrderDateKey INT NOT NULL REFERENCES DimDate(DateKey),\n  ShipDateKey INT NOT NULL REFERENCES DimDate(DateKey),\n  CustomerKey BIGINT NOT NULL REFERENCES DimCustomer(CustomerKey),\n  ProductKey BIGINT NOT NULL REFERENCES DimProduct(ProductKey),\n  StoreKey BIGINT NOT NULL REFERENCES DimStore(StoreKey),\n  PromotionKey BIGINT NOT NULL REFERENCES DimPromotion(PromotionKey),\n  SalespersonKey BIGINT NOT NULL REFERENCES DimSalesperson(SalespersonKey),\n  ChannelKey BIGINT NOT NULL REFERENCES DimChannel(ChannelKey),\n  Quantity INT NOT NULL,\n  GrossSalesAmount DECIMAL(18,2) NOT NULL,\n  DiscountAmount DECIMAL(18,2) NOT NULL,\n  NetSalesAmount DECIMAL(18,2) NOT NULL,\n  CostAmount DECIMAL(18,2) NOT NULL,\n  ProfitAmount DECIMAL(18,2) NOT NULL,\n  UNIQUE (OrderNumber, OrderLineNumber),\n  CHECK (GrossSalesAmount - DiscountAmount = NetSalesAmount),\n  CHECK (NetSalesAmount - CostAmount = ProfitAmount)\n);"
+        },
+        {
+          "type": "p",
+          "text": "Sample Verification: Order 1001 (Laptop ₹45,000 net / ₹35,000 cost + Mouse ₹1,800 net / ₹1,200 cost) + Order 1002 (Laptop ₹50,000 net / ₹35,000 cost) = Total Net Sales ₹96,800, Total Cost ₹71,200, Total Profit ₹25,600."
+        },
+        {
+          "type": "p",
+          "text": "Next Module: DA M18 — Data Warehousing, ETL/ELT & Data Pipeline Fundamentals (extracting, cleaning, transforming, and loading operational data into dimensional schemas)."
+        }
+      ]
+    }
+  ]
+}

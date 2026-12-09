@@ -1,0 +1,413 @@
+{
+  "moduleNumber": "06",
+  "title": "DA M6 — Advanced Excel, Pivot Tables & Spreadsheet Dashboards",
+  "badges": [
+    "Phase 1 — Business, Data & Analytics Foundations",
+    "Intermediate to Advanced",
+    "University-level practical curriculum"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "In DA M5, you learned how to use Excel for data entry, cleaning, formulas, logical calculations, text processing, lookups and conditional aggregation. Now we move to the next level: using Excel to perform advanced business analysis, automate repetitive reporting, combine multiple datasets, investigate business scenarios and build interactive dashboards."
+    },
+    {
+      "type": "p",
+      "text": "Software requirements: Microsoft Excel 365 for Windows is recommended for the complete dynamic-array, Solver, What-If Analysis, and advanced dashboard experience (Excel 2021/2024 support most features)."
+    },
+    {
+      "type": "h3",
+      "text": "Learning Objectives"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Combine formulas (`IF`, `SUMIFS`, `XLOOKUP`, `LET`, `SUMPRODUCT`) and use dynamic arrays (`UNIQUE`, `SORT`, `SORTBY`, `FILTER`, `SEQUENCE`).",
+        "Apply advanced Excel Tables, structured references, Total Rows, and 3-D references / Excel Data Model.",
+        "Build PivotTables, PivotCharts, date/numeric grouping, Show Values As (% of Grand Total, Running Total), Slicers, and Timelines.",
+        "Use Power Query (Connect, Transform, Combine via Append & Merge, Load & Refresh).",
+        "Perform What-If Analysis (Goal Seek, Scenario Manager, 1- & 2-variable Data Tables) and introductory Solver optimization.",
+        "Create spreadsheet forecasts (`FORECAST.LINEAR`, `FORECAST.ETS`, Forecast Sheet) and design interactive dashboards with `GETPIVOTDATA` KPI cards.",
+        "Optimize workbook performance, audit formulas, reconcile totals, and build the ShopSphere Capstone Dashboard."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Module objective: Estimated learning time is 15–18 hours, including practical projects and the final dashboard."
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Advanced Excel Formulas & Dynamic Arrays",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. Combining Formulas, LET & SUMPRODUCT"
+        },
+        {
+          "type": "code",
+          "text": "Dynamic SUMIFS: =IF(B2=\"\", \"Select Region\", SUMIFS(Sales[NetSales], Sales[Region], B2, Sales[Status], \"Delivered\"))\nSafe Lookup:    =IFERROR(XLOOKUP(B2, Products[ProductID], Products[ProductName]), \"Product Not Found\")\nLET (Margin):   =LET(Revenue, SUM(Sales[NetSales]), Cost, SUM(Sales[TotalCost]), Profit, Revenue-Cost, Profit/Revenue)\nSUMPRODUCT:     =SUMPRODUCT(B2:B4, C2:C4)"
+        },
+        {
+          "type": "h3",
+          "text": "3. Dynamic Array Formulas & Spilling"
+        },
+        {
+          "type": "p",
+          "text": "Dynamic arrays return multiple results that automatically populate a **spill range** from a single anchor cell. Ensure the spill area is empty (avoiding `#SPILL!`), and place spilling formulas outside Excel Tables."
+        },
+        {
+          "type": "table",
+          "headers": ["Function", "Purpose", "Example"],
+          "rows": [
+            ["UNIQUE", "Return distinct values (or values appearing once)", "=SORT(UNIQUE(Sales[Region]))"],
+            ["SORT", "Sort an array by column index & direction", "=SORT(A2:B20, 2, -1)"],
+            ["SORTBY", "Sort one array using another array", "=SORTBY(Sales[ProductName], Sales[NetSales], -1)"],
+            ["FILTER", "Return records matching AND (*) / OR (+) criteria", "=FILTER(Sales, (Sales[Region]=\"North\")*(Sales[Status]=\"Delivered\"), \"No Records\")"],
+            ["SEQUENCE", "Generate numerical sequences", "=SEQUENCE(10)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Advanced Excel Tables & Structured References",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Automatic Expansion, Calculated Columns & Total Row"
+        },
+        {
+          "type": "p",
+          "text": "Structured Excel Tables expand automatically as new rows arrive, propagate calculated column formulas (`=[@Units]*[@[Unit Price]]`), support Total Rows via `Table Design`, and make formulas readable (`=SUM(Sales[NetSales])` vs. `=SUM(D2:D100)`)."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — PivotTables",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5–8. PivotTable Areas, Summaries, Show Values As & Grouping"
+        },
+        {
+          "type": "p",
+          "text": "A PivotTable summarizes large datasets across four areas: **Filters** (report-level filter), **Columns** (horizontal categories), **Rows** (vertical groups), and **Values** (numerical summaries such as Sum, Count, Average, Min, Max). Note: standard Count counts nonblank values—Distinct Count requires adding the source to the Excel Data Model."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Show Values As:** Display `% of Grand Total` (`Category / Grand Total × 100`), `% of Row/Column Total`, `Difference From`, `Running Total In`, or `Rank`.",
+            "**Grouping:** Right-click valid Excel dates in Rows → `Group` to aggregate by Months, Quarters, and Years, or group numerical values into bands (e.g., age groups `18–25`, `26–35`)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — PivotCharts",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Interactive Visual Summaries"
+        },
+        {
+          "type": "p",
+          "text": "PivotCharts connect directly to PivotTable structures and update dynamically with PivotTable filters and grouping: Line charts for monthly trends, Horizontal bar charts for product/salesperson rankings, Column charts for category comparisons, and Doughnut/bar charts for status composition."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Slicers and Timelines",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10–11. Visual Filtering & Report Connections"
+        },
+        {
+          "type": "p",
+          "text": "**Slicers** provide clickable category buttons (Region, Channel, Category, Salesperson, Status), while **Timelines** filter proper date fields by Years, Quarters, Months, or Days. Use **Slicer → Report Connections** to link one slicer to multiple PivotTables sharing the same PivotCache or Data Model."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Power Query (Get & Transform Data)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "12–17. Connect, Transform, Combine (Append vs. Merge) & Load"
+        },
+        {
+          "type": "p",
+          "text": "Power Query automates repeatable data preparation across four phases: **Connect** (CSV, Excel, Folders, Databases, JSON), **Transform** (Remove Columns, Change Type, Replace Values, Split, Trim, Promote Headers, Unpivot — recorded in **Applied Steps**), **Combine** (Append or Merge), and **Load** (`Close & Load To` Table or Data Model, refreshed via `Data → Refresh All`)."
+        },
+        {
+          "type": "table",
+          "headers": ["Operation", "Direction", "Purpose", "Example"],
+          "rows": [
+            ["Append Queries", "Vertical (rows)", "Stack compatible tables", "January + February + March sales"],
+            ["Merge Queries", "Horizontal (columns)", "Join related tables on matching key", "Sales + Product Master on ProductID"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Data Consolidation & Data Model",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "18. 3-D References & Excel Data Model"
+        },
+        {
+          "type": "p",
+          "text": "Consolidate identical sheets using Power Query Append or **3-D references** (`=SUM(January:March!B2)` — note sheet tab order matters). For multi-table analysis without flattening everything into one sheet, connect `Sales`, `Products`, `Customers`, and `Calendar` tables using relationships in the **Excel Data Model**."
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — What-If Analysis & Solver Optimization",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "19–23. Goal Seek, Scenario Manager, Data Tables & Solver"
+        },
+        {
+          "type": "table",
+          "headers": ["Tool", "Main purpose", "Variables & Constraints", "Example"],
+          "rows": [
+            ["Goal Seek", "Work backward from a target formula result", "Changes 1 input cell", "Find units needed for ₹1,00,000 profit (Q = 500)"],
+            ["Scenario Manager", "Compare named sets of input assumptions", "Changes multiple input cells", "Pessimistic (₹1.55L), Base (₹5L), Optimistic (₹9.35L)"],
+            ["1-Var Data Table", "Sensitivity across values of 1 input", "1 input variable", "Profit across selling prices ₹1,800–₹2,200"],
+            ["2-Var Data Table", "Sensitivity across 2 inputs", "2 input variables", "Profit across Price × Units grid"],
+            ["Solver", "Maximize, minimize, or target an objective", "Multiple variables + constraints", "Maximize 8000L + 5000M subject to hours/components/demand"]
+          ]
+        },
+        {
+          "type": "code",
+          "text": "Solver Linear Model (Laptop L, Monitor M):\n  Maximize Profit: 8000*L + 5000*M\n  Subject to:      4*L + 2*M <= 200 (hours)\n                   3*L + 2*M <= 120 (components)\n                   L <= 40, M <= 50, L,M >= 0 (integers)"
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Spreadsheet-Based Forecasting",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "24. Linear & Exponential Smoothing Forecasts"
+        },
+        {
+          "type": "code",
+          "text": "Linear Trend:          =FORECAST.LINEAR(A10, $B$2:$B$9, $A$2:$A$9)   (Y = a + bX)\nExponential Smoothing: =FORECAST.ETS(A10, $B$2:$B$9, $A$2:$A$9)"
+        },
+        {
+          "type": "p",
+          "text": "Use `Data → Forecast Sheet` (Windows desktop Excel; AAA Exponential Smoothing) to generate forecast tables, line charts, and confidence intervals. Always verify regular date intervals and evaluate historical accuracy before relying on spreadsheet forecasts."
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Advanced Dashboard Design",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "25–28. Layout, Chart Selection & Dynamic KPI Cards"
+        },
+        {
+          "type": "p",
+          "text": "Separate raw data, cleaned data, supporting PivotTables (`Pivot_Reports`), and presentation (`Dashboard`). Build a clear visual hierarchy: Header (title, period, currency, refresh date) → Dynamic KPI Cards → Trend & Comparison Charts → Slicers & Timeline."
+        },
+        {
+          "type": "code",
+          "text": "Dynamic KPI Card: =IFERROR(GETPIVOTDATA(\"RecognizedSales\", Pivot_Reports!$A$3), 0)"
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Workbook Performance & Error Management",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29–30. Performance Optimization, Formula Auditing & Reconciliation"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Performance:** Avoid full-column references (`=SUM(A:A)`) and unnecessary volatile functions (`NOW`, `TODAY`, `RAND`, `OFFSET`, `INDIRECT`); use Excel Tables, `LET`, and Power Query.",
+            "**Formula Auditing (`Formulas → Formula Auditing`):** Trace Precedents, Trace Dependents, Evaluate Formula, Show Formulas, and Error Checking (`#DIV/0!`, `#N/A`, `#VALUE!`, `#REF!`, `#NAME?`, `#NUM!`, `#SPILL!`, `#CALC!`).",
+            "**Reconciliation & Documentation:** Verify raw vs. clean row counts, regional totals vs. company totals, and document definitions, refresh steps, and version history."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-12",
+      "badge": "Part 12",
+      "title": "PART 12 — Capstone Lab: ShopSphere_Advanced_Excel_Dashboard.xlsx",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "31–42. Build a Dynamic Sales Performance Dashboard (24 Orders, Jan–Jun 2026)"
+        },
+        {
+          "type": "p",
+          "text": "**Worksheets:** `Raw_Sales` (`SalesRaw`), `Products` (`Products`), `Sales_Data` (`Sales`), `Pivot_Reports`, `WhatIf_Analysis`, `Forecast`, `Dashboard`, and `Documentation`."
+        },
+        {
+          "type": "code",
+          "text": "OrderID,OrderDate,Region,Channel,SalespersonID,ProductID,Units,UnitPrice,DiscountPct,Status\nO1001,2026-01-05,North,Online,SP01,P101,2,25000,5%,Delivered\nO1002,2026-02-10,South,Retail,SP02,P102,5,1200,0%,Delivered\nO1003,2026-03-14,West,Online,SP03,P103,3,4500,10%,Delivered\nO1004,2026-04-07,East,Online,SP04,P104,4,800,5%,Pending\nO1005,2026-05-03,North,Online,SP01,P105,2,3500,0%,Delivered\nO1006,2026-06-09,South,Retail,SP02,P101,1,25000,4%,Delivered\nO1007,2026-01-19,West,Online,SP03,P102,10,1200,5%,Delivered\nO1008,2026-02-21,East,Retail,SP04,P103,2,4500,0%,Delivered\nO1009,2026-03-28,North,Online,SP01,P104,8,800,10%,Delivered\nO1010,2026-04-15,South,Online,SP02,P105,3,3500,5%,Delivered\nO1011,2026-05-22,West,Retail,SP03,P101,1,25000,0%,Delivered\nO1012,2026-06-25,East,Online,SP04,P102,6,1200,5%,Returned\nO1013,2026-01-30,South,Online,SP01,P103,4,4500,10%,Delivered\nO1014,2026-02-05,West,Retail,SP02,P104,10,800,0%,Delivered\nO1015,2026-03-11,East,Online,SP03,P105,5,3500,5%,Delivered\nO1016,2026-04-26,North,Retail,SP04,P101,2,25000,8%,Delivered\nO1017,2026-05-18,South,Online,SP01,P102,7,1200,0%,Pending\nO1018,2026-06-12,West,Online,SP02,P103,2,4500,5%,Delivered\nO1019,2026-01-12,East,Retail,SP03,P105,4,3500,0%,Delivered\nO1020,2026-02-27,South,Online,SP04,P101,1,25000,5%,Delivered\nO1021,2026-03-06,West,Retail,SP01,P102,8,1200,0%,Cancelled\nO1022,2026-04-30,East,Online,SP02,P103,3,4500,10%,Delivered\nO1023,2026-05-26,North,Retail,SP03,P104,12,800,5%,Delivered\nO1024,2026-06-29,South,Online,SP04,P105,6,3500,10%,Delivered"
+        },
+        {
+          "type": "p",
+          "text": "**Tasks (1–9):** (1) Power Query import & Left Outer Merge with `Products` (`P101` Laptop ₹18k cost, `P102` Mouse ₹600, `P103` Keyboard ₹3k, `P104` USB-C Hub ₹500, `P105` Monitor ₹2.5k), (2) Build 11 calculated columns (`RecognizedSales`, `COGS`, `GrossProfit`, `GrossMargin`, `DeliveredUnits`), (3) Create 5+ PivotTables, (4) Create 5 PivotCharts, (5) Connect 5 Slicers + OrderDate Timeline via Report Connections, (6) Build 4 `GETPIVOTDATA` KPI cards, (7) Add Goal Seek, Scenario Manager, 1- & 2-Var Data Tables & Solver on `WhatIf_Analysis`, (8) Build 3-month `Forecast` sheet, and (9) Assemble the interactive `Dashboard`."
+        }
+      ]
+    },
+    {
+      "id": "part-13",
+      "badge": "Part 13",
+      "title": "PART 13 — Capstone Submission Checklist & Rubric",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "43. Evaluation Rubric"
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment area", "Weight"],
+          "rows": [
+            ["Data organization and Power Query", "15%"],
+            ["Advanced formulas and arrays", "10%"],
+            ["PivotTables and aggregation", "15%"],
+            ["PivotCharts, slicers and timeline", "15%"],
+            ["What-If Analysis and Solver", "10%"],
+            ["Forecasting", "10%"],
+            ["Dashboard design and interaction", "15%"],
+            ["Error management and documentation", "10%"],
+            ["Total", "100%"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-14",
+      "badge": "Part 14",
+      "title": "PART 14 — Knowledge Assessment & Assignment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "44. Multiple-Choice Knowledge Assessment (20 Questions)"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 20-question multiple-choice assessment with instant grading and explanations."
+        },
+        {
+          "type": "h3",
+          "text": "45. Short-Answer & Analytical Questions"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Explain how dynamic arrays differ from conventional copied formulas.",
+            "Explain the difference between SORT, SORTBY, FILTER and UNIQUE.",
+            "Why are structured references useful in large analytical workbooks?",
+            "Explain the four areas of a PivotTable.",
+            "How can a PivotTable display sales contribution as a percentage of total sales?",
+            "Explain date grouping in PivotTables.",
+            "What is a PivotChart and why should slicers be connected to multiple PivotTables?",
+            "Explain how a Timeline differs from a Slicer.",
+            "Describe the four phases of Power Query and differentiate Append vs. Merge.",
+            "Explain how 3-D references consolidate information across multiple worksheets.",
+            "Differentiate Goal Seek, Scenario Manager, Data Tables, and Solver.",
+            "Why does a business need multiple historical periods for meaningful forecasting?",
+            "Explain how GETPIVOTDATA supports dynamic KPI cards.",
+            "What causes slow Excel workbooks and how do formula auditing & reconciliation improve reliability?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "46. Independent Practical Assignment & Rubric"
+        },
+        {
+          "type": "p",
+          "text": "Practical deliverable: Build an Advanced Business Intelligence Dashboard in Excel integrating 2+ datasets via Power Query, 5+ combined formulas, 3+ dynamic arrays, 4+ PivotTables, 3+ PivotCharts, date grouping, 3+ Slicers, Timeline, What-If/Data Tables/Solver, Forecasting, and full Documentation."
+        }
+      ]
+    },
+    {
+      "id": "part-15",
+      "badge": "Part 15",
+      "title": "PART 15 — Official Microsoft Excel Resources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "47. Further Learning"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**Power Query:** [Power Query in Excel](https://support.microsoft.com/en-us/excel/about-power-query-in-excel) & [Power Query learning](https://support.microsoft.com/en-us/excel/power-query-for-excel-help)",
+            "**PivotTables & Dashboards:** [Create a PivotTable](https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data) & [Build an interactive Excel dashboard](https://support.microsoft.com/en-us/excel/create-and-share-a-dashboard-with-excel-and-microsoft-groups)",
+            "**Dynamic Arrays:** [Dynamic array formulas](https://support.microsoft.com/en-US/Excel/dynamic-array-formulas-and-spilled-array-behavior) & [SORTBY function](https://support.microsoft.com/en-us/excel/functions/sortby-function)",
+            "**What-If Analysis:** [Introduction to What-If Analysis](https://support.microsoft.com/en-us/excel/introduction-to-what-if-analysis)",
+            "**Forecasting:** [Create a Forecast Sheet](https://support.microsoft.com/en-us/excel/create-a-forecast-in-excel-for-windows) & [FORECAST.ETS function](https://support.microsoft.com/en-us/excel/functions/forecast-ets-function)",
+            "**Performance:** [Tips for improving Excel performance](https://support.microsoft.com/en-US/Excel/tips-for-improving-excel-s-performance) & [Formula recalculation settings](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-16",
+      "badge": "Part 16",
+      "title": "PART 16 — Module Completion",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "48–49. Learning Outcome Checklist & Final Conceptual Summary"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "What you should remember"],
+          "rows": [
+            ["Advanced formulas & LET", "Combine functions and name intermediate calculations"],
+            ["Dynamic arrays", "Return automatically expanding results into spill ranges"],
+            ["PivotTables & PivotCharts", "Summarize large datasets and visualize interactively"],
+            ["Slicers & Timeline", "Filter categories and dates across connected PivotTables"],
+            ["Power Query (Append / Merge)", "Connect, transform, stack rows (Append), join columns (Merge)"],
+            ["Data Model & 3-D references", "Connect related tables or sum across identical sheet ranges"],
+            ["Goal Seek / Scenarios / Data Tables / Solver", "Target input, assumed cases, 1/2-var sensitivity, constrained optimization"],
+            ["Forecasting & Dashboards", "FORECAST.ETS/LINEAR, dynamic GETPIVOTDATA KPI cards, auditing & reconciliation"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Module completion standard: You have designed a complete refreshable ShopSphere Excel BI dashboard. Next module: DA M7 — Statistics for Data Analytics: Descriptive Statistics & Distributions."
+        }
+      ]
+    }
+  ]
+}

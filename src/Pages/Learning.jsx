@@ -1,7 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { getCoursesCatalog, getSynchronousCachedCatalog } from "../services/courseContentService";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useLocation, useNavigationType } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import generatedManifest from "../data/generatedManifest.js";
+import {
+  getLastOpenedModule,
+  getLocalProgress,
+  getSynchronousInitialProgress,
+  PROGRESS_UPDATED_EVENT,
+} from "../services/progressService";
+import { getPendingGuestInterview } from "../services/interviewGuestService";
+import { getHeroCtaVariant } from "../services/ctaVariantService";
+import { buildInterviewUrl } from "../utils/interviewParams";
+import TrackedLink from "../Componets/TrackedLink";
 import {
   ArrowRight,
   ArrowLeft,
@@ -19,10 +30,18 @@ import {
   Blocks,
   Database,
   Server,
+  BarChart3,
+  LineChart,
   User,
   LogOut,
+  Mic,
+  Play,
 } from "lucide-react";
-import { useSafeBack } from "../utils/navigation";
+import {
+  clearCoursePageScroll,
+  readCoursePageScroll,
+  saveCoursePageScroll,
+} from "../utils/navigation";
 import { getLucideIcon } from "../utils/iconMap";
 import Logo from "../Componets/Logo";
 
@@ -195,7 +214,7 @@ const learningTracks = [
     description:
       "Master blockchain engineering, distributed ledgers, cryptographic primitives, SHA-256 linking, peer-to-peer network consensus, smart contracts, and decentralized application architecture based on Stanford, MIT, and UC Berkeley curricula.",
     icon: Blocks,
-    route: "/learning/blockchain",
+    route: "/courses/blockchain",
     tag: "Decentralized Systems",
     modulesCount: "24 Comprehensive Modules",
     color: "from-zinc-900 via-stone-900 to-amber-700",
@@ -215,9 +234,9 @@ const learningTracks = [
     description:
       "Master data engineering principles, pipeline architecture, OLTP vs OLAP, batch and stream processing, ETL/ELT workflows, data warehouses, data lakes, modern lakehouses (Apache Iceberg, Delta Lake), data quality, and end-to-end data systems.",
     icon: Database,
-    route: "/learning/data-engineering",
+    route: "/courses/data-engineering",
     tag: "Data Systems & Infrastructure",
-    modulesCount: "24 Comprehensive Modules",
+    modulesCount: "23 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
     badgeColor: "text-orange-700 bg-orange-50 border-orange-200",
     highlights: [
@@ -235,7 +254,7 @@ const learningTracks = [
     description:
       "Master machine learning from environment configuration, data preparation, NumPy, Pandas, EDA, regression, classification, ensembles (XGBoost, LightGBM), SVM, clustering, PCA, time series, Bayesian ML, Optuna, SHAP, and real-world capstone interview defense.",
     icon: Sparkles,
-    route: "/learning/machine-learning",
+    route: "/courses/machine-learning",
     tag: "Machine Learning & Data Science",
     modulesCount: "24 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
@@ -255,7 +274,7 @@ const learningTracks = [
     description:
       "Master backend engineering from server-side foundations, client-server communication, HTTP request lifecycles, and application runtimes to monolithic vs distributed architectures, clean architecture patterns, and end-to-end backend system design.",
     icon: Server,
-    route: "/learning/backend-engineering",
+    route: "/courses/backend-engineering",
     tag: "Backend & Architecture",
     modulesCount: "11 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
@@ -275,7 +294,7 @@ const learningTracks = [
     description:
       "Master frontend engineering from web architecture, HTTP/HTTPS, DNS, and browser rendering pipelines (DOM, CSSOM, Render Tree, Layout, Paint) to developer tools, Git workflows, and modern web application development.",
     icon: Globe,
-    route: "/learning/frontend-engineering",
+    route: "/courses/frontend-engineering",
     tag: "Web & Frontend Engineering",
     modulesCount: "14 Comprehensive Modules",
     color: "from-stone-900 via-orange-950 to-orange-600",
@@ -288,12 +307,53 @@ const learningTracks = [
       "DevTools Debugging, Git Workflows & Website Inspection Lab",
     ],
   },
+  {
+    id: "data-analytics",
+    title: "Data Analytics & Business Intelligence",
+    tagline: "Foundations, Business Metrics, Analytics Lifecycle & Decision-Making",
+    description:
+      "Master Data Analytics and Business Intelligence from foundational concepts, the four types of analytics, and the 8-stage Business Analytics Lifecycle to KPIs, real-world industry case studies, and practical business performance investigations.",
+    icon: BarChart3,
+    route: "/learning/data-analytics",
+    tag: "Data Analytics & BI",
+    modulesCount: "28 Comprehensive Modules",
+    color: "from-stone-900 via-orange-950 to-orange-600",
+    badgeColor: "text-orange-700 bg-orange-50 border-orange-200",
+    highlights: [
+      "Data Analytics vs BI vs Data Science vs Data Engineering",
+      "Descriptive, Diagnostic, Predictive & Prescriptive Analytics",
+      "8-Stage Business Analytics Lifecycle & Professional Roles",
+      "KPIs, Business Metrics, ROAS & Conversion Rate Analysis",
+      "Practical Lab: E-Commerce Performance Investigation",
+    ],
+  },
+  {
+    id: "data-science",
+    title: "Data Science & Statistical Computing",
+    tagline: "Statistical Thinking, Data Analysis, Research Design & Scientific Reasoning",
+    description:
+      "Master Statistical Thinking and Data Analysis from formulating research questions, populations, and measurement scales to observational vs experimental studies, bias detection, and evaluating statistical claims.",
+    icon: LineChart,
+    route: "/learning/data-science",
+    tag: "Data Science & Statistics",
+    modulesCount: "16 Comprehensive Modules",
+    color: "from-stone-900 via-orange-950 to-orange-600",
+    badgeColor: "text-orange-700 bg-orange-50 border-orange-200",
+    highlights: [
+      "Statistical Reasoning & PPDAC Investigation Framework",
+      "Populations, Samples, Sampling Frames & Observational Units",
+      "Variable Classification & Nominal, Ordinal, Interval, Ratio Scales",
+      "Descriptive, Comparative, Associational, Causal & Predictive Questions",
+      "Observational vs Experimental Studies, Bias & Confounding Labs",
+    ],
+  },
 ];
 
 export default function Learning() {
-  const navigate = useNavigate();
-  const { goBack } = useSafeBack("/");
+  const location = useLocation();
+  const navigationType = useNavigationType();
   const { isAuthenticated, user, logout } = useAuth();
+  const isRestoringScrollRef = useRef(false);
   const [courses, setCourses] = useState(() => {
     const cached = getSynchronousCachedCatalog();
     if (cached && cached.length > 0) {
@@ -311,7 +371,7 @@ export default function Learning() {
     return learningTracks;
   });
 
-    useEffect(() => {
+  useEffect(() => {
     let isMounted = true;
     getCoursesCatalog().then((catalog) => {
       if (isMounted && catalog && catalog.length > 0) {
@@ -333,6 +393,93 @@ export default function Learning() {
     };
   }, []);
 
+  const heroVariant = getHeroCtaVariant();
+  const [resumeBanner, setResumeBanner] = useState(null);
+  const [lastOpened, setLastOpened] = useState(() => getLastOpenedModule());
+  const [courseProgressMap, setCourseProgressMap] = useState(() => getLocalProgress());
+
+  useEffect(() => {
+    const syncResume = () => {
+      try {
+        setLastOpened(getLastOpenedModule());
+        setCourseProgressMap(getLocalProgress());
+        const pendingGuest = getPendingGuestInterview();
+        if (pendingGuest?.sessionId) {
+          setResumeBanner({
+            title: "Resume Mock Interview (Question 2 Ready)",
+            subtitle: "Your Question 1 answer is saved — sign in or continue where you left off.",
+            to: "/interview?resumeGuest=1",
+            ctaLabel: "Continue Interview",
+          });
+          return;
+        }
+        const localData = getSynchronousInitialProgress();
+        const recent = localData?.summary?.recentlyStudied;
+        if (recent) {
+          setResumeBanner({
+            title: `Continue: ${recent.currentModuleName || recent.title}`,
+            subtitle: `${recent.title} • ${recent.completedModules}/${recent.totalModules} modules completed`,
+            to: recent.currentModuleRoute || recent.route,
+            ctaLabel: "Continue Module",
+            moduleId: recent.currentModuleId || null,
+          });
+          return;
+        }
+        setResumeBanner(null);
+      } catch {
+        setResumeBanner(null);
+      }
+    };
+    syncResume();
+    window.addEventListener(PROGRESS_UPDATED_EVENT, syncResume);
+    return () => window.removeEventListener(PROGRESS_UPDATED_EVENT, syncResume);
+  }, []);
+
+  // Restore saved course-page scroll on Back/Forward (POP) or explicit return, and track user scroll
+  useEffect(() => {
+    const shouldRestore = navigationType === "POP" || location.state?.restoreCourseScroll === true;
+    const savedY = readCoursePageScroll();
+    let rafId = null;
+    let fallbackTimer = null;
+
+    if (shouldRestore && savedY > 0) {
+      isRestoringScrollRef.current = true;
+      let attempts = 0;
+      const attemptRestore = () => {
+        attempts += 1;
+        window.scrollTo({ top: savedY, left: 0, behavior: "instant" });
+        const maxScrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (
+          (Math.abs(window.scrollY - savedY) <= 4 && maxScrollable >= savedY) ||
+          attempts >= 16
+        ) {
+          isRestoringScrollRef.current = false;
+          return;
+        }
+        rafId = requestAnimationFrame(attemptRestore);
+      };
+      rafId = requestAnimationFrame(attemptRestore);
+      fallbackTimer = setTimeout(() => {
+        window.scrollTo({ top: savedY, left: 0, behavior: "instant" });
+        isRestoringScrollRef.current = false;
+      }, 250);
+    } else if (!shouldRestore) {
+      clearCoursePageScroll();
+    }
+
+    const handleScroll = () => {
+      if (isRestoringScrollRef.current) return;
+      saveCoursePageScroll(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (fallbackTimer !== null) clearTimeout(fallbackTimer);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [navigationType, location.state?.restoreCourseScroll]);
+
   return (
     <div className="min-h-screen bg-[#f6f4ee] text-[#18181b] px-3.5 py-4 sm:px-6 sm:py-8 md:px-12 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] antialiased selection:bg-[#f97316] selection:text-white">
       {/* Background ambient lighting */}
@@ -344,15 +491,14 @@ export default function Learning() {
       <div className="relative z-10 mx-auto max-w-6xl w-full">
         {/* Top Header / Back Button - Unified design language */}
         <div className="mb-4 sm:mb-8 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => goBack("/")}
+          <Link
+            to="/"
             className="flex items-center gap-2 rounded-xl border border-[#e7e3da] bg-white/80 px-4 py-2 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer shrink-0 touch-manipulation select-none"
             aria-label="Back to Home"
           >
             <ArrowLeft size={16} />
             <span>Back to Home</span>
-          </button>
+          </Link>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             {isAuthenticated ? (
@@ -404,34 +550,84 @@ export default function Learning() {
         </div>
 
         {/* Hero Section */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c] backdrop-blur-sm mb-3">
+        <div className="mb-5 sm:mb-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c] backdrop-blur-sm mb-2.5">
             <BookOpen size={13} className="text-[#f97316]" />
-            <span>Curriculum & Skill Tracks</span>
+            <span>Curriculum &amp; Skill Tracks</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181b]">
             Structured Technical Learning Tracks
           </h1>
 
-          <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-stone-600">
-            Comprehensive, production-grade technical curriculums designed for real-world mastery. Explore in-depth architectural thinking, distributed systems, site reliability engineering, multi-cloud architecture, and object-oriented paradigms.
+          <p className="mt-2 sm:mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-stone-600">
+            Open engineering tracks paired directly with live AI mock interviews. Pick any track to start reading Module 1 free, or jump straight into Question 1 mock practice.
+          </p>
+
+          <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <TrackedLink
+              ctaId="learning_hero_start_interview"
+              ctaTopic="system-design"
+              ctaRole="Backend Engineer"
+              to="/interview?topic=system-design&role=backend"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-md shadow-orange-500/20 transition active:scale-95"
+            >
+              <Mic size={15} />
+              <span>{heroVariant.label}</span>
+              <ArrowRight size={15} />
+            </TrackedLink>
+            <a
+              href="#tracks-grid"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#e7e3da] bg-white hover:border-orange-300 hover:text-[#ea580c] px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold text-stone-800 shadow-2xs transition"
+            >
+              <BookOpen size={15} className="text-[#f97316]" />
+              <span>Browse free courses</span>
+            </a>
+          </div>
+          <p className="mt-2 text-[11px] sm:text-xs text-stone-500 font-medium">
+            {heroVariant.trustCopy}
           </p>
         </div>
+
+        {resumeBanner && (
+          <section
+            aria-label="Continue where you left off"
+            data-last-opened-module={resumeBanner.moduleId || lastOpened?.moduleId || undefined}
+            className="mb-5 sm:mb-7 rounded-2xl border-2 border-[#f97316]/60 bg-orange-50/40 px-4 py-3.5 sm:px-6 sm:py-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div className="min-w-0">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ea580c]">
+                Continue Where You Left Off
+              </span>
+              <p className="text-sm font-extrabold text-[#18181b] truncate mt-0.5">
+                {resumeBanner.title}
+              </p>
+              <p className="text-xs text-stone-600 truncate">{resumeBanner.subtitle}</p>
+            </div>
+            <Link
+              to={resumeBanner.to}
+              onClick={() => saveCoursePageScroll(window.scrollY)}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white shadow-2xs transition shrink-0"
+            >
+              <span>{resumeBanner.ctaLabel}</span>
+              <ArrowRight size={14} />
+            </Link>
+          </section>
+        )}
 
         {/* Metric Badges Banner */}
         <div className="mb-5 sm:mb-10 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-xl sm:rounded-2xl bg-white/70 border border-[#e7e3da] backdrop-blur-md shadow-2xs">
           <div className="p-3 text-center">
-            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">{courses.length || 7}</div>
+            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">{courses.length || generatedManifest.counts.trackCount}</div>
             <div className="text-[11px] text-stone-500 font-medium mt-0.5">Comprehensive Tracks</div>
           </div>
           <div className="p-3 text-center border-l border-stone-200/70">
-            <div className="text-xl sm:text-2xl font-black text-orange-600 font-mono">100+</div>
+            <div className="text-xl sm:text-2xl font-black text-orange-600 font-mono">{generatedManifest.counts.moduleCount}</div>
             <div className="text-[11px] text-stone-500 font-medium mt-0.5">In-Depth Modules</div>
           </div>
           <div className="p-3 text-center border-l border-stone-200/70">
-            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">100+</div>
-            <div className="text-[11px] text-stone-500 font-medium mt-0.5">Interactive Simulators</div>
+            <div className="text-xl sm:text-2xl font-black text-stone-900 font-mono">{generatedManifest.counts.conceptCount}</div>
+            <div className="text-[11px] text-stone-500 font-medium mt-0.5">Concept Lessons</div>
           </div>
           <div className="p-3 text-center border-l border-stone-200/70">
             <div className="text-xl sm:text-2xl font-black text-emerald-600 font-mono">100%</div>
@@ -440,17 +636,35 @@ export default function Learning() {
         </div>
 
         {/* LEARNING TRACKS GRID - Spacious, Balanced 2-Column Layout */}
-        <div className="grid grid-cols-1 gap-3.5 sm:gap-6 md:grid-cols-2 items-stretch">
+        <div id="tracks-grid" className="grid grid-cols-1 gap-3.5 sm:gap-6 md:grid-cols-2 items-stretch">
           {courses.map((card) => {
             const Icon = getLucideIcon(card.icon, Brain);
+            const cardProgress = courseProgressMap[card.id];
+            const isMostRecentCourse = lastOpened?.courseId === card.id;
+            const lastModId = isMostRecentCourse
+              ? lastOpened.moduleId
+              : cardProgress?.currentModuleId || null;
+            const lastModName = isMostRecentCourse
+              ? lastOpened.moduleName
+              : cardProgress?.currentModuleName || null;
+            const lastModRoute = isMostRecentCourse
+              ? lastOpened.moduleRoute
+              : cardProgress?.currentModuleRoute || null;
 
             return (
-              <Link
+              <div
                 key={card.id}
-                to={card.route}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e3da] bg-white/90 p-4 sm:p-7 md:p-8 shadow-xs transition-all duration-200 hover:-translate-y-1.5 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)] cursor-pointer text-inherit no-underline touch-manipulation"
+                data-course-id={card.id}
+                data-last-opened={isMostRecentCourse ? "true" : undefined}
+                data-last-opened-module={lastModId || undefined}
+                onClickCapture={() => saveCoursePageScroll(window.scrollY)}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-8 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_20px_45px_rgba(249,115,22,0.12)] ${
+                  isMostRecentCourse
+                    ? "border-2 border-[#f97316] bg-orange-50/30 ring-4 ring-orange-500/15"
+                    : "border border-[#e7e3da] bg-white/90"
+                }`}
               >
-                <div className="flex flex-col flex-1">
+                <Link to={card.route} className="flex flex-col flex-1 text-inherit no-underline touch-manipulation">
                   {/* Card Header with Icon, Tag and Duration */}
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <div className={`flex h-11 w-11 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${card.color} text-white shadow-md group-hover:scale-105 transition-transform duration-300`}>
@@ -458,6 +672,11 @@ export default function Learning() {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-end gap-2">
+                      {isMostRecentCourse && (
+                        <span className="rounded-full bg-[#f97316] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-2xs">
+                          Last Studied
+                        </span>
+                      )}
                       <span className="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 font-mono text-[11px] font-bold text-stone-600">
                         {card.modulesCount}
                       </span>
@@ -497,20 +716,44 @@ export default function Learning() {
                       ))}
                     </div>
                   </div>
-                </div>
+                </Link>
 
-                {/* Footer Action */}
-                <div className="mt-4 sm:mt-7 flex items-center justify-end pt-3 sm:pt-4 border-t border-[#e7e3da]/80">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#ea580c] group-hover:text-[#c2410c] transition-colors">
-                      Explore Track
-                    </span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-[#ea580c] group-hover:bg-[#f97316] group-hover:text-white group-hover:translate-x-1 transition-all duration-200 shadow-2xs">
-                      <ArrowRight size={15} />
-                    </div>
-                  </div>
+                {lastModName && lastModRoute && (
+                  <Link
+                    to={lastModRoute}
+                    data-testid={`last-opened-module-${card.id}`}
+                    className={`mt-4 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                      isMostRecentCourse
+                        ? "border-orange-300 bg-orange-100/90 text-orange-950 hover:bg-orange-200/80"
+                        : "border-stone-200 bg-stone-50 text-stone-800 hover:border-orange-300 hover:text-[#ea580c]"
+                    }`}
+                  >
+                    <span className="truncate">Last opened: {lastModName}</span>
+                    <ArrowRight size={13} className="shrink-0 text-[#ea580c]" />
+                  </Link>
+                )}
+
+                {/* Primary Course CTA + Linked Mock Interview */}
+                <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-[#e7e3da]/80">
+                  <Link
+                    to={card.route}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white shadow-2xs transition"
+                  >
+                    <Play size={13} />
+                    <span>Start module 1</span>
+                  </Link>
+                  <TrackedLink
+                    ctaId={`learning_track_mock_${card.id}`}
+                    ctaTopic={card.id}
+                    ctaRole={card.title}
+                    to={buildInterviewUrl({ target: "/interview", topic: card.id, role: card.id })}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50/70 hover:bg-orange-100/80 px-3.5 py-2 text-xs font-bold text-[#ea580c] transition"
+                  >
+                    <Mic size={13} />
+                    <span>Try Mock Q1</span>
+                  </TrackedLink>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

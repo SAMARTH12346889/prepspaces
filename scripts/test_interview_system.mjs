@@ -249,6 +249,138 @@ async function runInterviewApiTests() {
     assert("Direct proxy /api/transcribe accepts requests and validates payload", res2.status === 400);
   }
 
+  // 8. Guest Interview Trial: 1-Question Server Cap, IP/Device Rate Limit & Account Merge
+  console.log("\n8. Testing Guest Trial Rate Limit, 1-Question Cap & Guest Merge...");
+  {
+    const guestId = `guest_trial_${Date.now()}`;
+    const deviceId = `dev_trial_${Date.now()}`;
+    const gCreate = await app.request(
+      "/api/interviews",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-guest-session-id": guestId,
+          "x-device-id": deviceId,
+          "cf-connecting-ip": "203.0.113.77",
+        },
+        body: JSON.stringify({
+          courseId: "system-design",
+          moduleId: "caching",
+          level: "senior",
+          maxQuestions: 3,
+          durationSeconds: 180,
+          guestMode: "trial",
+        }),
+      },
+      mockEnv
+    );
+    assert("Guest trial session creation returns HTTP 201", gCreate.status === 201);
+    const gData = await gCreate.json();
+    assert("Guest trial marks session.isGuest === true", gData.session?.isGuest === true);
+    assert("Guest trial respects maxQuestions=3 & level=senior", gData.session?.maxQuestions === 3 && gData.session?.level === "senior");
+
+    const gAns1 = await app.request(
+      `/api/interviews/${gData.session.id}/answers`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-guest-session-id": guestId },
+        body: JSON.stringify({
+          questionId: gData.currentQuestion.id,
+          transcript: "Cache-aside populates on read misses while write-through updates cache synchronously on writes; use jittered TTLs and request coalescing to stop stampedes.",
+          inputMode: "typed",
+        }),
+      },
+      mockEnv
+    );
+    assert("Guest Question 1 submit returns HTTP 200", gAns1.status === 200);
+    const gAns1Data = await gAns1.json();
+    assert("Guest Q1 triggers guestAuthRequired without returning Q2", gAns1Data.guestAuthRequired === true && gAns1Data.nextQuestion === null);
+
+    // Attempt Q2 without logging in -> HTTP 403 AUTH_REQUIRED_TO_CONTINUE
+    const gAns2 = await app.request(
+      `/api/interviews/${gData.session.id}/answers`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-guest-session-id": guestId },
+        body: JSON.stringify({
+          questionId: gData.session.questions[1].id,
+          transcript: "Trying to bypass guest Q1 cap.",
+          inputMode: "typed",
+        }),
+      },
+      mockEnv
+    );
+    assert("Guest Question 2 blocked server-side with HTTP 403", gAns2.status === 403);
+
+    // Enforce IP hourly limit (3 allowed per IP per hour -> 4th returns 429)
+    for (let i = 0; i < 2; i++) {
+      await app.request(
+        "/api/interviews",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-guest-session-id": `guest_burst_${i}_${Date.now()}`,
+            "x-device-id": `dev_burst_${i}_${Date.now()}`,
+            "cf-connecting-ip": "203.0.113.77",
+          },
+          body: JSON.stringify({ courseId: "ai-engineering", guestMode: "trial" }),
+        },
+        mockEnv
+      );
+    }
+    const gRateLimited = await app.request(
+      "/api/interviews",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-guest-session-id": `guest_burst_limit_${Date.now()}`,
+          "x-device-id": `dev_burst_limit_${Date.now()}`,
+          "cf-connecting-ip": "203.0.113.77",
+        },
+        body: JSON.stringify({ courseId: "ai-engineering", guestMode: "trial" }),
+      },
+      mockEnv
+    );
+    assert("Guest rate limit enforces HTTP 429 on 4th session from same IP/hr", gRateLimited.status === 429);
+
+    // Register user & merge guest interview session seamlessly
+    const regRes = await app.request(
+      "/api/auth/register",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Merged Candidate",
+          email: `merged_${Date.now()}@prepspaces.com`,
+          password: "SecurePassword123!",
+          emailConsent: true,
+        }),
+      },
+      mockEnv
+    );
+    const regJson = await regRes.json();
+    assert("User registration succeeds cleanly", regRes.ok && Boolean(regJson.token));
+
+    const mergeRes = await app.request(
+      "/api/interviews/merge-guest",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${regJson.token}`,
+          "x-guest-session-id": guestId,
+        },
+        body: JSON.stringify({ sessionId: gData.session.id, guestId, targetMaxQuestions: 3 }),
+      },
+      mockEnv
+    );
+    const mergeJson = await mergeRes.json();
+    assert("Merge guest session returns HTTP 200 & unlocks Question 2", mergeRes.status === 200 && mergeJson.session?.isGuest === false && Boolean(mergeJson.nextQuestion?.id));
+  }
+
   console.log("\n==============================================");
   console.log(`TOTAL: ${totalTests} | PASSED: ${passedTests} | FAILED: ${failedTests}`);
   console.log("==============================================");

@@ -1,0 +1,178 @@
+{
+  "moduleNumber": "15",
+  "title": "DS15 — Bayesian Statistics & Computational Inference",
+  "badges": [
+    "Statistical Inference & Probabilistic Modeling",
+    "Advanced · DS15 of 16",
+    "Core Bayesian Module · Conjugate Priors + Hierarchical Models + MCMC + PyMC"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Bayesian statistics provides a coherent mathematical framework for updating uncertainty about unknown parameters θ when new evidence y becomes available: p(θ | y) = p(y | θ) p(θ) / p(y), or Posterior ∝ Likelihood × Prior. Rather than producing only a single point estimate, Bayesian inference produces an entire posterior probability distribution over plausible parameter values."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Apply Bayes' theorem to statistical parameter estimation and distinguish Prior, Likelihood, Marginal Likelihood, and Posterior.",
+        "Select informative, weakly informative, or objective priors and validate assumptions via prior predictive checking.",
+        "Derive analytical posteriors using conjugate families (Beta-Binomial, Gamma-Poisson, Dirichlet-Multinomial, Normal-Normal) and perform sequential updating.",
+        "Compute Bayesian point estimates (mean, median, MAP), equal-tailed and HPD credible intervals, posterior predictive distributions, ROPEs, and Bayes factors.",
+        "Build hierarchical (multilevel) Bayesian models with partial pooling and statistical shrinkage across grouped data.",
+        "Run MCMC (Metropolis-Hastings, Gibbs, HMC/NUTS) in PyMC, diagnose convergence (R-hat < 1.01, Bulk/Tail ESS, MCSE, trace plots, divergences), and compare models via WAIC and PSIS-LOO."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part1-priors-conjugacy-updating",
+      "badge": "Phase 1",
+      "title": "1–8. Bayes' Theorem, Priors, Conjugate Families & Hypothesis Testing",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1. Bayes' Theorem, Prior Types & Prior Predictive Checks"
+        },
+        {
+          "type": "p",
+          "text": "In Bayesian parameter estimation, p(θ | y) = p(y | θ) p(θ) / ∫ p(y | θ) p(θ) dθ. Priors range from informative (grounded in historical data or domain knowledge) and weakly informative (regularizing priors that constrain implausible values) to diffuse or objective priors (Jeffreys, reference). Always run prior predictive checks—simulating datasets from the prior + likelihood—before fitting to ensure the model generates scientifically plausible data."
+        },
+        {
+          "type": "h3",
+          "text": "2. Conjugate Prior Families & Sequential Updating"
+        },
+        {
+          "type": "p",
+          "text": "A prior is conjugate to a likelihood when the posterior belongs to the same distribution family as the prior, enabling closed-form analytical and sequential updating:"
+        },
+        {
+          "type": "table",
+          "headers": ["Likelihood", "Conjugate Prior", "Posterior Update Rule"],
+          "rows": [
+            ["Binomial(n, p)", "Beta(α, β)", "Beta(α + x, β + n − x)"],
+            ["Poisson(λ)", "Gamma(α, β) (shape-rate)", "Gamma(α + Σ x_i, β + n)"],
+            ["Multinomial(n, p)", "Dirichlet(α_1, ..., α_k)", "Dirichlet(α_1 + n_1, ..., α_k + n_k)"],
+            ["Normal(μ, σ² known)", "Normal(μ_0, τ_0²)", "Normal(μ_n, τ_n²) weighted by relative precision"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "3. Point Estimates, Credible Intervals, Predictive Distributions & Bayes Factors"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Point Estimates & Loss: Posterior mean minimizes squared-error loss; posterior median minimizes absolute-error loss; MAP (mode) maximizes posterior density.",
+            "Credible Intervals: A 95% credible interval (equal-tailed or Highest Posterior Density / HPD) means there is a 95% posterior probability that θ lies in the interval given the model and data—unlike a frequentist confidence interval's long-run coverage interpretation.",
+            "Posterior Predictive Distribution: p(ỹ | y) = ∫ p(ỹ | θ) p(θ | y) dθ integrates over both parameter uncertainty and future observation randomness.",
+            "Bayesian Hypothesis Testing: Compute posterior region probabilities P(p > 0.60 | y), check Region of Practical Equivalence (ROPE), or compare models via Bayes Factor BF_10 = p(y | M_1) / p(y | M_0) where Posterior Odds = Bayes Factor × Prior Odds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part2-hierarchical-models",
+      "badge": "Phase 2",
+      "title": "9. Hierarchical & Multilevel Bayesian Models",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Complete Pooling, No Pooling & Partial Pooling"
+        },
+        {
+          "type": "p",
+          "text": "When data are grouped (e.g., students nested in institutes, patients in hospitals), complete pooling ignores group differences while no pooling estimates every group independently—causing noisy estimates for small groups. Hierarchical models use partial pooling: group parameters μ_j (or log-odds α_j) are drawn from a shared population distribution N(μ_0, τ²) controlled by hyperparameters (μ_0, τ)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Statistical Shrinkage: Small-sample groups have higher uncertainty and are pulled more strongly toward the overall population mean μ_0, while large-sample groups retain estimates close to their observed data.",
+            "Hierarchical Logistic Model: X_j ~ Binomial(n_j, p_j), logit(p_j) = α_j, α_j ~ Normal(μ_α, τ_α²). Non-centered parameterization (α_j = μ_α + τ_α z_j with z_j ~ N(0,1)) improves MCMC geometry."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part3-mcmc-diagnostics",
+      "badge": "Phase 3",
+      "title": "10–11. MCMC Algorithms & Convergence Diagnostics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Markov Chain Monte Carlo (MCMC)"
+        },
+        {
+          "type": "p",
+          "text": "When posteriors lack closed-form solutions (e.g., high-dimensional or hierarchical models), MCMC constructs a Markov chain whose stationary distribution is the target posterior p(θ | y)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Metropolis-Hastings: Proposes θ* ~ q(θ* | θ) and accepts with probability α = min(1, [π(θ*) q(θ | θ*)] / [π(θ) q(θ* | θ)]).",
+            "Gibbs Sampling: Iteratively samples each parameter from its full conditional distribution p(θ_k | θ_{-k}, y).",
+            "Hamiltonian Monte Carlo (HMC) & NUTS: Uses posterior gradients and auxiliary momentum to traverse high-dimensional spaces efficiently; NUTS automatically adapts trajectory length."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "6. Convergence Diagnostics & Posterior Predictive Checks"
+        },
+        {
+          "type": "table",
+          "headers": ["Diagnostic", "Target / Meaning", "What Failures Indicate"],
+          "rows": [
+            ["Multiple Chains & Trace Plots", "4+ chains overlapping like a stable fuzzy caterpillar", "Drift, sticking, or chains stuck in separate modes"],
+            ["R-hat (Gelman–Rubin)", "R-hat < 1.01 (ideal 1.00)", "Between-chain variance exceeds within-chain variance (non-convergence)"],
+            ["Bulk & Tail ESS", "High Effective Sample Size (accounting for autocorrelation)", "Too few effective independent draws for means or tail intervals"],
+            ["MCSE", "Small Monte Carlo Standard Error relative to posterior SD", "Numerical simulation noise in posterior summaries"],
+            ["Divergent Transitions", "0 divergences in HMC/NUTS", "Numerical trajectory failure (e.g., funnel geometry — use non-centered parameterization)"],
+            ["Posterior Predictive Checks", "Simulated y_rep matches observed y", "Model/likelihood misspecification even if MCMC converged"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part4-model-comparison-python",
+      "badge": "Phase 4",
+      "title": "12–16. Model Comparison, Python (PyMC/ArviZ), Labs & Assignments",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Bayesian Model Comparison: Bayes Factors, WAIC, PSIS-LOO & Stacking"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bayes Factors & Marginal Likelihood: Compare marginal evidence p(y | M_1) / p(y | M_0), but are sensitive to prior widths.",
+            "WAIC & PSIS-LOO: Estimate out-of-sample pointwise predictive accuracy (ELPD) from posterior draws; PSIS-LOO provides Pareto-k diagnostics for influential observations.",
+            "Bayesian Model Averaging (BMA) & Predictive Stacking: Combine predictions across candidate models rather than committing to a single model when model uncertainty is high."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "8. Python Implementation (SciPy, PyMC & ArviZ)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\nfrom scipy.stats import beta, betabinom\nimport pymc as pm\nimport arviz as az\n\n# 1. Analytical Beta-Binomial Updating\nalpha_post, beta_post = 2 + 15, 2 + 5  # Prior Beta(2,2), 15/20 purchases\nprint('Posterior mean:', alpha_post / (alpha_post + beta_post))\nprint('95% CI:', beta.ppf([0.025, 0.975], alpha_post, beta_post))\nprint('P(p > 0.60):', beta.sf(0.60, alpha_post, beta_post))\n\n# 2. Hierarchical Logistic Model in PyMC (Non-Centered)\nsuccesses = np.array([45, 28, 64, 12, 38])\ntrials = np.array([60, 40, 80, 20, 50])\ncoords = {'group': ['Inst_A', 'Inst_B', 'Inst_C', 'Inst_D', 'Inst_E']}\n\nwith pm.Model(coords=coords) as h_model:\n    mu_logit = pm.Normal('mu_logit', mu=0, sigma=1.5)\n    sigma_group = pm.HalfNormal('sigma_group', sigma=1.0)\n    z_group = pm.Normal('z_group', mu=0, sigma=1.0, dims='group')\n    p_group = pm.Deterministic('p_group', pm.math.sigmoid(mu_logit + sigma_group * z_group), dims='group')\n    y = pm.Binomial('y', n=trials, p=p_group, observed=successes, dims='group')\n\n    prior = pm.sample_prior_predictive(samples=500, random_seed=42)\n    idata = pm.sample(draws=2000, tune=1000, chains=4, target_accept=0.90, random_seed=42)\n    idata = pm.sample_posterior_predictive(idata, random_seed=42)\n\nprint(az.summary(idata, var_names=['mu_logit', 'sigma_group', 'p_group'], round_to=3))"
+        },
+        {
+          "type": "h3",
+          "text": "9. Integrated Lab & Assignments (1–5)"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Integrated 6-Part Lab: E-commerce regional conversion analysis covering (1) Beta-Binomial updating & sensitivity, (2) Conjugate models (Beta-Binomial, Gamma-Poisson, Dirichlet-Multinomial), (3) Equal-tailed vs HPD intervals & ROPE/Bayes factors, (4) Complete vs No vs Partial pooling hierarchical model, (5) PyMC NUTS sampling + R-hat/ESS/divergences/PPC, and (6) WAIC/LOO-CV & stacking.",
+            "Assignments 1–5: (1) Healthcare treatment Beta(3,3) -> 24/30 updating; (2) Three conjugate models; (3) Hierarchical institute shrinkage study; (4) Full PyMC MCMC diagnostic audit; (5) Multi-model WAIC/LOO-CV comparison."
+          ]
+        }
+      ]
+    }
+  ]
+}

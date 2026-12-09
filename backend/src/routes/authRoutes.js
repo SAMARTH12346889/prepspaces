@@ -9,6 +9,7 @@ import {
   normalizeEmail,
   migrateGuestToUser,
 } from "../services/storageService.js";
+import { scheduleConsentedReengagement } from "../services/reengagementService.js";
 
 export const authRouter = new Hono();
 
@@ -70,6 +71,7 @@ authRouter.post("/google", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
     const credential = body.credential || body.idToken;
+    const emailConsent = Boolean(body.emailConsent);
 
     if (!credential || typeof credential !== "string") {
       return c.json(
@@ -119,15 +121,21 @@ authRouter.post("/google", async (c) => {
 
     // Check if user already exists
     let user = await getUserByEmail(email, c.env);
+    let isNewUser = false;
 
     if (user) {
       // Update Google metadata without overwriting password or other providers
       user.googleId = googleId;
       if (picture && !user.picture) user.picture = picture;
       if (!user.name || user.name === "Student") user.name = name;
+      if (emailConsent && !user.emailConsent) {
+        user.emailConsent = true;
+        user.emailConsentAt = new Date().toISOString();
+      }
       user.lastLoginAt = new Date().toISOString();
       await saveUser(user, c.env);
     } else {
+      isNewUser = true;
       // Create new user account
       user = {
         id: `usr_${crypto.randomUUID()}`,
@@ -136,10 +144,17 @@ authRouter.post("/google", async (c) => {
         picture,
         authProvider: "google",
         googleId,
+        emailConsent,
+        emailConsentAt: emailConsent ? new Date().toISOString() : null,
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString(),
       };
       await saveUser(user, c.env);
+    }
+    if (user.emailConsent) {
+      scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
+        console.warn("[Auth Google] Reengagement notice:", e?.message || e)
+      );
     }
 
     // Create session token
@@ -164,11 +179,13 @@ authRouter.post("/google", async (c) => {
       name: user.name,
       picture: user.picture,
       authProvider: user.authProvider,
+      emailConsent: Boolean(user.emailConsent),
       createdAt: user.createdAt,
     };
 
     return c.json({
       success: true,
+      isNewUser,
       token,
       user: sanitizedUser,
       ...(migration ? { migration } : {}),
@@ -190,7 +207,7 @@ authRouter.post("/google", async (c) => {
 authRouter.post("/register", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
-    const { name, email, password } = body;
+    const { name, email, password, emailConsent = false } = body;
 
     const normEmail = normalizeEmail(email);
 
@@ -230,11 +247,18 @@ authRouter.post("/register", async (c) => {
       authProvider: "email",
       passwordHash: hash,
       passwordSalt: salt,
+      emailConsent: Boolean(emailConsent),
+      emailConsentAt: emailConsent ? new Date().toISOString() : null,
       createdAt: new Date().toISOString(),
       lastLoginAt: new Date().toISOString(),
     };
 
     await saveUser(user, c.env);
+    if (user.emailConsent) {
+      scheduleConsentedReengagement({ user, env: c.env }).catch((e) =>
+        console.warn("[Auth Register] Reengagement notice:", e?.message || e)
+      );
+    }
 
     const token = generateToken();
     await saveSession(
@@ -256,11 +280,13 @@ authRouter.post("/register", async (c) => {
       name: user.name,
       picture: user.picture,
       authProvider: user.authProvider,
+      emailConsent: Boolean(user.emailConsent),
       createdAt: user.createdAt,
     };
 
     return c.json({
       success: true,
+      isNewUser: true,
       token,
       user: sanitizedUser,
       ...(migration ? { migration } : {}),
@@ -343,11 +369,13 @@ authRouter.post("/login", async (c) => {
       name: user.name,
       picture: user.picture,
       authProvider: user.authProvider,
+      emailConsent: Boolean(user.emailConsent),
       createdAt: user.createdAt,
     };
 
     return c.json({
       success: true,
+      isNewUser: false,
       token,
       user: sanitizedUser,
       ...(migration ? { migration } : {}),
@@ -409,4 +437,94 @@ authRouter.post("/logout", async (c) => {
   }
 
   return c.json({ success: true, message: "Logged out successfully." });
+});
+
+function timingSafeStringEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  let diff = a.length ^ b.length;
+  const maxLen = Math.max(a.length, b.length);
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+/**
+ * 6. Protected Admin Signup Metrics Endpoint
+ * GET /api/auth/admin/signups
+ * Requires Authorization: Bearer <ADMIN_API_KEY> matching Worker secret ADMIN_API_KEY
+ */
+authRouter.get("/admin/signups", async (c) => {
+  const configuredKey = c.env?.ADMIN_API_KEY;
+  if (!configuredKey) {
+    return c.json(
+      { error: "Not Configured", message: "ADMIN_API_KEY is not configured." },
+      503
+    );
+  }
+
+  const authHeader = c.req.header("Authorization") || "";
+  const providedKey = authHeader.replace(/^Bearer\s+/i, "").trim();
+  if (!timingSafeStringEqual(providedKey, configuredKey)) {
+    return c.json({ error: "Unauthorized", message: "Invalid admin token." }, 401);
+  }
+
+  const kv = c.env?.PREPSPACES_DB;
+  if (!kv) {
+    return c.json(
+      { error: "Service Unavailable", message: "PREPSPACES_DB KV binding unavailable." },
+      503
+    );
+  }
+
+  const userKeys = [];
+  let cursor;
+  while (true) {
+    const page = await kv.list({ prefix: "user:id:", limit: 1000, cursor });
+    for (const key of page.keys || []) {
+      userKeys.push(key.name);
+    }
+    if (page.list_complete || !page.cursor) break;
+    cursor = page.cursor;
+  }
+
+  const byProvider = {};
+  const byDay = {};
+  let inspected = 0;
+
+  for (let i = 0; i < userKeys.length; i += 20) {
+    const batch = userKeys.slice(i, i + 20);
+    const records = await Promise.all(
+      batch.map((keyName) => kv.get(keyName, "json").catch(() => null))
+    );
+    for (const user of records) {
+      if (!user) continue;
+      inspected += 1;
+      const provider = String(user.authProvider || "unknown");
+      byProvider[provider] = (byProvider[provider] || 0) + 1;
+
+      const created = user.createdAt ? new Date(user.createdAt) : null;
+      const dayKey =
+        created && !Number.isNaN(created.getTime())
+          ? created.toISOString().slice(0, 10)
+          : "unknown";
+      if (!byDay[dayKey]) {
+        byDay[dayKey] = { total: 0 };
+      }
+      byDay[dayKey].total += 1;
+      byDay[dayKey][provider] = (byDay[dayKey][provider] || 0) + 1;
+    }
+  }
+
+  const signupsByDateUtc = Object.fromEntries(
+    Object.entries(byDay).sort(([a], [b]) => a.localeCompare(b))
+  );
+
+  return c.json({
+    success: true,
+    storage: "Cloudflare Workers KV (PREPSPACES_DB)",
+    totalUsers: inspected,
+    byProvider,
+    signupsByDateUtc,
+  });
 });

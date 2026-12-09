@@ -9,6 +9,7 @@ import {
   MessageSquare,
   Lightbulb,
 } from "lucide-react";
+import AccordionPanel from "../AccordionPanel";
 import { FormattedAnswer, SectionHeader } from "./ReportSharedUI";
 import {
   ANSWER_STATUS_META,
@@ -218,12 +219,13 @@ export default function SectionQuestionAnalysis({
                   </button>
                 </h3>
 
-                {/* Expanded Detailed 9-Point Breakdown */}
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#e7e3da] space-y-5"
-                  >
+                {/* Expanded Detailed 9-Point Breakdown (kept in DOM via AccordionPanel for full accessibility & search) */}
+                <AccordionPanel
+                  id={panelId}
+                  isOpen={isOpen}
+                  onMatch={() => toggleCard(qId)}
+                  className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#e7e3da] space-y-5"
+                >
                     {/* 1 & 2. Candidate's Actual Answer */}
                     <div className="rounded-xl bg-[#faf8f4] border border-[#e7e3da] p-4 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -449,8 +451,7 @@ export default function SectionQuestionAnalysis({
                         </button>
                       </div>
                     )}
-                  </div>
-                )}
+                </AccordionPanel>
               </article>
             );
           })}

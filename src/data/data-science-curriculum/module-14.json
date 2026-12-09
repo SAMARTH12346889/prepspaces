@@ -1,0 +1,255 @@
+{
+  "moduleNumber": "14",
+  "title": "DS14 — Time Series Analysis & Statistical Forecasting",
+  "badges": [
+    "Statistical Modelling · Forecasting & Predictive Analytics",
+    "Intermediate to Advanced",
+    "Core Forecasting Module · Decomposition + Stationarity + ARIMA/SARIMA + Backtesting"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Introduction & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Time Series Analysis studies observations collected sequentially over time: Y = {Y_1, Y_2, ..., Y_t, ..., Y_n}. Unlike cross-sectional data where observations are often treated as independent, time series observations depend on prior values (temporal dependence). Chronological ordering is fundamental—understanding how data evolves over time allows us to model historical behaviour and forecast future values with quantified uncertainty."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Distinguish time series from cross-sectional data, univariate vs multivariate series, and regular vs irregular intervals.",
+        "Identify trend, seasonality, cyclical variation, and irregular components, and perform additive, multiplicative, and STL decomposition.",
+        "Evaluate weak stationarity using visual inspection, rolling statistics, ADF, and KPSS tests, and apply log, first-order, and seasonal differencing.",
+        "Interpret ACF and PACF plots, identify white noise and random walks, and diagnose residual autocorrelation with Ljung–Box.",
+        "Apply moving averages, exponential smoothing (SES, Holt's linear trend, Holt-Winters), AR(p), MA(q), ARIMA(p,d,q), and SARIMA(p,d,q)(P,D,Q)_m.",
+        "Generate prediction intervals, evaluate accuracy (MAE, RMSE, MAPE, MASE), and design leakage-free expanding/sliding-window backtesting in Python."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part1-time-series-components",
+      "badge": "Part 1",
+      "title": "1–2. Introduction & Time Series Components",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "1. Introduction to Time Series Analysis"
+        },
+        {
+          "type": "p",
+          "text": "Time Series Analysis studies observations collected sequentially over time: Y = {Y_1, Y_2, ..., Y_t, ..., Y_n}. Unlike cross-sectional data where observations are often modeled as independent, time series observations depend on prior values (temporal dependence). Chronological ordering is fundamental—randomly shuffling a time series destroys its structure."
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Time Series Data", "Cross-Sectional Data"],
+          "rows": [
+            ["Collection", "Across time", "At one point or period"],
+            ["Ordering", "Essential", "Usually not essential"],
+            ["Dependency", "Temporal dependence often present", "Often modeled as independent"],
+            ["Main Objective", "Understand change and forecast future values", "Compare entities or explain variation"],
+            ["Common Methods", "ARIMA, Exponential Smoothing, STL", "Regression, ANOVA"]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Univariate vs. Multivariate: Univariate tracks one variable over time (monthly sales); multivariate tracks multiple related series (revenue, ad spend, website traffic).",
+            "Regular vs. Irregular: Regular series occur at fixed intervals (hourly, daily, monthly); irregular series occur at event-driven timestamps (transactions, ER arrivals) and often require aggregation or specialized event-time models."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "2. The Four Time Series Components"
+        },
+        {
+          "type": "p",
+          "text": "A time series can be expressed as Y_t = f(T_t, S_t, C_t, I_t), combining four systematic and random components:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Trend (T_t): Long-term upward, downward, or horizontal direction (e.g., linear T_t = β_0 + β_1 t, exponential, or nonlinear).",
+            "Seasonality (S_t): Repeating calendar-based patterns with a known, fixed period m (m = 24 for hourly-daily, m = 7 for daily-weekly, m = 12 for monthly-annual, m = 4 for quarterly-annual).",
+            "Cyclical Variation (C_t): Longer-term expansions and contractions around the trend without a fixed calendar period (e.g., macroeconomic cycles).",
+            "Irregular / Random Component (I_t or R_t): Unpredictable fluctuations remaining after systematic patterns are removed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part2-decomposition",
+      "badge": "Part 2",
+      "title": "3–4. Time Series Decomposition (Classical & STL)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "3. Additive vs. Multiplicative Decomposition"
+        },
+        {
+          "type": "p",
+          "text": "Decomposition separates an observed series into Trend-Cycle (T_t), Seasonal (S_t), and Remainder (R_t) components."
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Additive Decomposition", "Multiplicative Decomposition"],
+          "rows": [
+            ["Formula", "Y_t = T_t + S_t + R_t", "Y_t = T_t × S_t × R_t"],
+            ["Seasonal Magnitude", "Constant absolute amplitude (e.g., +₹10 lakh every Dec)", "Proportional to series level (e.g., +40% every Dec)"],
+            ["Normalization", "Sum of seasonal effects ≈ 0", "Mean of seasonal indices ≈ 1"],
+            ["Log Equivalence", "Already additive", "log(Y_t) = log(T_t) + log(S_t) + log(R_t)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "4. Classical Decomposition & STL"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Classical Decomposition: (1) Estimate T_t using a centred moving average; (2) Detrend via Y_t − T_t (additive) or Y_t / T_t (multiplicative); (3) Average detrended values by season and normalize; (4) Compute remainder R_t.",
+            "STL (Seasonal and Trend decomposition using Loess): Uses local regression smoothing to handle evolving seasonal patterns, nonlinear trends, and robust outlier downweighting. Standard STL is additive—apply log(Y_t) first for multiplicative series."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part3-stationarity-acf",
+      "badge": "Part 3",
+      "title": "5–6. Stationarity, Transformations, ACF/PACF & White Noise",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Weak Stationarity & Diagnostics"
+        },
+        {
+          "type": "p",
+          "text": "Weak (covariance) stationarity requires: (1) constant mean E(Y_t) = μ, (2) constant variance Var(Y_t) = σ², and (3) time-invariant autocovariance Cov(Y_t, Y_{t-h}) = γ(h) depending only on lag h. In an AR(1) process Y_t = φ Y_{t-1} + ε_t, |φ| < 1 is stationary, whereas φ = 1 produces a non-stationary Random Walk where shocks persist indefinitely."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "ADF Test (Augmented Dickey–Fuller): H0 = Unit root exists (non-stationary); small p-value rejects unit root.",
+            "KPSS Test: H0 = Series is stationary; small p-value rejects stationarity. Using ADF and KPSS together provides complementary evidence alongside visual and rolling-statistic checks.",
+            "Transformations: Log transform Z_t = log(Y_t) stabilizes growing variance; First-order differencing ΔY_t = Y_t − Y_{t-1} removes linear stochastic trends; Seasonal differencing Δ_m Y_t = Y_t − Y_{t-m} removes seasonal level shifts."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "6. ACF, PACF & White Noise"
+        },
+        {
+          "type": "p",
+          "text": "Autocorrelation at lag h is ρ_h = γ_h / γ_0 ∈ [−1, 1]. Partial Autocorrelation (PACF) measures the direct linear relationship between Y_t and Y_{t-h} after controlling for intermediate lags Y_{t-1}, ..., Y_{t-h+1}."
+        },
+        {
+          "type": "table",
+          "headers": ["Process", "ACF Pattern", "PACF Pattern"],
+          "rows": [
+            ["White Noise WN(0, σ²)", "All lags ≈ 0 (within significance bands)", "All lags ≈ 0"],
+            ["AR(p)", "Tails off gradually (exponential/damped sine)", "Cuts off sharply after lag p"],
+            ["MA(q)", "Cuts off sharply after lag q", "Tails off gradually"],
+            ["ARMA(p, q)", "Tails off", "Tails off"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "White noise (zero mean, constant variance, zero autocorrelation across all h ≠ 0) is the diagnostic target for model residuals: if residuals still contain autocorrelation (checked via Ljung–Box test), the model has left predictable signal uncaptured."
+        }
+      ]
+    },
+    {
+      "id": "part4-smoothing-arima",
+      "badge": "Part 4",
+      "title": "7–8. Exponential Smoothing, AR/MA, ARIMA & SARIMA",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "7. Moving Averages & Exponential Smoothing"
+        },
+        {
+          "type": "p",
+          "text": "Trailing moving averages smooth noise over a k-period window but lag rapid shifts. Exponential smoothing assigns exponentially decreasing weights to older observations:"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Components", "Forecast Equation"],
+          "rows": [
+            ["Simple Exponential Smoothing (SES)", "Level (α)", "Ŷ_{t+1} = α Y_t + (1 − α) Ŷ_t"],
+            ["Holt's Linear Trend", "Level (α) + Trend (β)", "Ŷ_{t+h} = L_t + h B_t"],
+            ["Holt-Winters Seasonal", "Level (α) + Trend (β) + Seasonality (γ)", "Ŷ_{t+h} = L_t + h B_t + S_{t-m+h*} (additive) or multiplicative"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "8. AR(p), MA(q), ARIMA(p,d,q) & SARIMA"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "AR(p): Y_t = c + Σ φ_i Y_{t-i} + ε_t — predicts current value from p past observations.",
+            "MA(q): Y_t = μ + ε_t + Σ θ_i ε_{t-i} — models current value using current and q past random innovations (distinct from moving-average smoothing).",
+            "ARIMA(p, d, q): Combines AR(p), d non-seasonal differences (1 − B)^d, and MA(q): φ(B)(1 − B)^d Y_t = c + θ(B)ε_t. Compare candidate orders using AIC, BIC, residual diagnostics (Ljung–Box), and out-of-sample backtest accuracy.",
+            "SARIMA(p, d, q)(P, D, Q)_m: Adds seasonal AR(P), seasonal differencing (1 − B^m)^D, and seasonal MA(Q) at period m (e.g., SARIMA(1,1,1)(0,1,1)_12 for monthly sales)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part5-evaluation-backtesting-python",
+      "badge": "Part 5",
+      "title": "9–12. Prediction Intervals, Backtesting, Python & Labs",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Prediction Intervals & Forecast Evaluation Metrics"
+        },
+        {
+          "type": "p",
+          "text": "A prediction interval (e.g., Ŷ_{t+h} ± 1.96 × SE_h for 95% under normality) bounds a future observation's uncertainty, which widens with horizon h. Good intervals balance calibration (actual coverage ≈ nominal 95%) and sharpness (useful width)."
+        },
+        {
+          "type": "table",
+          "headers": ["Metric", "Formula", "Key Property"],
+          "rows": [
+            ["MAE", "(1/n) Σ |Y_t − Ŷ_t|", "Original scale; robust to outliers"],
+            ["RMSE", "√[(1/n) Σ (Y_t − Ŷ_t)²]", "Original scale; penalizes large errors heavily"],
+            ["MAPE", "(100/n) Σ |(Y_t − Ŷ_t) / Y_t|", "Percentage error; unstable near Y_t = 0"],
+            ["MASE", "MAE / MAE_naive_train", "Scale-free benchmark comparison (< 1 beats naive)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "10. Leakage-Free Time Series Backtesting"
+        },
+        {
+          "type": "p",
+          "text": "Ordinary random train-test splitting causes temporal leakage because future observations inform past predictions. Always preserve chronological order using a chronological holdout split, Expanding-Window rolling-origin evaluation (retaining all history), or Sliding-Window evaluation (fixed recent window when older regimes fade)."
+        },
+        {
+          "type": "h3",
+          "text": "11. Python Implementation (Statsmodels & Scikit-Learn)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.seasonal import STL\nfrom statsmodels.tsa.stattools import adfuller, kpss\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nfrom statsmodels.stats.diagnostic import acorr_ljungbox\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error\n\n# Generate monthly series with trend + annual seasonality\nrng = np.random.default_rng(42)\ndates = pd.date_range('2018-01-01', periods=96, freq='MS')\nsales = 100 + np.arange(96) * 1.5 + 15 * np.sin(2 * np.pi * np.arange(96) / 12) + rng.normal(0, 5, 96)\ny = pd.Series(sales, index=dates)\n\n# 1. STL Decomposition & Stationarity Tests\nstl_res = STL(y, period=12, robust=True).fit()\nadf_p = adfuller(y)[1]\nkpss_p = kpss(y, regression='c', nlags='auto')[1]\nprint(f'ADF p={adf_p:.4f}, KPSS p={kpss_p:.4f}')\n\n# 2. Chronological Split + Holt-Winters vs SARIMA\ntrain, test = y.iloc[:-12], y.iloc[-12:]\nhw_fit = ExponentialSmoothing(train, trend='add', seasonal='add', seasonal_periods=12).fit()\nhw_fc = hw_fit.forecast(12)\n\nsarima_fit = SARIMAX(train, order=(1, 1, 1), seasonal_order=(0, 1, 1, 12),\n                     enforce_stationarity=False, enforce_invertibility=False).fit(disp=False)\nsarima_fc = sarima_fit.get_forecast(12)\n\nprint('SARIMA MAE:', mean_absolute_error(test, sarima_fc.predicted_mean))\nprint('SARIMA RMSE:', np.sqrt(mean_squared_error(test, sarima_fc.predicted_mean)))\nprint(acorr_ljungbox(sarima_fit.resid, lags=[12], return_df=True))"
+        },
+        {
+          "type": "h3",
+          "text": "12. Practical Labs & University Assignments"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Labs 1–3 (EDA, Decomposition & Stationarity): Inspect rolling mean/SD, compare Classical vs STL decomposition, and run ADF + KPSS before/after log and seasonal differencing.",
+            "Labs 4–5 (ACF/PACF & Smoothing): Identify AR(1)/MA(1)/White Noise from ACF/PACF plots; benchmark SES, Holt's linear trend, and Holt-Winters.",
+            "Labs 6–7 (SARIMA & Backtesting): Fit candidate ARIMA/SARIMA models, check Ljung–Box residuals, and run expanding-window backtesting with MAE, RMSE, MASE, and 95% interval coverage.",
+            "Assignments 1–4: (1) 12-month Business Revenue Forecast; (2) 7-day Hourly Electricity Demand Forecast; (3) Cloud Infrastructure Capacity Planning; (4) Comparative Research Paper (Seasonal Naive vs ETS vs ARIMA vs SARIMA)."
+          ]
+        }
+      ]
+    }
+  ]
+}

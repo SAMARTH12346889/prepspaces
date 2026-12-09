@@ -648,7 +648,7 @@ print("Test MSE:", mse)`}
         {/* Bottom Nav: Previous Module / Next Module */}
         <div className="bg-white rounded-3xl border border-[#e7e3da] p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
-            onClick={() => navigate("/learning/machine-learning")}
+            onClick={() => navigate("/courses/machine-learning")}
             className="flex items-center gap-2 text-stone-600 hover:text-stone-900 font-bold text-xs sm:text-sm cursor-pointer"
           >
             <ArrowLeft size={16} />

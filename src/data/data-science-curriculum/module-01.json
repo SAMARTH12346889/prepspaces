@@ -1,0 +1,969 @@
+{
+  "moduleNumber": "01",
+  "title": "DS01 — Statistical Thinking & Data Analysis",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Intermediate",
+    "Foundation Module · Theory + Research + Practical Lab"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview"
+    },
+    {
+      "type": "p",
+      "text": "Statistical thinking is the foundation of data science. Before learning statistical formulas, writing Python code, building machine learning models, or interpreting visualizations, a data scientist must understand how to ask questions, collect evidence, reason about uncertainty, and determine whether conclusions are actually supported by data."
+    },
+    {
+      "type": "p",
+      "text": "Statistics is not simply the process of calculating averages, percentages, standard deviations, or probabilities. It is the scientific discipline of learning about the world through data."
+    },
+    {
+      "type": "p",
+      "text": "Consider a few questions:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Does spending more time studying improve examination performance?",
+        "Do students using an online learning platform achieve better results?",
+        "Which factors influence customer purchasing behaviour?",
+        "Does a new medicine improve patient recovery?",
+        "Can historical information predict whether a customer will leave a company?",
+        "Does a company's advertising campaign actually increase sales?"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "These are not merely mathematical questions. They require understanding the population being studied, the variables being measured, the way data was collected, the possibility of bias, and the limitations of the evidence."
+    },
+    {
+      "type": "p",
+      "text": "For example, suppose an online education platform reports: \"Students who spend more than three hours per day learning have examination scores 20% higher than other students.\" Does this demonstrate that studying for three hours causes higher examination scores? Not necessarily. Perhaps more motivated students both study longer and prepare better. Perhaps students with stronger previous academic performance spend more time on the platform. Perhaps the platform only measured students who completed their courses. The numbers might be correct, but the conclusion could still be misleading."
+    },
+    {
+      "type": "p",
+      "text": "The central objective of this module is to teach students how to think statistically before attempting to analyse data."
+    },
+    {
+      "type": "h3",
+      "text": "What Students Will Learn"
+    },
+    {
+      "type": "p",
+      "text": "By completing DS01, students should be able to:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Explain the meaning, purpose, and scope of statistics.",
+        "Understand the relationship between statistics, data science, and scientific research.",
+        "Formulate meaningful research questions that can be answered using data.",
+        "Identify populations, samples, and observational units.",
+        "Classify variables according to their types and measurement scales.",
+        "Distinguish descriptive, comparative, associational, causal, and predictive questions.",
+        "Explain the differences between observational and experimental studies.",
+        "Critically evaluate statistical claims and identify weaknesses in evidence.",
+        "Communicate conclusions without making unsupported statements.",
+        "Recognize uncertainty, variability, bias, and limitations in real-world datasets."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Fundamentals of Statistics",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2. Introduction to Statistics and Statistical Reasoning"
+        },
+        {
+          "type": "p",
+          "text": "**2.1 What is Statistics?**"
+        },
+        {
+          "type": "p",
+          "text": "Statistics is the science of collecting, organizing, analysing, interpreting, and communicating data to understand phenomena and make evidence-based decisions."
+        },
+        {
+          "type": "p",
+          "text": "A more important way to understand statistics is: Statistics allows us to learn about a larger population using available data while accounting for uncertainty and variation."
+        },
+        {
+          "type": "p",
+          "text": "Consider an example. A university has 25,000 students and wants to understand whether students are satisfied with its online learning infrastructure. Interviewing every student may require substantial time and resources. Instead, the university selects 1,000 students and collects information about:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Internet connectivity.",
+            "Learning platform performance.",
+            "Course completion.",
+            "Satisfaction levels.",
+            "Technical difficulties.",
+            "Learning experience."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The university then analyses these responses to understand the larger student population. This process is statistical reasoning: making conclusions about something larger than the data directly observed. However, the quality of those conclusions depends on how the students were selected, how the questions were designed, and how accurately the responses represent the larger population."
+        },
+        {
+          "type": "p",
+          "text": "**2.2 The Five Main Activities of Statistics**"
+        },
+        {
+          "type": "table",
+          "headers": ["Activity", "Description"],
+          "rows": [
+            ["Data Collection", "Obtaining information from surveys, experiments, sensors, databases, business transactions, or observations."],
+            ["Data Organization", "Structuring collected information into meaningful records, variables, categories, and datasets."],
+            ["Data Analysis", "Identifying patterns, variation, relationships, differences, and unusual observations."],
+            ["Data Interpretation", "Understanding what the analytical results mean in the context of the original problem."],
+            ["Decision-Making and Communication", "Presenting conclusions, explaining uncertainty, and supporting decisions with appropriate evidence."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These activities are interconnected. An interpretation may reveal that the original question was poorly formulated, requiring additional data collection or a revised analysis."
+        },
+        {
+          "type": "p",
+          "text": "**2.3 What is Statistical Reasoning?**"
+        },
+        {
+          "type": "p",
+          "text": "Statistical reasoning is the ability to use statistical concepts and evidence to understand data, evaluate claims, recognize uncertainty, and reach defensible conclusions. It is different from simply performing mathematical calculations."
+        },
+        {
+          "type": "table",
+          "headers": ["Student", "Study hours/day", "Examination score"],
+          "rows": [
+            ["A", "1", "45"],
+            ["B", "2", "55"],
+            ["C", "3", "65"],
+            ["D", "4", "75"],
+            ["E", "5", "85"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A mathematical observation is: the examination score increases as study hours increase in this small dataset. A statistical interpretation asks additional questions:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Are these students representative of the larger population?",
+            "Did they have similar previous academic performance?",
+            "Were examination conditions comparable?",
+            "Were the study hours measured accurately?",
+            "Are there other factors influencing examination scores?",
+            "Would the same pattern appear in another group?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mathematical calculation identifies a numerical result. Statistical reasoning evaluates what that result means and how much confidence we should place in it."
+        },
+        {
+          "type": "p",
+          "text": "**2.4 Five Fundamental Principles of Statistical Thinking**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Principle 1: Context matters. A number has little meaning without knowing what it represents (e.g., an average score of 75 depends on maximum marks, subject, sample size, difficulty, and scope).",
+            "Principle 2: Variability is everywhere. Different individuals, organizations, machines, experiments, and events produce different outcomes. Variation is normal and must be understood rather than ignored.",
+            "Principle 3: Data does not automatically establish truth. Datasets can contain missing observations, measurement errors, biased samples, duplicated records, and incorrectly collected information. More data does not automatically mean better evidence.",
+            "Principle 4: Conclusions involve uncertainty. A sample may not perfectly represent the population, and two samples from the same population may produce different results.",
+            "Principle 5: Evidence must match the question. A study designed to identify an association may not demonstrate causation; a dataset collected for prediction may not explain why an event occurred."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "3. Role of Statistics in Data Science and Scientific Research"
+        },
+        {
+          "type": "p",
+          "text": "Statistics plays a central role in data science because almost every data-driven application involves some form of uncertainty, variation, or decision-making."
+        },
+        {
+          "type": "p",
+          "text": "**3.1 Statistics in Data Science**"
+        },
+        {
+          "type": "p",
+          "text": "Data science combines statistics and mathematics, computer science and programming, data engineering, machine learning, domain-specific knowledge, and scientific and analytical reasoning. Consider a machine learning project predicting customer churn:"
+        },
+        {
+          "type": "table",
+          "headers": ["Problem", "Statistical contribution"],
+          "rows": [
+            ["Which variables should be investigated?", "Statistical question formulation"],
+            ["How representative is the customer dataset?", "Population and sampling concepts"],
+            ["Which factors vary across customers?", "Variability and data understanding"],
+            ["Are two customer characteristics related?", "Association and statistical reasoning"],
+            ["Is a variable measured correctly?", "Measurement theory"],
+            ["Are results reliable?", "Evidence evaluation and uncertainty"],
+            ["Can the model generalize?", "Understanding data representativeness and limitations"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Without statistical thinking, a machine learning model may produce impressive-looking results while making unreliable predictions in real-world situations."
+        },
+        {
+          "type": "p",
+          "text": "**3.2 Statistics and Machine Learning**"
+        },
+        {
+          "type": "table",
+          "headers": ["Statistics", "Machine Learning"],
+          "rows": [
+            ["Understanding populations and patterns", "Learning patterns from data"],
+            ["Estimating quantities and relationships", "Predicting outcomes"],
+            ["Quantifying uncertainty", "Evaluating predictive performance"],
+            ["Studying experimental evidence", "Optimizing model behaviour"],
+            ["Understanding assumptions", "Evaluating generalization"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These are differences in emphasis, not strict boundaries. For example, a healthcare researcher may want to understand which factors are associated with diabetes, while a machine learning engineer may want to predict which patients have a higher probability of developing diabetes."
+        },
+        {
+          "type": "p",
+          "text": "**3.3 Statistics in Scientific Research**"
+        },
+        {
+          "type": "p",
+          "text": "Scientific research uses statistics to investigate claims, test hypotheses, compare outcomes, and evaluate evidence. A pharmaceutical research team developing a new medicine will identify a medical problem, formulate a research question, define the target population, select participants, design a study, collect measurements, analyse data, interpret results, explain uncertainty and limitations, and communicate findings for scientific evaluation."
+        },
+        {
+          "type": "p",
+          "text": "**3.4 Applications Across Industries**"
+        },
+        {
+          "type": "table",
+          "headers": ["Industry", "Statistical Applications"],
+          "rows": [
+            ["Healthcare and Medicine", "Clinical trials, disease risk analysis, patient outcomes, treatment comparison, and public health research."],
+            ["Finance and Banking", "Credit-risk estimation, financial forecasting, customer segmentation, fraud analysis, and portfolio risk."],
+            ["Business and Retail", "Sales analysis, customer behaviour, inventory planning, pricing research, and marketing effectiveness."],
+            ["Environmental Science", "Climate research, pollution monitoring, rainfall patterns, biodiversity, and environmental risk assessment."],
+            ["Education", "Learning outcomes, student performance, dropout analysis, teaching effectiveness, and educational interventions."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Key understanding: Statistics is not limited to one profession. It is a general framework for reasoning with evidence."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Formulating Statistical Questions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "4. Statistical Questions and Problem Formulation"
+        },
+        {
+          "type": "p",
+          "text": "A data analysis project should not begin by immediately opening Excel, writing Python code, or building a dashboard. It should begin by identifying the problem."
+        },
+        {
+          "type": "p",
+          "text": "**4.1 What is a Statistical Question?**"
+        },
+        {
+          "type": "p",
+          "text": "A statistical question is a question that can be answered by collecting and analysing data and that anticipates variability in the observations. For example, \"What is the examination score of Student A?\" is non-statistical because it asks for one specific value, whereas \"What factors are associated with examination performance among undergraduate students?\" is statistical because it requires information from multiple students and recognizes variation across observations."
+        },
+        {
+          "type": "p",
+          "text": "**4.2 Statistical Questions vs Non-Statistical Questions**"
+        },
+        {
+          "type": "table",
+          "headers": ["Question", "Classification", "Reason"],
+          "rows": [
+            ["What is the population of a particular city today?", "Usually non-statistical", "Requests a particular fact"],
+            ["What is the average commuting time of employees in this company?", "Statistical", "Requires measurements across employees"],
+            ["Did Student A score 80 marks?", "Non-statistical", "One specific observation"],
+            ["How do examination scores vary across universities?", "Statistical", "Requires multiple observations"],
+            ["Which customers will purchase next month?", "Predictive statistical question", "Requires historical data and prediction"],
+            ["Does an advertising campaign increase sales?", "Causal statistical question", "Requires evidence about the campaign's effect"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**4.3 The Process of Formulating a Research Problem**"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Identify the real-world problem — Example: An online learning platform has a high student dropout rate.",
+            "Identify the knowledge gap — The organization does not know which student characteristics are associated with course discontinuation.",
+            "Identify the target population — Students enrolled in the platform's courses during a defined period.",
+            "Identify relevant variables — Study activity, course type, prior experience, interruptions, and course completion status.",
+            "Formulate an answerable question — Which recorded student characteristics are associated with course completion?",
+            "Determine the required evidence — Establish which records are needed, how they were generated, and whether they are sufficiently complete and reliable."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**4.4 Characteristics of a Good Statistical Question**"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "A defined population — Who or what is being studied (e.g., undergraduate engineering students in India).",
+            "Defined variables — Which characteristics or outcomes will be measured (e.g., study time, attendance, examination score).",
+            "A measurable outcome — Answerable using observable or measurable information.",
+            "A clear context — The time period, geographical setting, and conditions are understood.",
+            "Appropriate scope — Does not claim more than the available data can support.",
+            "A suitable research design — The method used to collect data must match the question."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**4.5 Transforming Weak Questions into Strong Questions**"
+        },
+        {
+          "type": "table",
+          "headers": ["Weak question", "Improved statistical question"],
+          "rows": [
+            ["Are students good at programming?", "How do programming assessment scores vary among first-year computer science students?"],
+            ["Is online learning better?", "How do learning outcomes compare between students in online and classroom-based courses?"],
+            ["Do customers like a product?", "What proportion of surveyed customers report satisfaction with the product?"],
+            ["Does exercise help people?", "Is weekly exercise duration associated with measured cardiovascular fitness?"],
+            ["Is advertising successful?", "Does exposure to the advertising campaign increase the probability of purchasing the product?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**4.6 The PPDAC Statistical Investigation Framework**"
+        },
+        {
+          "type": "table",
+          "headers": ["Stage", "Focus"],
+          "rows": [
+            ["01 — Problem", "Define the research problem and the question to answer."],
+            ["02 — Plan", "Select the population, variables, study design, and data collection strategy."],
+            ["03 — Data", "Collect or obtain suitable observations."],
+            ["04 — Analysis", "Examine the data using appropriate statistical methods."],
+            ["05 — Conclusion", "Interpret the findings, communicate uncertainty, and answer the original question."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These stages form an iterative investigative process, not a rigid one-way pipeline. If the conclusion identifies a measurement problem, the researcher may return to revise the data collection plan."
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Population, Sample and Observational Units",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "5. Population, Sample and Observational Units"
+        },
+        {
+          "type": "p",
+          "text": "**5.1 Population**"
+        },
+        {
+          "type": "p",
+          "text": "A population is the complete set of individuals, objects, events, or units that a research question is intended to describe or study. A population does not have to consist of people — it could include all registered university students, all bank transactions, all manufactured vehicles in a year, all retail orders, all power grid readings, or all patients diagnosed with a condition."
+        },
+        {
+          "type": "p",
+          "text": "**5.2 Types of Population**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Finite population: A population containing a fixed, countable number of units within a defined scope (e.g., all 20,000 students enrolled at a university on a specified date).",
+            "Conceptual or very large population: A population representing a broader set of possible observations or events (e.g., all future transactions a banking system might process under specified conditions)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**5.3 Sample**"
+        },
+        {
+          "type": "p",
+          "text": "A sample is a subset of the population selected for observation or analysis (for example, 500 students selected from 20,000 enrolled students). The objective is to use the sample to learn about the population, which requires appropriate selection and measurement processes."
+        },
+        {
+          "type": "p",
+          "text": "**5.4 Census vs Sample Survey**"
+        },
+        {
+          "type": "table",
+          "headers": ["Approach", "Advantages", "Limitations"],
+          "rows": [
+            ["Census (every unit in target population)", "Covers entire defined population; no sampling error if all units respond accurately; detailed subgroup info.", "Expensive and time-consuming; difficult for large/changing populations; still vulnerable to measurement error and non-response."],
+            ["Sample Survey (subset of population)", "Cheaper, faster, easier to manage; produces useful estimates when properly designed.", "Sampling variability; possible selection bias; some population groups may be underrepresented."]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Important: A census is not automatically free from bias. If some individuals do not respond, the resulting data may still be unrepresentative."
+        },
+        {
+          "type": "p",
+          "text": "**5.5 Observational Unit**"
+        },
+        {
+          "type": "p",
+          "text": "An observational unit is the individual entity or object on which information is collected — the basic unit represented by an observation (row) in a dataset."
+        },
+        {
+          "type": "table",
+          "headers": ["Student ID", "Age", "Attendance", "Study hours", "Score"],
+          "rows": [
+            ["S001", "19", "85%", "3", "78"],
+            ["S002", "20", "92%", "4", "87"],
+            ["S003", "18", "76%", "2", "68"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**5.6 Observational Units Across Different Industries**"
+        },
+        {
+          "type": "table",
+          "headers": ["Dataset", "Observational unit"],
+          "rows": [
+            ["Student performance", "Individual student"],
+            ["Banking transaction records", "Individual transaction"],
+            ["Hospital patient data", "Individual patient or patient visit, depending on design"],
+            ["Retail sales", "Individual order or sales transaction"],
+            ["Weather data", "A location-time measurement"],
+            ["Manufacturing quality", "Individual product or inspection event"],
+            ["Website analytics", "A user, session, page view, or event, depending on the dataset"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "One customer may generate 200 transactions: a transaction-level dataset contains 200 transaction observations, not 200 distinct customers."
+        },
+        {
+          "type": "p",
+          "text": "**5.7 Sampling Frame vs Target Population**"
+        },
+        {
+          "type": "p",
+          "text": "Target population is the complete group the research intends to understand. Sampling frame is the actual list or system from which the sample is selected. If a researcher wants to study all undergraduate students in a state but obtains email addresses only from three universities, that creates a coverage problem."
+        },
+        {
+          "type": "p",
+          "text": "**5.8 Why Sample Selection Matters**"
+        },
+        {
+          "type": "p",
+          "text": "Sending a survey only to students actively using an online portal overrepresents engaged students, whereas randomly selecting from the complete university enrolment register is potentially more representative. A large sample does not automatically guarantee a representative sample."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Understanding Variables and Measurement",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "6. Types of Variables and Measurement Scales"
+        },
+        {
+          "type": "p",
+          "text": "**6.1 What is a Variable?**"
+        },
+        {
+          "type": "p",
+          "text": "A variable is a characteristic, property, or attribute that can take different values across observational units (e.g., Age, Gender, Department, Study hours, Examination score)."
+        },
+        {
+          "type": "p",
+          "text": "**6.2 Main Classification of Variables**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Categorical Variables: Represent groups, labels, or categories — divided into Nominal and Ordinal.",
+            "Numerical Variables: Represent measurable quantities or counts — divided into Discrete and Continuous."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.3 Categorical Variables**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A. Nominal Variables: Categories without a natural ranking or order (e.g., Department, Payment method, Blood group, Course completion). Even if encoded numerically (1, 2, 3), the numbers are identifiers, not quantities.",
+            "B. Ordinal Variables: Categories with a meaningful order or ranking, where differences between adjacent categories are not necessarily equal (e.g., Customer satisfaction, Education level, Product quality ratings, Hotel star ratings). Individual Likert-scale responses are ordinal."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.4 Numerical Variables**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A. Discrete Variables: Distinct, countable values, commonly non-negative integer counts (e.g., number of students, orders, website visits, failed login attempts, products sold).",
+            "B. Continuous Variables: Measurements that can theoretically take any value within a specified range (e.g., height, weight, temperature, time, distance, revenue)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**6.5 Discrete vs Continuous Variables**"
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Discrete", "Continuous"],
+          "rows": [
+            ["Meaning", "Countable quantities", "Measurable quantities"],
+            ["Values", "Distinct possible values", "Any value in an interval"],
+            ["Decimals", "Usually not meaningful for individual counts", "Often meaningful"],
+            ["Examples", "Students, transactions, products", "Height, time, temperature"],
+            ["Typical data source", "Counting", "Measurement"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Subtlety: A variable's observed values do not always reveal its true measurement type (e.g., age recorded in completed years looks discrete, while actual elapsed age is continuous)."
+        },
+        {
+          "type": "h3",
+          "text": "7. Measurement Scales: Nominal, Ordinal, Interval and Ratio"
+        },
+        {
+          "type": "p",
+          "text": "Measurement scales determine what comparisons, arithmetic operations, and statistical interpretations are meaningful:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "7.1 Nominal Scale: Classifies observations into distinct categories without order. Meaningful: identify categories, count frequencies, find mode. Not meaningful: adding names or averaging codes.",
+            "7.2 Ordinal Scale: Ordered categories without guaranteed equal intervals. Meaningful: ranking, comparing higher/lower, frequencies, median.",
+            "7.3 Interval Scale: Ordered numerical values with equal differences between adjacent units, but no meaningful absolute zero (e.g., Celsius, Fahrenheit, calendar years). Differences are meaningful, ratios generally are not (20°C is not twice as hot as 10°C).",
+            "7.4 Ratio Scale: Ordered values, equal intervals, and a meaningful absolute zero indicating absence of the quantity (e.g., weight, distance, height, duration, transactions, revenue, Kelvin). Both differences and ratios are meaningful."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Property", "Nominal", "Ordinal", "Interval", "Ratio"],
+          "rows": [
+            ["Categories", "Yes", "Yes", "No", "No"],
+            ["Meaningful order", "No", "Yes", "Yes", "Yes"],
+            ["Equal intervals", "No", "Not guaranteed", "Yes", "Yes"],
+            ["True zero", "No", "No", "No", "Yes"],
+            ["Meaningful ratios", "No", "No", "No", "Yes"],
+            ["Example", "Blood group", "Satisfaction level", "Celsius", "Weight"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Common mistake: Assuming every variable stored as a number is numerical in a statistical sense (e.g., Employee ID 1024 is not twice Employee ID 512)."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Types of Statistical Questions",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "8. Descriptive, Comparative, Associational, Causal and Predictive Questions"
+        },
+        {
+          "type": "p",
+          "text": "Different research objectives require different types of statistical questions and evidence:"
+        },
+        {
+          "type": "table",
+          "headers": ["Question type", "Primary objective", "Example"],
+          "rows": [
+            ["Descriptive", "Describe characteristics of a dataset or population", "What percentage of students complete a course?"],
+            ["Comparative", "Compare two or more groups, conditions, or periods", "Do online and classroom students have different scores?"],
+            ["Associational", "Investigate whether two or more variables are related", "Is study time associated with performance?"],
+            ["Causal", "Investigate whether changing one variable produces a change in another", "Does additional tutoring improve scores?"],
+            ["Predictive", "Estimate an unknown or future outcome using available information", "Which students are likely to discontinue?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**8.8 Important Distinction: Association, Prediction and Causation**"
+        },
+        {
+          "type": "p",
+          "text": "Ice cream sales and swimming-related accidents both increase during summer. There is an association between them, but buying ice cream does not cause swimming accidents — warmer weather is a potential confounding factor influencing both. Similarly, a variable may predict an outcome without causing it, and observing an association alone does not establish causation."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Observational Studies and Experimental Studies",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9. Observational Studies vs Experimental Studies"
+        },
+        {
+          "type": "p",
+          "text": "**9.1–9.3 Observational Studies**"
+        },
+        {
+          "type": "p",
+          "text": "An observational study observes and records information about individuals, groups, or events without deliberately assigning the exposure or treatment. Three common designs are:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A. Cross-sectional studies: Collect information at a particular point in time (a snapshot). Limitation: may not establish which event happened first.",
+            "B. Cohort or longitudinal studies: Follow individuals or units over time with repeated measurements. Establishes temporal ordering, though expensive and prone to dropout.",
+            "C. Case-control studies: Start by identifying cases (experienced outcome) and controls (did not), then examine previous exposures. Useful for uncommon outcomes."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**9.4–9.6 Experimental Studies & Random Assignment**"
+        },
+        {
+          "type": "p",
+          "text": "An experimental study deliberately introduces or assigns an intervention, treatment, or condition and observes its effect. Core components: Experimental units, Treatment, Control group, Outcome variable, Random assignment, and Replication. Random assignment allocates participants using chance, balancing both known and unknown characteristics across groups on average."
+        },
+        {
+          "type": "p",
+          "text": "**9.7 Random Sampling vs Random Assignment**"
+        },
+        {
+          "type": "table",
+          "headers": ["Random sampling", "Random assignment"],
+          "rows": [
+            ["Used to select participants from a population", "Used to allocate participants to conditions"],
+            ["Primarily supports population representation and generalization", "Primarily supports causal comparisons"],
+            ["Happens during participant selection", "Happens during experimental design"],
+            ["Helps address selection mechanisms", "Helps address systematic group differences"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**9.8 A/B Testing as a Practical Experiment**"
+        },
+        {
+          "type": "p",
+          "text": "In A/B testing, eligible website visitors are randomly assigned to Version A (existing design) or Version B (new design) under comparable conditions, and purchase conversion outcomes are compared."
+        },
+        {
+          "type": "p",
+          "text": "**9.9 Observational vs Experimental Studies — Full Comparison**"
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Observational", "Experimental"],
+          "rows": [
+            ["Researcher observes naturally occurring conditions", "Yes", "Not the main approach"],
+            ["Researcher assigns treatment", "No", "Yes"],
+            ["Intervention controlled by researcher", "No", "Yes"],
+            ["Useful for identifying associations", "Yes", "Yes"],
+            ["Can support causal conclusions", "Under suitable assumptions", "Often provides stronger causal evidence"],
+            ["Practical and ethical constraints", "Often easier for naturally occurring exposures", "Can be difficult or unethical for some interventions"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**9.10 Can Observational Studies Establish Causation?**"
+        },
+        {
+          "type": "p",
+          "text": "Observational studies can contribute to causal inference when randomized experiments are impossible or unethical, using methods such as matching, regression adjustment, difference-in-differences, instrumental variables, regression discontinuity, and propensity score methods under specific assumptions. The method of data collection determines the strength and scope of the conclusions that can be drawn."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Evaluating Statistical Claims and Evidence",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "10. Statistical Claims, Evidence and Limitations"
+        },
+        {
+          "type": "p",
+          "text": "A statistical claim is a statement about a population, group, relationship, difference, pattern, or outcome that can be investigated using data. Every claim should be evaluated across three components: 01 — Claim (what is stated), 02 — Evidence (dataset, sample, design, measurements), and 03 — Reasoning (does evidence justify the claim?)."
+        },
+        {
+          "type": "h3",
+          "text": "11. Sources of Bias and Errors in Statistical Studies"
+        },
+        {
+          "type": "p",
+          "text": "Bias is a systematic problem in the way observations are selected, measured, recorded, or analysed that can distort the results:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Selection Bias: The selection process produces a sample that systematically differs from the target population.",
+            "Non-response Bias: Selected individuals who do not respond differ systematically from respondents.",
+            "Measurement Bias: The measurement process systematically produces inaccurate values.",
+            "Response Bias: Participants provide answers that do not reflect their actual beliefs or behaviour.",
+            "Survivorship Bias: Analysis focuses on observations that remain visible while ignoring those that disappeared or failed.",
+            "Recall Bias: Participants do not accurately remember past events or experiences.",
+            "Publication Bias: Studies with positive or statistically significant results are more likely to be published than null findings."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**11.3–11.5 Confounding, Missing Data, and Error Types**"
+        },
+        {
+          "type": "p",
+          "text": "A confounding variable is related to both the explanatory variable and the outcome, distorting an observed association (e.g., longer working hours causing both higher coffee consumption and more completed tasks). Random error arises from unpredictable variation and can often be reduced by more observations; systematic error produces a consistent distortion that increasing sample size alone cannot fix."
+        },
+        {
+          "type": "h3",
+          "text": "12. Understanding the Limitations of Statistical Evidence"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sample Limitations: Avoid generalizing from a narrow sample (e.g., one university) to a much broader population.",
+            "Time Limitations: Results from one period (e.g., exam week or festive season) may not generalize to other periods.",
+            "Measurement Limitations: A recorded metric (e.g., open browser tab time) may imperfectly represent the target concept (actual learning).",
+            "Study Design Limitations: Observational designs may show association without proving causation.",
+            "Data Quality Limitations: Duplicate records, missing data, inconsistent definitions, and incomplete coverage.",
+            "Statistical vs Practical Significance: A tiny difference (e.g., 0.2 marks out of 100) may be statistically detectable in a huge sample without being practically meaningful.",
+            "Generalization and Reproducibility: Findings should be evaluated in context and be reproducible."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "13. Responsible and Ethical Use of Statistical Data"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Privacy: Handle personal information under applicable privacy laws and safeguards.",
+            "Informed consent: Inform participants how their data will be collected and used.",
+            "Transparency: Explain data sources and measurement methods.",
+            "Fairness: Examine data and models for biases disadvantaging particular groups.",
+            "Honest communication: Do not selectively present results to create misleading impressions.",
+            "Reproducibility: Document methods and decisions for verification."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Integrated Real-World Case Study",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "14. Case Study: Investigating Student Learning Performance"
+        },
+        {
+          "type": "p",
+          "text": "A university operates an online learning platform with 10,000 enrolled students and wants to understand why some students perform well while others discontinue their courses. The research team selects 2,000 students."
+        },
+        {
+          "type": "table",
+          "headers": ["Variable", "Variable type", "Measurement scale"],
+          "rows": [
+            ["Student ID", "Identifier", "Nominal"],
+            ["Age", "Numerical (continuous if measured precisely)", "Ratio"],
+            ["Department", "Categorical", "Nominal"],
+            ["Learning format", "Categorical", "Nominal"],
+            ["Study hours", "Numerical, continuous", "Ratio"],
+            ["Attendance percentage", "Numerical", "Ratio"],
+            ["Previous score", "Numerical", "Usually treated as interval"],
+            ["Current score", "Numerical", "Usually treated as interval"],
+            ["Course status", "Categorical", "Nominal"],
+            ["Satisfaction rating", "Categorical", "Ordinal"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**14.5 Formulate Five Different Research Questions**"
+        },
+        {
+          "type": "table",
+          "headers": ["Research type", "Research question"],
+          "rows": [
+            ["Descriptive", "What proportion of students complete their courses?"],
+            ["Comparative", "Do online and classroom students have different examination outcomes?"],
+            ["Associational", "Is weekly study time associated with current examination performance?"],
+            ["Causal", "Does introducing an additional tutoring programme improve examination performance?"],
+            ["Predictive", "Which enrolled students are likely to discontinue their courses?"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**14.8 Final Research Report Structure**"
+        },
+        {
+          "type": "p",
+          "text": "A complete report documents: Research objective, Population, Sample, Observational unit, Variables, Measurement scales, Research design, Evidence, Findings, Limitations, Conclusion, and Recommendations."
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "badge": "Part 9",
+      "title": "PART 9 — Practical Laboratory",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "15. Lab 01: Design a Statistical Investigation"
+        },
+        {
+          "type": "p",
+          "text": "Scenario: An online education company has 5,000 enrolled students and wants to understand why some students complete their courses while others discontinue. Available fields: Student ID, Age, Course category, Weekly study time, Number of learning sessions, Attendance percentage, Previous examination score, Current examination score, Course completion status, Student satisfaction rating."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Task 1 — Problem formulation: Write a clear research problem explaining what the company wants to investigate.",
+            "Task 2 — Population identification: Identify target population, accessible population, sampling frame, and sample.",
+            "Task 3 — Observational unit: Explain what one observation represents.",
+            "Task 4 — Variable classification: Classify all ten variables (categorical/numerical, measurement scale, discrete/continuous).",
+            "Task 5 — Question development: Create one descriptive, comparative, associational, causal, and predictive question.",
+            "Task 6 — Study design: Explain how to investigate whether additional tutoring improves scores (observational vs experimental).",
+            "Task 7 — Evidence limitations: Identify at least five potential limitations of the collected dataset."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "16. Lab 02: Statistical Claim Investigation"
+        },
+        {
+          "type": "p",
+          "text": "Scenario: A technology company publishes: \"Our employees who work remotely are 35% more productive than employees working from the office.\""
+        },
+        {
+          "type": "table",
+          "headers": ["Characteristic", "Remote employees", "Office employees"],
+          "rows": [
+            ["Employees surveyed", "200", "200"],
+            ["Average tasks completed/day", "42", "31"],
+            ["Average working hours/day", "9", "8"],
+            ["Average experience (years)", "6", "4"],
+            ["Employee satisfaction", "4.4/5", "3.8/5"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tasks: Identify and classify the claim, define population/sample and variables/scales, calculate the observed percentage difference ((42 - 31) / 31 = 35.48%), explain why this does not establish causation, identify confounding variables (working hours, experience), recommend an improved research design, and write a balanced conclusion."
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "badge": "Part 10",
+      "title": "PART 10 — Assignment and Assessment",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "17. University-Level Assignment"
+        },
+        {
+          "type": "p",
+          "text": "Assignment Title: Developing a Statistical Research Framework for a Real-World Problem. Select one industry (Healthcare, Banking, Education, E-commerce, Manufacturing, Transportation, Environmental science, or Information technology) and prepare a research proposal covering Sections A–H (100 marks total)."
+        },
+        {
+          "type": "table",
+          "headers": ["Assessment component", "Marks"],
+          "rows": [
+            ["Research problem formulation", "10"],
+            ["Population and sampling concepts", "15"],
+            ["Observational unit identification", "10"],
+            ["Variable classification", "15"],
+            ["Question formulation", "15"],
+            ["Study design selection", "15"],
+            ["Evidence and limitation analysis", "15"],
+            ["Professional communication", "5"],
+            ["Total", "100"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "18. Knowledge Assessment"
+        },
+        {
+          "type": "p",
+          "text": "Use the Interactive Workbenches & Assessment tab to complete the 12-question DS01 Knowledge Assessment, the 6-question Variable Type Quick Practice, the PPDAC & Question-Type explorers, and the Practical Lab checklists."
+        }
+      ]
+    },
+    {
+      "id": "part-11",
+      "badge": "Part 11",
+      "title": "PART 11 — Module Revision & Resources",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "19. Key Concepts to Remember"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Essential understanding"],
+          "rows": [
+            ["Statistics", "Learning from data while accounting for uncertainty"],
+            ["Statistical reasoning", "Interpreting evidence rather than simply calculating numbers"],
+            ["Population", "Complete target group"],
+            ["Sample", "Selected subset of the population"],
+            ["Observational unit", "Entity on which information is collected"],
+            ["Variable", "Characteristic that can take different values"],
+            ["Nominal / Ordinal", "Categories without order / Ordered categories"],
+            ["Interval / Ratio", "Equal intervals without true zero / Equal intervals with true zero"],
+            ["Observational vs Experimental", "Naturally occurring conditions vs deliberately assigned interventions"],
+            ["Bias & Confounding", "Systematic distortion of evidence & third variable distorting a relationship"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "20. Important Terminology"
+        },
+        {
+          "type": "p",
+          "text": "Statistical population, Target population, Accessible population, Sampling frame, Sample, Census, Observational unit, Experimental unit, Variable, Categorical variable, Numerical variable, Discrete variable, Continuous variable, Nominal/Ordinal/Interval/Ratio measurement, Research question, Statistical claim, Statistical evidence, Variability, Uncertainty, Statistical bias, Selection bias, Non-response bias, Measurement bias, Confounding variable, Observational study, Experimental study, Random assignment, Random sampling, Descriptive/Comparative/Associational/Causal/Predictive analysis, Generalizability, Reproducibility."
+        },
+        {
+          "type": "h3",
+          "text": "22. Recommended Academic Learning Resources"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "American Statistical Association — 2026 GAISE College Report (asacollegegaise.org)",
+            "Stanford University — Introduction to Statistics (STATS 60)",
+            "MIT OpenCourseWare — Statistical Thinking and Data Analysis (15.075J)",
+            "Stanford University — STATS 305C"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "23. Connection to the Next Module"
+        },
+        {
+          "type": "p",
+          "text": "Completed foundation: DS01 — Statistical Thinking & Data Analysis. Next Module (Phase 1): DS02 — Data Types, Data Structure & Statistical Data Representation. Final takeaway: A good data scientist does not begin by asking which statistical formula or machine learning algorithm to use — they begin by understanding the problem, defining the population, identifying the variables, determining how the evidence was collected, and deciding what conclusions the evidence can legitimately support."
+        }
+      ]
+    }
+  ]
+}

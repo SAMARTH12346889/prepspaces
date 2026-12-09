@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainDAOsGovernance.jsx
 import React, { useState, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import { Link } from "react-router-dom";
 import {
@@ -3290,7 +3291,7 @@ contract DAOTreasury is Ownable {
                       <ChevronDown className={`w-5 h-5 text-neutral-500 transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-5 border-t border-neutral-100 bg-neutral-50/50 space-y-4 text-xs font-mono">
                         <div className="p-4 rounded-xl bg-white border border-neutral-200">
                           <strong className="text-neutral-900 block mb-1">Problem Statement:</strong>
@@ -3319,7 +3320,7 @@ contract DAOTreasury is Ownable {
                           Final Result: {problem.finalAnswer}
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}
@@ -3328,13 +3329,13 @@ contract DAOTreasury is Ownable {
             {/* Official Answer Key Summary Table */}
             <div className="space-y-3 pt-4">
               <h3 className="text-base font-bold text-neutral-900 font-mono">Official Numerical Answer Key</h3>
-              <div className="overflow-x-auto rounded-xl border border-neutral-200">
+              <div className="overflow-x-auto rounded-xl border border-neutral-200" tabIndex={0}>
                 <table className="w-full text-left text-xs font-mono">
                   <thead className="bg-neutral-100 border-b border-neutral-200 text-neutral-800">
                     <tr>
-                      <th className="p-3">Problem</th>
-                      <th className="p-3">Target Metric</th>
-                      <th className="p-3">Exact Derived Solution</th>
+                      <th scope="col" className="p-3">Problem</th>
+                      <th scope="col" className="p-3">Target Metric</th>
+                      <th scope="col" className="p-3">Exact Derived Solution</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-200 bg-white">
@@ -3424,7 +3425,7 @@ contract DAOTreasury is Ownable {
                       <ChevronDown className={`w-5 h-5 text-neutral-500 transition-transform duration-200 shrink-0 mt-1 ${isExpanded ? "rotate-180" : ""}`} />
                     </button>
 
-                    {isExpanded && (
+                    <AccordionPanel isOpen={Boolean(isExpanded)}>
                       <div className="p-5 border-t border-neutral-100 bg-neutral-50/50 space-y-4 text-xs font-mono">
                         <div>
                           <strong className="text-neutral-900 block mb-1">Architectural Model Answer:</strong>
@@ -3436,7 +3437,7 @@ contract DAOTreasury is Ownable {
                           Key Architectural Takeaway: {item.takeaway}
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })}

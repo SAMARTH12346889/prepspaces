@@ -2020,7 +2020,7 @@ if __name__ == "__main__":
                     <span className="block text-[11px] text-stone-500 mt-0.5">24 Modules · Cryptography & Defense</span>
                   </a>
                   <a
-                    href="/courses/artificial-intelligence"
+                    href="/learning/ai"
                     className="p-3 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-white hover:border-amber-300 transition-all group"
                   >
                     <span className="block text-xs font-bold text-stone-900 group-hover:text-orange-600">AI Engineering</span>

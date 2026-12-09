@@ -96,10 +96,10 @@ async function runPlaywrightE2E() {
     assert(echoPage.url().includes("/login"), "Unauthenticated /interview/results redirected to /login");
 
     await echoPage.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });
-    await echoPage.getByRole("button", { name: /Start Interview Now/i }).waitFor({ timeout: 15000 });
+    await echoPage.getByRole("button", { name: /Use text instead/i }).waitFor({ timeout: 15000 });
     assert(!echoPage.url().includes("/login"), "Guest can open /interview preflight without forced pre-login wall");
 
-    await echoPage.getByRole("button", { name: /Start Interview Now/i }).click();
+    await echoPage.getByRole("button", { name: /Use text instead/i }).click();
     await echoPage.locator('[data-testid="active-question-text"]').waitFor({ timeout: 15000 });
 
     const echoQuestionText = (await echoPage.locator('[data-testid="active-question-text"]').textContent()) || "";
@@ -128,8 +128,8 @@ async function runPlaywrightE2E() {
     page.on("pageerror", (err) => consoleErrors.push(err.message));
 
     await page.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: /Start Interview Now/i }).waitFor({ timeout: 15000 });
-    await page.getByRole("button", { name: /Start Interview Now/i }).click();
+    await page.getByRole("button", { name: /Use text instead/i }).waitFor({ timeout: 15000 });
+    await page.getByRole("button", { name: /Use text instead/i }).click();
     await page.locator('[data-testid="active-question-text"]').waitFor({ timeout: 15000 });
 
     const q1Text = (await page.locator('[data-testid="active-question-text"]').textContent())?.trim() || "";
@@ -175,17 +175,26 @@ async function runPlaywrightE2E() {
       (await page.locator('[data-testid="active-question-progress"]').textContent().catch(() => ""))?.trim() || "";
     const q2InitialText = (await page.locator('[data-testid="active-question-text"]').textContent())?.trim() || "";
     assert(
-      progressTextAfterMigrate.includes("Q2 / 7") && q2InitialText !== q1Text,
-      `Authenticated candidate automatically resumed at Q2 / 7 after guest session migration (progress='${progressTextAfterMigrate}')`
+      progressTextAfterMigrate.includes("Q2 / ") && q2InitialText !== q1Text,
+      `Authenticated candidate automatically resumed at Q2 after guest session migration (progress='${progressTextAfterMigrate}')`
     );
 
-    // Complete remaining questions Q2..Q7 (verifying live follow-up badge & code answer handling)
+    // Complete remaining sprint questions (verifying live follow-up badge, Keep going +2 extend, & code answer handling)
     let sawLiveFollowUp = false;
+    let sawSprintMilestone = false;
     let codeAnswerInjected = false;
     let step = 0;
 
     while (step < 14 && !page.url().includes("/interview/results")) {
       step++;
+      const keepGoingBtn = page.getByRole("button", { name: /Keep going/i });
+      if (await keepGoingBtn.isVisible().catch(() => false)) {
+        sawSprintMilestone = true;
+        await keepGoingBtn.click();
+        await page.locator('[data-testid="active-question-text"]').waitFor({ timeout: 15000 });
+        continue;
+      }
+
       const currentH1 = (await page.locator('[data-testid="active-question-text"]').textContent().catch(() => ""))?.trim() || "";
       const isFollowUpNow = await page.locator('[data-testid="live-followup-badge"]').isVisible().catch(() => false);
       if (isFollowUpNow) sawLiveFollowUp = true;
@@ -212,6 +221,7 @@ async function runPlaywrightE2E() {
       await page.waitForFunction(
         ({ prevH1, wasFu }) => {
           if (window.location.pathname.includes("/interview/results")) return true;
+          if (document.body.innerText.includes("3-Question Sprint Complete")) return true;
           const h1 = document.querySelector('[data-testid="active-question-text"]')?.textContent?.trim() || "";
           const hasFu = Boolean(document.querySelector('[data-testid="live-followup-badge"]'));
           return (h1 && h1 !== prevH1) || hasFu !== wasFu;
@@ -226,6 +236,7 @@ async function runPlaywrightE2E() {
     const reportIdMatch = reportUrl.match(/[?&]id=([^&]+)/);
     const aliceInterviewId = reportIdMatch ? decodeURIComponent(reportIdMatch[1]) : null;
     assert(Boolean(aliceInterviewId), `Interview completed and redirected to persisted report URL (${reportUrl})`);
+    assert(sawSprintMilestone, "3-Question Sprint milestone & Keep going (+2 questions) flow worked end-to-end");
     assert(sawLiveFollowUp, "Live follow-up question badge triggered during active authenticated interview");
 
     // Wait for report body render

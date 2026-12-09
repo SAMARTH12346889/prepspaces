@@ -1,4 +1,5 @@
 import useModuleContent from "../hooks/useModuleContent";
+import AccordionPanel from "./AccordionPanel";
 import ModuleLoadingSkeleton from "./ModuleLoadingSkeleton";
 import ModuleErrorState from "./ModuleErrorState";
 import React, { useState } from "react";
@@ -34,6 +35,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import ModuleNav from "./ModuleNav";
+import PracticeCTA from "./PracticeCTA";
 import {
   UrlShortenerDiagram,
   ChatMessageLifecycleDiagram,
@@ -1137,13 +1139,21 @@ return (
                       </div>
                     </button>
 
-                    {isExpanded && (
+                    <AccordionPanel isOpen={Boolean(isExpanded)}>
                       <div className="mt-4 pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
                         <div className="p-4 rounded-xl bg-[#faf8f4] border border-stone-200">
                           <p className="whitespace-pre-line">{item.a}</p>
                         </div>
                       </div>
-                    )}
+                    </AccordionPanel>
+                    <PracticeCTA
+                      topic="system-design"
+                      role="backend"
+                      question={item.q}
+                      ctaId={`module_q_systemdesigncasestudies_${item.id}`}
+                      variant="inline-question"
+                      label="Practice this question out loud with AI"
+                    />
                   </div>
                 );
               })}

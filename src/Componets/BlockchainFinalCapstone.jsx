@@ -1,5 +1,6 @@
 // projectx/src/Componets/BlockchainFinalCapstone.jsx
 import React, { useState, useMemo, useCallback } from "react";
+import AccordionPanel from "./AccordionPanel";
 import ModuleNav from "./ModuleNav";
 import { Link } from "react-router-dom";
 import {
@@ -2878,11 +2879,11 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
                         />
                       </div>
                     </button>
-                    {isOpen && (
+                    <AccordionPanel isOpen={Boolean(isOpen)}>
                       <div className="p-4 bg-white border-t border-[#e7e3da] text-xs sm:text-sm text-neutral-700 leading-relaxed whitespace-pre-line font-sans">
                         {item.answer}
                       </div>
-                    )}
+                    </AccordionPanel>
                   </div>
                 );
               })
@@ -3364,7 +3365,7 @@ assert(voterBallotsCast(voterAddress, electionId) <= 1);`}</pre>
           <span>Previous: Module 23 — Solana Development with Rust</span>
         </Link>
         <Link
-          to="/learning/blockchain"
+          to="/courses/blockchain"
           className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition font-bold"
         >
           <span className="text-orange-600 font-bold">Curriculum Complete: Master Overview</span>

@@ -1,0 +1,251 @@
+{
+  "moduleNumber": "05",
+  "title": "DS05 — Probability Theory & Random Variables",
+  "badges": [
+    "Phase 1 — Statistical Data Analysis",
+    "Beginner to Advanced",
+    "Core Mathematical Module · Theory + Bayes + Python Simulation Labs"
+  ],
+  "overview": [
+    {
+      "type": "h3",
+      "text": "1. Module Overview & Learning Objectives"
+    },
+    {
+      "type": "p",
+      "text": "Probability theory is one of the mathematical foundations of data science. It allows us to reason about uncertainty in datasets, estimate the likelihood of events, build predictive models, evaluate risks, and understand how machine learning algorithms make predictions (e.g., estimating fraud probability from transaction evidence)."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Explain the Kolmogorov axioms, construct sample spaces, and apply set operations and derived probability rules.",
+        "Apply the fundamental multiplication principle, factorials, permutations, and combinations.",
+        "Calculate conditional probabilities, distinguish independent from dependent events, and avoid confusing mutually exclusive with independent.",
+        "Apply Bayes' theorem (prior, likelihood, evidence, posterior) and understand the base-rate effect.",
+        "Define discrete, continuous, and mixed random variables; work with PMFs, PDFs, and CDFs.",
+        "Calculate expected values, variances, and standard deviations.",
+        "Construct and interpret joint, marginal, and conditional probability distributions, covariance, and correlation.",
+        "Recognize core probability distributions (Bernoulli, Binomial, Poisson, Uniform, Normal) and simulate probability via Python."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "part-1",
+      "badge": "Part 1",
+      "title": "PART 1 — Foundations, Axioms, Sample Spaces & Events",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "2–3. Probability, Kolmogorov Axioms & Derived Rules"
+        },
+        {
+          "type": "p",
+          "text": "Probability measures uncertainty on [0, 1] (0 = impossible, 1 = certain). Theoretical probability comes from a mathematical model (P(even on fair die) = 3/6 = 0.5), whereas experimental probability is observed relative frequency (520/1000 = 0.52), which approaches theoretical probability over many independent trials."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Axiom 1 (Non-negativity): P(A) ≥ 0.",
+            "Axiom 2 (Normalization): P(Ω) = 1.",
+            "Axiom 3 (Additivity): For mutually exclusive A and B, P(A ∪ B) = P(A) + P(B).",
+            "Complement: P(Aᶜ) = 1 − P(A). Addition (general): P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Union bound: P(A ∪ B) ≤ P(A) + P(B). Difference: P(A \\ B) = P(A) − P(A ∩ B)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "4–5. Sample Spaces & Events"
+        },
+        {
+          "type": "p",
+          "text": "A sample space Ω is the complete set of all possible outcomes (e.g., {1,2,3,4,5,6} for a die, {HH,HT,TH,TT} for two coins). An event is a subset of Ω (simple, compound, certain, impossible, complementary, mutually exclusive, exhaustive). Set operations: union A ∪ B, intersection A ∩ B, complement Aᶜ, difference A \\ B."
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "badge": "Part 2",
+      "title": "PART 2 — Counting, Permutations & Combinations",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "6–8. Multiplication Principle, Permutations & Combinations"
+        },
+        {
+          "type": "p",
+          "text": "Multiplication principle: m × n ways for independent stages (4 letters × 3 digits = 12 passwords). Factorial: n! = n × (n−1) × ... × 1 with 0! = 1."
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Permutations", "Combinations"],
+          "rows": [
+            ["Does order matter?", "Yes", "No"],
+            ["Formula (without repetition)", "ⁿP_r = n! / (n − r)!  (e.g., ⁵P₃ = 60)", "C(n, r) = n! / (r!(n − r)!)  (e.g., C(5,3) = 10)"],
+            ["Formula (with repetition)", "n^r  (e.g., 4-digit PIN = 10⁴ = 10,000)", "C(n + r − 1, r)"],
+            ["Typical use", "Rankings, scheduling, ordered positions", "Teams, sampling, feature subsets"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "badge": "Part 3",
+      "title": "PART 3 — Conditional Probability, Independence & Bayes' Theorem",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "9–11. Conditional Probability & Independence vs Dependence"
+        },
+        {
+          "type": "p",
+          "text": "Conditional probability P(A | B) = P(A ∩ B) / P(B). Out of 40 CS students, if 25 also study Math, P(Math | CS) = 25/40 = 0.625. Generally P(A | B) ≠ P(B | A). Events are independent iff P(A ∩ B) = P(A)P(B) (e.g., coin tosses); dependent when one alters the other (e.g., cards without replacement: 4/52 → 3/51). Mutually exclusive events with positive probabilities CANNOT be independent because P(A ∩ B) = 0 ≠ P(A)P(B)."
+        },
+        {
+          "type": "h3",
+          "text": "12. Bayes' Theorem & Base-Rate Effect"
+        },
+        {
+          "type": "p",
+          "text": "P(A | B) = [P(B | A) P(A)] / P(B), updating Prior P(A) via Likelihood P(B | A) and Evidence P(B) to obtain Posterior P(A | B). Worked medical example (1,000 people, 20% prevalence, 90% sensitivity, 10% false positive): True positives = 180, False positives = 80, Total positives = 260 → P(Disease | +) = 180/260 ≈ 69.23% (not 90%, illustrating the base-rate effect). Naive Bayes classifiers apply this with a conditional-independence assumption."
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "badge": "Part 4",
+      "title": "PART 4 — Random Variables, PMF, PDF, CDF, Expectation & Variance",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "13–17. Random Variables & Probability Functions"
+        },
+        {
+          "type": "table",
+          "headers": ["Property", "PMF (Discrete)", "PDF (Continuous)", "CDF (Both)"],
+          "rows": [
+            ["Notation", "p_X(x) = P(X = x)", "f_X(x) ≥ 0", "F_X(x) = P(X ≤ x)"],
+            ["Point probability", "Can be > 0", "P(X = a) = 0; P(a ≤ X ≤ b) = ∫_a^b f(x) dx", "Non-decreasing, right-continuous on [0, 1]"],
+            ["Normalization", "Σ p_X(x) = 1", "∫_{-∞}^{∞} f_X(x) dx = 1", "lim_{x→−∞} = 0, lim_{x→∞} = 1"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mixed random variables combine a point probability (e.g., immediate response = 0) with a continuous distribution over positive values."
+        },
+        {
+          "type": "h3",
+          "text": "18–20. Expected Value, Variance & Standard Deviation"
+        },
+        {
+          "type": "p",
+          "text": "Discrete E[X] = Σ x P(X = x); Continuous E[X] = ∫ x f_X(x) dx. Fair die E[X] = 3.5; business profit (₹1000×0.2 + ₹300×0.3 + ₹0×0.5) = ₹290. Variance Var(X) = E[(X − μ)²] = E[X²] − μ² (in squared units); Standard Deviation σ = √Var(X) (in original units)."
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "badge": "Part 5",
+      "title": "PART 5 — Joint, Marginal, Conditional Distributions & Independence",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "21–26. Joint Probability, Marginalization & Covariance"
+        },
+        {
+          "type": "p",
+          "text": "In the 1,000-customer ad-click table: P(Click, Purchase) = 0.12, P(Click, No Purchase) = 0.28 → marginal P(Click) = 0.40; P(No Click, Purchase) = 0.08 → marginal P(Purchase) = 0.20. Conditional: P(Purchase | Click) = 0.12/0.40 = 0.30 vs P(Purchase | No Click) = 0.08/0.60 ≈ 0.1333. Since 0.12 ≠ 0.40 × 0.20 = 0.08, Click and Purchase are dependent."
+        },
+        {
+          "type": "p",
+          "text": "For independent random variables, P(X=x, Y=y) = P(X=x)P(Y=y) for all pairs. Covariance Cov(X,Y) = E[(X − E[X])(Y − E[Y])] and Pearson correlation ρ_(X,Y) = Cov(X,Y) / (σ_X σ_Y) ∈ [−1, +1] measure linear association (zero covariance does not imply independence)."
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "badge": "Part 6",
+      "title": "PART 6 — Common Probability Distributions & Data Science Applications",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "27. Core Discrete & Continuous Distributions"
+        },
+        {
+          "type": "table",
+          "headers": ["Distribution", "Type", "Parameters & Mean / Variance", "Common application"],
+          "rows": [
+            ["Bernoulli", "Discrete", "p; E[X]=p, Var(X)=p(1−p)", "Single success/failure (conversion, pass/fail)"],
+            ["Binomial", "Discrete", "n, p; E[X]=np, Var(X)=np(1−p)", "Number of successes in n independent trials"],
+            ["Poisson", "Discrete", "λ; E[X]=λ, Var(X)=λ", "Event counts over fixed interval (arrivals, errors)"],
+            ["Uniform [a,b]", "Continuous", "a, b; E[X]=(a+b)/2, Var(X)=(b−a)²/12", "Equal density across an interval"],
+            ["Normal", "Continuous", "μ, σ²; symmetric bell-shaped", "Measurement errors, sampling distributions"]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**28. Data Science Applications:** Classification (predicted probabilities & probability calibration), recommendation systems P(User clicks | Behaviour), business demand forecasting, and quantitative risk analysis (probability × impact)."
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "badge": "Part 7",
+      "title": "PART 7 — Python Simulation Labs (Labs 1–3)",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "29–31. Monte Carlo Probability, Bayes' Theorem & Joint Table Analysis"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "text": "import random, numpy as np\nrandom.seed(42)\n\n# Lab 1: Die roll simulation\ntrials = 100_000\nsuccesses = sum(1 for _ in range(trials) if random.randint(1, 6) == 4)\nprint(\"Estimated P(4):\", successes / trials, \"Theoretical:\", 1 / 6)\n\n# Lab 2: Bayes' Theorem simulation (prevalence=0.20, sens=0.90, fpr=0.10)\ntrue_pos = total_pos = 0\nfor _ in range(200_000):\n    cond = random.random() < 0.20\n    pos = random.random() < (0.90 if cond else 0.10)\n    if pos:\n        total_pos += 1\n        if cond: true_pos += 1\nprint(\"Estimated P(Disease|+):\", true_pos / total_pos)\n\n# Lab 3: Joint Probability Table\njoint = np.array([[0.12, 0.28], [0.08, 0.52]])\np_click, p_purchase = joint[0, :].sum(), joint[:, 0].sum()\nprint(\"P(Purchase|Click):\", joint[0, 0] / p_click)\nprint(\"Independent:\", np.isclose(joint[0, 0], p_click * p_purchase))"
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "badge": "Part 8",
+      "title": "PART 8 — Practical Assignments, Formula Reference & Future Connections",
+      "blocks": [
+        {
+          "type": "h3",
+          "text": "32–36. Five Practical Assignments"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Assignment 1 — Probability & Event Analysis: 500 students (300 Python, 200 SQL, 120 both); compute unions, intersections, complements, and P(SQL | Python).",
+            "Assignment 2 — Permutations & Combinations: 10 candidates; compare C(10,4) team selection vs P(10,4) ordered roles.",
+            "Assignment 3 — Bayesian Diagnostic Analysis: 5% prevalence, 95% sensitivity, 90% specificity; compute posterior and simulate 100,000 tests.",
+            "Assignment 4 — Random Variable Analysis: Define discrete purchase-count RV, verify PMF sums to 1, compute E[X], Var(X), and SD.",
+            "Assignment 5 — Joint Probability Analysis: Construct joint table, marginals, conditionals, test independence, and compute covariance in Python."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "38. DS05 Key Formulas Reference"
+        },
+        {
+          "type": "table",
+          "headers": ["Concept", "Formula"],
+          "rows": [
+            ["Axioms & Addition", "0 ≤ P(A) ≤ 1  |  P(Ω) = 1  |  P(Aᶜ) = 1 − P(A)  |  P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"],
+            ["Conditional & Bayes", "P(A | B) = P(A ∩ B)/P(B)  |  P(A | B) = P(B | A)P(A)/P(B)"],
+            ["Independence", "P(A ∩ B) = P(A)P(B)  |  P(X=x, Y=y) = P(X=x)P(Y=y)"],
+            ["Expectation & Variance", "E[X] = Σ x p(x) or ∫ x f(x) dx  |  Var(X) = E[X²] − (E[X])²  |  σ = √Var(X)"],
+            ["Covariance & Correlation", "Cov(X,Y) = E[(X−E[X])(Y−E[Y])]  |  ρ = Cov(X,Y)/(σ_X σ_Y)"]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "40. Connection to Future Data Science Modules"
+        },
+        {
+          "type": "p",
+          "text": "DS05 establishes the probability foundations for probability distributions, statistical inference, hypothesis testing, confidence intervals, regression analysis, Bayesian machine learning, and Monte Carlo methods."
+        }
+      ]
+    }
+  ]
+}

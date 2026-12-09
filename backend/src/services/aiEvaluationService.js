@@ -29,6 +29,7 @@ import {
   detectQuestionEchoSubmission,
   generateContextualFollowUp,
 } from "./scoringRubrics.js";
+import { getRubricForConfig } from "../config/interviewTaxonomy.js";
 
 const GROQ_EVAL_MODEL = "llama-3.3-70b-versatile";
 const WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
@@ -388,12 +389,21 @@ export function evaluateWithLocalRubric(question = {}, transcript = "", inputMod
     return false;
   });
 
-  const technicalWords = [
+  const baseTechnicalWords = [
     "model", "data", "system", "architecture", "trade-off", "tradeoff", "performance",
     "api", "pipeline", "scale", "latency", "layer", "training", "inference", "prompt",
     "vector", "embedding", "memory", "cache", "index", "consensus", "replication",
     "complexity", "edge case", "situation", "action", "result", "impact", "team",
   ];
+  const rubricTaxonomy = getRubricForConfig({
+    categoryId: question?.courseId || question?.categoryId || "",
+    subtype: question?.subtype || "",
+    interviewRound: question?.interviewRound || "",
+  });
+  const kwTokens = (keywords || [])
+    .flatMap((k) => String(k || "").toLowerCase().split(/[\s,/_-]+/))
+    .filter((w) => w.length > 2);
+  const technicalWords = [...new Set([...baseTechnicalWords, ...(rubricTaxonomy?.domainTerms || []), ...kwTokens])];
   const techWordHits = technicalWords.filter((tw) => lowerText.includes(tw)).length;
 
   // Off-topic gating
@@ -686,8 +696,8 @@ export function normalizeLlmEvaluation({
     rawFollowUp = "";
   }
   const followUpQuestion =
-    scored.rating04 >= 1 && scored.rating04 <= 3
-      ? (rawFollowUp || generateContextualFollowUp(question, missingConcepts))
+    scored.rating04 >= 1 && scored.rating04 <= 3 && rawFollowUp
+      ? rawFollowUp
       : null;
 
   return {
@@ -779,6 +789,7 @@ export async function evaluateAnswer({
   question = {},
   transcript = "",
   inputMode = "voice",
+  interviewContext = null,
   env,
   sessionId = null,
   slotId = null,
@@ -834,19 +845,41 @@ export async function evaluateAnswer({
     return buildQuestionEchoEvaluation(question, answerText, inputMode, resolvedCategory, echoCheck.reason);
   }
 
+  const mergedCtx = {
+    categoryId: interviewContext?.categoryId || question?.courseId || question?.categoryId || "",
+    subtype: interviewContext?.subtype || question?.subtype || "",
+    companyName: interviewContext?.companyName || question?.companyName || null,
+    moduleTitle: interviewContext?.moduleTitle || question?.moduleTitle || null,
+    subtopic: interviewContext?.subtopic || question?.subtopic || question?.topic || null,
+    role: interviewContext?.role || question?.role || role || null,
+    experienceLevel: interviewContext?.experienceLevel || question?.experienceLevel || null,
+    difficulty: interviewContext?.difficulty || question?.difficulty || null,
+    interviewRound: interviewContext?.interviewRound || question?.interviewRound || null,
+  };
+  const activeRubric = getRubricForConfig({
+    categoryId: mergedCtx.categoryId,
+    subtype: mergedCtx.subtype,
+    interviewRound: mergedCtx.interviewRound,
+  });
+
   const rubricConfig = getRubricConfig(resolvedCategory);
   const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
-  const trackDomain = question?.courseTitle || question?.moduleTitle || role || "Software & AI Engineering";
-  const systemPrompt = buildEvaluationSystemPrompt(resolvedCategory, rubricConfig, applicableDims, trackDomain);
+  const trackDomain = mergedCtx.companyName
+    ? `${mergedCtx.companyName} (${mergedCtx.role || "Engineering"} - ${mergedCtx.interviewRound || "Technical"} Simulation)`
+    : question?.courseTitle || mergedCtx.moduleTitle || role || "Software & AI Engineering";
+  const systemPrompt = `${buildEvaluationSystemPrompt(resolvedCategory, rubricConfig, applicableDims, trackDomain)}
+Interview Track Focus (${activeRubric.name}): ${activeRubric.focus}
+Context Metadata: Role="${mergedCtx.role || "Software Engineer"}", Experience="${mergedCtx.experienceLevel || "intermediate"}", Difficulty="${mergedCtx.difficulty || "medium"}", Round="${mergedCtx.interviewRound || "technical"}".`;
 
   const userContent = JSON.stringify({
     interview_category: resolvedCategory,
     question_text: questionText,
-    topic: question?.topic || question?.moduleTitle || "",
+    topic: question?.topic || mergedCtx.subtopic || mergedCtx.moduleTitle || "",
     expected_context: context,
     expected_points: expectedPoints,
     candidate_answer: answerText,
     input_mode: inputMode,
+    interview_context: mergedCtx,
   });
 
   const estTokens = Math.ceil((systemPrompt.length + userContent.length) / 4) + 450;

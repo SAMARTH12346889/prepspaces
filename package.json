@@ -10,6 +10,7 @@
     "test": "node scripts/test_platform.mjs && node scripts/test_interview_system.mjs",
     "test:voice": "node src/voice/test_voice_system.js",
     "test:interview": "node scripts/test_interview_system.mjs",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",

@@ -8,6 +8,7 @@ import {
   getConceptsByCategory,
 } from "../data/conceptsIndex";
 import { BRAND_INFO } from "../data/seoContent";
+import { getRelatedGuidesForTopic } from "../utils/interviewParams";
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Layers, Mic } from "lucide-react";
 
 export default function ConceptCategoryHub() {
@@ -19,6 +20,7 @@ export default function ConceptCategoryHub() {
   }
 
   const concepts = getConceptsByCategory(cat.id);
+  const relatedGuides = getRelatedGuidesForTopic(cat.id);
   const otherCategories = CONCEPT_CATEGORIES.filter((c) => c.id !== cat.id);
 
   return (
@@ -76,6 +78,11 @@ export default function ConceptCategoryHub() {
 
           <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-stone-600">
             {cat.description}
+          </p>
+
+          {/* TODO(editorial): Replace generic engineering-team attribution with named reviewer credentials when supplied. */}
+          <p className="text-[11px] font-mono text-stone-500">
+            Last updated: {BRAND_INFO.lastUpdated} &bull; {BRAND_INFO.reviewerAttribution}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
@@ -140,8 +147,27 @@ export default function ConceptCategoryHub() {
           </div>
         </section>
 
-        {/* Other Topic Hubs */}
-        <section className="space-y-3">
+        {/* Other Topic Hubs & Guides */}
+        <section className="space-y-4">
+          {relatedGuides.length > 0 && (
+            <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 shadow-2xs space-y-3">
+              <h2 className="text-lg font-extrabold text-[#18181b]">
+                Recommended {cat.shortTitle} Interview Guides
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {relatedGuides.map((g) => (
+                  <Link
+                    key={g.slug}
+                    to={g.route}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-stone-200/80 bg-[#faf8f4] hover:border-orange-300 px-4 py-3 text-xs font-bold text-stone-800 transition"
+                  >
+                    <span>{g.title}</span>
+                    <ArrowRight size={13} className="shrink-0 text-[#ea580c]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
           <h2 className="text-lg font-extrabold text-[#18181b]">Browse Other Engineering Topics</h2>
           <div className="flex flex-wrap gap-2.5">
             {otherCategories.map((other) => (
