@@ -845,7 +845,7 @@ export default function Dashboard() {
                       No saved interview reports yet
                     </p>
                     <p className="text-xs text-stone-500 max-w-md mx-auto">
-                      Complete a quick 3-question mock interview in voice or text mode to save your first 1–10 scorecard here.
+                      Complete a quick 3-question mock interview in voice or text mode to save your first 0–100 scorecard here.
                     </p>
                     <button
                       onClick={() => navigate("/interview")}

@@ -264,6 +264,94 @@ const DEFAULT_SESSION_DURATION_SECONDS = 180;
 const QUESTION_WINDOW_SECONDS = QUESTION_TIME_LIMIT_SECONDS || 60;
 const MAX_QUESTIONS = 8;
 
+function normalizeClientSessionWithBlueprint(serverSess, fallbackExperience = "mid", previousQuestions = []) {
+  if (!serverSess || typeof serverSess !== "object") return serverSess;
+  const resolvedExp = normalizeExperienceLevel(serverSess.experienceLevel || serverSess.level || fallbackExperience);
+  const bp = getExperienceBlueprint(resolvedExp);
+  const hasServerLevelMeta = Boolean(serverSess.levelTotalQuestions);
+
+  const targetLevelTotal = hasServerLevelMeta
+    ? Math.min(MAX_QUESTIONS, Math.max(1, Number(serverSess.levelTotalQuestions) || bp.totalQuestions))
+    : bp.totalQuestions;
+  const serverMax = Number(serverSess.maxQuestions);
+  const effectiveMax = serverSess.extended
+    ? targetLevelTotal
+    : Number.isFinite(serverMax) && serverMax > 0
+    ? Math.min(targetLevelTotal, serverMax)
+    : DEFAULT_SESSION_QUESTIONS;
+
+  const baseQuestions =
+    Array.isArray(serverSess.questions) && serverSess.questions.length > 0
+      ? [...serverSess.questions]
+      : Array.isArray(previousQuestions)
+      ? [...previousQuestions]
+      : [];
+
+  if (Array.isArray(previousQuestions) && previousQuestions.length > baseQuestions.length) {
+    const seenIds = new Set(baseQuestions.map((q) => q?.id).filter(Boolean));
+    const seenTexts = new Set(
+      baseQuestions.map((q) => String(q?.questionText || q?.question || "").toLowerCase().trim()).filter(Boolean)
+    );
+    for (const pq of previousQuestions) {
+      if (baseQuestions.length >= targetLevelTotal) break;
+      const pqText = String(pq?.questionText || pq?.question || "").toLowerCase().trim();
+      if ((pq?.id && seenIds.has(pq.id)) || (pqText && seenTexts.has(pqText))) continue;
+      if (pq?.id) seenIds.add(pq.id);
+      if (pqText) seenTexts.add(pqText);
+      baseQuestions.push(pq);
+    }
+  }
+
+  if (baseQuestions.length > 0 && baseQuestions.length < targetLevelTotal) {
+    const companyId = serverSess.courseId === "company-specific" ? serverSess.companyId : null;
+    const allocated = allocateInterviewQuestions({
+      count: targetLevelTotal + 4,
+      courseId: serverSess.courseId || "ai-engineering",
+      companyId,
+      moduleId: serverSess.moduleId || "all",
+      subtopicId: serverSess.subtopicId && serverSess.subtopicId !== "all" ? serverSess.subtopicId : null,
+      allowReuse: true,
+    });
+    const seenIds = new Set(baseQuestions.map((q) => q?.id).filter(Boolean));
+    const seenTexts = new Set(
+      baseQuestions.map((q) => String(q?.questionText || q?.question || "").toLowerCase().trim()).filter(Boolean)
+    );
+    for (const candidate of allocated) {
+      if (baseQuestions.length >= targetLevelTotal) break;
+      const candText = String(candidate?.questionText || candidate?.question || "").toLowerCase().trim();
+      if ((candidate?.id && seenIds.has(candidate.id)) || (candText && seenTexts.has(candText))) continue;
+      if (candidate?.id) seenIds.add(candidate.id);
+      if (candText) seenTexts.add(candText);
+      const slotIdx = baseQuestions.length;
+      baseQuestions.push({
+        ...candidate,
+        difficulty:
+          serverSess.difficulty && serverSess.difficulty !== "adaptive"
+            ? serverSess.difficulty
+            : bp.slotDifficultySequence[slotIdx] || candidate.difficulty || "medium",
+        timeLimitSec: QUESTION_WINDOW_SECONDS,
+      });
+    }
+  }
+
+  return {
+    ...serverSess,
+    experienceLevel: serverSess.experienceLevel || resolvedExp,
+    sprintMode: serverSess.sprintMode ?? true,
+    sprintQuestions: serverSess.sprintQuestions || bp.sprintQuestions,
+    keepGoingQuestions: serverSess.keepGoingQuestions ?? bp.keepGoingQuestions,
+    levelTotalQuestions: targetLevelTotal,
+    maxQuestions: effectiveMax,
+    difficultyDistribution: serverSess.difficultyDistribution || bp.difficultyDistribution,
+    questionTimeLimitSec: serverSess.questionTimeLimitSec || QUESTION_WINDOW_SECONDS,
+    plannedDurationSeconds: serverSess.plannedDurationSeconds || bp.durationSeconds,
+    timerDurationSeconds: hasServerLevelMeta
+      ? serverSess.timerDurationSeconds || serverSess.durationSeconds || effectiveMax * QUESTION_WINDOW_SECONDS
+      : effectiveMax * QUESTION_WINDOW_SECONDS,
+    questions: baseQuestions,
+  };
+}
+
 function getMicEnvironmentHints() {
   if (typeof navigator === "undefined") {
     return { isIosSafari: false, isAndroidChrome: false };
@@ -2521,15 +2609,18 @@ function InterviewRoomInner() {
                 Array.isArray(mergedSession.answers) && mergedSession.answers.length > 0
                   ? mergedSession.answers
                   : pendingGuest.answers || [];
-              activeSession = {
-                ...mergedSession,
-                status: "ACTIVE",
-                answers: ansList,
-                currentQuestionIndex: Math.max(1, ansList.length),
-                maxQuestions: mergedSession.maxQuestions || pendingGuest.targetMaxQuestions || DEFAULT_SESSION_QUESTIONS,
-                timerDurationSeconds: mergedSession.timerDurationSeconds || DEFAULT_SESSION_DURATION_SECONDS,
-                startedAt: mergedSession.startedAt || Date.now(),
-              };
+              activeSession = normalizeClientSessionWithBlueprint(
+                {
+                  ...mergedSession,
+                  status: "ACTIVE",
+                  answers: ansList,
+                  currentQuestionIndex: Math.max(1, ansList.length),
+                  maxQuestions: mergedSession.maxQuestions || pendingGuest.targetMaxQuestions || DEFAULT_SESSION_QUESTIONS,
+                  startedAt: mergedSession.startedAt || Date.now(),
+                },
+                activeExperience,
+                pendingGuest.session?.questions
+              );
             }
           } else if (pendingGuest.session && (isResumeGuestQuery || pendingGuest.sessionId)) {
             const ansList = pendingGuest.answers || [];
@@ -2572,32 +2663,25 @@ function InterviewRoomInner() {
             } catch {}
 
             if (sess) {
-              const targetLevelTotal = Math.min(
-                MAX_QUESTIONS,
-                Math.max(1, Number(sess.levelTotalQuestions || sess.maxQuestions) || DEFAULT_SESSION_QUESTIONS)
-              );
-              const targetMax = Math.min(
-                MAX_QUESTIONS,
-                Math.max(1, Number(sess.maxQuestions) || DEFAULT_SESSION_QUESTIONS)
-              );
-              sess.maxQuestions = targetMax;
-              sess.levelTotalQuestions = Math.max(targetMax, targetLevelTotal);
-              if ((sess.currentQuestionIndex || 0) >= targetMax && !(sess.sprintMode && !sess.extended && sess.levelTotalQuestions > targetMax)) {
-                sess.status = "COMPLETED";
+              const normalizedSess = normalizeClientSessionWithBlueprint(sess, selectedExperienceRef.current);
+              const targetLevelTotal = normalizedSess.levelTotalQuestions;
+              const targetMax = normalizedSess.maxQuestions;
+              if ((normalizedSess.currentQuestionIndex || 0) >= targetMax && !(normalizedSess.sprintMode && !normalizedSess.extended && targetLevelTotal > targetMax)) {
+                normalizedSess.status = "COMPLETED";
               }
 
-              if (!authToken && sess.status === "ACTIVE" && ((sess.answers && sess.answers.length >= 1) || hasQ1Preview)) {
-                activeSession = sess;
-              } else if (authToken && (isResumeGuestQuery || hasQ1Preview) && (sess.status === "ACTIVE" || sess.status === "PREFLIGHT")) {
-                activeSession = { ...sess, status: "ACTIVE" };
+              if (!authToken && normalizedSess.status === "ACTIVE" && ((normalizedSess.answers && normalizedSess.answers.length >= 1) || hasQ1Preview)) {
+                activeSession = normalizedSess;
+              } else if (authToken && (isResumeGuestQuery || hasQ1Preview) && (normalizedSess.status === "ACTIVE" || normalizedSess.status === "PREFLIGHT")) {
+                activeSession = { ...normalizedSess, status: "ACTIVE" };
                 resumedFromAuth = true;
               } else if (
-                sess.status === "ACTIVE" &&
-                Array.isArray(sess.answers) &&
-                sess.answers.length > 0 &&
-                (sess.currentQuestionIndex || 0) < targetMax
+                normalizedSess.status === "ACTIVE" &&
+                Array.isArray(normalizedSess.answers) &&
+                normalizedSess.answers.length > 0 &&
+                (normalizedSess.currentQuestionIndex || 0) < targetMax
               ) {
-                setResumableSession(sess);
+                setResumableSession(normalizedSess);
                 localStorage.removeItem("prepwise_interview_session_id");
               } else {
                 localStorage.removeItem("prepwise_interview_session_id");
@@ -2658,14 +2742,7 @@ function InterviewRoomInner() {
           if (res.ok) {
             const data = await res.json();
             if (data.session) {
-              const bp = getExperienceBlueprint(activeExperience);
-              const hasServerLevelMeta = Boolean(data.session.levelTotalQuestions);
-              activeSession = {
-                ...data.session,
-                levelTotalQuestions: data.session.levelTotalQuestions || bp.totalQuestions,
-                maxQuestions: hasServerLevelMeta ? data.session.maxQuestions : DEFAULT_SESSION_QUESTIONS,
-                questionTimeLimitSec: data.session.questionTimeLimitSec || QUESTION_WINDOW_SECONDS,
-              };
+              activeSession = normalizeClientSessionWithBlueprint(data.session, activeExperience);
             }
           }
         } catch (e) {
@@ -3349,7 +3426,11 @@ function InterviewRoomInner() {
         enterFullscreen().catch((e) => console.warn("Fullscreen request error:", e));
       }
 
-      const baseSess = sessionData || session;
+      const baseSess = normalizeClientSessionWithBlueprint(
+        sessionData || session,
+        selectedExperienceRef.current,
+        session?.questions
+      );
       const startTime = Date.now();
       const duration = baseSess?.timerDurationSeconds || DEFAULT_SESSION_DURATION_SECONDS;
       const firstQ = questionData || baseSess?.questions?.[0] || FALLBACK_AI_QUESTION;
@@ -3546,6 +3627,11 @@ function InterviewRoomInner() {
   const handleKeepGoing = async () => {
     if (!session) return;
     unlockSpeechAndAudio();
+    if (inFlightAnswerSyncsRef.current.length > 0) {
+      const pendingSyncs = [...inFlightAnswerSyncsRef.current];
+      inFlightAnswerSyncsRef.current = [];
+      await Promise.allSettled(pendingSyncs);
+    }
     const blueprintTotal =
       session.levelTotalQuestions ||
       getExperienceBlueprint(session.experienceLevel || selectedExperience).totalQuestions ||
@@ -3574,21 +3660,32 @@ function InterviewRoomInner() {
       }
     }
 
+    const normalizedUpdated = normalizeClientSessionWithBlueprint(
+      {
+        ...updatedSession,
+        extended: true,
+        sprintMilestoneReached: false,
+      },
+      session.experienceLevel || selectedExperience,
+      session.questions
+    );
+    updatedMax = Math.min(MAX_QUESTIONS, normalizedUpdated.levelTotalQuestions || blueprintTotal);
+
     const nextIdx = Math.min(
       Math.max(DEFAULT_SESSION_QUESTIONS, session.currentQuestionIndex || DEFAULT_SESSION_QUESTIONS),
-      (updatedSession.questions?.length || 1) - 1
+      (normalizedUpdated.questions?.length || 1) - 1
     );
-    const nextQ = updatedSession.questions?.[nextIdx] || session.questions?.[nextIdx] || FALLBACK_AI_QUESTION;
+    const nextQ = normalizedUpdated.questions?.[nextIdx] || session.questions?.[nextIdx] || FALLBACK_AI_QUESTION;
     const freshDeadline = Date.now() + QUESTION_WINDOW_SECONDS * 1000;
-    initQuestionDeadline(updatedSession.id, nextIdx, nextQ?.id || nextIdx, freshDeadline);
+    initQuestionDeadline(normalizedUpdated.id, nextIdx, nextQ?.id || nextIdx, freshDeadline);
     setSession({
-      ...updatedSession,
+      ...normalizedUpdated,
       status: "ACTIVE",
       maxQuestions: updatedMax,
-      levelTotalQuestions: updatedSession.levelTotalQuestions || blueprintTotal,
+      levelTotalQuestions: normalizedUpdated.levelTotalQuestions || blueprintTotal,
       extended: true,
       sprintMilestoneReached: false,
-      timerDurationSeconds: updatedSession.durationSeconds || updatedMax * QUESTION_WINDOW_SECONDS,
+      timerDurationSeconds: normalizedUpdated.durationSeconds || updatedMax * QUESTION_WINDOW_SECONDS,
       currentQuestionIndex: nextIdx,
       questionStartedAt: Date.now(),
       questionExpiresAt: freshDeadline,
@@ -3788,7 +3885,13 @@ function InterviewRoomInner() {
       (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2) &&
       Boolean(session.id && !String(session.id).startsWith("local_"));
 
-    const shouldAwaitBackend = isGuestQ1Preview || canCheckFollowUp || !isFinalQuestion;
+    const isSprintBoundary =
+      !isGuestUser &&
+      !session.extended &&
+      currentIdx + 1 === DEFAULT_SESSION_QUESTIONS &&
+      maxQuestions === DEFAULT_SESSION_QUESTIONS &&
+      levelTotalQuestions > DEFAULT_SESSION_QUESTIONS;
+    const shouldAwaitBackend = isGuestQ1Preview || canCheckFollowUp || !isFinalQuestion || isSprintBoundary;
     const awaitTimeoutMs = 15000;
 
     const syncAnswerWithCoordinator = async () => {
@@ -3887,7 +3990,7 @@ function InterviewRoomInner() {
       newAnswer.rating_0_4 = ev.rating_0_4 ?? newAnswer.rating_0_4;
       newAnswer.score_100 = ev.score_100 ?? newAnswer.score_100;
       newAnswer.rating_label = ev.rating_label || newAnswer.rating_label;
-      newAnswer.answer_status = ev.answer_status || newAnswer.answer_status;
+      newAnswer.answer_status = isBlankTimedOut ? "timed_out" : (ev.answer_status || newAnswer.answer_status);
       newAnswer.is_question_echo = Boolean(ev.is_question_echo ?? newAnswer.is_question_echo);
       newAnswer.feedback = ev.evaluation_reasoning || ev.feedback || newAnswer.feedback;
       newAnswer.strengths = Array.isArray(ev.strengths) ? ev.strengths : newAnswer.strengths;
@@ -3966,24 +4069,36 @@ function InterviewRoomInner() {
       return;
     }
 
+    const normalizedSyncSess = syncData?.session
+      ? normalizeClientSessionWithBlueprint(
+          {
+            ...syncData.session,
+            extended: Boolean(session.extended || syncData.session.extended),
+            sprintMilestoneReached: Boolean(session.sprintMilestoneReached || syncData.session.sprintMilestoneReached),
+          },
+          session.experienceLevel || selectedExperienceRef.current,
+          session.questions
+        )
+      : null;
+
     // 4B. Live Dynamic Follow-up returned by backend coordinator (slotted or legacy)
     if (syncData?.nextQuestion?.isFollowUp) {
       const followUpQ = syncData.nextQuestion;
       const isSlotted = Boolean(followUpQ.isSlottedFollowUp);
       const nextFollowIdx = isSlotted ? currentIdx + 1 : currentIdx;
-      const nextQList = [...(syncData.session?.questions || session.questions || [])];
+      const nextQList = [...(normalizedSyncSess?.questions || session.questions || [])];
       if (isSlotted) nextQList[nextFollowIdx] = followUpQ;
       const freshDeadline = followUpQ.questionExpiresAt || (Date.now() + QUESTION_WINDOW_SECONDS * 1000);
       initQuestionDeadline(session.id, nextFollowIdx, followUpQ.id, freshDeadline);
 
       setSession((prev) => ({
-        ...(syncData.session || prev),
+        ...(normalizedSyncSess || prev),
         questions: nextQList,
         currentQuestionIndex: nextFollowIdx,
         activeFollowUp: isSlotted ? null : followUpQ,
         questionStartedAt: Date.now(),
         questionExpiresAt: freshDeadline,
-        followUpsAskedCount: syncData.session?.followUpsAskedCount ?? ((prev?.followUpsAskedCount || 0) + 1),
+        followUpsAskedCount: normalizedSyncSess?.followUpsAskedCount ?? ((prev?.followUpsAskedCount || 0) + 1),
         answers: finalAccumulatedAnswers,
       }));
       setCurrentQuestion(followUpQ);
@@ -4004,11 +4119,11 @@ function InterviewRoomInner() {
 
     // Check 3-question sprint milestone with level-specific "Keep going" option
     const updatedServerQuestions =
-      Array.isArray(syncData?.session?.questions) && syncData.session.questions.length > 0
-        ? syncData.session.questions
+      Array.isArray(normalizedSyncSess?.questions) && normalizedSyncSess.questions.length > 0
+        ? normalizedSyncSess.questions
         : session.questions;
     const effectiveLevelTotal =
-      syncData?.session?.levelTotalQuestions || levelTotalQuestions;
+      normalizedSyncSess?.levelTotalQuestions || levelTotalQuestions;
 
     if (
       !isGuestUser &&
@@ -4305,22 +4420,25 @@ function InterviewRoomInner() {
         }
 
         if (resolvedSession) {
-          const nextIdx = Math.max(1, answersRef.current?.length || resolvedSession.currentQuestionIndex || 1);
+          const normalizedResolved = normalizeClientSessionWithBlueprint(
+            resolvedSession,
+            selectedExperienceRef.current,
+            activeSessionRef.current?.questions || pending?.session?.questions
+          );
+          const nextIdx = Math.max(1, answersRef.current?.length || normalizedResolved.currentQuestionIndex || 1);
           const nextQ =
-            resolvedSession.questions?.[nextIdx] ||
-            resolvedSession.questions?.[1] ||
-            resolvedSession.questions?.[0] ||
+            normalizedResolved.questions?.[nextIdx] ||
+            normalizedResolved.questions?.[1] ||
+            normalizedResolved.questions?.[0] ||
             FALLBACK_AI_QUESTION;
           const resumedSession = {
-            ...resolvedSession,
+            ...normalizedResolved,
             status: "ACTIVE",
             currentQuestionIndex: nextIdx,
             guestAuthRequired: false,
-            startedAt: resolvedSession.startedAt || Date.now(),
+            startedAt: normalizedResolved.startedAt || Date.now(),
             questionStartedAt: Date.now(),
             questionExpiresAt: Date.now() + QUESTION_WINDOW_SECONDS * 1000,
-            timerDurationSeconds: resolvedSession.timerDurationSeconds || DEFAULT_SESSION_DURATION_SECONDS,
-            maxQuestions: resolvedSession.maxQuestions || DEFAULT_SESSION_QUESTIONS,
           };
           localStorage.setItem("prepwise_interview_session_id", resumedSession.id);
           initQuestionDeadline(resumedSession.id, nextIdx, nextQ?.id || nextIdx, resumedSession.questionExpiresAt);

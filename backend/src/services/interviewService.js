@@ -1987,6 +1987,30 @@ export async function submitAnswer({
     }
   }
 
+  // Guard against concurrent /extend winning before a long-running Q3 evaluation finishes writing to KV
+  const latestSnapshot = await getInterviewSessionRecord(sessionId, env);
+  if (latestSnapshot?.extended && !session.extended) {
+    session.extended = true;
+    session.maxQuestions = latestSnapshot.maxQuestions || session.maxQuestions;
+    session.durationSeconds = latestSnapshot.durationSeconds || session.durationSeconds;
+    session.timerDurationSeconds = latestSnapshot.timerDurationSeconds || session.timerDurationSeconds;
+    session.expiresAt = latestSnapshot.expiresAt || session.expiresAt;
+    session.keepGoingQuestions = latestSnapshot.keepGoingQuestions ?? session.keepGoingQuestions;
+    session.sprintMilestoneReached = false;
+    if (latestSnapshot.questions?.length > (session.questions?.length || 0)) {
+      session.questions = [
+        ...(session.questions || []),
+        ...latestSnapshot.questions.slice(session.questions?.length || 0),
+      ];
+    }
+    if (session.status === "COMPLETED" && (session.currentQuestionIndex || 0) < session.maxQuestions) {
+      session.status = "ACTIVE";
+      session.completedAt = null;
+      session.report = null;
+      session.reportId = null;
+    }
+  }
+
   await saveInterviewSessionRecord(session, env);
 
   return {
@@ -2136,11 +2160,25 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
 
   session.answers.sort((a, b) => (a.questionNumber || 999) - (b.questionNumber || 999));
 
-  // Cap root & slotted follow-up questions to maxQuestions while preserving legacy unslotted follow-ups
-  if (session.maxQuestions) {
+  // Cap root & slotted follow-up questions to the active limit (never discard Q4..Q8 answers if levelTotalQuestions > maxQuestions)
+  const effectiveMaxCap = Math.min(
+    MAX_LEVEL_QUESTIONS,
+    Math.max(
+      Number(session.maxQuestions || 0),
+      session.levelTotalQuestions && session.answers.some((a) => (a.questionNumber || 0) > (session.maxQuestions || 0))
+        ? Number(session.levelTotalQuestions)
+        : Number(session.maxQuestions || 0)
+    )
+  );
+  if (effectiveMaxCap > 0) {
+    if (effectiveMaxCap > (session.maxQuestions || 0)) {
+      session.maxQuestions = effectiveMaxCap;
+      session.extended = true;
+      session.sprintMilestoneReached = false;
+    }
     const slotted = session.answers.filter((a) => !a.parentQuestionId || a.isSlottedFollowUp);
-    if (slotted.length > session.maxQuestions) {
-      const allowedIds = new Set(slotted.slice(0, session.maxQuestions).map((r) => r.questionId));
+    if (slotted.length > effectiveMaxCap) {
+      const allowedIds = new Set(slotted.slice(0, effectiveMaxCap).map((r) => r.questionId));
       session.answers = session.answers.filter(
         (a) =>
           allowedIds.has(a.questionId) ||
