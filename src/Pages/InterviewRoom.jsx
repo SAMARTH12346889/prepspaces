@@ -656,6 +656,7 @@ function InterviewRoomInner() {
 
   // Compulsory 60-second per-question timer state + duplicate submission/timeout guards
   const [timeRemaining, setTimeRemaining] = useState(QUESTION_WINDOW_SECONDS);
+  const [submitValidationNotice, setSubmitValidationNotice] = useState("");
   const questionDeadlineRef = useRef(null);
   const timeoutHandledForQuestionRef = useRef(new Set());
   const submissionKeyByQuestionRef = useRef(new Map());
@@ -2978,163 +2979,169 @@ function InterviewRoomInner() {
     async (reason = "USER_REQUESTED", overrideAnswers = null) => {
       if (isEndingRef.current) return;
       isEndingRef.current = true;
-      if (queuePollTimerRef.current) {
-        clearInterval(queuePollTimerRef.current);
-        queuePollTimerRef.current = null;
-      }
+      try {
+        if (queuePollTimerRef.current) {
+          clearInterval(queuePollTimerRef.current);
+          queuePollTimerRef.current = null;
+        }
 
-      // 1. Clean Media & State Teardown Before Redirect
-      stopQuestionAudio(false);
-      lastSpokenQuestionIdRef.current = null;
-      stopListening(true);
-      await exitFullscreen();
+        // 1. Clean Media & State Teardown Before Redirect
+        stopQuestionAudio(false);
+        lastSpokenQuestionIdRef.current = null;
+        stopListening(true);
+        await exitFullscreen();
 
-      // Stop all active webcam and microphone tracks immediately
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((track) => {
-          try {
-            track.stop();
-          } catch {}
-        });
-        streamRef.current = null;
-      }
-      if (cameraVideoRef.current) {
-        cameraVideoRef.current.srcObject = null;
-      }
+        // Stop all active webcam and microphone tracks immediately
+        if (streamRef.current) {
+          streamRef.current.getTracks().forEach((track) => {
+            try {
+              track.stop();
+            } catch {}
+          });
+          streamRef.current = null;
+        }
+        if (cameraVideoRef.current) {
+          cameraVideoRef.current.srcObject = null;
+        }
 
-      const currentSessionId = session?.id;
-      localStorage.removeItem("prepwise_interview_session_id");
-      if (currentSessionId) {
-        sessionStorage.removeItem(`prepspaces_interview_start_${currentSessionId}`);
-      }
+        const currentSessionId = session?.id;
+        localStorage.removeItem("prepwise_interview_session_id");
+        if (currentSessionId) {
+          sessionStorage.removeItem(`prepspaces_interview_start_${currentSessionId}`);
+        }
 
-      const isCompletedOrTimeout =
-        reason === "time_up" ||
-        reason === "TIME_EXPIRED" ||
-        reason === "COMPLETED" ||
-        reason === "MAX_QUESTIONS_REACHED" ||
-        reason === "USER_ENDED" ||
-        reason === "USER_CONFIRMED_LEAVE_FULLSCREEN" ||
-        reason === "VOICE_COMMAND";
+        const isCompletedOrTimeout =
+          reason === "time_up" ||
+          reason === "TIME_EXPIRED" ||
+          reason === "COMPLETED" ||
+          reason === "MAX_QUESTIONS_REACHED" ||
+          reason === "USER_ENDED" ||
+          reason === "USER_CONFIRMED_LEAVE_FULLSCREEN" ||
+          reason === "VOICE_COMMAND";
 
-      if (isCompletedOrTimeout) {
-        // Auto-Save Current Draft: capture whatever text is currently sitting in Live Spoken Response
-        let accumulatedAnswers = overrideAnswers ? [...overrideAnswers] : (answersRef.current.length > 0 ? [...answersRef.current] : [...(session?.answers || [])]);
-        const currentSpoken = (transcript.trim() || interimTranscript.trim() || finalTranscriptRef.current.trim());
-        const alreadyAnsweredCurrent = accumulatedAnswers.some((a) => a.questionId === currentQuestion?.id);
-
-        if (currentQuestion && !alreadyAnsweredCurrent && (currentSpoken.length > 0 || hasTechFail || accumulatedAnswers.length === 0)) {
-          const inputMode = micEnabledRef.current ? "voice" : "typed";
+        if (isCompletedOrTimeout) {
+          // Auto-Save Current Draft: capture whatever text is currently sitting in Live Spoken Response
+          let accumulatedAnswers = overrideAnswers ? [...overrideAnswers] : (answersRef.current.length > 0 ? [...answersRef.current] : [...(session?.answers || [])]);
+          const currentSpoken = (transcript.trim() || interimTranscript.trim() || finalTranscriptRef.current.trim());
+          const alreadyAnsweredCurrent = accumulatedAnswers.some((a) => a.questionId === currentQuestion?.id);
+          const inputMode = textOnlyModeRef.current || !micEnabledRef.current ? "typed" : "voice";
           const hasTechFail = !currentSpoken && (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
-          const answerStatus = hasTechFail
-            ? (transcriptionFailureRef.current ? "transcription_failure" : "recording_failure")
-            : undefined;
-          const rubric = evaluateAnswerWithRubric(currentQuestion, currentSpoken, inputMode);
-          accumulatedAnswers.push({
-            questionId: currentQuestion.id,
-            questionNumber: currentQuestion.questionNumber || ((session?.currentQuestionIndex || 0) + 1),
-            parentQuestionId: currentQuestion.parentQuestionId || null,
-            isFollowUp: Boolean(currentQuestion.isFollowUp),
-            followUpQuestionText: currentQuestion.isFollowUp ? (currentQuestion.questionText || currentQuestion.question) : null,
-            questionText: currentQuestion.questionText || currentQuestion.question,
-            competency: currentQuestion.subtopic || currentQuestion.topic || currentQuestion.questionType || "AI Technical Competency",
-            candidateTranscript: currentSpoken || "No answer provided.",
-            rating_0_4: hasTechFail ? null : rubric.rating_0_4,
-            score_100: hasTechFail ? null : rubric.score_100,
-            rating_label: hasTechFail ? "Technical failure" : rubric.rating_label,
-            is_question_echo: Boolean(!hasTechFail && rubric.isQuestionEcho),
-            scores: rubric.scores,
-            feedback: rubric.feedback,
-            rubricFeedback: rubric.rubricFeedback,
-            coveredPoints: rubric.coveredPoints || [],
-            missedPoints: rubric.missedPoints || [],
-            strengths: rubric.strengths || [],
-            improvements: rubric.improvements || [],
-            evaluatedBy: hasTechFail ? answerStatus : rubric.evaluatedBy,
-            ...(answerStatus ? { answerStatus, technicalFailureReason: micError || "Speech transcription service interrupted." } : {}),
-            inputMode,
-          });
-        }
 
-        // Wait briefly for any in-flight answer sync so backend reuses saved evaluation without duplicating
-        if (inFlightAnswerSyncsRef.current.length > 0) {
-          await Promise.race([
-            Promise.allSettled(inFlightAnswerSyncsRef.current),
-            new Promise((resolve) => setTimeout(resolve, 2500)),
-          ]);
-          inFlightAnswerSyncsRef.current = [];
-        }
-
-        const completionTrackKey = currentSessionId || `local_${reason}`;
-        if (completedSessionTrackedRef.current !== completionTrackKey) {
-          completedSessionTrackedRef.current = completionTrackKey;
-          trackEvent("interview_completed", {
-            topic: session?.courseId || selectedCourseRef.current,
-            module_id: session?.moduleId || selectedModuleRef.current,
-            completion_reason: reason,
-            answered_count: accumulatedAnswers.length,
-          });
-        }
-
-        clearPendingGuestInterview();
-
-        if (currentSessionId && !currentSessionId.startsWith("local_")) {
-          try {
-            const res = await fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
-              method: "POST",
-              headers: buildInterviewHeaders(true).headers,
-              body: JSON.stringify({ reason, answers: accumulatedAnswers }),
+          if (currentQuestion && !alreadyAnsweredCurrent && (currentSpoken.length > 0 || hasTechFail || accumulatedAnswers.length === 0)) {
+            const answerStatus = hasTechFail
+              ? (transcriptionFailureRef.current ? "transcription_failure" : "recording_failure")
+              : undefined;
+            const rubric = evaluateAnswerWithRubric(currentQuestion, currentSpoken, inputMode);
+            accumulatedAnswers.push({
+              questionId: currentQuestion.id,
+              questionNumber: currentQuestion.questionNumber || ((session?.currentQuestionIndex || 0) + 1),
+              parentQuestionId: currentQuestion.parentQuestionId || null,
+              isFollowUp: Boolean(currentQuestion.isFollowUp),
+              followUpQuestionText: currentQuestion.isFollowUp ? (currentQuestion.questionText || currentQuestion.question) : null,
+              questionText: currentQuestion.questionText || currentQuestion.question,
+              competency: currentQuestion.subtopic || currentQuestion.topic || currentQuestion.questionType || "AI Technical Competency",
+              candidateTranscript: currentSpoken || "No answer provided.",
+              rating_0_4: hasTechFail ? null : rubric.rating_0_4,
+              score_100: hasTechFail ? null : rubric.score_100,
+              rating_label: hasTechFail ? "Technical failure" : rubric.rating_label,
+              is_question_echo: Boolean(!hasTechFail && rubric.isQuestionEcho),
+              scores: rubric.scores,
+              feedback: rubric.feedback,
+              rubricFeedback: rubric.rubricFeedback,
+              coveredPoints: rubric.coveredPoints || [],
+              missedPoints: rubric.missedPoints || [],
+              strengths: rubric.strengths || [],
+              improvements: rubric.improvements || [],
+              evaluatedBy: hasTechFail ? answerStatus : rubric.evaluatedBy,
+              ...(answerStatus ? { answerStatus, technicalFailureReason: micError || "Speech transcription service interrupted." } : {}),
+              inputMode,
             });
-            if (res.ok) {
-              const data = await res.json();
-              if (data.report) {
-                try {
-                  localStorage.setItem("prepspaces_last_report_id", currentSessionId);
-                  sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
-                } catch {}
-                navigate(`/interview/results?id=${encodeURIComponent(currentSessionId)}`, { replace: true });
-                return;
-              }
-            }
-          } catch (err) {
-            console.warn("[InterviewRoom] Backend end error, generating report locally:", err);
           }
+
+          // Wait briefly for any in-flight answer sync so backend reuses saved evaluation without duplicating
+          if (inFlightAnswerSyncsRef.current.length > 0) {
+            await Promise.race([
+              Promise.allSettled(inFlightAnswerSyncsRef.current),
+              new Promise((resolve) => setTimeout(resolve, 2500)),
+            ]);
+            inFlightAnswerSyncsRef.current = [];
+          }
+
+          const completionTrackKey = currentSessionId || `local_${reason}`;
+          if (completedSessionTrackedRef.current !== completionTrackKey) {
+            completedSessionTrackedRef.current = completionTrackKey;
+            trackEvent("interview_completed", {
+              topic: session?.courseId || selectedCourseRef.current,
+              module_id: session?.moduleId || selectedModuleRef.current,
+              completion_reason: reason,
+              answered_count: accumulatedAnswers.length,
+            });
+          }
+
+          clearPendingGuestInterview();
+
+          if (currentSessionId && !currentSessionId.startsWith("local_")) {
+            try {
+              const res = await fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
+                method: "POST",
+                headers: buildInterviewHeaders(true).headers,
+                body: JSON.stringify({ reason, answers: accumulatedAnswers }),
+              });
+              if (res.ok) {
+                const data = await res.json();
+                if (data.report) {
+                  try {
+                    localStorage.setItem("prepspaces_last_report_id", currentSessionId);
+                    sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
+                  } catch {}
+                  navigate(`/interview/results?id=${encodeURIComponent(currentSessionId)}`, { replace: true });
+                  return;
+                }
+              }
+            } catch (err) {
+              console.warn("[InterviewRoom] Backend end error, generating report locally:", err);
+            }
+          }
+
+          // Direct auto-exit to Results page with structured local fallback report when offline
+          const report = buildInterviewReport(
+            accumulatedAnswers,
+            session?.courseTitle || session?.track || "AI Engineering & Generative AI",
+            session?.courseId || selectedCourse
+          );
+          try {
+            if (report.interview_id) {
+              localStorage.setItem("prepspaces_last_report_id", report.interview_id);
+            }
+            sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(report));
+          } catch {}
+          navigate(
+            report.interview_id
+              ? `/interview/results?id=${encodeURIComponent(report.interview_id)}`
+              : "/interview/results",
+            { replace: true }
+          );
+          return;
         }
 
-        // Direct auto-exit to Results page with structured local fallback report when offline
-        const report = buildInterviewReport(
-          accumulatedAnswers,
-          session?.courseTitle || session?.track || "AI Engineering & Generative AI",
-          session?.courseId || selectedCourse
-        );
-        try {
-          if (report.interview_id) {
-            localStorage.setItem("prepspaces_last_report_id", report.interview_id);
-          }
-          sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(report));
-        } catch {}
-        navigate(
-          report.interview_id
-            ? `/interview/results?id=${encodeURIComponent(report.interview_id)}`
-            : "/interview/results",
-          { replace: true }
-        );
-        return;
-      }
+        // User clicked End button without report completion: notify backend and navigate to home page
+        clearPendingGuestInterview();
+        if (currentSessionId && !currentSessionId.startsWith("local_")) {
+          fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
+            method: "POST",
+            headers: buildInterviewHeaders(true).headers,
+            body: JSON.stringify({ reason: "USER_ENDED" }),
+          }).catch((e) => console.warn("End interview notification error:", e));
+        }
 
-      // User clicked End button: Notify backend and navigate directly to home page
-      clearPendingGuestInterview();
-      if (currentSessionId && !currentSessionId.startsWith("local_")) {
-        fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
-          method: "POST",
-          headers: buildInterviewHeaders(true).headers,
-          body: JSON.stringify({ reason: "USER_ENDED" }),
-        }).catch((e) => console.warn("End interview notification error:", e));
+        navigate("/");
+      } catch (endErr) {
+        console.error("[InterviewRoom] End interview recovery:", endErr);
+        isEndingRef.current = false;
+        navigate("/");
       }
-
-      navigate("/");
     },
-    [session, currentQuestion, transcript, interimTranscript, stopListening, exitFullscreen, navigate, stopQuestionAudio, buildInterviewHeaders]
+    [session, currentQuestion, transcript, interimTranscript, micError, stopListening, exitFullscreen, navigate, stopQuestionAudio, buildInterviewHeaders]
   );
 
   const handleConfirmLeaveInterview = async () => {
@@ -3642,10 +3649,12 @@ function InterviewRoomInner() {
       (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
     const failureStatus = transcriptionFailureRef.current ? "transcription_failure" : "recording_failure";
 
-    // Compulsory 60-second rule: candidates cannot manually skip blank/under-3-word answers
+    // Compulsory 60-second per-question rule: candidates cannot manually skip blank/under-3-word answers
     if (!timedOutAuto && answerWords.length < 3 && !hadCaptureFailure) {
+      setSubmitValidationNotice("Please type or speak at least 3 words before submitting — questions cannot be skipped.");
       return;
     }
+    setSubmitValidationNotice("");
 
     const isBlankTimedOut = Boolean(timedOutAuto && answerWords.length < 3 && !hadCaptureFailure);
     const idempMapKey = `${session.id}::${qToSubmit.id || currentIdx}`;
@@ -4131,6 +4140,7 @@ function InterviewRoomInner() {
     timeoutHandledForQuestionRef.current.clear();
     submissionKeyByQuestionRef.current.clear();
     setTimeRemaining(QUESTION_WINDOW_SECONDS);
+    setSubmitValidationNotice("");
     initLockRef.current = { key: "", ts: 0, promise: null };
     navigate("/interview", { replace: true });
     initializeSession();
@@ -4371,6 +4381,22 @@ function InterviewRoomInner() {
     startListening,
     stopListening,
   ]);
+
+  useEffect(() => {
+    if (!submitValidationNotice) return;
+    if (activeTab !== "interview") {
+      setSubmitValidationNotice("");
+      return;
+    }
+    const wc = [transcript.trim(), interimTranscript.trim(), finalTranscriptRef.current.trim()]
+      .filter(Boolean)
+      .join(" ")
+      .split(/\s+/)
+      .filter(Boolean).length;
+    if (wc >= 3 || transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError))) {
+      setSubmitValidationNotice("");
+    }
+  }, [submitValidationNotice, transcript, interimTranscript, micError, activeTab]);
 
   /* =========================================================
      RENDER: PROGRESSIVE Q1 FEEDBACK PREVIEW
@@ -5874,6 +5900,10 @@ function InterviewRoomInner() {
                     onChange={(e) => {
                       setTranscript(e.target.value);
                       finalTranscriptRef.current = e.target.value;
+                      if (submitValidationNotice) {
+                        const wc = e.target.value.trim().split(/\s+/).filter(Boolean).length;
+                        if (wc >= 3) setSubmitValidationNotice("");
+                      }
                       if (!micEnabledRef.current && e.target.value.trim().length > 0) {
                         trackTextModeSelected("typed_input");
                       }
@@ -5913,11 +5943,22 @@ function InterviewRoomInner() {
           </div>
 
           {/* Action Bar (Pinned cleanly at bottom of Right Panel) */}
-          <div className="shrink-0 border-t border-[#e7e3da] p-3.5 sm:p-4 bg-[#faf8f4]/95 backdrop-blur-md">
+          <div className="shrink-0 border-t border-[#e7e3da] p-3.5 sm:p-4 bg-[#faf8f4]/95 backdrop-blur-md space-y-2">
+            {submitValidationNotice && (
+              <p
+                role="alert"
+                className="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5"
+              >
+                {submitValidationNotice}
+              </p>
+            )}
             <button
+              type="button"
               onClick={() => handleSubmitAnswer({ timedOutAuto: false })}
-              disabled={!currentQuestion || isSubmittingAnswer || !canManuallySubmit}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
+              disabled={!currentQuestion || isSubmittingAnswer}
+              className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer ${
+                !canManuallySubmit ? "opacity-75" : ""
+              }`}
             >
               {isSubmittingAnswer ? (
                 <>
