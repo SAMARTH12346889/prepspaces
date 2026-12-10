@@ -657,6 +657,7 @@ function InterviewRoomInner() {
   // Compulsory 60-second per-question timer state + duplicate submission/timeout guards
   const [timeRemaining, setTimeRemaining] = useState(QUESTION_WINDOW_SECONDS);
   const [submitValidationNotice, setSubmitValidationNotice] = useState("");
+  const [lockedQuestionKey, setLockedQuestionKey] = useState(null);
   const questionDeadlineRef = useRef(null);
   const timeoutHandledForQuestionRef = useRef(new Set());
   const submissionKeyByQuestionRef = useRef(new Map());
@@ -2403,6 +2404,7 @@ function InterviewRoomInner() {
      SESSION INITIALIZATION & BACKEND STATE SYNC
   ========================================================= */
   const initLockRef = useRef({ key: "", ts: 0, promise: null });
+  const initSeqRef = useRef(0);
 
   const initializeSession = useCallback(async (
     courseOverride = null,
@@ -2424,6 +2426,7 @@ function InterviewRoomInner() {
       }
     }
 
+    const mySeq = ++initSeqRef.current;
     const runPromise = (async () => {
     setSessionLoading(true);
     setGuestQuotaError("");
@@ -2640,7 +2643,8 @@ function InterviewRoomInner() {
               focusQuestion: currentPrefill.promptFocusQuestion || undefined,
             }),
           });
-          if (res.status === 429) {
+            if (res.status === 429) {
+            if (mySeq !== initSeqRef.current) return;
             const quotaData = await res.json().catch(() => ({}));
             setGuestQuotaError(
               quotaData.message ||
@@ -2653,7 +2657,16 @@ function InterviewRoomInner() {
           }
           if (res.ok) {
             const data = await res.json();
-            activeSession = data.session;
+            if (data.session) {
+              const bp = getExperienceBlueprint(activeExperience);
+              const hasServerLevelMeta = Boolean(data.session.levelTotalQuestions);
+              activeSession = {
+                ...data.session,
+                levelTotalQuestions: data.session.levelTotalQuestions || bp.totalQuestions,
+                maxQuestions: hasServerLevelMeta ? data.session.maxQuestions : DEFAULT_SESSION_QUESTIONS,
+                questionTimeLimitSec: data.session.questionTimeLimitSec || QUESTION_WINDOW_SECONDS,
+              };
+            }
           }
         } catch (e) {
           console.warn("[InterviewRoom] Backend offline, allocating from question bank:", e);
@@ -2689,6 +2702,8 @@ function InterviewRoomInner() {
         });
         activeSession.questions = allocatedFallback.length > 0 ? allocatedFallback : [FALLBACK_AI_QUESTION];
       }
+
+      if (mySeq !== initSeqRef.current) return;
 
       setSession(activeSession);
       answersRef.current = activeSession.answers || [];
@@ -2779,6 +2794,7 @@ function InterviewRoomInner() {
         setActiveTab("preflight");
       }
     } catch (err) {
+      if (mySeq !== initSeqRef.current) return;
       console.error("Failed to initialize interview session:", err);
       const currentPrefill = parseInterviewPrefillParams(location.search || "");
       const fallback = createLocalMockSession(
@@ -2800,7 +2816,9 @@ function InterviewRoomInner() {
       setCurrentQuestion(fallback.questions[0]);
       setActiveTab("preflight");
     } finally {
-      setSessionLoading(false);
+      if (mySeq === initSeqRef.current) {
+        setSessionLoading(false);
+      }
     }
     })();
 
@@ -3239,8 +3257,8 @@ function InterviewRoomInner() {
     } catch {}
     if (!deadline) {
       deadline =
-        explicitDeadlineMs && explicitDeadlineMs > Date.now()
-          ? explicitDeadlineMs
+        explicitDeadlineMs && Number.isFinite(Number(explicitDeadlineMs)) && explicitDeadlineMs <= Date.now() + QUESTION_WINDOW_SECONDS * 1000 + 2000
+          ? Number(explicitDeadlineMs)
           : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
       try {
         sessionStorage.setItem(qKey, String(deadline));
@@ -3249,6 +3267,7 @@ function InterviewRoomInner() {
     questionDeadlineRef.current = deadline;
     const rem = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
     setTimeRemaining(rem);
+    if (rem > 0) setLockedQuestionKey(null);
     return deadline;
   }, []);
 
@@ -3267,29 +3286,26 @@ function InterviewRoomInner() {
     } catch {}
     if (!deadline) {
       const qExp = currentQuestion.questionExpiresAt || session.questionExpiresAt;
-      deadline = qExp && qExp > Date.now() && qExp <= Date.now() + QUESTION_WINDOW_SECONDS * 1000 + 2000
-        ? qExp
-        : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+      deadline =
+        qExp && Number.isFinite(Number(qExp)) && qExp <= Date.now() + QUESTION_WINDOW_SECONDS * 1000 + 2000
+          ? Number(qExp)
+          : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
       try {
         sessionStorage.setItem(qKey, String(deadline));
       } catch {}
     }
     questionDeadlineRef.current = deadline;
 
-    let timeoutDispatchTimer = null;
     const tick = () => {
       if (isInterviewPaused) return;
       const activeDeadline = questionDeadlineRef.current || deadline;
       const remaining = Math.max(0, Math.ceil((activeDeadline - Date.now()) / 1000));
       setTimeRemaining(remaining);
 
-      if (remaining <= 0 && !timeoutHandledForQuestionRef.current.has(timerKey) && !isEndingRef.current) {
-        timeoutHandledForQuestionRef.current.add(timerKey);
+      if (remaining <= 0) {
+        setLockedQuestionKey(timerKey);
         stopListening(false);
         stopQuestionAudio(false);
-        timeoutDispatchTimer = setTimeout(() => {
-          handleSubmitAnswerRef.current?.({ timedOutAuto: true });
-        }, 250);
       }
     };
 
@@ -3298,7 +3314,6 @@ function InterviewRoomInner() {
 
     return () => {
       clearInterval(interval);
-      if (timeoutDispatchTimer) clearTimeout(timeoutDispatchTimer);
     };
   }, [
     session?.id,
@@ -3419,7 +3434,7 @@ function InterviewRoomInner() {
   }, [session, buildInterviewHeaders]);
 
   const handleStartInterview = async ({ mode = "voice" } = {}) => {
-    if (!session || guestQuotaError) return;
+    if (!session || sessionLoading || guestQuotaError) return;
     setResumableSession(null);
     setPermissionError("");
     setQueueError("");
@@ -3626,6 +3641,8 @@ function InterviewRoomInner() {
 
   const handleSubmitAnswer = async ({ timedOutAuto = false } = {}) => {
     if (!session || !currentQuestion || isEndingRef.current || isSubmittingAnswer) return;
+    const currentQKey = `${session.id}::${session.currentQuestionIndex || 0}::${currentQuestion.id || (session.currentQuestionIndex || 0)}`;
+    if (!timedOutAuto && (lockedQuestionKey === currentQKey || timeRemaining <= 0)) return;
     // Keep mobile speech synthesis unlocked synchronously across question transitions
     unlockSpeechAndAudio();
 
@@ -4141,6 +4158,7 @@ function InterviewRoomInner() {
     submissionKeyByQuestionRef.current.clear();
     setTimeRemaining(QUESTION_WINDOW_SECONDS);
     setSubmitValidationNotice("");
+    setLockedQuestionKey(null);
     initLockRef.current = { key: "", ts: 0, promise: null };
     navigate("/interview", { replace: true });
     initializeSession();
@@ -4381,6 +4399,23 @@ function InterviewRoomInner() {
     startListening,
     stopListening,
   ]);
+
+  useEffect(() => {
+    if (!lockedQuestionKey || !session || session.status !== "ACTIVE" || activeTab !== "interview" || !currentQuestion || isEndingRef.current) {
+      return;
+    }
+    const qIdx = session.currentQuestionIndex || 0;
+    const qId = currentQuestion.id || qIdx;
+    const expectedKey = `${session.id}::${qIdx}::${qId}`;
+    if (lockedQuestionKey !== expectedKey || timeoutHandledForQuestionRef.current.has(expectedKey)) {
+      return;
+    }
+    timeoutHandledForQuestionRef.current.add(expectedKey);
+    const t = setTimeout(() => {
+      handleSubmitAnswerRef.current?.({ timedOutAuto: true });
+    }, 250);
+    return () => clearTimeout(t);
+  }, [lockedQuestionKey, session?.id, session?.status, session?.currentQuestionIndex, currentQuestion?.id, activeTab]);
 
   useEffect(() => {
     if (!submitValidationNotice) return;
@@ -5352,10 +5387,18 @@ function InterviewRoomInner() {
     .join(" ")
     .split(/\s+/)
     .filter(Boolean).length;
+  const currentQuestionTimerKey =
+    session && currentQuestion
+      ? `${session.id}::${session.currentQuestionIndex || 0}::${currentQuestion.id || (session.currentQuestionIndex || 0)}`
+      : null;
+  const isQuestionLocked = Boolean(
+    activeTab === "interview" && ((currentQuestionTimerKey && lockedQuestionKey === currentQuestionTimerKey) || timeRemaining <= 0)
+  );
   const canManuallySubmit =
-    currentDraftWords >= 3 ||
-    transcriptionFailureRef.current ||
-    (micEnabledRef.current && Boolean(micError));
+    !isQuestionLocked &&
+    (currentDraftWords >= 3 ||
+      transcriptionFailureRef.current ||
+      (micEnabledRef.current && Boolean(micError)));
 
   return (
     <div className="relative min-h-screen min-h-[100dvh] lg:h-[100dvh] w-full overflow-x-hidden lg:overflow-hidden bg-[#f6f4ee] text-[#18181b] flex flex-col selection:bg-[#f97316] selection:text-white">
@@ -5805,7 +5848,7 @@ function InterviewRoomInner() {
                       )}
                     </div>
 
-                    {transcript && (
+                    {transcript && !isQuestionLocked && (
                       <button
                         type="button"
                         onClick={() => {
@@ -5892,6 +5935,7 @@ function InterviewRoomInner() {
 
                   <textarea
                     rows={textOnlyMode ? 8 : 6}
+                    readOnly={isQuestionLocked || isSubmittingAnswer}
                     value={
                       transcript
                         ? (interimTranscript ? `${transcript} ${interimTranscript}` : transcript)
@@ -5955,7 +5999,7 @@ function InterviewRoomInner() {
             <button
               type="button"
               onClick={() => handleSubmitAnswer({ timedOutAuto: false })}
-              disabled={!currentQuestion || isSubmittingAnswer}
+              disabled={!currentQuestion || isSubmittingAnswer || isQuestionLocked}
               className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer ${
                 !canManuallySubmit ? "opacity-75" : ""
               }`}

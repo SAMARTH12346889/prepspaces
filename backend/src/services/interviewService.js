@@ -48,7 +48,7 @@ import {
 } from "./aiQuestionGenerator.js";
 import { evaluateAnswer } from "./aiEvaluationService.js";
 import { finalizeAndGenerateReport } from "./reportService.js";
-import { ANSWER_STATUS, resolveInterviewCategory } from "./scoringRubrics.js";
+import { ANSWER_STATUS, isTechnicalFailureStatus, resolveInterviewCategory } from "./scoringRubrics.js";
 import {
   getKvOrMemoryStore as getStore,
   getInterviewSessionRecord,
@@ -1562,6 +1562,21 @@ export async function submitAnswer({
       nextQuestion: session.activeFollowUp || session.questions[resumeIdx] || null,
       evaluation: existingAnswer,
       idempotentHit: true,
+    };
+  }
+
+  const submittedWords = String(transcript || "").trim().split(/\s+/).filter(Boolean);
+  if (
+    !timedOut &&
+    normalizedAnswerStatus !== ANSWER_STATUS.TIMED_OUT &&
+    !isTechnicalFailureStatus(normalizedAnswerStatus) &&
+    submittedWords.length < 3
+  ) {
+    return {
+      skipRejected: true,
+      error: "SKIP_NOT_ALLOWED",
+      message: "Questions cannot be skipped. Please provide at least 3 words or wait for the compulsory 60-second timer to complete.",
+      session,
     };
   }
 

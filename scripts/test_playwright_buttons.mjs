@@ -86,10 +86,17 @@ async function run() {
       await page.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });
       const lvlBtn = page.getByRole("button", { name: new RegExp(`^${label}`, "i") });
       await lvlBtn.waitFor({ timeout: 15000 });
-      await lvlBtn.click();
-      // Wait for preflight Preparing Session... to settle after level switch
       const useTextBtn = page.getByRole("button", { name: /Use text instead/i });
       await useTextBtn.waitFor({ state: "visible", timeout: 15000 });
+      await page.waitForFunction(
+        () => {
+          const b = Array.from(document.querySelectorAll("button")).find((x) => /Use text instead/i.test(x.textContent || ""));
+          return b && !b.disabled;
+        },
+        { timeout: 15000 }
+      );
+      await lvlBtn.click();
+      await page.waitForTimeout(100);
       await page.waitForFunction(
         () => {
           const b = Array.from(document.querySelectorAll("button")).find((x) => /Use text instead/i.test(x.textContent || ""));
@@ -165,6 +172,68 @@ async function run() {
     await page.waitForURL("**/interview/results**", { timeout: 15000 });
     await page.locator("#section-01-overview").waitFor({ timeout: 15000 });
     assert(page.url().includes("/interview/results"), "End button after Keep Going saved report & loaded 5-section results");
+
+    // Test compulsory 60s expiration: expire Q1 deadline via sessionStorage, reload, verify auto-lock advances Q1->Q2 cleanly as timed_out
+    await page.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });
+    const utBtn = page.getByRole("button", { name: /Use text instead/i });
+    await utBtn.waitFor({ state: "visible", timeout: 15000 });
+    await page.waitForFunction(
+      () => {
+        const b = Array.from(document.querySelectorAll("button")).find((x) => /Use text instead/i.test(x.textContent || ""));
+        return b && !b.disabled;
+      },
+      { timeout: 15000 }
+    );
+    await utBtn.click();
+    await page.locator('[data-testid="active-question-progress"]').waitFor({ timeout: 15000 });
+    // Submit Q1 first so session enters ACTIVE resumable state with Q2 active, then expire Q2's 60s deadline
+    await page.locator("textarea").first().fill("Embeddings and vector retrieval preserve semantic recall across distributed LLM pipelines.");
+    await page.getByRole("button", { name: /Submit Answer & Next Question/i }).click();
+    await page.waitForFunction(
+      () => (document.querySelector('[data-testid="active-question-progress"]')?.textContent || "").includes("Q2 /"),
+      { timeout: 15000 }
+    );
+    await page.evaluate(() => {
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && k.startsWith("prepspaces_q_exp_") && k.includes("_1_")) {
+          sessionStorage.setItem(k, String(Date.now() - 2000));
+        }
+      }
+    });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    try {
+      const resumeBtn = page.getByRole("button", { name: /^Resume Session$/i });
+      await resumeBtn.waitFor({ state: "visible", timeout: 10000 });
+      await resumeBtn.click();
+    } catch (re) {
+      const reloadDbg = await page.evaluate(() => ({
+        url: window.location.href,
+        lsId: localStorage.getItem("prepwise_interview_session_id"),
+        text: document.body.innerText.slice(0, 400),
+      }));
+      console.error("[RELOAD DBG]", JSON.stringify(reloadDbg));
+      throw re;
+    }
+    try {
+      await page.waitForFunction(
+        () => (document.querySelector('[data-testid="active-question-progress"]')?.textContent || "").includes("Q3 /"),
+        { timeout: 15000 }
+      );
+    } catch (e) {
+      const dbg = await page.evaluate(() => ({
+        url: window.location.href,
+        prog: document.querySelector('[data-testid="active-question-progress"]')?.textContent,
+        timer: document.querySelector("header")?.textContent?.match(/\d{2}:\d{2}/)?.[0],
+        ssKeys: Object.keys(sessionStorage).map((k) => [k, sessionStorage.getItem(k)]),
+        bodySample: document.body.innerText.slice(0, 300),
+      }));
+      console.error("[60s TIMEOUT DEBUG]", JSON.stringify(dbg));
+      throw e;
+    }
+    assert(true, "Compulsory 60s timer expiration auto-locks expired question and advances Q2 -> Q3 cleanly without resetting timer");
+    await page.getByRole("button", { name: /^End$/i }).click();
+    await page.waitForURL("**/interview/results**", { timeout: 15000 });
 
     // Test Voice Mode media controls (Start Voice -> Include Cam -> Mute -> Cam Off -> Use text -> End)
     await page.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });

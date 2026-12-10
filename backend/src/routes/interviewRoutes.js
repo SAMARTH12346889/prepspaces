@@ -849,6 +849,17 @@ interviewRouter.post("/:id/answers", async (c) => {
       return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
     }
 
+    if (result.skipRejected) {
+      return c.json(
+        {
+          success: false,
+          error: result.error || "SKIP_NOT_ALLOWED",
+          message: result.message || "Questions cannot be skipped before the 60-second window finishes.",
+        },
+        400
+      );
+    }
+
     if (result.authRequired) {
       return c.json(
         {

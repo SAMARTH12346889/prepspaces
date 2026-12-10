@@ -505,6 +505,27 @@ async function runTests() {
         env,
       });
 
+      // Q2 manual skip (< 3 words with timedOut=false) MUST be rejected with 400 SKIP_NOT_ALLOWED!
+      const skipRes = await app.request(
+        `/api/interviews/${cs.id}/answers`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({
+            questionId: cs.questions[1].id,
+            transcript: "ok",
+            timedOut: false,
+            submissionIdempotencyKey: "k_pt_skip_attempt",
+          }),
+        },
+        env
+      );
+      const skipJson = await skipRes.json();
+      assert(
+        skipRes.status === 400 && skipJson.error === "SKIP_NOT_ALLOWED",
+        `Backend blocks <3-word manual skip with HTTP ${skipRes.status} (${skipJson.error})`
+      );
+
       // Q2: compulsory 60s timeout (blank/under-3-word) -> 0 Groq calls!
       const reqBeforeTimeout = tokenMeter.groqRequests;
       const q2Timeout = await submitAnswer({
