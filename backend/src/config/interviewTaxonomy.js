@@ -16,11 +16,64 @@ export const INTERVIEW_SUBTYPES = [
   { id: "company-specific", label: "Company-Specific Interviews", group: "Company Simulations", order: 10 },
 ];
 
+export const QUESTION_TIME_LIMIT_SECONDS = 60;
+export const DEFAULT_SPRINT_QUESTIONS = 3;
+export const DEFAULT_SPRINT_DURATION_SECONDS = 180;
+export const MAX_LEVEL_QUESTIONS = 8;
+
 export const EXPERIENCE_LEVELS = [
-  { id: "beginner", label: "Beginner", hint: "Core fundamentals", legacyId: "entry", aliases: ["entry", "fresher", "junior", "intern"] },
-  { id: "intermediate", label: "Intermediate", hint: "Practical trade-offs", legacyId: "mid", aliases: ["mid", "associate"] },
-  { id: "advanced", label: "Advanced", hint: "Scale & architecture", legacyId: "senior", aliases: ["senior", "lead"] },
-  { id: "expert", label: "Expert", hint: "Deep internals", legacyId: "senior", aliases: ["staff", "principal", "architect"] },
+  {
+    id: "beginner",
+    label: "Beginner",
+    hint: "Core fundamentals",
+    legacyId: "entry",
+    aliases: ["entry", "fresher", "junior", "intern"],
+    totalQuestions: 5,
+    durationSeconds: 300,
+    sprintQuestions: 3,
+    keepGoingQuestions: 2,
+    difficultyDistribution: { easy: 3, medium: 2, hard: 0 },
+    slotDifficultySequence: ["easy", "easy", "medium", "easy", "medium"],
+  },
+  {
+    id: "intermediate",
+    label: "Intermediate",
+    hint: "Practical trade-offs",
+    legacyId: "mid",
+    aliases: ["mid", "associate"],
+    totalQuestions: 6,
+    durationSeconds: 360,
+    sprintQuestions: 3,
+    keepGoingQuestions: 3,
+    difficultyDistribution: { easy: 2, medium: 3, hard: 1 },
+    slotDifficultySequence: ["easy", "medium", "easy", "medium", "medium", "hard"],
+  },
+  {
+    id: "advanced",
+    label: "Advanced",
+    hint: "Scale & architecture",
+    legacyId: "senior",
+    aliases: ["senior", "lead"],
+    totalQuestions: 7,
+    durationSeconds: 420,
+    sprintQuestions: 3,
+    keepGoingQuestions: 4,
+    difficultyDistribution: { easy: 1, medium: 3, hard: 3 },
+    slotDifficultySequence: ["easy", "medium", "medium", "hard", "medium", "hard", "hard"],
+  },
+  {
+    id: "expert",
+    label: "Expert",
+    hint: "Deep internals",
+    legacyId: "senior",
+    aliases: ["staff", "principal", "architect"],
+    totalQuestions: 8,
+    durationSeconds: 480,
+    sprintQuestions: 3,
+    keepGoingQuestions: 5,
+    difficultyDistribution: { easy: 1, medium: 2, hard: 5 },
+    slotDifficultySequence: ["easy", "medium", "hard", "medium", "hard", "hard", "hard", "hard"],
+  },
 ];
 
 export const DIFFICULTY_LEVELS = [
@@ -194,6 +247,31 @@ export function normalizeExperienceLevel(level = "intermediate") {
     (l) => l.id === raw || l.aliases.includes(raw)
   );
   return direct ? direct.id : "intermediate";
+}
+
+export function getExperienceBlueprint(experienceLevel = "intermediate") {
+  const norm = normalizeExperienceLevel(experienceLevel);
+  const found = EXPERIENCE_LEVELS.find((l) => l.id === norm) || EXPERIENCE_LEVELS[1];
+  return {
+    id: found.id,
+    label: found.label,
+    legacyId: found.legacyId,
+    totalQuestions: found.totalQuestions,
+    durationSeconds: found.durationSeconds,
+    questionTimeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+    sprintQuestions: found.sprintQuestions ?? DEFAULT_SPRINT_QUESTIONS,
+    sprintDurationSeconds: (found.sprintQuestions ?? DEFAULT_SPRINT_QUESTIONS) * QUESTION_TIME_LIMIT_SECONDS,
+    keepGoingQuestions: found.keepGoingQuestions ?? Math.max(0, found.totalQuestions - DEFAULT_SPRINT_QUESTIONS),
+    difficultyDistribution: { ...found.difficultyDistribution },
+    slotDifficultySequence: [...found.slotDifficultySequence],
+  };
+}
+
+export function mapDifficultyToTier(difficulty = "medium") {
+  const d = String(difficulty || "medium").trim().toLowerCase();
+  if (d === "easy") return "easy";
+  if (d === "hard" || d === "expert") return "hard";
+  return "medium";
 }
 
 export function toLegacyLevel(experienceLevel = "intermediate") {

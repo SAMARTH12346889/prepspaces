@@ -136,11 +136,13 @@ export default function Dashboard() {
     }
 
     const latestReport = interviewReports[0];
-    if (latestReport && Number(latestReport.weakestScore) > 0 && Number(latestReport.weakestScore) < 7) {
+    const weakestNum = Number(latestReport?.weakestScore);
+    const normalizedWeakest4 = Number.isFinite(weakestNum) ? (weakestNum <= 4 ? weakestNum : (weakestNum / 10) * 4) : 0;
+    if (latestReport && weakestNum > 0 && normalizedWeakest4 < 2.8) {
       return {
         badge: "Retry Weak Topic",
         title: `Strengthen ${latestReport.topic} (${latestReport.weakestTopic})`,
-        description: `Your recent attempt scored ${latestReport.weakestScore}/10 on this concept. Run a focused 3-question retry.`,
+        description: `Your recent attempt scored ${weakestNum <= 4 ? `${weakestNum}/4` : `${weakestNum}/10`} on this concept. Run a focused retry.`,
         ctaLabel: "Retry Weak Topic",
         to: buildInterviewUrl({
           target: "/interview",
@@ -156,7 +158,7 @@ export default function Dashboard() {
         badge: "Start Here",
         title: "Start your first interview.",
         description:
-          "Take a 3-question AI mock interview in voice or text mode and see your personalized 1–10 rubric feedback.",
+          "Take a 3-question AI mock interview in voice or text mode and see your personalized rubric feedback.",
         ctaLabel: "Start a free mock interview (2 min)",
         to: "/interview",
         mode: "interview",
@@ -872,14 +874,14 @@ export default function Dashboard() {
                           </p>
                           {rpt.weakestTopic && (
                             <p className="text-xs text-stone-600 mt-1">
-                              Focus area to revisit: <strong>{rpt.weakestTopic}</strong> ({rpt.weakestScore}/10)
+                              Focus area to revisit: <strong>{rpt.weakestTopic}</strong> ({Number(rpt.weakestScore ?? 0).toFixed(1)}/4)
                             </p>
                           )}
                         </div>
 
                         <div className="flex items-center gap-5 shrink-0 border-t md:border-t-0 pt-3 md:pt-0 border-stone-100">
                           <div className="text-center">
-                            <div className="text-xl font-black text-stone-900">{rpt.overallRating ?? (rpt.overallScore / 10).toFixed(1)}/10</div>
+                            <div className="text-xl font-black text-stone-900">{rpt.overallScore ?? 0}/100</div>
                             <div className="text-[10px] font-semibold text-stone-400 uppercase">Overall</div>
                           </div>
                           <button

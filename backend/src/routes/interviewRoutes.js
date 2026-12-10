@@ -196,7 +196,7 @@ interviewRouter.post("/merge-guest", async (c) => {
       sessionId,
       guestId = c.req.header("x-guest-session-id") || null,
       clientAnswers = [],
-      targetMaxQuestions = 7,
+      targetMaxQuestions = null,
     } = body;
 
     if (!sessionId) {
@@ -220,10 +220,32 @@ interviewRouter.post("/merge-guest", async (c) => {
       return c.json({ error: "Forbidden", message: "Session belongs to another account." }, 403);
     }
 
+    // Re-acquire an active DO slot cleanly for Q2+ continuation
+    let slotResult = null;
+    try {
+      const coordinator = getCoordinatorClient(c.env);
+      slotResult = await coordinator.requestInterviewSlot({
+        sessionId: merged.session.id,
+        candidateId: merged.session.candidateId || userContext.userId,
+        user: userContext.user,
+        courseId: merged.session.courseId,
+        moduleId: merged.session.moduleId,
+        maxLeaseMs: Math.max(660000, ((merged.session.plannedDurationSeconds || 480) * 1000) + 180000),
+        workersAiAvailable: Boolean(c.env?.AI),
+      });
+      if (slotResult?.status === "ADMITTED") {
+        merged.session.slotId = slotResult.slotId;
+        merged.session.assignedKeyIndex = slotResult.assignedKeyIndex;
+      }
+    } catch (_) {}
+
     return c.json({
       success: true,
       session: merged.session,
       nextQuestion: merged.nextQuestion,
+      slotStatus: slotResult?.status || "ADMITTED",
+      slotId: slotResult?.slotId || merged.session.slotId || null,
+      assignedKeyIndex: slotResult?.assignedKeyIndex || merged.session.assignedKeyIndex || null,
     });
   } catch (error) {
     console.error("[InterviewRoutes] Merge guest error:", error);
@@ -419,6 +441,7 @@ interviewRouter.post("/", async (c) => {
       interviewRound = null,
       maxQuestions = 7,
       durationSeconds = 180,
+      sprintMode = false,
       focusQuestion = null,
       guestMode = null,
     } = body;
@@ -538,6 +561,7 @@ interviewRouter.post("/", async (c) => {
       interviewRound,
       maxQuestions,
       durationSeconds,
+      sprintMode: Boolean(sprintMode),
       deviceId,
       ipHash,
       focusQuestion,
@@ -619,10 +643,12 @@ interviewRouter.post("/:id/start", async (c) => {
     const coordinator = getCoordinatorClient(c.env);
     const slotResult = await coordinator.requestInterviewSlot({
       sessionId,
-      candidateId: session.userId,
+      candidateId: session.candidateId || session.userId,
       user: session.user,
       courseId: session.courseId,
       moduleId: session.moduleId,
+      maxLeaseMs: Math.max(660000, ((session.plannedDurationSeconds || 480) * 1000) + 180000),
+      workersAiAvailable: Boolean(c.env?.AI),
     });
 
     if (slotResult.status === "QUEUE_FULL") {
@@ -786,6 +812,8 @@ interviewRouter.post("/:id/answers", async (c) => {
       category = null,
       skipFollowUp = false,
       remainingSeconds = null,
+      submissionIdempotencyKey = null,
+      timedOut = false,
     } = body;
 
     const twoPhaseFallback = c.req.header("x-prepspaces-twophase-fallback") === "1" || Boolean(body.twoPhaseFallback);
@@ -811,6 +839,8 @@ interviewRouter.post("/:id/answers", async (c) => {
       category,
       skipFollowUp: Boolean(skipFollowUp),
       remainingSeconds,
+      submissionIdempotencyKey: submissionIdempotencyKey || c.req.header("x-idempotency-key") || null,
+      timedOut: Boolean(timedOut),
       bypassGuestCap: !userContext.isGuest,
       env: c.env,
     });
@@ -844,12 +874,20 @@ interviewRouter.post("/:id/answers", async (c) => {
       );
     }
 
+    // Immediately release guest DO active slot once Q1 preview gate is reached (no 60s idle leak)
+    if (result.guestAuthRequired) {
+      try {
+        await coordinator.releaseInterviewSlot({ sessionId });
+      } catch (_) {}
+    }
+
     return c.json({
       success: true,
       session: result.session,
       nextQuestion: result.nextQuestion,
       evaluation: result.evaluation,
       guestAuthRequired: Boolean(result.guestAuthRequired),
+      sprintMilestoneReached: Boolean(result.sprintMilestoneReached),
       notificationMessage: result.evaluation?.notificationMessage || null,
     });
   } catch (error) {
@@ -884,6 +922,13 @@ interviewRouter.post("/:id/extend", async (c) => {
   if (!extended) {
     return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
   }
+  try {
+    const coordinator = getCoordinatorClient(c.env);
+    await coordinator.updateSessionLease({
+      sessionId,
+      maxLeaseMs: Math.max(660000, ((extended.session?.durationSeconds || 480) * 1000) + 180000),
+    });
+  } catch (_) {}
   return c.json({
     success: true,
     session: extended.session,

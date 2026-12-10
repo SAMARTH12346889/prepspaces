@@ -24,6 +24,11 @@ import {
   isValidCourseId,
   isValidModuleId,
   normalizeExperienceLevel,
+  getExperienceBlueprint,
+  mapDifficultyToTier,
+  QUESTION_TIME_LIMIT_SECONDS,
+  DEFAULT_SPRINT_QUESTIONS,
+  MAX_LEVEL_QUESTIONS,
   toLegacyLevel,
   normalizeDifficulty,
   normalizeRoundId,
@@ -43,7 +48,7 @@ import {
 } from "./aiQuestionGenerator.js";
 import { evaluateAnswer } from "./aiEvaluationService.js";
 import { finalizeAndGenerateReport } from "./reportService.js";
-import { resolveInterviewCategory } from "./scoringRubrics.js";
+import { ANSWER_STATUS, resolveInterviewCategory } from "./scoringRubrics.js";
 import {
   getKvOrMemoryStore as getStore,
   getInterviewSessionRecord,
@@ -568,7 +573,8 @@ function formatQuestionObject({
     followUp: concept.followUp || null,
     isFollowUp: Boolean(concept.isFollowUp),
     generationSource: concept.generationSource || "question-bank",
-    timeLimitSec: 45,
+    status: concept.status || ANSWER_STATUS.GENERATED,
+    timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
     active: true,
   };
 }
@@ -611,13 +617,14 @@ export function selectDiverseQuestions({
   const requestedRound = normalizeRoundId(interviewRound);
   const normSubtopic = subtopicId ? String(subtopicId).trim().toLowerCase() : null;
 
+  const levelBlueprint = getExperienceBlueprint(resolvedExperience);
   const difficultyForSlot = (i) => {
     if (requestedDiff && requestedDiff !== "adaptive") {
       return requestedDiff;
     }
-    if (resolvedExperience === "beginner") return i < 3 ? "easy" : "medium";
-    if (resolvedExperience === "advanced") return i === 0 ? "medium" : i < 5 ? "hard" : "expert";
-    if (resolvedExperience === "expert") return i === 0 ? "hard" : "expert";
+    if (Array.isArray(levelBlueprint.slotDifficultySequence) && i < levelBlueprint.slotDifficultySequence.length) {
+      return levelBlueprint.slotDifficultySequence[i];
+    }
     return i < 2 ? "easy" : i < 5 ? "medium" : "hard";
   };
 
@@ -654,7 +661,16 @@ export function selectDiverseQuestions({
     return String(c.interviewRound || "").toLowerCase() === requestedRound;
   };
 
-  const pickBestCandidate = (pool, targetType, preferUnseen = true, preferredDiff = null) => {
+  const matchesDifficultyTier = (cand, targetDiff) => {
+    const cd = String(cand?.difficulty || "medium").toLowerCase();
+    const td = String(targetDiff || "medium").toLowerCase();
+    if (td === "hard") {
+      return resolvedExperience === "expert" ? (cd === "expert" || cd === "hard") : (cd === "hard" || cd === "expert");
+    }
+    return cd === td;
+  };
+
+  const pickBestCandidate = (pool, targetType, preferUnseen = true, preferredDiff = null, strictDifficulty = false) => {
     const unseen = pool.filter((c) => !recentFpSet.has(c.fingerprint));
     const orderedPools = preferUnseen ? [unseen, pool] : [pool];
     const filterStages = [];
@@ -674,18 +690,26 @@ export function selectDiverseQuestions({
         const scoped = stageFn(candidatePool);
         if (scoped.length === 0) continue;
         if (preferredDiff) {
-          const diffTypeMatches = scoped.filter(
+          const orderedByExpertPref =
+            preferredDiff === "hard" && resolvedExperience === "expert"
+              ? [
+                  ...scoped.filter((c) => c.difficulty === "expert"),
+                  ...scoped.filter((c) => c.difficulty === "hard"),
+                ]
+              : scoped.filter((c) => matchesDifficultyTier(c, preferredDiff));
+          const diffTypeMatches = orderedByExpertPref.filter(
             (c) =>
-              c.difficulty === preferredDiff &&
               c.questionType === targetType &&
               !isSemanticallySimilar(c, priorAndChosen)
           );
           if (diffTypeMatches.length > 0) return diffTypeMatches[0];
-          const diffMatches = scoped.filter(
-            (c) => c.difficulty === preferredDiff && !isSemanticallySimilar(c, priorAndChosen)
+          const diffMatches = orderedByExpertPref.filter(
+            (c) => !isSemanticallySimilar(c, priorAndChosen)
           );
           if (diffMatches.length > 0) return diffMatches[0];
+          if (strictDifficulty) continue;
         }
+        if (strictDifficulty && preferredDiff) continue;
         const typeMatches = scoped.filter(
           (c) => c.questionType === targetType && !isSemanticallySimilar(c, priorAndChosen)
         );
@@ -714,7 +738,7 @@ export function selectDiverseQuestions({
 
       for (const modObj of moduleSearchOrder) {
         const pool = cryptoShuffle(getModuleQuestionPool(resolvedCourseId, modObj.id, resolvedCompanyId));
-        const cand = pickBestCandidate(pool, slotType, true, difficultyForThisSlot);
+        const cand = pickBestCandidate(pool, slotType, true, difficultyForThisSlot, true);
         if (cand) {
           picked = cand;
           pickedModObj = modObj;
@@ -722,7 +746,7 @@ export function selectDiverseQuestions({
         }
       }
 
-      if (!picked) {
+      if (!picked && !hasStaticQuestionBank(resolvedCourseId, resolvedCompanyId)) {
         for (const modObj of orderedMods) {
           const pool = cryptoShuffle(getModuleQuestionPool(resolvedCourseId, modObj.id, resolvedCompanyId));
           const cand = pool.find((c) => !isSemanticallySimilar(c, priorAndChosen));
@@ -735,13 +759,15 @@ export function selectDiverseQuestions({
       }
 
       if (picked && pickedModObj) {
+        const preservedDifficulty =
+          requestedDiff !== "adaptive" ? requestedDiff : difficultyForThisSlot;
         const qObj = formatQuestionObject({
           courseObj,
           modObj: pickedModObj,
           modKey: pickedModObj.id,
           concept: { ...picked, generationSource: picked.generationSource || "question-bank" },
           index: i,
-          difficulty: picked.difficulty || difficultyForThisSlot,
+          difficulty: preservedDifficulty,
           slotType,
           companyId: resolvedCompanyId,
           companyName: courseObj.companyName || null,
@@ -751,6 +777,38 @@ export function selectDiverseQuestions({
         });
         chosen.push(qObj);
         priorAndChosen.push(qObj);
+      } else {
+        const synthList = generateCourseSpecificFallbackQuestions({
+          course: courseObj,
+          moduleObj: orderedMods[i % Math.max(1, orderedMods.length)] || null,
+          count: 1,
+          experienceLevel: resolvedExperience,
+          difficulty: requestedDiff !== "adaptive" ? requestedDiff : difficultyForThisSlot,
+          interviewRound: requestedRound,
+          role,
+          excludeQuestions: priorAndChosen,
+          recentFingerprints,
+        });
+        if (synthList.length > 0) {
+          const dynConcept = synthList[0];
+          const matchedMod = allCourseModules.find((m) => m.id === dynConcept.moduleId) || allCourseModules[0];
+          const qObj = formatQuestionObject({
+            courseObj,
+            modObj: matchedMod,
+            modKey: dynConcept.moduleId || matchedMod?.id || "all",
+            concept: dynConcept,
+            index: i,
+            difficulty: requestedDiff !== "adaptive" ? requestedDiff : difficultyForThisSlot,
+            slotType: dynConcept.questionType || slotType,
+            companyId: resolvedCompanyId,
+            companyName: courseObj.companyName || null,
+            experienceLevel: resolvedExperience,
+            interviewRound: dynConcept.interviewRound || requestedRound,
+            role,
+          });
+          chosen.push(qObj);
+          priorAndChosen.push(qObj);
+        }
       }
     }
 
@@ -829,19 +887,21 @@ export function selectDiverseQuestions({
     const slotType = SLOT_QUESTION_TYPES[i % SLOT_QUESTION_TYPES.length];
     const difficultyForThisSlot = difficultyForSlot(i);
 
-    let picked = pickBestCandidate(expandedModulePool, slotType, true, difficultyForThisSlot);
+    let picked = pickBestCandidate(expandedModulePool, slotType, true, difficultyForThisSlot, true);
     if (!picked) {
-      picked = pickBestCandidate(adjacentCoursePool, slotType, true, difficultyForThisSlot);
+      picked = pickBestCandidate(adjacentCoursePool, slotType, true, difficultyForThisSlot, true);
     }
 
     if (picked) {
+      const preservedDifficulty =
+        requestedDiff !== "adaptive" ? requestedDiff : difficultyForThisSlot;
       const qObj = formatQuestionObject({
         courseObj,
         modObj: targetModObj,
         modKey: targetModKey,
         concept: { ...picked, generationSource: picked.generationSource || "question-bank" },
         index: i,
-        difficulty: picked.difficulty || difficultyForThisSlot,
+        difficulty: preservedDifficulty,
         slotType,
         companyId: resolvedCompanyId,
         companyName: courseObj.companyName || null,
@@ -851,6 +911,37 @@ export function selectDiverseQuestions({
       });
       chosen.push(qObj);
       priorAndChosen.push(qObj);
+    } else {
+      const synthList = generateCourseSpecificFallbackQuestions({
+        course: courseObj,
+        moduleObj: targetModObj,
+        count: 1,
+        experienceLevel: resolvedExperience,
+        difficulty: requestedDiff !== "adaptive" ? requestedDiff : difficultyForThisSlot,
+        interviewRound: requestedRound,
+        role,
+        excludeQuestions: priorAndChosen,
+        recentFingerprints,
+      });
+      if (synthList.length > 0) {
+        const dynConcept = synthList[0];
+        const qObj = formatQuestionObject({
+          courseObj,
+          modObj: targetModObj,
+          modKey: targetModKey,
+          concept: dynConcept,
+          index: i,
+          difficulty: requestedDiff !== "adaptive" ? requestedDiff : difficultyForThisSlot,
+          slotType: dynConcept.questionType || slotType,
+          companyId: resolvedCompanyId,
+          companyName: courseObj.companyName || null,
+          experienceLevel: resolvedExperience,
+          interviewRound: dynConcept.interviewRound || requestedRound,
+          role,
+        });
+        chosen.push(qObj);
+        priorAndChosen.push(qObj);
+      }
     }
   }
 
@@ -1062,6 +1153,7 @@ export async function createSession({
   interviewRound = null,
   maxQuestions = 7,
   durationSeconds = 180,
+  sprintMode = false,
   deviceId = null,
   ipHash = null,
   focusQuestion = null,
@@ -1092,8 +1184,19 @@ export async function createSession({
     role: resolvedRole,
     courseId: resolvedCourseId,
   });
-  const resolvedMaxQuestions = Math.max(1, Math.min(7, Number(maxQuestions) || 7));
-  const resolvedDurationSeconds = Math.max(60, Math.min(900, Number(durationSeconds) || 180));
+  const blueprint = getExperienceBlueprint(resolvedExperience);
+  const hasExplicitExperience = Boolean(experienceLevel);
+  const resolvedLevelTotal = sprintMode || hasExplicitExperience ? blueprint.totalQuestions : 7;
+  const resolvedMaxQuestions = sprintMode
+    ? blueprint.sprintQuestions
+    : Math.max(1, Math.min(MAX_LEVEL_QUESTIONS, Number(maxQuestions) || resolvedLevelTotal));
+  const allocCount = sprintMode
+    ? Math.max(resolvedLevelTotal, resolvedMaxQuestions)
+    : Math.max(resolvedLevelTotal, resolvedMaxQuestions, 7);
+  const resolvedDurationSeconds = sprintMode
+    ? blueprint.sprintDurationSeconds
+    : Math.max(60, Math.min(900, Number(durationSeconds) || (hasExplicitExperience ? blueprint.durationSeconds : 180)));
+  const plannedDurationSeconds = resolvedLevelTotal * QUESTION_TIME_LIMIT_SECONDS;
 
   const resolvedAuthId =
     ownerAuthUserId || (!isGuest && userId && String(userId).startsWith("usr_") ? userId : null);
@@ -1107,14 +1210,14 @@ export async function createSession({
     recentModules: [],
   };
 
-  // Pre-allocate 7 fresh, non-duplicate course-specific questions for full session continuity
+  // Pre-allocate full level blueprint (5/6/7/8) or default 7 fresh non-duplicate questions
   const questions = selectDiverseQuestions({
     courseId: resolvedCourseId,
     courseObj,
     companyId: resolvedCompanyId,
     moduleId: normMod,
     subtopicId,
-    count: 7,
+    count: allocCount,
     level: normalizedLevel,
     experienceLevel: resolvedExperience,
     difficulty: resolvedDifficulty,
@@ -1124,9 +1227,9 @@ export async function createSession({
     recentModules: history.recentModules || [],
   });
 
-  // For newly added / dynamic courses (or when Groq test mock fetchFn is provided cleanly), generate Q1 live via Groq if available
+  // For newly added / dynamic courses without static bank entries, generate Q1 live via Groq if available
   const staticBankPresent = hasStaticQuestionBank(resolvedCourseId, resolvedCompanyId);
-  if ((!focusQuestion || focusQuestion.trim().length < 8) && (!staticBankPresent || typeof fetchFn === "function") && (typeof fetchFn === "function" || hasRealGroqCredentials(env))) {
+  if ((!focusQuestion || focusQuestion.trim().length < 8) && !staticBankPresent && (typeof fetchFn === "function" || hasRealGroqCredentials(env))) {
     const firstModObj =
       (courseObj.modules || []).find((m) => m.id === normMod || m.slug === normMod) ||
       getModuleById(resolvedCourseId, normMod, resolvedCompanyId);
@@ -1246,8 +1349,19 @@ export async function createSession({
     completedAt: null,
     durationSeconds: resolvedDurationSeconds,
     timerDurationSeconds: resolvedDurationSeconds,
+    plannedDurationSeconds,
+    questionTimeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+    questionStartedAt: null,
+    questionExpiresAt: null,
     currentQuestionIndex: 0,
     maxQuestions: resolvedMaxQuestions,
+    levelTotalQuestions: resolvedLevelTotal,
+    sprintMode: Boolean(sprintMode),
+    sprintQuestions: blueprint.sprintQuestions,
+    keepGoingQuestions: Math.max(0, resolvedLevelTotal - resolvedMaxQuestions),
+    difficultyDistribution: blueprint.difficultyDistribution,
+    extended: false,
+    sprintMilestoneReached: false,
     followUpsEnabled: followUpsEnabled !== false,
     maxFollowUpsPerQuestion: Number(maxFollowUpsPerQuestion) || 1,
     maxTotalFollowUps: Number(maxTotalFollowUps) || 2,
@@ -1328,9 +1442,19 @@ export async function startSession(sessionId, env, slotMetadata = {}) {
   if (!session) return null;
 
   if (session.status !== "ACTIVE") {
+    const now = Date.now();
+    const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
     session.status = "ACTIVE";
-    session.startedAt = Date.now();
-    session.expiresAt = session.startedAt + (session.durationSeconds || session.timerDurationSeconds || 180) * 1000;
+    session.startedAt = now;
+    session.expiresAt = now + (session.durationSeconds || session.timerDurationSeconds || 180) * 1000;
+    session.questionTimeLimitSec = qLimitSec;
+    session.questionStartedAt = now;
+    session.questionExpiresAt = now + qLimitSec * 1000;
+    if (Array.isArray(session.questions) && session.questions[0]) {
+      session.questions[0].status = ANSWER_STATUS.PRESENTED;
+      session.questions[0].presentedAt = now;
+      session.questions[0].questionExpiresAt = session.questionExpiresAt;
+    }
   }
   if (slotMetadata.slotId) session.slotId = slotMetadata.slotId;
   if (slotMetadata.assignedKeyIndex) session.assignedKeyIndex = slotMetadata.assignedKeyIndex;
@@ -1362,11 +1486,14 @@ export async function submitAnswer({
   category = null,
   skipFollowUp = false,
   remainingSeconds = null,
+  submissionIdempotencyKey = null,
+  timedOut = false,
   env,
 }) {
   const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
+  const normalizedAnswerStatus = answerStatus || (timedOut ? ANSWER_STATUS.TIMED_OUT : null);
   const sessionQuestions = Array.isArray(session.questions) ? session.questions : [];
   let resolvedParentQuestionId = parentQuestionId;
   let resolvedFollowUpText = followUpQuestionText;
@@ -1375,7 +1502,13 @@ export async function submitAnswer({
       session.activeFollowUp.parentQuestionId || sessionQuestions[session.currentQuestionIndex || 0]?.id || null;
     resolvedFollowUpText = resolvedFollowUpText || session.activeFollowUp.questionText;
   }
-  const isFollowUp = Boolean(resolvedParentQuestionId);
+  const matchedByIdIdx = questionId ? sessionQuestions.findIndex((q) => q.id === questionId) : -1;
+  const matchedSlotQ = matchedByIdIdx >= 0 ? sessionQuestions[matchedByIdIdx] : null;
+  const isSlottedFollowUp = Boolean(matchedSlotQ?.isSlottedFollowUp);
+  if (isSlottedFollowUp && !resolvedParentQuestionId) {
+    resolvedParentQuestionId = matchedSlotQ.parentQuestionId || null;
+  }
+  const isFollowUp = Boolean(resolvedParentQuestionId) && !isSlottedFollowUp;
 
   if (session.isGuest && !bypassGuestCap && !isFollowUp) {
     const guestLimit = Number(session.guestQuestionLimit || 1);
@@ -1389,7 +1522,9 @@ export async function submitAnswer({
     }
   }
 
-  const lookupQId = resolvedParentQuestionId || questionId;
+  const lookupQId = isSlottedFollowUp
+    ? (questionId || resolvedParentQuestionId)
+    : (resolvedParentQuestionId || questionId);
   const matchedIdx = lookupQId ? sessionQuestions.findIndex((q) => q.id === lookupQId) : -1;
   const currentIdx = matchedIdx >= 0 ? matchedIdx : (session.currentQuestionIndex || 0);
   const currentQ = sessionQuestions[currentIdx] || buildDynamicQuestion({
@@ -1411,17 +1546,20 @@ export async function submitAnswer({
     : (questionId || currentQ.id);
 
   const existingAnswer = (session.answers || []).find((a) =>
-    isFollowUp
+    (submissionIdempotencyKey && a.submissionIdempotencyKey === submissionIdempotencyKey) ||
+    (isFollowUp
       ? a.parentQuestionId === resolvedParentQuestionId &&
+        !a.isSlottedFollowUp &&
         ((questionId && questionId !== resolvedParentQuestionId && a.questionId === questionId) ||
           (resolvedFollowUpText && a.followUpQuestionText === resolvedFollowUpText && a.transcript === (transcript || "")))
-      : a.questionId === targetQId && !a.parentQuestionId
+      : a.questionId === targetQId && (!a.parentQuestionId || a.isSlottedFollowUp))
   );
 
   if (existingAnswer) {
+    const resumeIdx = Math.min(session.currentQuestionIndex || 0, Math.max(0, sessionQuestions.length - 1));
     return {
       session,
-      nextQuestion: session.activeFollowUp || session.questions[session.currentQuestionIndex || 0] || null,
+      nextQuestion: session.activeFollowUp || session.questions[resumeIdx] || null,
       evaluation: existingAnswer,
       idempotentHit: true,
     };
@@ -1431,11 +1569,13 @@ export async function submitAnswer({
   session.pendingDraft = {
     questionId: targetQId,
     parentQuestionId: resolvedParentQuestionId || null,
+    isSlottedFollowUp,
     followUpQuestionText: resolvedFollowUpText || null,
     transcript: transcript || "",
     inputMode,
-    answerStatus: answerStatus || null,
+    answerStatus: normalizedAnswerStatus || null,
     technicalFailureReason: technicalFailureReason || null,
+    submissionIdempotencyKey: submissionIdempotencyKey || null,
     savedAt: Date.now(),
   };
   await saveInterviewSessionRecord(session, env);
@@ -1474,7 +1614,7 @@ export async function submitAnswer({
     category: category || session.interviewCategory,
     role: session.role,
     courseId: session.courseId,
-    answerStatus,
+    answerStatus: normalizedAnswerStatus,
     technicalFailureReason,
     priority: "live_evaluation",
   });
@@ -1494,13 +1634,14 @@ export async function submitAnswer({
 
   const answerRecord = {
     questionId: targetQId,
-    ...(isFollowUp ? { parentQuestionId: resolvedParentQuestionId, followUpQuestionText: resolvedFollowUpText || evalQuestionObj.questionText } : {}),
+    ...(resolvedParentQuestionId ? { parentQuestionId: resolvedParentQuestionId, parentQuestionNumber: currentQ.parentQuestionNumber || null, isFollowUp: true, isSlottedFollowUp, followUpQuestionText: resolvedFollowUpText || (isSlottedFollowUp ? evalQuestionObj.questionText : null) } : {}),
     questionNumber: currentIdx + 1,
+    submissionIdempotencyKey: submissionIdempotencyKey || `${targetQId}::${Date.now()}`,
     topic: currentQ.topic || currentQ.moduleTitle || session.courseTitle,
     moduleId: currentQ.moduleId || session.moduleId,
     moduleTitle: currentQ.moduleTitle || session.role,
     difficulty: currentQ.difficulty || "medium",
-    questionText: isFollowUp ? evalQuestionObj.questionText : currentQ.questionText,
+    questionText: isFollowUp || isSlottedFollowUp ? evalQuestionObj.questionText : currentQ.questionText,
     expectedPoints: currentQ.expectedPoints || [],
     keywords: currentQ.keywords || [],
     context: currentQ.context,
@@ -1525,6 +1666,7 @@ export async function submitAnswer({
     concept_tags: evaluation.concept_tags || [],
     is_question_echo: Boolean(evaluation.is_question_echo),
     answer_status: evaluation.answer_status || "evaluated",
+    score_basis: evaluation.score_basis || null,
     excluded_from_score: Boolean(evaluation.excluded_from_score),
     technical_failure_reason: evaluation.technical_failure_reason || null,
     rubric_category: evaluation.rubric_category || session.interviewCategory,
@@ -1536,6 +1678,10 @@ export async function submitAnswer({
     token_usage: evaluation.token_usage || { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
   };
 
+  if (Array.isArray(session.questions) && session.questions[currentIdx]) {
+    session.questions[currentIdx].status = answerRecord.answer_status;
+  }
+
   session.answers = session.answers || [];
   session.answers.push(answerRecord);
 
@@ -1544,7 +1690,7 @@ export async function submitAnswer({
   session.conversationHistory.push({
     turn: currentIdx + 1,
     role: "candidate",
-    isFollowUp,
+    isFollowUp: isFollowUp || isSlottedFollowUp,
     parentQuestionId: resolvedParentQuestionId || null,
     text: transcript || "",
     timestamp: Date.now(),
@@ -1559,16 +1705,19 @@ export async function submitAnswer({
   );
   const canTriggerFollowUp =
     !isFollowUp &&
+    !isSlottedFollowUp &&
+    !currentQ.isFollowUp &&
     !skipFollowUp &&
+    normalizedAnswerStatus !== ANSWER_STATUS.TIMED_OUT &&
     !alreadyAskedFollowUpForCurrent &&
     session.followUpsEnabled !== false &&
     (hasStaticBankForSession || evaluation.evaluatedBy !== "rubric-fallback") &&
     currentIdx + 1 < session.maxQuestions &&
     !(session.isGuest && !bypassGuestCap && currentIdx + 1 >= (session.guestQuestionLimit || 1)) &&
-    (remainingSeconds === null || remainingSeconds === undefined || Number(remainingSeconds) >= 25) &&
+    (remainingSeconds === null || remainingSeconds === undefined || Number(remainingSeconds) >= 15) &&
     existingFollowUpCount < (session.maxFollowUpsPerQuestion ?? 1) &&
     (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2) &&
-    evaluation.answer_status === "evaluated" &&
+    evaluation.answer_status === ANSWER_STATUS.EVALUATED &&
     !evaluation.is_question_echo &&
     typeof evaluation.rating_0_4 === "number" &&
     evaluation.rating_0_4 >= 1 &&
@@ -1577,33 +1726,53 @@ export async function submitAnswer({
     evaluation.follow_up_question.trim().length > 8;
 
   if (canTriggerFollowUp) {
+    // Follow-up consumes the next planned slot (nextIdx) and preserves its difficulty tier & 60s window
+    const nextIdx = currentIdx + 1;
+    const slotTemplate = session.questions[nextIdx] || {};
+    const preservedDifficulty = slotTemplate.difficulty || currentQ.difficulty || "medium";
+    const now = Date.now();
+    const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
+
     nextQuestion = {
-      id: `${currentQ.id}::fu_1`,
+      ...slotTemplate,
+      id: `${currentQ.id}::fu_slot_${nextIdx + 1}`,
       parentQuestionId: currentQ.id,
+      parentQuestionNumber: currentIdx + 1,
       isFollowUp: true,
+      isSlottedFollowUp: true,
       followUpNumber: 1,
-      questionNumber: currentIdx + 1,
+      questionNumber: nextIdx + 1,
       moduleId: currentQ.moduleId || session.moduleId,
       moduleTitle: currentQ.moduleTitle || session.role,
       topic: currentQ.topic || "Follow-up Clarification",
-      difficulty: currentQ.difficulty || "medium",
+      difficulty: preservedDifficulty,
+      question: evaluation.follow_up_question.trim(),
       questionText: evaluation.follow_up_question.trim(),
       expectedPoints: currentQ.expectedPoints || [],
       keywords: currentQ.keywords || [],
       generationSource: "adaptive-followup",
+      status: ANSWER_STATUS.PRESENTED,
+      timeLimitSec: qLimitSec,
+      presentedAt: now,
+      questionExpiresAt: now + qLimitSec * 1000,
       context: `Follow-up to Q${currentIdx + 1}: ${evaluation.missing_concepts?.[0] || currentQ.topic || "depth & trade-offs"}`,
     };
-    session.activeFollowUp = nextQuestion;
+    session.questions[nextIdx] = nextQuestion;
+    session.currentQuestionIndex = nextIdx;
+    session.activeFollowUp = null;
+    session.questionStartedAt = now;
+    session.questionExpiresAt = nextQuestion.questionExpiresAt;
     session.followUpsAskedCount = (session.followUpsAskedCount || 0) + 1;
     session.conversationHistory.push({
-      turn: currentIdx + 1,
+      turn: nextIdx + 1,
       role: "interviewer",
       isFollowUp: true,
+      isSlottedFollowUp: true,
       parentQuestionId: currentQ.id,
       text: nextQuestion.questionText,
       questionId: nextQuestion.id,
       generationSource: nextQuestion.generationSource,
-      timestamp: Date.now(),
+      timestamp: now,
     });
   } else {
     session.activeFollowUp = null;
@@ -1619,15 +1788,33 @@ export async function submitAnswer({
       session.guestStageCompleted = true;
       guestAuthRequired = true;
     } else if (nextIdx >= session.maxQuestions) {
-      session.status = "COMPLETED";
-      session.completedAt = session.completedAt || Date.now();
-      const { report } = await finalizeAndGenerateReport({ session, env, fetchFn });
-      session.report = report;
-      session.reportId = report?.report_id || `rpt_${session.id}`;
-      if (!session.isGuest && String(session.ownerAuthUserId || session.candidateId || "").startsWith("usr_")) {
-        await persistAccountReportSummary(session, report, env);
+      if (session.sprintMode && !session.extended && (session.levelTotalQuestions || session.maxQuestions) > session.maxQuestions) {
+        // Hold sprint completion cleanly so candidate can Keep Going without finalizing a stale Q1-Q3 report prematurely
+        session.sprintMilestoneReached = true;
+        session.status = "ACTIVE";
+      } else {
+        session.status = "COMPLETED";
+        session.completedAt = session.completedAt || Date.now();
+        const { report } = await finalizeAndGenerateReport({ session, env, fetchFn });
+        session.report = report;
+        session.reportId = report?.report_id || `rpt_${session.id}`;
+        if (!session.isGuest && String(session.ownerAuthUserId || session.candidateId || "").startsWith("usr_")) {
+          await persistAccountReportSummary(session, report, env);
+        }
       }
     } else {
+      const existingSlot = session.questions[nextIdx];
+      const existingSlotValid =
+        existingSlot && !isQuestionDuplicateOrSimilar(existingSlot, priorAsked, 0.45);
+      const shouldCallGroqQGen =
+        !hasStaticBankForSession &&
+        !existingSlotValid &&
+        (typeof fetchFn === "function" || hasRealGroqCredentials(env));
+      const forceGroqForDynamicCourseTest =
+        !hasStaticBankForSession &&
+        typeof fetchFn === "function" &&
+        (typeof fetchFn === "function" || hasRealGroqCredentials(env));
+
       const courseObjForSession =
         session.courseMeta ||
         findExactCourseById(session.courseId, session.companyId) ||
@@ -1636,14 +1823,13 @@ export async function submitAnswer({
         (courseObjForSession.modules || []).find((m) => m.id === session.moduleId || m.slug === session.moduleId) ||
         getModuleById(courseObjForSession.id, session.moduleId, session.companyId);
 
+      const blueprint = getExperienceBlueprint(session.experienceLevel || session.level);
       const resolvedDifficultyForTurn =
-        session.difficulty && session.difficulty !== "adaptive"
+        existingSlot?.difficulty ||
+        (session.difficulty && session.difficulty !== "adaptive"
           ? session.difficulty
-          : nextIdx >= 4
-          ? "hard"
-          : nextIdx >= 2
-          ? "medium"
-          : "easy";
+          : blueprint.slotDifficultySequence[nextIdx] ||
+            (nextIdx >= 4 ? "hard" : nextIdx >= 2 ? "medium" : "easy"));
 
       const wordsInLastAnswer = String(transcript || "").trim().split(/\s+/).filter(Boolean).length;
       const shouldProbeFollowUp =
@@ -1652,9 +1838,8 @@ export async function submitAnswer({
         nextIdx < session.maxQuestions &&
         (currentIdx % 2 === 0 || (session.answers || []).length <= 1);
 
-      const canTryGroq = typeof fetchFn === "function" || hasRealGroqCredentials(env);
       let aiGenerated = null;
-      if (canTryGroq) {
+      if (shouldCallGroqQGen || forceGroqForDynamicCourseTest) {
         const groqRes = await generateQuestionWithGroq({
           course: courseObjForSession,
           moduleObj: targetModObj,
@@ -1680,7 +1865,7 @@ export async function submitAnswer({
             modKey: targetModObj?.id || session.moduleId || "all",
             concept: groqRes.question,
             index: nextIdx,
-            difficulty: groqRes.question.difficulty || resolvedDifficultyForTurn,
+            difficulty: resolvedDifficultyForTurn,
             slotType: groqRes.question.questionType || "conceptual",
             companyId: session.companyId || null,
             companyName: session.companyName || null,
@@ -1693,34 +1878,59 @@ export async function submitAnswer({
 
       if (aiGenerated) {
         nextQuestion = aiGenerated;
-      } else {
-        const existingSlot = session.questions[nextIdx];
-        if (existingSlot && !isQuestionDuplicateOrSimilar(existingSlot, priorAsked, 0.45)) {
-          nextQuestion = {
-            ...existingSlot,
-            questionNumber: nextIdx + 1,
-            generationSource:
-              existingSlot.generationSource ||
-              (hasStaticQuestionBank(session.courseId, session.companyId)
-                ? "question-bank"
-                : "course-dynamic-fallback"),
-          };
-        } else {
-          nextQuestion = buildDynamicQuestion({
+      } else if (existingSlotValid) {
+        // Static-first adaptive selection within same difficulty tier: pick an adaptive missed-topic bank question if candidate struggled
+        let selectedSlot = existingSlot;
+        if (hasStaticBankForSession && evaluation?.rating_0_4 !== null && evaluation.rating_0_4 <= 1 && Array.isArray(evaluation.missing_concepts) && evaluation.missing_concepts.length > 0) {
+          const adaptiveSwap = selectDiverseQuestions({
             courseId: session.courseId,
             courseObj: courseObjForSession,
             companyId: session.companyId || null,
             moduleId: session.moduleId,
             subtopicId: session.subtopicId || null,
+            count: 1,
             experienceLevel: session.experienceLevel || session.level,
+            difficulty: resolvedDifficultyForTurn,
             interviewRound: session.interviewRound || null,
             role: session.role || null,
-            index: nextIdx,
-            difficulty: resolvedDifficultyForTurn,
-            excludeQuestions: priorAsked,
-          });
+            excludeQuestions: [...priorAsked, ...session.questions.slice(nextIdx + 1)],
+          })?.[0];
+          if (adaptiveSwap && !isQuestionDuplicateOrSimilar(adaptiveSwap, priorAsked, 0.45)) {
+            selectedSlot = { ...adaptiveSwap, difficulty: resolvedDifficultyForTurn };
+          }
         }
+        nextQuestion = {
+          ...selectedSlot,
+          questionNumber: nextIdx + 1,
+          difficulty: resolvedDifficultyForTurn,
+          generationSource:
+            selectedSlot.generationSource ||
+            (hasStaticBankForSession ? "question-bank" : "course-dynamic-fallback"),
+        };
+      } else {
+        nextQuestion = buildDynamicQuestion({
+          courseId: session.courseId,
+          courseObj: courseObjForSession,
+          companyId: session.companyId || null,
+          moduleId: session.moduleId,
+          subtopicId: session.subtopicId || null,
+          experienceLevel: session.experienceLevel || session.level,
+          interviewRound: session.interviewRound || null,
+          role: session.role || null,
+          index: nextIdx,
+          difficulty: resolvedDifficultyForTurn,
+          excludeQuestions: priorAsked,
+        });
       }
+
+      const now = Date.now();
+      const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
+      nextQuestion.status = ANSWER_STATUS.PRESENTED;
+      nextQuestion.timeLimitSec = qLimitSec;
+      nextQuestion.presentedAt = now;
+      nextQuestion.questionExpiresAt = now + qLimitSec * 1000;
+      session.questionStartedAt = now;
+      session.questionExpiresAt = nextQuestion.questionExpiresAt;
 
       session.questions[nextIdx] = nextQuestion;
       session.askedQuestions = [
@@ -1769,6 +1979,7 @@ export async function submitAnswer({
     nextQuestion,
     evaluation,
     guestAuthRequired,
+    sprintMilestoneReached: Boolean(session.sprintMilestoneReached && session.status === "ACTIVE"),
   };
 }
 
@@ -1910,13 +2121,15 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
 
   session.answers.sort((a, b) => (a.questionNumber || 999) - (b.questionNumber || 999));
 
-  // Cap root questions to maxQuestions while preserving all linked follow-ups
+  // Cap root & slotted follow-up questions to maxQuestions while preserving legacy unslotted follow-ups
   if (session.maxQuestions) {
-    const roots = session.answers.filter((a) => !a.parentQuestionId);
-    if (roots.length > session.maxQuestions) {
-      const allowedRootIds = new Set(roots.slice(0, session.maxQuestions).map((r) => r.questionId));
+    const slotted = session.answers.filter((a) => !a.parentQuestionId || a.isSlottedFollowUp);
+    if (slotted.length > session.maxQuestions) {
+      const allowedIds = new Set(slotted.slice(0, session.maxQuestions).map((r) => r.questionId));
       session.answers = session.answers.filter(
-        (a) => (!a.parentQuestionId && allowedRootIds.has(a.questionId)) || (a.parentQuestionId && allowedRootIds.has(a.parentQuestionId))
+        (a) =>
+          allowedIds.has(a.questionId) ||
+          (!a.isSlottedFollowUp && a.parentQuestionId && allowedIds.has(a.parentQuestionId))
       );
     }
   }
@@ -1952,7 +2165,12 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
   if (!session) return null;
 
   const currentMax = Number(session.maxQuestions || 3);
-  const nextMax = Math.min(7, currentMax + Math.max(1, Number(extraQuestions) || 2));
+  const blueprint = getExperienceBlueprint(session.experienceLevel || session.level);
+  const targetForSprint = session.sprintMode && session.levelTotalQuestions ? session.levelTotalQuestions : null;
+  const nextMax = Math.min(
+    MAX_LEVEL_QUESTIONS,
+    targetForSprint ? Math.max(currentMax, targetForSprint) : currentMax + Math.max(1, Number(extraQuestions) || 2)
+  );
   session.questions = Array.isArray(session.questions) ? session.questions : [];
   session.askedQuestions = Array.isArray(session.askedQuestions)
     ? session.askedQuestions
@@ -1962,20 +2180,42 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
     session.courseMeta ||
     findExactCourseById(session.courseId, session.companyId) ||
     buildDynamicCourseDescriptor({ courseId: session.courseId, courseTitle: session.courseTitle });
+  const hasStaticBank = hasStaticQuestionBank(session.courseId, session.companyId);
 
   while (session.questions.length < nextMax) {
     const nextIdx = session.questions.length;
     const prior = [...session.questions, ...(session.askedQuestions || [])];
+    const slotDifficulty =
+      session.difficulty && session.difficulty !== "adaptive"
+        ? session.difficulty
+        : blueprint.slotDifficultySequence[nextIdx] || "medium";
     let generated = null;
 
-    if (hasRealGroqCredentials(env) || typeof fetchFn === "function") {
+    if (hasStaticBank) {
+      const bankPick = selectDiverseQuestions({
+        courseId: session.courseId,
+        courseObj,
+        companyId: session.companyId || null,
+        moduleId: session.moduleId,
+        subtopicId: session.subtopicId || null,
+        count: 1,
+        experienceLevel: session.experienceLevel || session.level,
+        difficulty: slotDifficulty,
+        interviewRound: session.interviewRound || null,
+        role: session.role || null,
+        excludeQuestions: prior,
+      })?.[0];
+      if (bankPick) generated = bankPick;
+    }
+
+    if (!generated && !hasStaticBank && (hasRealGroqCredentials(env) || typeof fetchFn === "function")) {
       const targetMod = (courseObj.modules || []).find((m) => m.id !== "all" && (!session.moduleId || session.moduleId === "all" || m.id === session.moduleId)) || null;
       const aiGen = await generateQuestionWithGroq({
         course: courseObj,
         moduleObj: targetMod,
         role: session.role,
         experienceLevel: session.experienceLevel || session.level,
-        difficulty: session.difficulty || "adaptive",
+        difficulty: slotDifficulty,
         interviewRound: session.interviewRound || "technical",
         questionIndex: nextIdx,
         isFollowUp: false,
@@ -1992,7 +2232,8 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
           moduleId: targetMod?.id || session.moduleId || "all",
           moduleTitle: targetMod?.title || courseObj.title,
           ...aiGen.question,
-          timeLimitSec: 45,
+          difficulty: slotDifficulty,
+          timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
         };
       }
     }
@@ -2005,7 +2246,7 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
         moduleId: session.moduleId,
         subtopicId: session.subtopicId || null,
         experienceLevel: session.experienceLevel || session.level,
-        difficulty: session.difficulty || "adaptive",
+        difficulty: slotDifficulty,
         interviewRound: session.interviewRound || null,
         role: session.role || null,
         index: nextIdx,
@@ -2017,13 +2258,37 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
     session.askedQuestions.push(generated.questionText);
     addedQuestions.push(generated);
   }
+  const addedSlots = Math.max(0, nextMax - currentMax);
+  const now = Date.now();
+  const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
+  const targetTotalDurSec = nextMax * qLimitSec;
   session.maxQuestions = nextMax;
+  session.keepGoingQuestions = 0;
+  session.extended = true;
+  session.sprintMilestoneReached = false;
+  session.durationSeconds = Math.max(
+    Number(session.durationSeconds || 0) + addedSlots * qLimitSec,
+    targetTotalDurSec
+  );
+  session.timerDurationSeconds = session.durationSeconds;
+  if (session.expiresAt) {
+    session.expiresAt += addedSlots * qLimitSec * 1000;
+  }
   session.status = "ACTIVE";
   const nextIdx = session.currentQuestionIndex || 0;
   const nextQuestion = session.questions?.[nextIdx] || null;
+  if (nextQuestion) {
+    nextQuestion.status = ANSWER_STATUS.PRESENTED;
+    nextQuestion.presentedAt = now;
+    nextQuestion.timeLimitSec = qLimitSec;
+    nextQuestion.questionExpiresAt = now + qLimitSec * 1000;
+    session.questionStartedAt = now;
+    session.questionExpiresAt = nextQuestion.questionExpiresAt;
+  }
   const unlockedQuestions = session.questions.slice(currentMax, nextMax);
+  const resolvedAddedQuestions = addedQuestions.length >= unlockedQuestions.length ? addedQuestions : unlockedQuestions;
   await saveInterviewSessionRecord(session, env);
-  return { session, nextQuestion, addedQuestions, unlockedQuestions };
+  return { session, nextQuestion, addedQuestions: resolvedAddedQuestions, unlockedQuestions };
 }
 
 /**
@@ -2062,10 +2327,11 @@ export async function mergeGuestInterviewSession({
   session.guestQuestionLimit = null;
   session.guestStageCompleted = false;
   session.maxQuestions = Math.max(
-    Number(session.maxQuestions || 7),
-    Math.min(7, Number(targetMaxQuestions) || 7)
+    Number(session.maxQuestions || 3),
+    Math.min(MAX_LEVEL_QUESTIONS, Number(targetMaxQuestions) || session.sprintQuestions || 3)
   );
-
+  const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
+  const now = Date.now();
   session.answers = session.answers || [];
   if (Array.isArray(clientAnswers) && clientAnswers.length > 0 && session.answers.length === 0) {
     session.answers.push(...clientAnswers.slice(0, 1));
@@ -2075,6 +2341,14 @@ export async function mergeGuestInterviewSession({
   const nextIdx = session.currentQuestionIndex || 0;
   const nextQuestion = nextIdx < session.maxQuestions ? session.questions?.[nextIdx] || null : null;
   session.status = nextQuestion ? "ACTIVE" : session.status;
+  if (nextQuestion) {
+    nextQuestion.status = ANSWER_STATUS.PRESENTED;
+    nextQuestion.timeLimitSec = qLimitSec;
+    nextQuestion.presentedAt = now;
+    nextQuestion.questionExpiresAt = now + qLimitSec * 1000;
+    session.questionStartedAt = now;
+    session.questionExpiresAt = nextQuestion.questionExpiresAt;
+  }
 
   if (nextQuestion && Array.isArray(session.conversationHistory)) {
     const alreadyInHistory = session.conversationHistory.some((h) => h.questionId === nextQuestion.id);

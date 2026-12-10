@@ -536,6 +536,9 @@ Return STRICT JSON ONLY:
           fetchFn,
           twoPhaseFallback: false,
           allowBackupFallback: true,
+          model: GROQ_QUESTION_MODEL,
+          estimatedTokens: Math.ceil((systemPrompt.length + JSON.stringify(userPayload).length) / 4) + 200,
+          operationType: isFollowUp ? "followup_generation" : "question_generation",
         }
       );
 

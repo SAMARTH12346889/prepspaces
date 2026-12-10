@@ -14,7 +14,13 @@ export const PROMPT_VERSION = "2026.1";
 export const REPORT_VERSION = "2.0.0";
 
 export const ANSWER_STATUS = {
+  GENERATED: "generated",
+  PRESENTED: "presented",
+  ANSWERED: "answered",
+  TIMED_OUT: "timed_out",
+  EVALUATION_PENDING: "evaluation_pending",
   EVALUATED: "evaluated",
+  EVALUATION_FAILED: "evaluation_failed",
   UNANSWERED: "unanswered",
   RECORDING_FAILURE: "recording_failure",
   TRANSCRIPTION_FAILURE: "transcription_failure",
@@ -25,6 +31,7 @@ export const TECHNICAL_FAILURE_STATUSES = new Set([
   ANSWER_STATUS.RECORDING_FAILURE,
   ANSWER_STATUS.TRANSCRIPTION_FAILURE,
   ANSWER_STATUS.EVALUATION_FAILURE,
+  ANSWER_STATUS.EVALUATION_FAILED,
 ]);
 
 export const RATING_SCALE_0_4 = {
@@ -572,12 +579,15 @@ export function computeWeightedQuestionScore({
     };
   }
 
-  if (answerStatus === ANSWER_STATUS.UNANSWERED) {
+  if (answerStatus === ANSWER_STATUS.UNANSWERED || answerStatus === ANSWER_STATUS.TIMED_OUT) {
     return {
       answerStatus,
       excludedFromScore: false,
       rating04: 0,
-      ratingLabel: RATING_SCALE_0_4[0].label,
+      ratingLabel:
+        answerStatus === ANSWER_STATUS.TIMED_OUT
+          ? "Timed out (no response within 60s)"
+          : RATING_SCALE_0_4[0].label,
       score100: 0,
       weighted04: 0,
       dimensionBreakdown: activeDims.map((d) => ({
@@ -690,14 +700,26 @@ export function derivePerformanceBand(score100) {
 export function computeInterviewAggregateScores(answerEvaluations = [], rubricConfig = null) {
   const cfg = rubricConfig || getRubricConfig("technical");
   const scorable = [];
+  const evaluatedOnly = [];
   let evaluatedCount = 0;
   let unansweredCount = 0;
+  let timedOutCount = 0;
   let technicalFailureCount = 0;
 
   for (const item of answerEvaluations) {
     const status = item.answer_status || item.answerStatus || ANSWER_STATUS.EVALUATED;
-    if (isTechnicalFailureStatus(status) || item.excluded_from_score || item.excludedFromScore) {
+    if (
+      status === ANSWER_STATUS.EVALUATION_PENDING ||
+      isTechnicalFailureStatus(status) ||
+      item.excluded_from_score ||
+      item.excludedFromScore
+    ) {
       technicalFailureCount++;
+      continue;
+    }
+    if (status === ANSWER_STATUS.TIMED_OUT) {
+      timedOutCount++;
+      scorable.push(item);
       continue;
     }
     if (status === ANSWER_STATUS.UNANSWERED) {
@@ -706,27 +728,31 @@ export function computeInterviewAggregateScores(answerEvaluations = [], rubricCo
       continue;
     }
     evaluatedCount++;
+    evaluatedOnly.push(item);
     scorable.push(item);
   }
 
   // Backward-compatible: if scorable is empty and no technical failures, return 0.
   // If technical failures prevented all questions from scoring, report scoreStatus = "unavailable"
   const hasScorable = scorable.length > 0;
+  const extractItemScore100 = (item) => {
+    const s100 =
+      item.score_100 !== undefined && item.score_100 !== null
+        ? Number(item.score_100)
+        : item.rating_0_4 !== undefined && item.rating_0_4 !== null
+        ? Math.round((Number(item.rating_0_4) / 4) * 100)
+        : item.rating !== undefined && item.rating !== null
+        ? Math.round((Number(item.rating) / 10) * 100)
+        : 0;
+    return Math.max(0, Math.min(100, s100));
+  };
   const overallScore100 = hasScorable
-    ? Math.round(
-        scorable.reduce((sum, item) => {
-          const s100 =
-            item.score_100 !== undefined && item.score_100 !== null
-              ? Number(item.score_100)
-              : item.rating_0_4 !== undefined && item.rating_0_4 !== null
-              ? Math.round((Number(item.rating_0_4) / 4) * 100)
-              : item.rating !== undefined && item.rating !== null
-              ? Math.round((Number(item.rating) / 10) * 100)
-              : 0;
-          return sum + Math.max(0, Math.min(100, s100));
-        }, 0) / scorable.length
-      )
+    ? Math.round(scorable.reduce((sum, item) => sum + extractItemScore100(item), 0) / scorable.length)
     : 0;
+  const answeredOnlyAverage100 =
+    evaluatedOnly.length > 0
+      ? Math.round(evaluatedOnly.reduce((sum, item) => sum + extractItemScore100(item), 0) / evaluatedOnly.length)
+      : 0;
 
   const overallRating04 = hasScorable
     ? Number(((overallScore100 / 100) * 4).toFixed(2))
@@ -811,7 +837,10 @@ export function computeInterviewAggregateScores(answerEvaluations = [], rubricCo
     performance_band: derivePerformanceBand(hasScorable ? overallScore100 : null),
     skill_scores: skillScores,
     evaluated_questions_count: evaluatedCount,
-    unanswered_questions_count: unansweredCount,
+    answered_questions_count: evaluatedCount,
+    answered_only_average: answeredOnlyAverage100,
+    unanswered_questions_count: unansweredCount + timedOutCount,
+    timed_out_questions_count: timedOutCount,
     technical_failure_count: technicalFailureCount,
     total_questions_count: answerEvaluations.length,
     scorable_questions_count: scorable.length,

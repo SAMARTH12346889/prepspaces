@@ -78,6 +78,13 @@ export const MODEL_PROVIDER_LIMITS = {
     audioSecondsPerHour: 7200,
     audioSecondsPerDay: 28800,
   },
+  "canopylabs/orpheus-v1-english": {
+    rpm: 10,
+    rph: 300,
+    rpd: 500,
+    tpm: 6000,
+    tpd: 50000,
+  },
 };
 
 export const DEFAULT_APPLICATION_GUARDRAILS = {
@@ -91,7 +98,7 @@ export const DEFAULT_APPLICATION_GUARDRAILS = {
 
 export const DEFAULT_LEASE_CONFIG = {
   activeHeartbeatTimeoutMs: 60000, // 60s without heartbeat/activity => abandoned
-  maxActiveSlotDurationMs: 300000, // 5m hard cap on a 3m interview + report buffer
+  maxActiveSlotDurationMs: 660000, // 11m lease supports up to 8m Expert interviews + report buffer
   queueHeartbeatTimeoutMs: 25000, // 25s without queue-status poll => left queue
 };
 
@@ -662,6 +669,7 @@ export class CentralizedRateLimitAndQueueManager {
     headers = null,
     errorBodyText = "",
     serviceType = "llm",
+    model = "llama-3.3-70b-versatile",
     tokens = 0,
     audioSeconds = 0,
   }) {
@@ -674,6 +682,7 @@ export class CentralizedRateLimitAndQueueManager {
     state.usageLogs.push({
       timestamp: now,
       service: serviceType,
+      model,
       tokens: Number(tokens) || 0,
       audioSeconds: Number(audioSeconds) || 0,
       success,
@@ -708,16 +717,30 @@ export class CentralizedRateLimitAndQueueManager {
     if (resetReq !== null) state.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
     if (resetTok !== null) state.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
 
+    // Mirror provider-reported org limits to sibling keys sharing a confirmed Groq organization ID
+    if (headerOrg || scopeHeader === "organization") {
+      const targetOrg = state.organizationId || "default_groq_org";
+      for (const [sibIdx, sibState] of this.keyStates.entries()) {
+        if (sibIdx === keyIndex || !sibState) continue;
+        if ((sibState.organizationId || "default_groq_org") === targetOrg) {
+          if (remReq !== null) sibState.providerLimits.remainingRequests = Number(remReq);
+          if (limReq !== null) sibState.providerLimits.limitRequests = Number(limReq);
+          if (remTok !== null) sibState.providerLimits.remainingTokens = Number(remTok);
+          if (limTok !== null) sibState.providerLimits.limitTokens = Number(limTok);
+        }
+      }
+    }
+
     // Track observed model-specific limits per organization
     if (limReq !== null || limTok !== null) {
-      const modelKey = `${state.organizationId || "default_groq_org"}:${arguments[0]?.model || "llama-3.3-70b-versatile"}`;
+      const modelKey = `${state.organizationId || "default_groq_org"}:${model || "llama-3.3-70b-versatile"}`;
       const prevModelLim = this.modelLimits.get(modelKey) || {};
       const parsedReq = limReq !== null ? Number(limReq) : null;
       const parsedTok = limTok !== null ? Number(limTok) : null;
       this.modelLimits.set(modelKey, {
         ...prevModelLim,
         ...(parsedReq && parsedReq <= 120 ? { rpm: parsedReq } : parsedReq ? { rpd: parsedReq } : {}),
-        ...(parsedTok && parsedTok <= 100000 ? { tpm: parsedTok } : parsedTok ? { tpd: parsedTok } : {}),
+        ...(parsedTok && parsedTok <= 500000 ? { tpm: parsedTok } : parsedTok ? { tpd: parsedTok } : {}),
         updatedAt: now,
       });
     }
@@ -813,7 +836,7 @@ export class CentralizedRateLimitAndQueueManager {
       const totalDuration = now - (sessionData.startedAt || now);
 
       const isHeartbeatExpired = idleDuration > activeHeartbeatTimeoutMs;
-      const isHardCapExpired = totalDuration > maxActiveSlotDurationMs;
+      const isHardCapExpired = totalDuration > (sessionData.maxLeaseMs || maxActiveSlotDurationMs);
 
       if (isHeartbeatExpired || isHardCapExpired) {
         const freedKeyIndex = sessionData.assignedKeyIndex;
@@ -900,22 +923,202 @@ export class CentralizedRateLimitAndQueueManager {
   }
 
   /**
+   * Extends active lease limit safely when candidate unlocks Keep Going (e.g., 3m -> 6m/7m/8m)
+   */
+  async updateSessionLease({ sessionId, maxLeaseMs }) {
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      for (const [slotId, sessionData] of this.activeSlots.entries()) {
+        if (sessionData && sessionData.sessionId === sessionId) {
+          sessionData.lastActivityAt = now;
+          if (maxLeaseMs && Number(maxLeaseMs) > 0) {
+            sessionData.maxLeaseMs = Math.max(Number(sessionData.maxLeaseMs || 0), Number(maxLeaseMs));
+          }
+          return { updated: true, slotId, maxLeaseMs: sessionData.maxLeaseMs };
+        }
+      }
+      return { updated: false };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  /**
+   * Computes dynamic concurrency admission cap based on live unique-org RPM/TPM/RPD/TPD headroom.
+   * Never multiplies shared organization quota by key count.
+   */
+  computeDynamicActiveCapacity({
+    model = "llama-3.3-70b-versatile",
+    workersAiAvailable = false,
+  } = {}) {
+    const now = this.now();
+    this._pruneExpiredReservationsAndLocks(now);
+    const safetyRatio = DEFAULT_PROVIDER_LIMITS.safetyThresholdRatio || 0.85;
+
+    const orgBuckets = new Map();
+    const configuredOperationalKeys = [];
+    for (let i = 1; i <= MAX_ACTIVE_INTERVIEWS; i++) {
+      const state = this.keyStates.get(i);
+      if (!state || !state.configured) continue;
+      configuredOperationalKeys.push(i);
+      const status = this.evaluateKeyStatus(i, "llm");
+      if (status === "DISABLED" || status === "ERROR") continue;
+      const orgId = state.organizationId || "default_groq_org";
+      const scopeStatus = this.getScopeCooldownStatus(i, "llm");
+      if (!orgBuckets.has(orgId)) {
+        orgBuckets.set(orgId, {
+          orgId,
+          healthyKeyCount: 0,
+          blocked: scopeStatus.blocked,
+          minRemTokens: null,
+          minRemRequests: null,
+        });
+      }
+      const bucket = orgBuckets.get(orgId);
+      if (status !== "COOLDOWN" && !scopeStatus.blocked) {
+        bucket.healthyKeyCount++;
+      } else if (scopeStatus.blocked) {
+        bucket.blocked = true;
+      }
+      if (state.providerLimits.remainingTokens !== null) {
+        bucket.minRemTokens =
+          bucket.minRemTokens === null
+            ? state.providerLimits.remainingTokens
+            : Math.min(bucket.minRemTokens, state.providerLimits.remainingTokens);
+      }
+      if (state.providerLimits.remainingRequests !== null) {
+        bucket.minRemRequests =
+          bucket.minRemRequests === null
+            ? state.providerLimits.remainingRequests
+            : Math.min(bucket.minRemRequests, state.providerLimits.remainingRequests);
+      }
+    }
+
+    const physicalSlotCeiling = configuredOperationalKeys.length > 0
+      ? Math.min(MAX_ACTIVE_INTERVIEWS, configuredOperationalKeys.length)
+      : MAX_ACTIVE_INTERVIEWS;
+
+    // If zero keys explicitly flagged configured in synthetic tests yet, allow default cap unless org usage throttles
+    const effectiveBucketCount = orgBuckets.size;
+    if (effectiveBucketCount === 0) {
+      return {
+        safeActiveCap: MAX_ACTIVE_INTERVIEWS,
+        configuredSlotCeiling: MAX_ACTIVE_INTERVIEWS,
+        uniqueHealthyOrgs: 1,
+        constrainingDimension: "default_nominal",
+      };
+    }
+
+    let safeByTpmTotal = 0;
+    let safeByRpmTotal = 0;
+    let safeByDailyTotal = 0;
+    let uniqueHealthyOrgs = 0;
+    let anyDailyBlocked = false;
+
+    for (const bucket of orgBuckets.values()) {
+      const orgUsage = this.calculateOrganizationUsage(bucket.orgId);
+      const effLimits = this.getEffectiveModelLimits(bucket.orgId, model, "llm");
+
+      if (bucket.healthyKeyCount === 0 || bucket.blocked) {
+        const orgCd = this.organizationCooldowns.get(bucket.orgId);
+        if (orgCd && (orgCd.cooldowns.dayUntil > now || orgCd.cooldowns.tokenDayUntil > now)) {
+          anyDailyBlocked = true;
+        }
+        continue;
+      }
+
+      uniqueHealthyOrgs++;
+      const maxTpm = Math.floor(effLimits.tpm * safetyRatio);
+      const maxRpm = Math.floor(effLimits.rpm * safetyRatio);
+      const maxTpd = Math.floor(effLimits.tpd * safetyRatio);
+      const maxRpd = Math.floor(effLimits.rpd * safetyRatio);
+
+      const headerTpmAvail = bucket.minRemTokens !== null ? bucket.minRemTokens : maxTpm;
+      const availTpm = Math.min(Math.max(0, maxTpm - orgUsage.tpm), headerTpmAvail);
+      const availRpm = Math.max(0, maxRpm - orgUsage.rpm);
+      const availTpd = Math.max(0, maxTpd - orgUsage.tpd);
+      const headerRpdAvail = bucket.minRemRequests !== null ? bucket.minRemRequests : maxRpd;
+      const availRpd = Math.min(Math.max(0, maxRpd - orgUsage.rpd), headerRpdAvail);
+
+      // Reserve burst buffer (~1600 TPM, 2 RPM) before computing safe active candidates (~1300 TPM / ~1.3 RPM each)
+      safeByTpmTotal +=
+        orgUsage.tpm === 0 && bucket.minRemTokens === null
+          ? physicalSlotCeiling
+          : availTpm >= 1300
+          ? Math.floor(Math.max(0, availTpm - (availTpm > 3200 ? 1600 : 0)) / 1300)
+          : 0;
+      safeByRpmTotal +=
+        orgUsage.rpm === 0
+          ? physicalSlotCeiling
+          : availRpm >= 2
+          ? Math.floor(Math.max(1, availRpm - 1) / 1.3)
+          : 0;
+      safeByDailyTotal +=
+        availTpd >= 6500 && availRpd >= 8
+          ? Math.max(1, Math.min(Math.floor(availTpd / 7500), Math.floor(availRpd / 8)))
+          : 0;
+    }
+
+    if (uniqueHealthyOrgs === 0) {
+      return {
+        safeActiveCap: anyDailyBlocked && workersAiAvailable ? 2 : 0,
+        configuredSlotCeiling: physicalSlotCeiling,
+        uniqueHealthyOrgs: 0,
+        constrainingDimension: anyDailyBlocked && workersAiAvailable ? "workers_ai_daily_fallback" : "org_cooldown",
+      };
+    }
+
+    const dynamicRaw = Math.min(physicalSlotCeiling, safeByTpmTotal, safeByRpmTotal, safeByDailyTotal);
+    const workersAiDailyLane = dynamicRaw === 0 && safeByDailyTotal === 0 && workersAiAvailable;
+    const constrainingDimension = workersAiDailyLane
+      ? "workers_ai_daily_fallback"
+      : dynamicRaw === safeByDailyTotal
+      ? "daily_quota"
+      : dynamicRaw === safeByTpmTotal
+      ? "tpm"
+      : dynamicRaw === safeByRpmTotal
+      ? "rpm"
+      : "physical_slots";
+
+    return {
+      safeActiveCap: workersAiDailyLane ? 2 : Math.max(0, Math.min(MAX_ACTIVE_INTERVIEWS, dynamicRaw)),
+      configuredSlotCeiling: physicalSlotCeiling,
+      uniqueHealthyOrgs,
+      constrainingDimension,
+    };
+  }
+
+  /**
    * Atomic FIFO Interview Slot Request:
    * - Reaps stale abandoned sessions first
-   * - Maximum 4 active slots (Slots 1-4 -> dedicated Keys 1-4)
+   * - Dynamically computes safe active cap (bounded by 4 dedicated key slots)
    * - Maximum 5 queued candidates in FIFO queue
    */
-  async requestInterviewSlot({ sessionId, candidateId, user = null, courseId = "ai-engineering", moduleId = "all" }) {
+  async requestInterviewSlot({
+    sessionId,
+    candidateId,
+    user = null,
+    courseId = "ai-engineering",
+    moduleId = "all",
+    maxLeaseMs = null,
+    workersAiAvailable = false,
+  }) {
     await this.acquireLock();
     try {
       this.reapStaleSessions();
       this.metrics.totalInterviewRequests++;
       const now = this.now();
+      const capacityEval = this.computeDynamicActiveCapacity({ workersAiAvailable });
+      const effectiveActiveLimit = capacityEval.safeActiveCap;
 
       // 1. Existing active slot holder (idempotent)
       for (const [slotId, sessionData] of this.activeSlots.entries()) {
         if (sessionData && sessionData.sessionId === sessionId) {
           sessionData.lastActivityAt = now;
+          if (maxLeaseMs && Number(maxLeaseMs) > 0) {
+            sessionData.maxLeaseMs = Math.max(Number(sessionData.maxLeaseMs || 0), Number(maxLeaseMs));
+          }
           const keyIndex = sessionData.assignedKeyIndex;
           this.evaluateKeyStatus(keyIndex);
           return {
@@ -924,6 +1127,7 @@ export class CentralizedRateLimitAndQueueManager {
             assignedKeyIndex: keyIndex,
             role: KEY_ROLES[keyIndex - 1].role,
             isBackup: false,
+            dynamicCapacity: capacityEval,
             message: "Active interview slot retained.",
           };
         }
@@ -936,6 +1140,9 @@ export class CentralizedRateLimitAndQueueManager {
         const slotData = this.activeSlots.get(adm.slotId);
         if (slotData && slotData.sessionId === sessionId) {
           slotData.lastActivityAt = now;
+          if (maxLeaseMs && Number(maxLeaseMs) > 0) {
+            slotData.maxLeaseMs = Math.max(Number(slotData.maxLeaseMs || 0), Number(maxLeaseMs));
+          }
         }
         return {
           status: "ADMITTED",
@@ -943,43 +1150,58 @@ export class CentralizedRateLimitAndQueueManager {
           assignedKeyIndex: adm.keyIndex,
           role: KEY_ROLES[adm.keyIndex - 1].role,
           isBackup: false,
+          dynamicCapacity: capacityEval,
           message: "Admitted from waiting queue.",
         };
       }
 
-      // 3. Allocate free Active Slot (1..4)
+      // 3. Allocate free Active Slot only within dynamic quota cap
+      let currentActiveCount = 0;
       for (let i = 1; i <= MAX_ACTIVE_INTERVIEWS; i++) {
-        const slotId = `slot_${i}`;
-        if (!this.activeSlots.get(slotId)) {
-          const assignedKeyIndex = i;
-          const slotPayload = {
-            slotId,
-            sessionId,
-            candidateId,
-            assignedKeyIndex,
-            user,
-            courseId,
-            moduleId,
-            startedAt: now,
-            lastActivityAt: now,
-          };
+        if (this.activeSlots.get(`slot_${i}`)) currentActiveCount++;
+      }
 
-          this.activeSlots.set(slotId, slotPayload);
-          this.metrics.admittedInterviews++;
-          this.evaluateKeyStatus(assignedKeyIndex);
+      if (currentActiveCount < effectiveActiveLimit) {
+        for (let i = 1; i <= MAX_ACTIVE_INTERVIEWS; i++) {
+          const slotId = `slot_${i}`;
+          if (!this.activeSlots.get(slotId)) {
+            const keyState = this.keyStates.get(i);
+            const kStatus = keyState ? this.evaluateKeyStatus(i, "llm") : "AVAILABLE";
+            if (keyState?.configured && (kStatus === "DISABLED" || kStatus === "ERROR")) {
+              continue;
+            }
+            const assignedKeyIndex = i;
+            const slotPayload = {
+              slotId,
+              sessionId,
+              candidateId,
+              assignedKeyIndex,
+              user,
+              courseId,
+              moduleId,
+              startedAt: now,
+              lastActivityAt: now,
+              maxLeaseMs: maxLeaseMs ? Number(maxLeaseMs) : this.leaseConfig.maxActiveSlotDurationMs,
+            };
 
-          return {
-            status: "ADMITTED",
-            slotId,
-            assignedKeyIndex,
-            role: KEY_ROLES[assignedKeyIndex - 1].role,
-            isBackup: false,
-            message: `Allocated active interview slot ${slotId} with dedicated Key ${assignedKeyIndex}.`,
-          };
+            this.activeSlots.set(slotId, slotPayload);
+            this.metrics.admittedInterviews++;
+            this.evaluateKeyStatus(assignedKeyIndex);
+
+            return {
+              status: "ADMITTED",
+              slotId,
+              assignedKeyIndex,
+              role: KEY_ROLES[assignedKeyIndex - 1].role,
+              isBackup: false,
+              dynamicCapacity: capacityEval,
+              message: `Allocated active interview slot ${slotId} with dedicated Key ${assignedKeyIndex}.`,
+            };
+          }
         }
       }
 
-      // 4. Already in waiting queue (idempotent)
+      // 4. Already in waiting queue (idempotent by sessionId)
       const existingQueueIdx = this.waitingQueue.findIndex((q) => q.sessionId === sessionId);
       if (existingQueueIdx !== -1) {
         this.waitingQueue[existingQueueIdx].lastActivityAt = now;
@@ -989,6 +1211,7 @@ export class CentralizedRateLimitAndQueueManager {
           queuePosition: position,
           queueTotal: this.waitingQueue.length,
           estimatedWaitSeconds: position * 45,
+          dynamicCapacity: capacityEval,
           message: `You are in the interview waiting queue (Position #${position}). You will be admitted automatically when a slot opens.`,
         };
       }
@@ -1001,6 +1224,7 @@ export class CentralizedRateLimitAndQueueManager {
           user,
           courseId,
           moduleId,
+          maxLeaseMs: maxLeaseMs ? Number(maxLeaseMs) : null,
           enqueuedAt: now,
           lastActivityAt: now,
         });
@@ -1011,16 +1235,19 @@ export class CentralizedRateLimitAndQueueManager {
           queuePosition: position,
           queueTotal: this.waitingQueue.length,
           estimatedWaitSeconds: position * 45,
-          message: `All 4 active interview slots are in use. You have been added to the waiting queue (Position #${position}).`,
+          dynamicCapacity: capacityEval,
+          message: `Active interview capacity (${effectiveActiveLimit} concurrent) is full. You have been added to the waiting queue (Position #${position}).`,
         };
       }
 
-      // 6. System Capacity Full (4 active + 5 queued = 9)
+      // 6. System Capacity Full
       this.metrics.rejectedQueueFull++;
       return {
         status: "QUEUE_FULL",
-        activeCount: MAX_ACTIVE_INTERVIEWS,
+        activeCount: currentActiveCount,
+        dynamicActiveCap: effectiveActiveLimit,
         queueCount: this.waitingQueue.length,
+        dynamicCapacity: capacityEval,
         message: "All interview slots and the waiting queue are currently full. Please try again in a few minutes.",
       };
     } finally {
@@ -1326,8 +1553,11 @@ export class CentralizedRateLimitAndQueueManager {
     let rpd = 0;
     let tpm = 0;
     let tpd = 0;
+    let ash = 0;
+    let asd = 0;
     let reservedRpm = 0;
     let reservedTpm = 0;
+    let reservedAudioSec = 0;
 
     for (const [kIdx, state] of this.keyStates.entries()) {
       if ((state.organizationId || "default_groq_org") !== organizationId) continue;
@@ -1336,8 +1566,10 @@ export class CentralizedRateLimitAndQueueManager {
         if (log.timestamp > dayAgo) {
           rpd++;
           tpd += log.tokens || 0;
+          asd += log.audioSeconds || 0;
           if (log.timestamp > hourAgo) {
             rph++;
+            ash += log.audioSeconds || 0;
             if (log.timestamp > minuteAgo) {
               rpm++;
               tpm += log.tokens || 0;
@@ -1351,6 +1583,7 @@ export class CentralizedRateLimitAndQueueManager {
       if (res.organizationId === organizationId) {
         reservedRpm++;
         reservedTpm += res.estimatedTokens || 0;
+        reservedAudioSec += res.estimatedAudioSeconds || 0;
       }
     }
 
@@ -1360,8 +1593,11 @@ export class CentralizedRateLimitAndQueueManager {
       rpd: rpd + reservedRpm,
       tpm: tpm + reservedTpm,
       tpd: tpd + reservedTpm,
+      ash: ash + reservedAudioSec,
+      asd: asd + reservedAudioSec,
       reservedRpm,
       reservedTpm,
+      reservedAudioSec,
     };
   }
 
@@ -1510,6 +1746,21 @@ export class CentralizedRateLimitAndQueueManager {
           ) {
             continue;
           }
+        } else if (serviceType === "whisper") {
+          const maxRpm = Math.max(1, Math.floor(effLimits.rpm * safetyRatio));
+          const maxRpd = Math.max(1, Math.floor(effLimits.rpd * safetyRatio));
+          const maxAsh = Math.max(60, Math.floor(effLimits.audioSecondsPerHour * safetyRatio));
+          const maxAsd = Math.max(120, Math.floor(effLimits.audioSecondsPerDay * safetyRatio));
+          const estAudio = Number(arguments[0]?.audioDurationSec || 25);
+
+          if (
+            orgUsage.rpm + 1 > maxRpm ||
+            orgUsage.rpd + 1 > maxRpd ||
+            orgUsage.ash + estAudio > maxAsh ||
+            orgUsage.asd + estAudio > maxAsd
+          ) {
+            continue;
+          }
         }
 
         // Eligible key found — create atomic reservation
@@ -1520,7 +1771,8 @@ export class CentralizedRateLimitAndQueueManager {
           organizationId: orgId,
           serviceType,
           model,
-          estimatedTokens: Number(estimatedTokens) || 0,
+          estimatedTokens: serviceType === "llm" ? Number(estimatedTokens) || 0 : 0,
+          estimatedAudioSeconds: serviceType === "whisper" ? Number(arguments[0]?.audioDurationSec || 25) : 0,
           priority,
           operationType,
           createdAt: now,
@@ -1805,14 +2057,17 @@ export class CentralizedRateLimitAndQueueManager {
       });
     }
 
+    const dynamicCapacity = this.computeDynamicActiveCapacity();
     return {
       timestamp: now,
       systemCapacity: {
         maxActive: MAX_ACTIVE_INTERVIEWS,
+        dynamicMaxActive: dynamicCapacity.safeActiveCap,
         currentActive: activeInterviews.length,
         maxQueue: MAX_QUEUE_CAPACITY,
         currentQueue: queueEntries.length,
         totalConcurrentCapacity: MAX_ACTIVE_INTERVIEWS + MAX_QUEUE_CAPACITY,
+        dynamicConcurrency: dynamicCapacity,
       },
       activeInterviews,
       waitingQueue: queueEntries,
@@ -1867,6 +2122,7 @@ export function getCoordinatorClient(env = null) {
       releaseInterviewSlot: (payload) => callDO("releaseInterviewSlot", payload),
       getQueueStatus: (sessionId) => callDO("getQueueStatus", { sessionId }),
       heartbeat: (payload) => callDO("heartbeat", payload),
+      updateSessionLease: (payload) => callDO("updateSessionLease", payload),
       getExecutionKeyForSlot: (payload) => callDO("getExecutionKeyForSlot", payload),
       recordProviderResponse: (payload) => callDO("recordProviderResponse", payload),
       triggerKeyCooldown: (payload) => callDO("triggerKeyCooldown", payload),
@@ -1891,6 +2147,7 @@ export function getCoordinatorClient(env = null) {
     releaseInterviewSlot: (payload) => rateLimitManager.releaseInterviewSlot(payload),
     getQueueStatus: (sessionId) => rateLimitManager.getQueueStatus(sessionId),
     heartbeat: (payload) => rateLimitManager.heartbeat(payload),
+    updateSessionLease: (payload) => rateLimitManager.updateSessionLease(payload),
     getExecutionKeyForSlot: (payload) => Promise.resolve(rateLimitManager.getExecutionKeyForSlot(payload)),
     recordProviderResponse: (payload) => {
       rateLimitManager.recordProviderResponse(payload);

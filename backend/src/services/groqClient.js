@@ -255,42 +255,40 @@ export async function fetchGroqWithFallback(
     // Reserve tokens & request quota before sending
     let reservationId = null;
     let usedLegacyRecordFallback = false;
-    if (!twoPhaseFallback) {
-      try {
-        const reservation = await coordinator.reserveQuota({
-          keyIndex,
-          sessionId,
-          slotId,
-          assignedKeyIndex: preferredKeyIndex,
-          serviceType,
-          model,
-          estimatedTokens,
-          priority,
-          operationType,
-          allowBackupKey: priority === "live_evaluation",
-        });
-        if (!reservation.allowed) {
-          if (reservation.skipGroqRotation) {
-            lastResponse = buildSyntheticThrottleResponse(
-              reservation.reason,
-              reservation.retryAfterSeconds || 30
-            );
-            break;
-          }
-          continue;
+    try {
+      const reservation = await coordinator.reserveQuota({
+        keyIndex,
+        sessionId,
+        slotId,
+        assignedKeyIndex: preferredKeyIndex,
+        serviceType,
+        model,
+        estimatedTokens,
+        priority,
+        operationType,
+        allowBackupKey: priority === "live_evaluation",
+      });
+      if (!reservation.allowed) {
+        if (reservation.skipGroqRotation) {
+          lastResponse = buildSyntheticThrottleResponse(
+            reservation.reason,
+            reservation.retryAfterSeconds || 30
+          );
+          break;
         }
-        reservationId = reservation.reservationId;
-      } catch (reserveErr) {
-        if (/unknown (coordinator )?action/i.test(reserveErr?.message || "")) {
-          usedLegacyRecordFallback = true;
-        } else {
-          throw reserveErr;
-        }
+        continue;
+      }
+      reservationId = reservation.reservationId;
+    } catch (reserveErr) {
+      if (/unknown (coordinator )?action/i.test(reserveErr?.message || "")) {
+        usedLegacyRecordFallback = true;
+      } else {
+        throw reserveErr;
       }
     }
 
     const recordOutcome = async (outcomePayload) => {
-      if (usedLegacyRecordFallback || twoPhaseFallback) {
+      if (usedLegacyRecordFallback) {
         await coordinator.recordProviderResponse({
           keyIndex: outcomePayload.keyIndex,
           status: outcomePayload.status,

@@ -331,7 +331,12 @@ export const handleTextToSpeech = async (c) => {
           }),
         },
         c.env,
-        "GroqTTS"
+        "GroqTTS",
+        {
+          model: "canopylabs/orpheus-v1-english",
+          estimatedTokens: Math.ceil(text.length / 4) + 100,
+          operationType: "tts",
+        }
       );
       if (groqRes && groqRes.ok) {
         const audioBuf = await groqRes.arrayBuffer();

@@ -108,6 +108,9 @@ export class InterviewCoordinatorDO {
         case "heartbeat":
           result = await this.manager.heartbeat(payload);
           break;
+        case "updateSessionLease":
+          result = await this.manager.updateSessionLease(payload);
+          break;
         case "getExecutionKeyForSlot":
           result = this.manager.getExecutionKeyForSlot(payload);
           shouldPersist = false;

@@ -1257,63 +1257,72 @@ const fuSession = await createSession({
 });
 await startSession(fuSession.id, fuEnv);
 const fuRootQ1 = fuSession.questions[0];
-const fuRootQ2 = fuSession.questions[1];
+const fuSlot2OriginalDiff = fuSession.questions[1]?.difficulty;
+const fuRootQ3 = fuSession.questions[2];
+const fuRootQ4 = fuSession.questions[3];
 
-// Partial Q1 answer triggers dynamic follow-up linked via parentQuestionId
+// Partial Q1 answer triggers slotted follow-up linked via parentQuestionId, consuming Q2 slot with own 60s window
 const step1FollowUp = await submitAnswer({
   sessionId: fuSession.id,
   questionId: fuRootQ1.id,
   transcript: "Neural networks learn representations through multiple layers from data.",
-  remainingSeconds: 140,
+  remainingSeconds: 40,
   env: fuEnv,
 });
 assert(
   step1FollowUp.nextQuestion?.isFollowUp === true &&
+    step1FollowUp.nextQuestion?.isSlottedFollowUp === true &&
     step1FollowUp.nextQuestion?.parentQuestionId === fuRootQ1.id &&
-    step1FollowUp.session.currentQuestionIndex === 0,
-  `Partial Q1 answer generated live follow-up linked to parentQuestionId=${fuRootQ1.id} (${step1FollowUp.nextQuestion?.id})`
+    step1FollowUp.nextQuestion?.timeLimitSec === 60 &&
+    step1FollowUp.nextQuestion?.difficulty === fuSlot2OriginalDiff &&
+    step1FollowUp.session.currentQuestionIndex === 1,
+  `Partial Q1 answer generated slotted follow-up consuming Q2 (parent=${fuRootQ1.id}, slot=${step1FollowUp.nextQuestion?.id}, diff=${step1FollowUp.nextQuestion?.difficulty})`
 );
 
-// Answering follow-up evaluates independently, prevents second follow-up on same parent, and advances to Q2!
+// Answering slotted follow-up evaluates independently, prevents follow-up loops, and advances to Q3!
 const step2Advance = await submitAnswer({
   sessionId: fuSession.id,
   questionId: step1FollowUp.nextQuestion.id,
   parentQuestionId: fuRootQ1.id,
   followUpQuestionText: step1FollowUp.nextQuestion.questionText,
   transcript: "Specifically, machine learning fits models with structured features whereas deep learning stacks neural layers for end-to-end hierarchical extraction, and generative AI learns token distributions to synthesize novel content.",
-  remainingSeconds: 115,
+  remainingSeconds: 35,
   env: fuEnv,
 });
 assert(
-  step2Advance.nextQuestion?.id === fuRootQ2.id &&
+  Boolean(step2Advance.nextQuestion?.id) &&
     !step2Advance.nextQuestion?.isFollowUp &&
-    step2Advance.session.currentQuestionIndex === 1 &&
+    step2Advance.nextQuestion?.difficulty === fuRootQ3.difficulty &&
+    step2Advance.session.currentQuestionIndex === 2 &&
     step2Advance.session.activeFollowUp === null,
-  "Follow-up answer advanced cleanly to Q2 without follow-up loops"
+  "Slotted follow-up answer advanced cleanly to Q3 without follow-up loops"
 );
 
-// Low timer (<20s) skips follow-up cleanly even for partial answers
+// Low timer (<15s) skips follow-up cleanly even for partial answers while preserving slot difficulty
 const step3LowTimer = await submitAnswer({
   sessionId: fuSession.id,
-  questionId: fuRootQ2.id,
+  questionId: step2Advance.nextQuestion.id,
   transcript: "Contiguous arrays help CPU cache.",
-  remainingSeconds: 14,
+  remainingSeconds: 10,
   env: fuEnv,
 });
 assert(
-  step3LowTimer.nextQuestion?.id === fuSession.questions[2].id && !step3LowTimer.nextQuestion?.isFollowUp,
+  Boolean(step3LowTimer.nextQuestion?.id) &&
+    !step3LowTimer.nextQuestion?.isFollowUp &&
+    step3LowTimer.session.currentQuestionIndex === 3 &&
+    step3LowTimer.nextQuestion?.difficulty === fuRootQ4.difficulty,
   "Low remaining timer gracefully skipped follow-up generation"
 );
 
-// End session and verify follow-up folded cleanly under parent Q1 without creating extra top-level questions
+// End session and verify slotted follow-up is counted cleanly in Q1..Q3 sequential report rows
 const fuEnded = await endSession({ sessionId: fuSession.id, reason: "USER_ENDED", env: fuEnv });
-const q1InReport = fuEnded.report.answer_evaluations.find((q) => q.questionId === fuRootQ1.id);
+const fuReportQ2 = fuEnded.report.answer_evaluations[1];
 assert(
-  fuEnded.report.answer_evaluations.length === 2 &&
-    Array.isArray(q1InReport?.follow_ups) &&
-    q1InReport.follow_ups.length === 1 &&
-    q1InReport.score_100 >= step1FollowUp.evaluation.score_100,
-  `Final report folded follow-up cleanly into parent Q1 (topLevelCount=${fuEnded.report.answer_evaluations.length}, q1FollowUps=${q1InReport?.follow_ups?.length})`
+  fuEnded.report.answer_evaluations.length === 3 &&
+    fuReportQ2?.isFollowUp === true &&
+    fuReportQ2?.isSlottedFollowUp === true &&
+    fuReportQ2?.parentQuestionId === fuRootQ1.id,
+  `Final report counted slotted follow-up in 3 sequential rows with parent link preserved (count=${fuEnded.report.answer_evaluations.length}, q2Parent=${fuReportQ2?.parentQuestionId})`
 );
 
 // ------------------------------------------------------------------

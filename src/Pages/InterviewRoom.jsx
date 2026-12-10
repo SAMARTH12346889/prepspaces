@@ -46,11 +46,13 @@ import {
   COMPANY_PROFILES,
   EXPERIENCE_LEVELS,
   DIFFICULTY_LEVELS,
+  QUESTION_TIME_LIMIT_SECONDS,
   getCourseById,
   getModuleById,
   getRolesForConfig,
   getRoundsForConfig,
   normalizeExperienceLevel,
+  getExperienceBlueprint,
   toLegacyLevel,
 } from "../config/courseInterviewConfig";
 import { API_BASE_URL } from "../config/auth";
@@ -259,7 +261,8 @@ function buildInterviewReport(answers = [], trackName = "AI Engineering & Genera
 
 const DEFAULT_SESSION_QUESTIONS = 3; // Default 3-question sprint (3 min) with "Keep going" option
 const DEFAULT_SESSION_DURATION_SECONDS = 180;
-const MAX_QUESTIONS = 7;
+const QUESTION_WINDOW_SECONDS = QUESTION_TIME_LIMIT_SECONDS || 60;
+const MAX_QUESTIONS = 8;
 
 function getMicEnvironmentHints() {
   if (typeof navigator === "undefined") {
@@ -309,16 +312,27 @@ function createLocalMockSession(
   const companyId = courseId === "company-specific" ? meta?.companyId || COMPANY_PROFILES[0]?.id || "google" : meta?.companyId || null;
   const course = getCourseById(courseId, companyId);
   const moduleObj = getModuleById(courseId, moduleId, companyId);
+  const resolvedExp = normalizeExperienceLevel(meta?.experienceLevel || level);
+  const blueprint = getExperienceBlueprint(resolvedExp);
 
   const allocated = allocateInterviewQuestions({
-    count: MAX_QUESTIONS,
+    count: blueprint.totalQuestions,
     courseId,
     companyId,
     moduleId,
     subtopicId: meta?.subtopicId && meta.subtopicId !== "all" ? meta.subtopicId : null,
   });
 
-  const sessionQuestions = (allocated.length > 0 ? allocated : [FALLBACK_AI_QUESTION]).slice(0, MAX_QUESTIONS);
+  const sessionQuestions = (allocated.length > 0 ? allocated : [FALLBACK_AI_QUESTION])
+    .slice(0, blueprint.totalQuestions)
+    .map((q, idx) => ({
+      ...q,
+      difficulty:
+        meta?.difficulty && meta.difficulty !== "adaptive"
+          ? meta.difficulty
+          : blueprint.slotDifficultySequence[idx] || q.difficulty || "medium",
+      timeLimitSec: QUESTION_WINDOW_SECONDS,
+    }));
   if (focusQuestion && focusQuestion.trim().length >= 8 && sessionQuestions.length > 0) {
     sessionQuestions[0] = {
       ...sessionQuestions[0],
@@ -343,7 +357,7 @@ function createLocalMockSession(
     moduleId,
     subtopicId: meta?.subtopicId && meta.subtopicId !== "all" ? meta.subtopicId : null,
     level,
-    experienceLevel: meta?.experienceLevel || normalizeExperienceLevel(level),
+    experienceLevel: resolvedExp,
     difficulty: meta?.difficulty || "adaptive",
     interviewRound: meta?.interviewRound || "all",
     role: roleName,
@@ -352,7 +366,14 @@ function createLocalMockSession(
     status: "PENDING",
     currentQuestionIndex: 0,
     timerDurationSeconds: DEFAULT_SESSION_DURATION_SECONDS,
-    maxQuestions,
+    plannedDurationSeconds: blueprint.durationSeconds,
+    questionTimeLimitSec: QUESTION_WINDOW_SECONDS,
+    sprintMode: true,
+    sprintQuestions: blueprint.sprintQuestions,
+    maxQuestions: DEFAULT_SESSION_QUESTIONS,
+    levelTotalQuestions: blueprint.totalQuestions,
+    keepGoingQuestions: blueprint.keepGoingQuestions,
+    difficultyDistribution: blueprint.difficultyDistribution,
     questions: sessionQuestions,
     answers: [],
   };
@@ -633,8 +654,12 @@ function InterviewRoomInner() {
     [selectedModuleObj]
   );
 
-  // Timer state
-  const [timeRemaining, setTimeRemaining] = useState(DEFAULT_SESSION_DURATION_SECONDS);
+  // Compulsory 60-second per-question timer state + duplicate submission/timeout guards
+  const [timeRemaining, setTimeRemaining] = useState(QUESTION_WINDOW_SECONDS);
+  const questionDeadlineRef = useRef(null);
+  const timeoutHandledForQuestionRef = useRef(new Set());
+  const submissionKeyByQuestionRef = useRef(new Map());
+  const handleSubmitAnswerRef = useRef(null);
   const [activeTab, setActiveTab] = useState("preflight"); // 'preflight', 'interview', 'q1_preview', 'guest_gate', 'milestone', 'report'
   const [resumableSession, setResumableSession] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
@@ -2476,7 +2501,10 @@ function InterviewRoomInner() {
                   sessionId: pendingGuest.sessionId,
                   guestId: pendingGuest.guestId || guestUid,
                   clientAnswers: pendingGuest.answers || [],
-                  targetMaxQuestions: pendingGuest.targetMaxQuestions || DEFAULT_SESSION_QUESTIONS,
+                  targetMaxQuestions:
+                    pendingGuest.targetMaxQuestions ||
+                    pendingGuest.session?.maxQuestions ||
+                    DEFAULT_SESSION_QUESTIONS,
                 }),
               });
               if (mergeRes.ok) {
@@ -2540,12 +2568,17 @@ function InterviewRoomInner() {
             } catch {}
 
             if (sess) {
+              const targetLevelTotal = Math.min(
+                MAX_QUESTIONS,
+                Math.max(1, Number(sess.levelTotalQuestions || sess.maxQuestions) || DEFAULT_SESSION_QUESTIONS)
+              );
               const targetMax = Math.min(
                 MAX_QUESTIONS,
                 Math.max(1, Number(sess.maxQuestions) || DEFAULT_SESSION_QUESTIONS)
               );
               sess.maxQuestions = targetMax;
-              if ((sess.currentQuestionIndex || 0) >= targetMax) {
+              sess.levelTotalQuestions = Math.max(targetMax, targetLevelTotal);
+              if ((sess.currentQuestionIndex || 0) >= targetMax && !(sess.sprintMode && !sess.extended && sess.levelTotalQuestions > targetMax)) {
                 sess.status = "COMPLETED";
               }
 
@@ -2596,6 +2629,7 @@ function InterviewRoomInner() {
               subtopicId: activeSubtopicId && activeSubtopicId !== "all" ? activeSubtopicId : undefined,
               level: activeLevel,
               experienceLevel: activeExperience,
+              sprintMode: true,
               difficulty: activeDifficulty && activeDifficulty !== "adaptive" ? activeDifficulty : undefined,
               interviewRound: activeRound && activeRound !== "all" ? activeRound : undefined,
               maxQuestions: DEFAULT_SESSION_QUESTIONS,
@@ -2722,6 +2756,18 @@ function InterviewRoomInner() {
           setQ1PreviewData(null);
         }
 
+        if (activeSession.sprintMilestoneReached && !activeSession.extended && (activeSession.levelTotalQuestions || 0) > (activeSession.maxQuestions || DEFAULT_SESSION_QUESTIONS)) {
+          stopListening(false);
+          setActiveTab("milestone");
+          return;
+        }
+
+        initQuestionDeadline(
+          activeSession.id,
+          qIndex,
+          q?.id || qIndex,
+          q?.questionExpiresAt || activeSession.questionExpiresAt
+        );
         setActiveTab("interview");
         updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
         stopListening(false);
@@ -2885,12 +2931,25 @@ function InterviewRoomInner() {
   );
 
   const handleContinueInterview = async () => {
-    // Adjust session.startedAt by the duration the dialog was paused
-    if (pauseStartTimeRef.current && session?.startedAt) {
+    // Adjust session & active 60s question deadline by the duration paused
+    if (pauseStartTimeRef.current) {
       const pausedDuration = Date.now() - pauseStartTimeRef.current;
-      setSession((prev) =>
-        prev ? { ...prev, startedAt: prev.startedAt + pausedDuration } : prev
-      );
+      if (session?.startedAt) {
+        setSession((prev) =>
+          prev ? { ...prev, startedAt: prev.startedAt + pausedDuration } : prev
+        );
+      }
+      if (questionDeadlineRef.current) {
+        const nextDeadline = questionDeadlineRef.current + pausedDuration;
+        questionDeadlineRef.current = nextDeadline;
+        if (session?.id) {
+          const qIdx = session.currentQuestionIndex || 0;
+          const qId = currentQuestion?.id || qIdx;
+          try {
+            sessionStorage.setItem(`prepspaces_q_exp_${session.id}_${qIdx}_${qId}`, String(nextDeadline));
+          } catch {}
+        }
+      }
     }
     pauseStartTimeRef.current = null;
     isExitWarningOpenRef.current = false;
@@ -2964,7 +3023,7 @@ function InterviewRoomInner() {
         const currentSpoken = (transcript.trim() || interimTranscript.trim() || finalTranscriptRef.current.trim());
         const alreadyAnsweredCurrent = accumulatedAnswers.some((a) => a.questionId === currentQuestion?.id);
 
-        if (currentQuestion && !alreadyAnsweredCurrent) {
+        if (currentQuestion && !alreadyAnsweredCurrent && (currentSpoken.length > 0 || hasTechFail || accumulatedAnswers.length === 0)) {
           const inputMode = micEnabledRef.current ? "voice" : "typed";
           const hasTechFail = !currentSpoken && (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
           const answerStatus = hasTechFail
@@ -3154,47 +3213,95 @@ function InterviewRoomInner() {
   }, [activeTab, session?.status, textOnlyMode, triggerExitWarning]);
 
   /* =========================================================
-     SESSION TIMER SYNC
-     * Starts at 03:00 (180s default sprint) or session duration
-     * Counts down every second across transitions
-     * Automatically ends session and redirects to Results at 00:00
+     COMPULSORY 60-SECOND PER-QUESTION TIMER SYNC
+     * Each question gets a strict 60s sequential window (resets on advance/Keep Going)
+     * Automatically locks input and submits/records `timed_out` at 00:00
   ========================================================= */
-  useEffect(() => {
-    if (!session || session.status !== "ACTIVE" || activeTab !== "interview") return;
-
-    const startKey = `prepspaces_interview_start_${session.id}`;
-    let startTime = Number(sessionStorage.getItem(startKey)) || session.startedAt;
-    if (!startTime) {
-      startTime = Date.now();
-      sessionStorage.setItem(startKey, String(startTime));
+  const initQuestionDeadline = useCallback((sessId, qIdx, qId, explicitDeadlineMs = null) => {
+    if (!sessId) {
+      const d = Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+      questionDeadlineRef.current = d;
+      setTimeRemaining(QUESTION_WINDOW_SECONDS);
+      return d;
     }
+    const qKey = `prepspaces_q_exp_${sessId}_${qIdx}_${qId ?? qIdx}`;
+    let deadline = null;
+    try {
+      const stored = Number(sessionStorage.getItem(qKey));
+      if (stored && Number.isFinite(stored)) deadline = stored;
+    } catch {}
+    if (!deadline) {
+      deadline =
+        explicitDeadlineMs && explicitDeadlineMs > Date.now()
+          ? explicitDeadlineMs
+          : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+      try {
+        sessionStorage.setItem(qKey, String(deadline));
+      } catch {}
+    }
+    questionDeadlineRef.current = deadline;
+    const rem = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    setTimeRemaining(rem);
+    return deadline;
+  }, []);
 
-    const durationSeconds = session.timerDurationSeconds || DEFAULT_SESSION_DURATION_SECONDS;
+  useEffect(() => {
+    if (!session || session.status !== "ACTIVE" || activeTab !== "interview" || !currentQuestion) return;
 
+    const qIdx = session.currentQuestionIndex || 0;
+    const qId = currentQuestion.id || qIdx;
+    const timerKey = `${session.id}::${qIdx}::${qId}`;
+    const qKey = `prepspaces_q_exp_${session.id}_${qIdx}_${qId}`;
+
+    let deadline = null;
+    try {
+      const stored = Number(sessionStorage.getItem(qKey));
+      if (stored && Number.isFinite(stored)) deadline = stored;
+    } catch {}
+    if (!deadline) {
+      const qExp = currentQuestion.questionExpiresAt || session.questionExpiresAt;
+      deadline = qExp && qExp > Date.now() && qExp <= Date.now() + QUESTION_WINDOW_SECONDS * 1000 + 2000
+        ? qExp
+        : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+      try {
+        sessionStorage.setItem(qKey, String(deadline));
+      } catch {}
+    }
+    questionDeadlineRef.current = deadline;
+
+    let timeoutDispatchTimer = null;
     const tick = () => {
       if (isInterviewPaused) return;
-
-      const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-      const remaining = Math.max(0, durationSeconds - elapsedSeconds);
+      const activeDeadline = questionDeadlineRef.current || deadline;
+      const remaining = Math.max(0, Math.ceil((activeDeadline - Date.now()) / 1000));
       setTimeRemaining(remaining);
 
-      if (remaining <= 0) {
-        handleEndInterview("time_up");
+      if (remaining <= 0 && !timeoutHandledForQuestionRef.current.has(timerKey) && !isEndingRef.current) {
+        timeoutHandledForQuestionRef.current.add(timerKey);
+        stopListening(false);
+        stopQuestionAudio(false);
+        timeoutDispatchTimer = setTimeout(() => {
+          handleSubmitAnswerRef.current?.({ timedOutAuto: true });
+        }, 250);
       }
     };
 
     tick();
     const interval = setInterval(tick, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (timeoutDispatchTimer) clearTimeout(timeoutDispatchTimer);
+    };
   }, [
     session?.id,
     session?.status,
-    session?.startedAt,
-    session?.timerDurationSeconds,
+    session?.currentQuestionIndex,
+    currentQuestion?.id,
     activeTab,
     isInterviewPaused,
-    handleEndInterview,
+    stopListening,
+    stopQuestionAudio,
   ]);
 
   const formatTimer = (seconds) => {
@@ -3223,10 +3330,11 @@ function InterviewRoomInner() {
       const baseSess = sessionData || session;
       const startTime = Date.now();
       const duration = baseSess?.timerDurationSeconds || DEFAULT_SESSION_DURATION_SECONDS;
+      const firstQ = questionData || baseSess?.questions?.[0] || FALLBACK_AI_QUESTION;
       if (baseSess?.id) {
         sessionStorage.setItem(`prepspaces_interview_start_${baseSess.id}`, String(startTime));
       }
-      setTimeRemaining(duration);
+      initQuestionDeadline(baseSess?.id, 0, firstQ?.id || 0, Date.now() + QUESTION_WINDOW_SECONDS * 1000);
 
       if (useTextMode) {
         setTextOnlyMode(true);
@@ -3416,7 +3524,13 @@ function InterviewRoomInner() {
   const handleKeepGoing = async () => {
     if (!session) return;
     unlockSpeechAndAudio();
-    let updatedMax = Math.min(MAX_QUESTIONS, (session.maxQuestions || DEFAULT_SESSION_QUESTIONS) + 2);
+    const blueprintTotal =
+      session.levelTotalQuestions ||
+      getExperienceBlueprint(session.experienceLevel || selectedExperience).totalQuestions ||
+      DEFAULT_SESSION_QUESTIONS;
+    const currentMax = session.maxQuestions || DEFAULT_SESSION_QUESTIONS;
+    const remainingExt = Math.max(1, blueprintTotal - currentMax);
+    let updatedMax = Math.min(MAX_QUESTIONS, blueprintTotal);
     let updatedSession = session;
 
     if (session.id && !String(session.id).startsWith("local_")) {
@@ -3424,7 +3538,7 @@ function InterviewRoomInner() {
         const res = await fetch(`${API_URL}/api/interviews/${session.id}/extend`, {
           method: "POST",
           headers: buildInterviewHeaders(true).headers,
-          body: JSON.stringify({ extraQuestions: 2, addQuestions: 2 }),
+          body: JSON.stringify({ extraQuestions: remainingExt, addQuestions: remainingExt }),
         });
         if (res.ok) {
           const data = await res.json();
@@ -3438,13 +3552,24 @@ function InterviewRoomInner() {
       }
     }
 
-    const nextIdx = Math.min((session.currentQuestionIndex || 2) + 1, (updatedSession.questions?.length || 1) - 1);
+    const nextIdx = Math.min(
+      Math.max(DEFAULT_SESSION_QUESTIONS, session.currentQuestionIndex || DEFAULT_SESSION_QUESTIONS),
+      (updatedSession.questions?.length || 1) - 1
+    );
     const nextQ = updatedSession.questions?.[nextIdx] || session.questions?.[nextIdx] || FALLBACK_AI_QUESTION;
+    const freshDeadline = Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+    initQuestionDeadline(updatedSession.id, nextIdx, nextQ?.id || nextIdx, freshDeadline);
     setSession({
       ...updatedSession,
       status: "ACTIVE",
       maxQuestions: updatedMax,
+      levelTotalQuestions: updatedSession.levelTotalQuestions || blueprintTotal,
+      extended: true,
+      sprintMilestoneReached: false,
+      timerDurationSeconds: updatedSession.durationSeconds || updatedMax * QUESTION_WINDOW_SECONDS,
       currentQuestionIndex: nextIdx,
+      questionStartedAt: Date.now(),
+      questionExpiresAt: freshDeadline,
       answers: answersRef.current,
     });
     setCurrentQuestion(nextQ);
@@ -3466,35 +3591,42 @@ function InterviewRoomInner() {
     unlockSpeechAndAudio();
     if (session.id) {
       try {
-        const raw = sessionStorage.getItem(`prepspaces_q1_preview_${session.id}`);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.pausedAt) {
-            const startKey = `prepspaces_interview_start_${session.id}`;
-            const prevStart = Number(sessionStorage.getItem(startKey)) || session.startedAt || Date.now();
-            sessionStorage.setItem(startKey, String(prevStart + Math.max(0, Date.now() - parsed.pausedAt)));
-          }
-          sessionStorage.removeItem(`prepspaces_q1_preview_${session.id}`);
-        }
+        sessionStorage.removeItem(`prepspaces_q1_preview_${session.id}`);
       } catch {}
     }
     setQ1PreviewData(null);
     enterFullscreen().catch(() => {});
     const nextIndex = Math.max(1, session.currentQuestionIndex || 1);
     const nextQ = session.activeFollowUp || session.questions?.[nextIndex] || session.questions?.[0] || FALLBACK_AI_QUESTION;
-    setSession((prev) => (prev ? { ...prev, status: "ACTIVE", currentQuestionIndex: nextIndex } : prev));
+    const freshDeadline = Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+    initQuestionDeadline(session.id, nextIndex, nextQ?.id || nextIndex, freshDeadline);
+    setSession((prev) =>
+      prev
+        ? {
+            ...prev,
+            status: "ACTIVE",
+            currentQuestionIndex: nextIndex,
+            questionStartedAt: Date.now(),
+            questionExpiresAt: freshDeadline,
+          }
+        : prev
+    );
     setCurrentQuestion(nextQ);
     setActiveTab("interview");
     updateTurnState("AI_SPEAKING");
     stopListening(false);
-  }, [session, enterFullscreen, updateTurnState, stopListening, unlockSpeechAndAudio]);
+  }, [session, enterFullscreen, updateTurnState, stopListening, unlockSpeechAndAudio, initQuestionDeadline]);
 
-  const handleSubmitAnswer = async () => {
+  const handleSubmitAnswer = async ({ timedOutAuto = false } = {}) => {
     if (!session || !currentQuestion || isEndingRef.current || isSubmittingAnswer) return;
     // Keep mobile speech synthesis unlocked synchronously across question transitions
     unlockSpeechAndAudio();
 
     const maxQuestions = session.maxQuestions || DEFAULT_SESSION_QUESTIONS;
+    const levelTotalQuestions =
+      session.levelTotalQuestions ||
+      getExperienceBlueprint(session.experienceLevel || selectedExperience).totalQuestions ||
+      maxQuestions;
     const currentIdx = session.currentQuestionIndex || 0;
     const qToSubmit = currentQuestion;
     const isGuestQ1Preview = !auth?.isAuthenticated && currentIdx === 0 && !qToSubmit.isFollowUp;
@@ -3505,22 +3637,60 @@ function InterviewRoomInner() {
     const answerText = combinedSpoken || finalTranscriptRef.current.trim();
     const answerWords = answerText ? answerText.split(/\s+/).filter(Boolean) : [];
     const inputMode = textOnlyModeRef.current || !micEnabledRef.current ? "typed" : "voice";
+    const hadCaptureFailure =
+      answerWords.length === 0 &&
+      (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
+    const failureStatus = transcriptionFailureRef.current ? "transcription_failure" : "recording_failure";
 
-    // 1. Authoritative local fallback evaluation (0–4 & 0–100, with question-echo guard)
-    const localRubric = evaluateAnswerWithRubric(qToSubmit, answerText, inputMode);
+    // Compulsory 60-second rule: candidates cannot manually skip blank/under-3-word answers
+    if (!timedOutAuto && answerWords.length < 3 && !hadCaptureFailure) {
+      return;
+    }
+
+    const isBlankTimedOut = Boolean(timedOutAuto && answerWords.length < 3 && !hadCaptureFailure);
+    const idempMapKey = `${session.id}::${qToSubmit.id || currentIdx}`;
+    let submissionIdempotencyKey = submissionKeyByQuestionRef.current.get(idempMapKey);
+    if (!submissionIdempotencyKey) {
+      submissionIdempotencyKey = `sub_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      submissionKeyByQuestionRef.current.set(idempMapKey, submissionIdempotencyKey);
+    }
+
+    // 1. Authoritative local fallback evaluation (or zero-token timeout record)
+    const localRubric = isBlankTimedOut
+      ? {
+          rating_0_4: 0,
+          score_100: 0,
+          rating_label: "Timed out (no response within 60s)",
+          isQuestionEcho: false,
+          scores: {},
+          feedback: "60-second timer expired before a response was submitted.",
+          rubricFeedback: {},
+          coveredPoints: [],
+          missedPoints: qToSubmit.expectedPoints || [],
+          strengths: [],
+          improvements: ["Respond aloud or begin typing within the 60-second window before the question locks."],
+          evaluatedBy: "timer-expired-filter",
+        }
+      : evaluateAnswerWithRubric(qToSubmit, answerText, inputMode);
 
     const newAnswer = {
       questionId: qToSubmit.id,
       questionNumber: qToSubmit.questionNumber || currentIdx + 1,
+      submissionIdempotencyKey,
       parentQuestionId: qToSubmit.parentQuestionId || null,
       isFollowUp: Boolean(qToSubmit.isFollowUp),
+      isSlottedFollowUp: Boolean(qToSubmit.isSlottedFollowUp),
       followUpQuestionText: qToSubmit.isFollowUp ? (qToSubmit.questionText || qToSubmit.question) : null,
       questionText: qToSubmit.questionText || qToSubmit.question,
       competency: qToSubmit.subtopic || qToSubmit.topic || qToSubmit.questionType || "AI Technical Competency",
-      candidateTranscript: answerText || "No answer provided.",
+      candidateTranscript: isBlankTimedOut
+        ? "Timed out — no response submitted within 60 seconds."
+        : answerText || "No answer provided.",
       rating_0_4: localRubric.rating_0_4,
       score_100: localRubric.score_100,
       rating_label: localRubric.rating_label,
+      answer_status: isBlankTimedOut ? "timed_out" : hadCaptureFailure ? failureStatus : undefined,
+      answerStatus: isBlankTimedOut ? "timed_out" : hadCaptureFailure ? failureStatus : undefined,
       is_question_echo: Boolean(localRubric.isQuestionEcho),
       scores: localRubric.scores,
       feedback: localRubric.feedback,
@@ -3576,14 +3746,11 @@ function InterviewRoomInner() {
     finalTranscriptRef.current = "";
 
     // 3. Coordinator Evaluation + Live Follow-Up / Adaptive Next Question / Two-Phase Pre-Fallback Notification
-    const hadCaptureFailure =
-      answerWords.length === 0 &&
-      (transcriptionFailureRef.current || (micEnabledRef.current && Boolean(micError)));
-    const failureStatus = transcriptionFailureRef.current ? "transcription_failure" : "recording_failure";
     transcriptionFailureRef.current = false;
 
     const canCheckFollowUp =
       !isGuestQ1Preview &&
+      !isBlankTimedOut &&
       Boolean(auth?.isAuthenticated) &&
       session.followUpsEnabled !== false &&
       !qToSubmit.isFollowUp &&
@@ -3591,35 +3758,42 @@ function InterviewRoomInner() {
       !hadCaptureFailure &&
       answerWords.length >= 4 &&
       !localRubric.isQuestionEcho &&
-      timeRemaining > 20 &&
+      timeRemaining >= 15 &&
       (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2) &&
       Boolean(session.id && !String(session.id).startsWith("local_"));
 
-    const shouldAwaitBackend = isGuestQ1Preview || canCheckFollowUp || (!isFinalQuestion && answerWords.length >= 3);
-    const awaitTimeoutMs = isGuestQ1Preview || canCheckFollowUp ? 12000 : 4500;
+    const shouldAwaitBackend = isGuestQ1Preview || canCheckFollowUp || !isFinalQuestion;
+    const awaitTimeoutMs = 15000;
 
     const syncAnswerWithCoordinator = async () => {
       try {
         const reqHeaders = {
           ...buildInterviewHeaders(true).headers,
           "X-PrepSpaces-TwoPhase-Fallback": "1",
+          "X-Idempotency-Key": submissionIdempotencyKey,
         };
         const baseBody = {
           questionId: qToSubmit.id,
-          transcript: answerText,
+          submissionIdempotencyKey,
+          timedOut: isBlankTimedOut,
+          transcript: isBlankTimedOut ? "" : answerText,
           inputMode,
-          durationMs: 45000,
+          durationMs: Math.max(1000, (QUESTION_WINDOW_SECONDS - timeRemaining) * 1000),
           slotId: session.slotId || null,
           assignedKeyIndex: session.assignedKeyIndex || null,
           remainingSeconds: timeRemaining,
-          skipFollowUp: isGuestQ1Preview || Boolean(qToSubmit.isFollowUp) || !canCheckFollowUp,
+          skipFollowUp: isGuestQ1Preview || isBlankTimedOut || Boolean(qToSubmit.isFollowUp) || !canCheckFollowUp,
           ...(qToSubmit.isFollowUp
             ? {
                 parentQuestionId: qToSubmit.parentQuestionId,
                 followUpQuestionText: qToSubmit.questionText || qToSubmit.question,
               }
             : {}),
-          ...(hadCaptureFailure
+          ...(isBlankTimedOut
+            ? {
+                answerStatus: "timed_out",
+              }
+            : hadCaptureFailure
             ? {
                 answerStatus: failureStatus,
                 technicalFailureReason: micError || "Speech transcription service was interrupted.",
@@ -3661,7 +3835,7 @@ function InterviewRoomInner() {
     };
 
     let syncData = null;
-    if ((answerWords.length >= 1 || hadCaptureFailure || isGuestQ1Preview) && session.id && !String(session.id).startsWith("local_")) {
+    if (session.id && !String(session.id).startsWith("local_")) {
       const syncPromise = syncAnswerWithCoordinator();
       if (shouldAwaitBackend) {
         setIsSubmittingAnswer(true);
@@ -3670,6 +3844,9 @@ function InterviewRoomInner() {
             syncPromise,
             new Promise((resolve) => setTimeout(() => resolve(null), awaitTimeoutMs)),
           ]);
+          if (!syncData) {
+            inFlightAnswerSyncsRef.current.push(syncPromise);
+          }
         } finally {
           setIsSubmittingAnswer(false);
         }
@@ -3684,6 +3861,7 @@ function InterviewRoomInner() {
       newAnswer.rating_0_4 = ev.rating_0_4 ?? newAnswer.rating_0_4;
       newAnswer.score_100 = ev.score_100 ?? newAnswer.score_100;
       newAnswer.rating_label = ev.rating_label || newAnswer.rating_label;
+      newAnswer.answer_status = ev.answer_status || newAnswer.answer_status;
       newAnswer.is_question_echo = Boolean(ev.is_question_echo ?? newAnswer.is_question_echo);
       newAnswer.feedback = ev.evaluation_reasoning || ev.feedback || newAnswer.feedback;
       newAnswer.strengths = Array.isArray(ev.strengths) ? ev.strengths : newAnswer.strengths;
@@ -3703,7 +3881,13 @@ function InterviewRoomInner() {
         score_100: newAnswer.score_100,
         rating_label: newAnswer.rating_label,
         is_question_echo: newAnswer.is_question_echo,
-        answer_status: hadCaptureFailure ? failureStatus : (newAnswer.is_question_echo ? "question_echo" : "evaluated"),
+        answer_status: isBlankTimedOut
+          ? "timed_out"
+          : hadCaptureFailure
+          ? failureStatus
+          : newAnswer.is_question_echo
+          ? "question_echo"
+          : "evaluated",
         evaluation_reasoning: newAnswer.feedback,
         strengths: newAnswer.strengths,
         missing_concepts: newAnswer.missedPoints,
@@ -3714,7 +3898,7 @@ function InterviewRoomInner() {
         questionNumber: 1,
         questionText: qToSubmit.questionText || qToSubmit.question,
         category: qToSubmit.questionType || "technical",
-        candidateAnswer: answerText || "No response provided.",
+        candidateAnswer: newAnswer.candidateTranscript,
         sessionId: session.id,
         evaluation: evalObj,
       };
@@ -3756,12 +3940,23 @@ function InterviewRoomInner() {
       return;
     }
 
-    // 4B. Live Dynamic Follow-up returned by backend coordinator
+    // 4B. Live Dynamic Follow-up returned by backend coordinator (slotted or legacy)
     if (syncData?.nextQuestion?.isFollowUp) {
       const followUpQ = syncData.nextQuestion;
+      const isSlotted = Boolean(followUpQ.isSlottedFollowUp);
+      const nextFollowIdx = isSlotted ? currentIdx + 1 : currentIdx;
+      const nextQList = [...(syncData.session?.questions || session.questions || [])];
+      if (isSlotted) nextQList[nextFollowIdx] = followUpQ;
+      const freshDeadline = followUpQ.questionExpiresAt || (Date.now() + QUESTION_WINDOW_SECONDS * 1000);
+      initQuestionDeadline(session.id, nextFollowIdx, followUpQ.id, freshDeadline);
+
       setSession((prev) => ({
         ...(syncData.session || prev),
-        activeFollowUp: followUpQ,
+        questions: nextQList,
+        currentQuestionIndex: nextFollowIdx,
+        activeFollowUp: isSlotted ? null : followUpQ,
+        questionStartedAt: Date.now(),
+        questionExpiresAt: freshDeadline,
         followUpsAskedCount: syncData.session?.followUpsAskedCount ?? ((prev?.followUpsAskedCount || 0) + 1),
         answers: finalAccumulatedAnswers,
       }));
@@ -3781,23 +3976,29 @@ function InterviewRoomInner() {
       return;
     }
 
-    // Check 3-question sprint milestone with "Keep going" option
+    // Check 3-question sprint milestone with level-specific "Keep going" option
     const updatedServerQuestions =
       Array.isArray(syncData?.session?.questions) && syncData.session.questions.length > 0
         ? syncData.session.questions
         : session.questions;
+    const effectiveLevelTotal =
+      syncData?.session?.levelTotalQuestions || levelTotalQuestions;
 
     if (
       !isGuestUser &&
+      !session.extended &&
       currentIdx + 1 === DEFAULT_SESSION_QUESTIONS &&
       maxQuestions === DEFAULT_SESSION_QUESTIONS &&
-      (updatedServerQuestions?.length || 0) > DEFAULT_SESSION_QUESTIONS
+      effectiveLevelTotal > DEFAULT_SESSION_QUESTIONS
     ) {
       setSession((prev) =>
         prev
           ? {
               ...prev,
               questions: updatedServerQuestions,
+              levelTotalQuestions: effectiveLevelTotal,
+              sprintMilestoneReached: true,
+              currentQuestionIndex: DEFAULT_SESSION_QUESTIONS,
               activeFollowUp: null,
               answers: finalAccumulatedAnswers,
             }
@@ -3810,7 +4011,7 @@ function InterviewRoomInner() {
       return;
     }
 
-    // 4C. Final root question completed (or follow-up of final question completed)
+    // 4C. Final question completed
     if (isFinalQuestion) {
       setSession((prev) => ({
         ...prev,
@@ -3822,7 +4023,7 @@ function InterviewRoomInner() {
       return;
     }
 
-    // 5. Advance to freshly generated adaptive backend question (or non-duplicate next slot)
+    // 5. Advance to freshly selected next slot and start fresh 60s window
     const nextIdx = currentIdx + 1;
     const askedTextSet = new Set(
       [...finalAccumulatedAnswers.map((a) => a.questionText), qToSubmit.questionText, qToSubmit.question]
@@ -3854,6 +4055,9 @@ function InterviewRoomInner() {
       return;
     }
 
+    const freshDeadline = nextQ.questionExpiresAt || (Date.now() + QUESTION_WINDOW_SECONDS * 1000);
+    initQuestionDeadline(session.id, nextIdx, nextQ.id, freshDeadline);
+
     const mergedQuestions = [...(updatedServerQuestions || [])];
     mergedQuestions[nextIdx] = nextQ;
 
@@ -3862,6 +4066,8 @@ function InterviewRoomInner() {
       questions: mergedQuestions,
       currentQuestionIndex: nextIdx,
       activeFollowUp: null,
+      questionStartedAt: Date.now(),
+      questionExpiresAt: freshDeadline,
       answers: finalAccumulatedAnswers,
     }));
     setCurrentQuestion(nextQ);
@@ -3887,6 +4093,7 @@ function InterviewRoomInner() {
       playQuestionAudioRef.current?.(nextText);
     }
   };
+  handleSubmitAnswerRef.current = handleSubmitAnswer;
 
   const handleRetake = () => {
     if (session?.id) {
@@ -3920,7 +4127,10 @@ function InterviewRoomInner() {
     setTranscript("");
     setInterimTranscript("");
     finalTranscriptRef.current = "";
-    setTimeRemaining(DEFAULT_SESSION_DURATION_SECONDS);
+    questionDeadlineRef.current = null;
+    timeoutHandledForQuestionRef.current.clear();
+    submissionKeyByQuestionRef.current.clear();
+    setTimeRemaining(QUESTION_WINDOW_SECONDS);
     initLockRef.current = { key: "", ts: 0, promise: null };
     navigate("/interview", { replace: true });
     initializeSession();
@@ -4078,11 +4288,14 @@ function InterviewRoomInner() {
             status: "ACTIVE",
             currentQuestionIndex: nextIdx,
             guestAuthRequired: false,
-            startedAt: Date.now(),
+            startedAt: resolvedSession.startedAt || Date.now(),
+            questionStartedAt: Date.now(),
+            questionExpiresAt: Date.now() + QUESTION_WINDOW_SECONDS * 1000,
             timerDurationSeconds: resolvedSession.timerDurationSeconds || DEFAULT_SESSION_DURATION_SECONDS,
             maxQuestions: resolvedSession.maxQuestions || DEFAULT_SESSION_QUESTIONS,
           };
           localStorage.setItem("prepwise_interview_session_id", resumedSession.id);
+          initQuestionDeadline(resumedSession.id, nextIdx, nextQ?.id || nextIdx, resumedSession.questionExpiresAt);
           setSession(resumedSession);
           setCurrentQuestion(nextQ);
           lastSpokenQuestionIdRef.current = null;
@@ -4168,7 +4381,12 @@ function InterviewRoomInner() {
         previewData={q1PreviewData}
         courseTitle={session?.courseTitle || currentCourse?.title || "Mock Interview"}
         isAuthenticated={Boolean(auth?.isAuthenticated)}
-        totalQuestions={session?.maxQuestions || MAX_QUESTIONS}
+        totalQuestions={
+          session?.levelTotalQuestions ||
+          getExperienceBlueprint(session?.experienceLevel || selectedExperience).totalQuestions ||
+          session?.maxQuestions ||
+          DEFAULT_SESSION_QUESTIONS
+        }
         onContinueToNext={handleContinueFromQ1Preview}
         onSignIn={() =>
           navigate("/login", {
@@ -4259,9 +4477,9 @@ function InterviewRoomInner() {
                   Q1 Score
                 </span>
                 <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#ea580c]">
-                  {q1Score}
+                  {q1.score_100 ?? Math.round(((q1.rating_0_4 ?? q1Score) / 4) * 100)}
                 </span>
-                <span className="font-mono text-xs font-semibold text-stone-500"> / 10</span>
+                <span className="font-mono text-xs font-semibold text-stone-500"> / 100</span>
               </div>
             </div>
 
@@ -4368,6 +4586,14 @@ function InterviewRoomInner() {
      RENDER: 3-QUESTION SPRINT MILESTONE ("Keep going" Option)
   ========================================================= */
   if (activeTab === "milestone") {
+    const milestoneLevelTotal =
+      session?.levelTotalQuestions ||
+      getExperienceBlueprint(session?.experienceLevel || selectedExperience).totalQuestions ||
+      DEFAULT_SESSION_QUESTIONS;
+    const remainingQuestionsCount = Math.max(
+      1,
+      milestoneLevelTotal - (session?.maxQuestions || DEFAULT_SESSION_QUESTIONS)
+    );
     return (
       <div className="min-h-screen bg-[#f6f4ee] px-3 sm:px-4 py-8 text-[#18181b] md:px-12 flex items-center justify-center">
         <div className="w-full max-w-xl rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-sm text-center space-y-5">
@@ -4380,8 +4606,8 @@ function InterviewRoomInner() {
             3-Question Sprint Complete
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
-            You answered {answersRef.current.length} questions on{" "}
-            <span className="font-semibold text-stone-800">{currentCourse.title}</span>. View your detailed report right now, or keep going for 2 deeper follow-up questions.
+            You completed {answersRef.current.length} of {milestoneLevelTotal} questions on{" "}
+            <span className="font-semibold text-stone-800">{currentCourse.title}</span>. View your detailed report right now, or keep going for the remaining {remainingQuestionsCount} {remainingQuestionsCount === 1 ? "question" : "questions"}.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -4399,7 +4625,7 @@ function InterviewRoomInner() {
               className="flex min-h-[48px] w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-6 py-3 text-sm font-bold text-stone-800 transition cursor-pointer"
             >
               <Sparkles size={16} className="text-[#ea580c]" />
-              <span>Keep going (+2 questions)</span>
+              <span>Keep going (+{remainingQuestionsCount} {remainingQuestionsCount === 1 ? "question" : "questions"})</span>
             </button>
           </div>
         </div>
@@ -4481,7 +4707,7 @@ function InterviewRoomInner() {
                   In-Progress Session Saved
                 </p>
                 <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#18181b]">
-                  Continue your {resumableSession.track || resumableSession.role || "AI Interview"} session (Question {Math.min((resumableSession.currentQuestionIndex || 0) + 1, resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS)} of {resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS})?
+                  Continue your {resumableSession.track || resumableSession.role || "AI Interview"} session (Question {Math.min((resumableSession.currentQuestionIndex || 0) + 1, resumableSession.levelTotalQuestions || resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS)} of {resumableSession.levelTotalQuestions || resumableSession.maxQuestions || DEFAULT_SESSION_QUESTIONS})?
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -4501,6 +4727,11 @@ function InterviewRoomInner() {
                     setResumableSession(null);
                     setSession({ ...sess, questions: qList });
                     setCurrentQuestion(nextQ);
+                    if (sess.sprintMilestoneReached && !sess.extended && (sess.levelTotalQuestions || 0) > (sess.maxQuestions || DEFAULT_SESSION_QUESTIONS)) {
+                      setActiveTab("milestone");
+                      return;
+                    }
+                    initQuestionDeadline(sess.id, qIdx, nextQ?.id || qIdx, nextQ?.questionExpiresAt || sess.questionExpiresAt);
                     setActiveTab("interview");
                     updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
                     stopListening(false);
@@ -5085,7 +5316,20 @@ function InterviewRoomInner() {
   ========================================================= */
   const currentIdx = session?.currentQuestionIndex || 0;
   const maxQuestions = session?.maxQuestions || DEFAULT_SESSION_QUESTIONS;
+  const levelTotalQuestions =
+    session?.levelTotalQuestions ||
+    getExperienceBlueprint(session?.experienceLevel || selectedExperience).totalQuestions ||
+    maxQuestions;
   const isFinalQuestion = currentIdx >= maxQuestions - 1;
+  const currentDraftWords = [transcript.trim(), interimTranscript.trim(), finalTranscriptRef.current.trim()]
+    .filter(Boolean)
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const canManuallySubmit =
+    currentDraftWords >= 3 ||
+    transcriptionFailureRef.current ||
+    (micEnabledRef.current && Boolean(micError));
 
   return (
     <div className="relative min-h-screen min-h-[100dvh] lg:h-[100dvh] w-full overflow-x-hidden lg:overflow-hidden bg-[#f6f4ee] text-[#18181b] flex flex-col selection:bg-[#f97316] selection:text-white">
@@ -5408,8 +5652,8 @@ function InterviewRoomInner() {
                   className="font-mono text-xs font-bold text-[#ea580c] bg-orange-50 border border-orange-200/80 px-3 py-1 rounded-lg shadow-2xs"
                 >
                   {currentQuestion?.isFollowUp
-                    ? `Follow-Up • Q${Math.min(currentIdx + 1, maxQuestions)} / ${maxQuestions}`
-                    : `Q${Math.min(currentIdx + 1, maxQuestions)} / ${maxQuestions}`}
+                    ? `Follow-Up • Q${Math.min(currentIdx + 1, levelTotalQuestions)} / ${levelTotalQuestions}`
+                    : `Q${Math.min(currentIdx + 1, levelTotalQuestions)} / ${levelTotalQuestions}`}
                 </span>
               </div>
             </div>
@@ -5671,8 +5915,8 @@ function InterviewRoomInner() {
           {/* Action Bar (Pinned cleanly at bottom of Right Panel) */}
           <div className="shrink-0 border-t border-[#e7e3da] p-3.5 sm:p-4 bg-[#faf8f4]/95 backdrop-blur-md">
             <button
-              onClick={handleSubmitAnswer}
-              disabled={!currentQuestion || isSubmittingAnswer}
+              onClick={() => handleSubmitAnswer({ timedOutAuto: false })}
+              disabled={!currentQuestion || isSubmittingAnswer || !canManuallySubmit}
               className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {isSubmittingAnswer ? (

@@ -350,12 +350,12 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
     }
   }
 
-  // Separate parent answers from follow-up answers
+  // Separate parent/slotted questions from legacy unslotted follow-up answers
   const parentAnswers = [];
   const followUpsByParent = new Map();
 
   for (const ans of rawAnswers) {
-    if (ans.parentQuestionId) {
+    if (ans.parentQuestionId && !ans.isSlottedFollowUp) {
       const list = followUpsByParent.get(ans.parentQuestionId) || [];
       list.push(ans);
       followUpsByParent.set(ans.parentQuestionId, list);
@@ -414,11 +414,23 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
 
     if (hasServerStructuredEval) {
       evalData = a;
+    } else if (ansStatus === ANSWER_STATUS.TIMED_OUT && words.length < 3) {
+      evalData = await evaluateAnswer({
+        question: qObj,
+        transcript: transcriptText,
+        inputMode: a.inputMode || "voice",
+        env: null,
+        category,
+        role: session.role,
+        courseId: session.courseId,
+        answerStatus: ANSWER_STATUS.TIMED_OUT,
+      });
     } else if (
       a.evaluatedBy &&
       (a.evaluatedBy.startsWith("groq") ||
         a.evaluatedBy === "cloudflare-workers-ai" ||
         a.evaluatedBy === "skipped-filter" ||
+        a.evaluatedBy === "timer-expired-filter" ||
         a.evaluatedBy === "question-echo-guard" ||
         isTechnicalFailureStatus(a.answer_status))
     ) {
@@ -494,6 +506,11 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
       duration_ms: a.durationMs || 45000,
       submitted_at: a.submittedAt || Date.now(),
       ...evalData,
+      isFollowUp: Boolean(a.isFollowUp || qObj.isFollowUp),
+      isSlottedFollowUp: Boolean(a.isSlottedFollowUp || qObj.isSlottedFollowUp),
+      parentQuestionId: a.parentQuestionId || qObj.parentQuestionId || null,
+      parentQuestionNumber: a.parentQuestionNumber || qObj.parentQuestionNumber || null,
+      questionExpiresAt: qObj.questionExpiresAt || a.questionExpiresAt || null,
       expectedPoints: qObj.expectedPoints,
       keywords: qObj.keywords,
       context: qObj.context,
@@ -557,13 +574,18 @@ export async function finalizeAndGenerateReport({
 
   // 1. Idempotency: if already persisted & ready for this report version (and no new answers arrived), return immediately (0 LLM calls!)
   const existingReport = await getInterviewReportRecord(interviewId, env);
+  const existingEvalIds = new Set((existingReport?.answer_evaluations || []).map((ae) => ae.questionId));
+  const sessionHasMissingEvals = (session.answers || []).some(
+    (sa) => sa?.questionId && !existingEvalIds.has(sa.questionId)
+  );
   const hasNewClientAnswers =
     forceUpdate ||
+    sessionHasMissingEvals ||
     (Array.isArray(clientAnswers) &&
       clientAnswers.some(
         (ca) =>
           ca &&
-          !existingReport?.answer_evaluations?.some((ae) => ae.questionId === (ca.questionId || ca.id))
+          !existingEvalIds.has(ca.questionId || ca.id)
       ));
 
   if (
@@ -671,6 +693,14 @@ export async function finalizeAndGenerateReport({
 
         // Section 01
         ...aggregateScores,
+        planned_questions_count: session.levelTotalQuestions || session.maxQuestions || normalizedEvaluations.length,
+        experience_level: session.experienceLevel || "intermediate",
+        completion_status:
+          normalizedEvaluations.length >= (session.levelTotalQuestions || session.maxQuestions || normalizedEvaluations.length)
+            ? "completed"
+            : session.sprintMilestoneReached || (!session.extended && session.sprintMode && normalizedEvaluations.length === 3)
+            ? "sprint_completed"
+            : "ended_early",
         performance_summary: fallbackSynth.performance_summary,
         strengths: fallbackSynth.key_strengths,
         improvement_areas: fallbackSynth.key_weaknesses,

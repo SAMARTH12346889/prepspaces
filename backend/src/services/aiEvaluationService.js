@@ -739,46 +739,90 @@ export function normalizeLlmEvaluation({
 
 function buildEvaluationSystemPrompt(category, rubricConfig, applicableDims, trackDomain) {
   const dimSpec = applicableDims
-    .map((d) => `- "${d.key}" (weight ${Math.round(d.normalizedWeight * 100)}%): ${d.description}`)
+    .map((d) => `- "${d.key}" (${Math.round(d.normalizedWeight * 100)}%): ${d.description}`)
     .join("\n");
 
   const refGuidance =
     category === "behavioral" || category === "hr"
-      ? `Write "reference_answer" using a clear behavioral framework (e.g., STAR: Situation, Task, Action, Result) with concrete example framing — DO NOT apply a technical code template.`
-      : `Write "reference_answer" reflecting actual technical requirements, correctness, time/space complexity (if algorithmic), edge cases, and practical trade-offs.`;
+      ? `Use STAR structure (Situation, Task, Action, Result) in "reference_answer".`
+      : `Include core mechanics, complexity/edge cases, and production trade-offs in "reference_answer".`;
 
-  return `You are an expert ${rubricConfig.label} evaluator for ${trackDomain}.
-Evaluate ONLY the submitted candidate answer using a 0-4 scale per applicable dimension:
-0 = No valid answer or fundamentally incorrect (or candidate simply repeated the question)
-1 = Very weak understanding
-2 = Partially correct
-3 = Good understanding
-4 = Strong, accurate and complete
-
-Applicable Rubric Dimensions:
+  return `Expert ${rubricConfig.label} rubric evaluator for ${trackDomain}.
+Score ONLY submitted candidate_answer per dimension on 0-4 (0=none/wrong/question-echo, 1=weak, 2=partial, 3=good, 4=strong):
 ${dimSpec}
 
-STRICT EVALUATION RULES:
-- Base ALL feedback and "evidence" directly on the candidate's actual answer. NEVER invent statements or mistakes they did not make.
-- If the candidate simply repeated or paraphrased the question without answering it, score ALL dimensions 0.
-- Recognize partially correct answers fairly; identify exact factual inaccuracies and missing concepts.
-- Do NOT reward length or repetition if technical/behavioral substance is thin.
-- NEVER penalize accents, spoken transcription quirks, or harmless grammar mistakes.
+RULES:
+- Ground feedback/evidence ONLY in candidate_answer; never invent claims. Score all 0 if question echo.
+- Credit partial knowledge fairly; flag missing concepts without penalizing spoken grammar/accent quirks.
 - ${refGuidance}
 
-Return strict JSON ONLY matching this exact schema:
+Return strict JSON ONLY:
 {
   "dimension_scores": { ${applicableDims.map((d) => `"${d.key}": 3`).join(", ")} },
-  "reasoning": "2-3 concise sentences grounded in what the candidate actually said",
-  "evidence": ["short quote or grounded paraphrase from candidate answer"],
-  "strengths": ["specific thing the candidate did well"],
-  "missing_concepts": ["specific missing concept or incomplete explanation"],
-  "improvements": ["concrete actionable improvement"],
+  "reasoning": "2 concise evidence-grounded sentences",
+  "evidence": ["short grounded quote or paraphrase"],
+  "strengths": ["specific strength"],
+  "missing_concepts": ["specific missing concept"],
+  "improvements": ["concrete improvement"],
   "reference_answer": "Concise ideal benchmark answer",
-  "why_reference_is_stronger": "1-2 sentences explaining why the reference answer is stronger or more complete",
-  "concept_tags": [{"tag": "Concise Concept Name", "status": "strong|partial|gap"}],
-  "follow_up_question": "One concise probing follow-up question targeting a missing concept or trade-off, or null if fully answered"
+  "why_reference_is_stronger": "1-2 sentences why reference is stronger",
+  "concept_tags": [{"tag": "Concept Name", "status": "strong|partial|gap"}],
+  "follow_up_question": "One probing follow-up on missed gap/trade-off, or null if complete"
 }`;
+}
+
+export function buildTimedOutEvaluation(question = {}, inputMode = "voice", category = "technical") {
+  const resolvedCategory = resolveInterviewCategory({ category, question });
+  const rubricConfig = getRubricConfig(resolvedCategory);
+  const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
+  const topic = question.topic || question.moduleTitle || "Core Concepts";
+  const expectedPoints = question.expected_points || question.expectedPoints || [];
+  const qNum = question.questionNumber || 1;
+  const referenceAnswer = buildDeterministicReferenceAnswer(question, resolvedCategory);
+  const scored = computeWeightedQuestionScore({
+    dimensionScores: {},
+    rubricConfig,
+    applicableDimensions: applicableDims,
+    answerStatus: ANSWER_STATUS.TIMED_OUT,
+    question,
+    inputMode,
+  });
+  const zeroDimScores = Object.fromEntries(applicableDims.map((d) => [d.key, 0]));
+  return {
+    answer_status: ANSWER_STATUS.TIMED_OUT,
+    excluded_from_score: false,
+    score_basis: "timed_out_unanswered",
+    rubric_category: resolvedCategory,
+    rubric_version: RUBRIC_VERSION,
+    prompt_version: PROMPT_VERSION,
+    rating_0_4: 0,
+    rating_label: "Timed out (no response within 60s)",
+    score_100: 0,
+    dimension_scores: zeroDimScores,
+    dimension_breakdown: scored.dimensionBreakdown,
+    feedback: "60-second timer expired before a response was submitted.",
+    reasoning: "Question timed out at 60 seconds with no valid answer recorded.",
+    evidence: [],
+    rubricFeedback: {
+      relevance: "Timed out — no response submitted within the 60-second window.",
+      technical_correctness: "Timed out — no response submitted.",
+      depth: "Timed out — no response submitted.",
+      clarity: "Timed out — no response submitted.",
+      communication: "Timed out — no response submitted.",
+    },
+    coveredPoints: [],
+    missedPoints: expectedPoints,
+    strengths: [],
+    missing_concepts: expectedPoints.length > 0 ? expectedPoints : [topic],
+    improvements: ["Respond aloud or begin typing within the 60-second window before the question locks."],
+    reference_answer: referenceAnswer,
+    why_reference_is_stronger: `The reference answer covers ${topic} concisely within the allotted minute.`,
+    concept_tags: [{ tag: topic, status: "gap", questionNumber: qNum }],
+    follow_up_question: null,
+    evaluatedBy: "timer-expired-filter",
+    model_used: "deterministic-timer-guard",
+    token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+  };
 }
 
 /**
@@ -830,6 +874,11 @@ export async function evaluateAnswer({
   const context = question.context || expectedPoints.join("; ");
   const questionText = question.questionText || question.question || "Interview Question";
 
+  // Guard 1b: Compulsory 60s timer expiration with no substantive answer -> record separately as timed_out (0 Groq tokens)
+  if (answerStatus === ANSWER_STATUS.TIMED_OUT && words.length < 3) {
+    return buildTimedOutEvaluation(question, inputMode, resolvedCategory);
+  }
+
   // Guard 2: Empty / skipped answers (< 3 words) -> deterministic 0 without burning API tokens
   if (words.length < 3) {
     return evaluateWithLocalRubric(question, answerText, inputMode, {
@@ -872,14 +921,13 @@ Interview Track Focus (${activeRubric.name}): ${activeRubric.focus}
 Context Metadata: Role="${mergedCtx.role || "Software Engineer"}", Experience="${mergedCtx.experienceLevel || "intermediate"}", Difficulty="${mergedCtx.difficulty || "medium"}", Round="${mergedCtx.interviewRound || "technical"}".`;
 
   const userContent = JSON.stringify({
-    interview_category: resolvedCategory,
     question_text: questionText,
     topic: question?.topic || mergedCtx.subtopic || mergedCtx.moduleTitle || "",
-    expected_context: context,
-    expected_points: expectedPoints,
+    expected_points: expectedPoints.length ? expectedPoints : (context ? [context] : []),
     candidate_answer: answerText,
     input_mode: inputMode,
-    interview_context: mergedCtx,
+    level: mergedCtx.experienceLevel || "intermediate",
+    difficulty: mergedCtx.difficulty || "medium",
   });
 
   const estTokens = Math.ceil((systemPrompt.length + userContent.length) / 4) + 450;
@@ -1112,6 +1160,9 @@ export function buildDeterministicSynthesis({
   const unanswered = answerEvaluations.filter(
     (q) => q.answer_status === ANSWER_STATUS.UNANSWERED
   );
+  const timedOut = answerEvaluations.filter(
+    (q) => q.answer_status === ANSWER_STATUS.TIMED_OUT
+  );
   const failures = answerEvaluations.filter((q) =>
     isTechnicalFailureStatus(q.answer_status)
   );
@@ -1126,7 +1177,7 @@ export function buildDeterministicSynthesis({
     );
   } else {
     parts.push(
-      `Across ${evaluated.length} evaluated question(s)${unanswered.length ? ` and ${unanswered.length} unanswered prompt(s)` : ""} in ${track}, you achieved an overall score of ${aggregateScores.overall_score ?? 0}/100 (${aggregateScores.performance_band || "Evaluated"}).`
+      `Across ${evaluated.length} evaluated question(s)${timedOut.length ? `, ${timedOut.length} timed-out prompt(s)` : ""}${unanswered.length ? `, and ${unanswered.length} unanswered prompt(s)` : ""} in ${track}, you achieved an overall score of ${aggregateScores.overall_score ?? 0}/100 (${aggregateScores.performance_band || "Evaluated"}).`
     );
   }
   if (topQ) {
@@ -1262,7 +1313,7 @@ export async function generateReportSynthesis({
 
   const systemPrompt = `You are a senior engineering career coach writing a personalized AI interview synthesis for PrepSpaces.
 RULES:
-- Reference ONLY actual questions (Q1..Q7), topics, and evidence provided in the JSON digest. NEVER invent scores, candidate quotes, or new course names.
+- Reference ONLY actual questions (Q1..Q8), topics, and evidence provided in the JSON digest. NEVER invent scores, candidate quotes, or new course names.
 - Do NOT claim the candidate lacks an entire broad skill if only 1 brief/insufficient question exists; qualify limited evidence honestly.
 - Keep responses concise, personalized, and non-generic.
 
@@ -1582,6 +1633,10 @@ export function buildFinalReport(answers = [], trackName = "AI Engineering & Gen
       rating04 = null;
       score100 = null;
       excluded = true;
+    } else if (a.answer_status === ANSWER_STATUS.TIMED_OUT) {
+      rating04 = 0;
+      score100 = 0;
+      answerStatus = ANSWER_STATUS.TIMED_OUT;
     } else if (detectQuestionEchoSubmission(studentAns, qText).isEcho || words.length < 3 || studentAns === "No answer provided.") {
       rating04 = 0;
       score100 = 0;

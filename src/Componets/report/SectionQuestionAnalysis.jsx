@@ -57,7 +57,7 @@ export default function SectionQuestionAnalysis({
     const status = q.answer_status || "evaluated";
     if (filter === "strong") return status === "evaluated" && (q.score_100 ?? 0) >= 75;
     if (filter === "needs_work") return status === "evaluated" && (q.score_100 ?? 0) < 75;
-    if (filter === "issues") return status === "unanswered" || isTechnicalFailure(status);
+    if (filter === "issues") return status === "unanswered" || status === "timed_out" || status === "evaluation_pending" || isTechnicalFailure(status);
     return true;
   });
 
