@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 
 import { useNavigate, Link } from "react-router-dom";
 import Logo from "../Componets/Logo";
+import WorkspaceSidebar from "../Componets/WorkspaceSidebar";
 import TrackedLink from "../Componets/TrackedLink";
 import PracticeCTA from "../Componets/PracticeCTA";
 import SampleInterviewReport from "../Componets/SampleInterviewReport";
@@ -201,83 +202,12 @@ export default function Landingpage() {
       )}
 
       {/* ================= LEFT SIDEBAR ================= */}
-      <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 flex flex-col border-r border-[#e7e3da] bg-white/95 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] transition-transform duration-200 md:sticky md:top-0 md:h-screen md:max-h-screen md:translate-x-0 overflow-y-auto ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div>
-          {/* Brand Logo */}
-          <div className="flex items-center justify-between mb-8 px-3">
-            <div
-              className="flex items-center cursor-pointer py-1"
-              onClick={() => navigate("/")}
-              title="PrepSpaces"
-            >
-              <Logo size="md" />
-            </div>
-            <button
-              onClick={() => setSidebarOpen(false)}
-              className="rounded-lg p-1 text-stone-400 hover:text-stone-900 md:hidden cursor-pointer touch-manipulation select-none"
-              aria-label="Close sidebar"
-            >
-              <X size={20} />
-            </button>
-          </div>
-
-          {/* Navigation Label */}
-          <div className="mb-3 px-3 text-[11px] font-bold tracking-[0.16em] text-stone-400 uppercase">
-            Workspace
-          </div>
-
-          {/* Nav Items - Functional and Focused */}
-          <nav className="space-y-1.5">
-            {/* Active Overview item: Solid Orange Pill */}
-            <button
-              onClick={() => {
-                setSidebarOpen(false);
-                navigate("/");
-              }}
-              className="flex w-full items-center gap-3 rounded-2xl bg-[#f97316] px-4 py-3 text-sm font-bold text-white shadow-[0_4px_16px_rgba(249,115,22,0.3)] transition-all hover:bg-[#ea580c] cursor-pointer touch-manipulation select-none"
-            >
-              <Home size={18} className="text-white" />
-              <span>Overview</span>
-            </button>
-
-            {/* Dashboard: only visible when authenticated */}
-            {isAuthenticated && (
-              <Link
-                to="/dashboard"
-                onClick={() => setSidebarOpen(false)}
-                className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/50 hover:text-stone-900 transition-all cursor-pointer touch-manipulation select-none"
-              >
-                <Sliders size={18} className="text-stone-400" />
-                <span>Dashboard</span>
-              </Link>
-            )}
-
-            <Link
-              to="/learning"
-              onClick={() => setSidebarOpen(false)}
-              className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/50 hover:text-stone-900 transition-all cursor-pointer touch-manipulation select-none"
-            >
-              <BookOpen size={18} className="text-stone-400" />
-              <span>Study</span>
-            </Link>
-
-            {/* Interviews */}
-            <TrackedLink
-              ctaId="home_sidebar_interview"
-              to="/interview"
-              onClick={() => setSidebarOpen(false)}
-              className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/50 hover:text-stone-900 transition-all cursor-pointer group touch-manipulation select-none"
-            >
-              <Mic size={18} className="text-stone-400 group-hover:text-stone-600 transition-colors" />
-              <span>Interviews</span>
-            </TrackedLink>
-          </nav>
-        </div>
-      </aside>
+      <WorkspaceSidebar
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+        isAuthenticated={isAuthenticated}
+        activeItem="overview"
+      />
 
       {/* ================= MAIN CONTENT AREA ================= */}
       <div className="flex-1 flex flex-col min-w-0 z-10 overflow-x-clip">

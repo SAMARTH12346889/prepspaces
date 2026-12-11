@@ -14,7 +14,9 @@ import {
 import { buildInterviewUrl } from "../utils/interviewParams";
 import { getLucideIcon } from "../utils/iconMap";
 import Logo from "../Componets/Logo";
+import WorkspaceSidebar from "../Componets/WorkspaceSidebar";
 import {
+  Home,
   BookOpen,
   Mic,
   ArrowRight,
@@ -24,22 +26,13 @@ import {
   Sparkles,
   Trophy,
   Flame,
-  Award,
-  Layers,
   LogOut,
-  User,
-  Sliders,
   Menu,
-  X,
-  Compass,
-  AlertCircle,
   TrendingUp,
   Settings,
   ShieldCheck,
   FileText,
   BarChart2,
-  Calendar,
-  ExternalLink,
 } from "lucide-react";
 
 export default function Dashboard() {
@@ -50,9 +43,25 @@ export default function Dashboard() {
   const [dashboardData, setDashboardData] = useState(() => getSynchronousInitialProgress());
   const [interviewReports, setInterviewReports] = useState(() => getCachedUserInterviewReports());
   const [syncStatus, setSyncStatus] = useState("syncing"); // 'synced' | 'syncing' | 'failed' | 'local'
-  const [activeTab, setActiveTab] = useState("overview"); // 'overview' | 'interviews' | 'settings'
   const [filter, setFilter] = useState("all"); // 'all' | 'in-progress' | 'completed'
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const activeTab = useMemo(() => {
+    const param = new URLSearchParams(location.search || "").get("tab");
+    if (param === "settings") return "settings";
+    if (param === "reports" || param === "interviews") return "interviews";
+    return "overview";
+  }, [location.search]);
+
+  const selectDashboardTab = (tabKey) => {
+    if (tabKey === "settings") {
+      navigate("/dashboard?tab=settings", { replace: true });
+    } else if (tabKey === "reports" || tabKey === "interviews") {
+      navigate("/dashboard?tab=reports", { replace: true });
+    } else {
+      navigate("/dashboard", { replace: true });
+    }
+  };
 
   const loadProgress = async () => {
     setSyncStatus("syncing");
@@ -207,118 +216,60 @@ export default function Dashboard() {
       )}
 
       {/* ================= LEFT SIDEBAR ================= */}
-      <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 flex flex-col justify-between border-r border-[#e7e3da] bg-white/95 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] transition-transform duration-200 md:sticky md:top-0 md:h-screen md:max-h-screen md:translate-x-0 overflow-y-auto ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div>
-          {/* Brand Logo */}
-          <div className="flex items-center justify-between mb-8 px-3">
-            <div
-              className="flex items-center cursor-pointer py-1"
-              onClick={() => setActiveTab("overview")}
-              title="PrepSpaces"
-            >
-              <Logo size="md" />
-            </div>
+      <WorkspaceSidebar
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+        isAuthenticated={true}
+        activeItem={activeTab === "settings" ? "settings" : "dashboard"}
+        user={user}
+        onLogout={logout}
+      />
+
+      {/* ================= MAIN CONTENT AREA ================= */}
+      <div className="flex-1 flex flex-col min-w-0 z-10 overflow-x-clip">
+        {/* Top Header */}
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#e7e3da] bg-[#f6f4ee]/80 px-3 sm:px-6 py-2.5 sm:py-4 pt-[max(0.6rem,env(safe-area-inset-top))] backdrop-blur-xl md:px-10">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <button
-              onClick={() => setSidebarOpen(false)}
-              className="rounded-lg p-1 text-stone-400 hover:text-stone-900 md:hidden cursor-pointer"
-              aria-label="Close sidebar"
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="rounded-xl border border-[#e7e3da] bg-white/80 p-2 text-stone-600 hover:bg-stone-200/50 md:hidden shadow-2xs cursor-pointer touch-manipulation select-none shrink-0"
+              aria-label="Open sidebar"
             >
-              <X size={20} />
+              <Menu size={20} />
             </button>
-          </div>
-
-          <div className="mb-3 px-3 text-[11px] font-bold tracking-[0.16em] text-stone-400 uppercase">
-            Workspace
-          </div>
-
-          {/* Navigation Links */}
-          <nav className="space-y-1.5">
-            <button
-              onClick={() => {
-                setActiveTab("overview");
-                setSidebarOpen(false);
-              }}
-              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold transition-all cursor-pointer ${
-                activeTab === "overview"
-                  ? "bg-[#f97316] text-white shadow-[0_4px_16px_rgba(249,115,22,0.3)]"
-                  : "text-stone-600 hover:bg-stone-200/50 hover:text-stone-900"
-              }`}
-            >
-              <Sliders size={18} className={activeTab === "overview" ? "text-white" : "text-stone-400"} />
-              <span>Learning Progress</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setActiveTab("interviews");
-                setSidebarOpen(false);
-              }}
-              className={`flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === "interviews"
-                  ? "bg-[#f97316] text-white shadow-[0_4px_16px_rgba(249,115,22,0.3)] font-bold"
-                  : "text-stone-600 hover:bg-stone-200/50 hover:text-stone-900"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Mic size={18} className={activeTab === "interviews" ? "text-white" : "text-stone-400"} />
-                <span>AI Interviews</span>
+            <div className="md:hidden min-w-0 shrink-0">
+              <div className="min-[380px]:hidden">
+                <Logo size="xs" markOnly onClick={() => navigate("/")} />
               </div>
-            </button>
+              <div className="hidden min-[380px]:block">
+                <Logo size="xs" onClick={() => navigate("/")} />
+              </div>
+            </div>
+            <div className="hidden md:block min-w-0">
+              <p className="text-xs font-semibold text-stone-500">
+                {new Date().toLocaleDateString("en-US", {
+                  weekday: "long",
+                  month: "short",
+                  day: "numeric",
+                })}
+              </p>
+              <h1 className="text-base font-bold tracking-tight text-[#18181b] lg:text-lg truncate">
+                Welcome back, {studentDisplayName}
+              </h1>
+            </div>
+          </div>
 
+          {/* Header Actions */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Link
-              to="/learning"
-              onClick={() => setSidebarOpen(false)}
-              className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/50 hover:text-stone-900 transition-all cursor-pointer"
+              to="/"
+              className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white/90 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-2xs cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <BookOpen size={18} className="text-stone-400" />
-              <span>All Courses</span>
+              <Home size={14} className="text-[#f97316]" />
+              <span>Overview</span>
             </Link>
 
-
-            <button
-              onClick={() => {
-                setActiveTab("settings");
-                setSidebarOpen(false);
-              }}
-              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === "settings"
-                  ? "bg-[#f97316] text-white shadow-[0_4px_16px_rgba(249,115,22,0.3)] font-bold"
-                  : "text-stone-600 hover:bg-stone-200/50 hover:text-stone-900"
-              }`}
-            >
-              <Settings size={18} className={activeTab === "settings" ? "text-white" : "text-stone-400"} />
-              <span>Account Settings</span>
-            </button>
-          </nav>
-        </div>
-
-        {/* User Card at bottom of sidebar */}
-        <div className="pt-4 border-t border-stone-200/80 shrink-0">
-          <div className="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-stone-50 border border-stone-200/80 shadow-2xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              {avatarUrl ? (
-                <img
-                  src={avatarUrl}
-                  alt={studentDisplayName}
-                  className="w-9 h-9 rounded-full object-cover border border-orange-400 shrink-0"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="w-9 h-9 rounded-full bg-[#f97316] text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs">
-                  {studentDisplayName.charAt(0).toUpperCase()}
-                </div>
-              )}
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-stone-900 truncate">
-                  {studentDisplayName}
-                </p>
-                <p className="text-[10px] text-stone-500 truncate">{studentEmail}</p>
-              </div>
-            </div>
             <button
               type="button"
               onClick={(e) => {
@@ -328,67 +279,56 @@ export default function Dashboard() {
               }}
               title="Sign Out"
               aria-label="Sign Out"
-              className="p-2 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition cursor-pointer shrink-0 active:scale-95"
+              className="flex items-center gap-1 rounded-xl border border-stone-200 bg-white/90 px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95 shrink-0"
             >
-              <LogOut size={18} />
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* ================= MAIN CONTENT AREA ================= */}
-      <div className="flex-1 flex flex-col min-w-0 z-10">
-        {/* Top Header */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#e7e3da] bg-[#f6f4ee]/80 px-4 sm:px-6 py-3.5 backdrop-blur-xl md:px-10">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="rounded-xl border border-[#e7e3da] bg-white/80 p-2 text-stone-600 hover:bg-stone-200/50 md:hidden shadow-2xs cursor-pointer"
-              aria-label="Open sidebar"
-            >
-              <Menu size={20} />
-            </button>
-            <div>
-              <h1 className="text-lg sm:text-2xl font-black tracking-tight text-[#18181b]">
-                Welcome back, {studentDisplayName}
-              </h1>
-              <p className="text-xs text-stone-500 mt-0.5">
-                {new Date().toLocaleDateString("en-US", {
-                  weekday: "long",
-                  month: "short",
-                  day: "numeric",
-                })}
-              </p>
-            </div>
-          </div>
-
-          {/* Header Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={() => setActiveTab("settings")}
-              className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:text-stone-900 transition shadow-2xs cursor-pointer"
-            >
-              <Settings size={14} className="text-stone-500" />
-              <span className="hidden sm:inline">Settings</span>
+              <LogOut size={14} />
+              <span className="hidden sm:inline">Sign Out</span>
             </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                logout();
-              }}
-              className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:text-red-600 hover:border-red-200 transition shadow-2xs cursor-pointer active:scale-95"
+            <Link
+              to="/learning"
+              className="flex items-center gap-1.5 sm:gap-2 rounded-xl border border-[#e7e3da] bg-white/90 px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-xs cursor-pointer active:scale-95 shrink-0 whitespace-nowrap"
             >
-              <LogOut size={13} />
-              <span>Log Out</span>
-            </button>
+              <BookOpen size={15} className="text-[#f97316]" />
+              <span><span className="hidden min-[430px]:inline">Browse </span>Tracks</span>
+            </Link>
           </div>
         </header>
 
         {/* Dashboard Main Scrollable Area */}
         <main className="flex-1 px-4 py-5 sm:p-6 md:p-10 space-y-6 sm:space-y-8 max-w-7xl mx-auto w-full">
+          {/* Consistent Workspace Section Switcher */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center p-1 rounded-xl bg-stone-200/70 text-xs font-bold text-stone-600">
+              <button
+                type="button"
+                onClick={() => selectDashboardTab("overview")}
+                className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
+                  activeTab === "overview" ? "bg-white text-stone-900 shadow-xs" : "hover:text-stone-900"
+                }`}
+              >
+                Learning Progress
+              </button>
+              <button
+                type="button"
+                onClick={() => selectDashboardTab("reports")}
+                className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
+                  activeTab === "interviews" ? "bg-white text-stone-900 shadow-xs" : "hover:text-stone-900"
+                }`}
+              >
+                Interview Reports ({interviewReports.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => selectDashboardTab("settings")}
+                className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
+                  activeTab === "settings" ? "bg-white text-stone-900 shadow-xs" : "hover:text-stone-900"
+                }`}
+              >
+                Account Settings
+              </button>
+            </div>
+          </div>
           {/* TAB 1: OVERVIEW & LEARNING PROGRESS */}
           {activeTab === "overview" && (
             <>
@@ -571,7 +511,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <button
-                    onClick={() => setActiveTab("interviews")}
+                    onClick={() => selectDashboardTab("reports")}
                     className="rounded-2xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 px-4 py-3 text-xs font-bold transition shadow-xs cursor-pointer"
                   >
                     View Reports
