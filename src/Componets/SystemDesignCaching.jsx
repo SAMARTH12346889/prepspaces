@@ -573,7 +573,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="caching"
-          aiTutorLabel="Ask Caching AI"
         />
 
         {/* Hero Section */}

@@ -728,7 +728,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="replication"
-          aiTutorLabel="Ask Distributed DB AI"
         />
 
         {/* Hero Section */}

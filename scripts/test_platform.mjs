@@ -4,7 +4,6 @@
  * 1. API Endpoints, Security, Path Traversal & CORS
  * 2. Course Content Integrity across all 121 modules
  * 3. Frontend Route Mapping and React Component Integrity
- * 4. Voice Intelligence System Architecture (150 assertions)
  */
 
 import fs from 'fs';
@@ -138,17 +137,7 @@ async function runPlatformTests() {
   check('App.jsx registers /terms-of-service route', registeredRoutes.has('/terms-of-service'));
 
   // ─────────────────────────────────────────────────────────────────
-  // TEST SUITE 4: VOICE SYSTEM INTELLIGENCE ARCHITECTURE
-  // ─────────────────────────────────────────────────────────────────
-  console.log('\nTEST SUITE 4: Voice System Intelligence Architecture');
-  const voiceTestResult = spawnSync('node', ['src/voice/test_voice_system.js'], {
-    cwd: projectRoot,
-    encoding: 'utf8'
-  });
-  check('Voice system test suite passes all 150 assertions', voiceTestResult.status === 0 && voiceTestResult.stdout.includes('150 PASSED, 0 FAILED'));
-
-  // ─────────────────────────────────────────────────────────────────
-  // TEST SUITE 5: LOGOUT ARCHITECTURE & MARK COMPLETE REMOVAL
+  // TEST SUITE 4: LOGOUT ARCHITECTURE & MARK COMPLETE REMOVAL
   // ─────────────────────────────────────────────────────────────────
   console.log('\nTEST SUITE 5: Logout Architecture & Mark Complete Elimination');
   const logoutTestResult = spawnSync('node', ['scripts/test_logout_and_ui_integrity.mjs'], {

@@ -761,7 +761,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="databases"
-          aiTutorLabel="Ask Database AI"
         />
 
         {/* Hero Section */}

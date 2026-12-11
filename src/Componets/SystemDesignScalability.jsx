@@ -143,7 +143,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="scalability"
-          aiTutorLabel="Ask Nova about Scalability & Bottlenecks"
         />
 
         {/* Hero Section */}

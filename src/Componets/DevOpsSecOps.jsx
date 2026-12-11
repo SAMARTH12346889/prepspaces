@@ -82,7 +82,6 @@ import {
   Binary,
   CpuIcon,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -92,7 +91,6 @@ export default function DevOpsSecOps() {
 
   // Navigation & UI State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'pipeline-lab' | 'hardening-lab' | 'sbom-lab' | 'signing-lab' | 'iam-lab' | 'failure-drills' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -766,9 +764,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="secops"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask DevSecOps AI"
         />
 
         {/* HERO SECTION */}
@@ -809,30 +804,6 @@ return (
             </div>
           </div>
         </div>
-
-        {/* AI TUTOR DRAWER */}
-        {showAiTutor && (
-          <div className="mt-6 rounded-3xl border border-stone-800 bg-[#18181b] p-6 shadow-2xl text-white">
-            <div className="flex items-center justify-between pb-4 border-b border-stone-800">
-              <div className="flex items-center gap-2">
-                <Sparkles size={18} className="text-orange-400" />
-                <h3 className="font-bold text-sm">Nova AI — DevSecOps & Supply-Chain Architect</h3>
-              </div>
-              <button
-                onClick={() => setShowAiTutor(false)}
-                className="text-stone-400 hover:text-white text-xs font-mono"
-              >
-                ✕ Close
-              </button>
-            </div>
-            <div className="mt-4">
-              <LearningRo
-                defaultSubject="DevSecOps, NIST SSDF & Software Supply-Chain Security"
-                conceptName="SAST, pip-audit, BuildKit, Trivy, Syft SBOM, Cosign Keyless Signing & Zero Trust"
-              />
-            </div>
-          </div>
-        )}
 
         {/* PRIMARY MODULE NAVIGATION TABS */}
         <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">

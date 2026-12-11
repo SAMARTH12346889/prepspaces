@@ -3,7 +3,6 @@ import { getCourseModules, getSynchronousCachedCourseModules } from "../services
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import {
   ArrowLeft,
-  Sparkles,
   ChevronRight,
   ChevronLeft,
   LogOut,
@@ -29,7 +28,6 @@ import {
   UNLOCK_UPDATED_EVENT,
 } from "../services/unlockingService";
 import { resolveTrackContext } from "../utils/navigation";
-import { SHOW_NOVA_AI } from "../config/features";
 import { useAuth } from "../context/AuthContext";
 import Logo from "./Logo";
 
@@ -368,9 +366,6 @@ export default function ModuleNav({
   courseId,
   currentModuleId: propCurrentModuleId,
   activeModuleId,
-  showAiTutor,
-  onAiTutorToggle,
-  aiTutorLabel,
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -882,42 +877,28 @@ export default function ModuleNav({
             </Link>
           )}
 
-          {SHOW_NOVA_AI && onAiTutorToggle ? (
-            <button
-              type="button"
-              onClick={onAiTutorToggle}
-              className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition shadow-xs backdrop-blur-md active:scale-95 ${
-                showAiTutor
-                  ? "border-[#f97316] bg-[#f97316] text-white shadow-orange-500/20"
-                  : "border-[#e7e3da] bg-white/90 text-stone-700 hover:border-orange-300 hover:text-[#f97316]"
-              }`}
-            >
-              <Sparkles size={14} className={showAiTutor ? "animate-pulse" : "text-[#f97316]"} />
-              <span>{showAiTutor ? "Close Nova AI" : aiTutorLabel || "Ask Nova AI Tutor"}</span>
-            </button>
-          ) : (
-            <Logo
-              size="xs"
-              suffix={
-                track === "machine-learning" || track === "ml"
-                  ? "Machine Learning"
-                  : track === "data-engineering"
-                  ? "Data Engineering"
-                  : track === "ai" || track === "ai-engineering"
-                  ? "AI Engineering"
-                  : track === "devops"
-                  ? "DevOps"
-                  : track === "system-design"
-                  ? "System Design"
-                  : track === "os"
-                  ? "Operating Systems"
-                  : track === "networks"
-                  ? "Computer Networks"
-                  : track === "cybersecurity"
-                  ? "Cybersecurity"
-                  : track === "blockchain"
-                  ? "Blockchain"
-                  : track === "backend-engineering" || track === "backend"
+          <Logo
+            size="xs"
+            suffix={
+              track === "machine-learning" || track === "ml"
+                ? "Machine Learning"
+                : track === "data-engineering"
+                ? "Data Engineering"
+                : track === "ai" || track === "ai-engineering"
+                ? "AI Engineering"
+                : track === "devops"
+                ? "DevOps"
+                : track === "system-design"
+                ? "System Design"
+                : track === "os"
+                ? "Operating Systems"
+                : track === "networks"
+                ? "Computer Networks"
+                : track === "cybersecurity"
+                ? "Cybersecurity"
+                : track === "blockchain"
+                ? "Blockchain"
+                : track === "backend-engineering" || track === "backend"
                   ? "Backend Engineering"
                   : track === "frontend-engineering" || track === "frontend"
                   ? "Frontend Engineering"
@@ -928,7 +909,6 @@ export default function ModuleNav({
                   : ""
               }
             />
-          )}
         </div>
       </div>
 

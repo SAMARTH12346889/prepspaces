@@ -77,7 +77,6 @@ export default function CybersecuritySystems() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(1);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'permissions-studio' | 'process-explorer' | 'cli-terminal' | 'triage-lab' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -300,9 +299,6 @@ return (
         <ModuleNav
           track="cybersecurity"
           currentModuleId="systems"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="OS Internals Mentor"
         />
 
         {/* Hero Header Card */}

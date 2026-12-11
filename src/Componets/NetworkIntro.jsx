@@ -46,7 +46,6 @@ import {
   SlidersHorizontal,
   ExternalLink,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -62,7 +61,6 @@ export default function NetworkIntro() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(1);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'packet-tracer' | 'diagnostics' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -245,9 +243,6 @@ return (
         <ModuleNav
           track="networks"
           currentModuleId="intro"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Networking Mentor"
         />
 
         {/* Module Header Card */}

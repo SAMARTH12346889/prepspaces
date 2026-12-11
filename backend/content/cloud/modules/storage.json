@@ -594,13 +594,5 @@
     "hasScenarios": true,
     "theorySectionCount": 1
   },
-  "theorySections": [
-    {
-      "badge": "",
-      "title": "Nova AI Cloud Storage Architect Tutor",
-      "paragraphs": [
-        "Ask questions about Block vs File vs Object, Reed-Solomon Erasure Coding, S3 Object Lock, 11 Nines Durability, or Glacier FinOps traps."
-      ]
-    }
-  ]
+  "theorySections": []
 }

@@ -319,11 +319,7 @@ const DataEngineeringSecurity = React.lazy(() => import("./Componets/DataEnginee
 const DataEngineeringReliability = React.lazy(() => import("./Componets/DataEngineeringReliability"));
 const DataEngineeringDataProducts = React.lazy(() => import("./Componets/DataEngineeringDataProducts"));
 const DataEngineeringSystemDesign = React.lazy(() => import("./Componets/DataEngineeringSystemDesign"));
-const VoiceAssistant = React.lazy(() => import("./Componets/VoiceAssistant"));
-import { NovaProvider } from "./Componets/NovaContext";
-import { VoiceProvider } from "./voice/VoiceProvider";
 import { NavigationProvider } from "./utils/navigation";
-import { SHOW_NOVA_AI } from "./config/features";
 import AppErrorBoundary from "./Componets/AppErrorBoundary";
 import SeoManager from "./Componets/SeoManager";
 import CookieConsentBanner from "./Componets/CookieConsentBanner";
@@ -377,9 +373,7 @@ function App() {
         <CookieConsentBanner />
         <AuthProvider>
         <NavigationProvider>
-          <VoiceProvider>
-            <NovaProvider>
-              <React.Suspense fallback={<ModuleLoadingSkeleton />}>
+          <React.Suspense fallback={<ModuleLoadingSkeleton />}>
             <Routes>
             {/* LANDING PAGE */}
             <Route path="/" element={<Landingpage />} />
@@ -2448,14 +2442,7 @@ function App() {
           </Routes>
           <ContentExperienceShell />
           </React.Suspense>
-          {SHOW_NOVA_AI && (
-            <React.Suspense fallback={null}>
-              <VoiceAssistant />
-            </React.Suspense>
-          )}
-        </NovaProvider>
-      </VoiceProvider>
-    </NavigationProvider>
+        </NavigationProvider>
   </AuthProvider>
 </SmartBrowserRouter>
 </AppErrorBoundary>

@@ -514,7 +514,6 @@ return (
         <ModuleNav
         track="networks"
         currentModuleId="ids-ips-soc"
-        showAiTutor={false}
       />
 
         {/* Breadcrumb Header */}

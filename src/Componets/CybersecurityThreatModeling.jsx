@@ -75,7 +75,6 @@ export default function CybersecurityThreatModeling() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(4);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-labs' | 'case-study' | 'quiz' | 'capstone'
   const [activeLabTab, setActiveLabTab] = useState("lab1-assets"); // 'lab1-assets' | 'lab2-dfd' | 'lab3-stride' | 'lab4-surface' | 'lab5-risk' | 'lab6-review'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -522,9 +521,6 @@ return (
         <ModuleNav
           track="cybersecurity"
           currentModuleId="threat-modeling"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Threat Modeling Mentor"
         />
 
         {/* Hero / Header Card */}

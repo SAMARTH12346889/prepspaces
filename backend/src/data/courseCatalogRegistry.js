@@ -1508,7 +1508,6 @@ export const VERIFIED_COURSE_CATALOG = {
         "route": "/learning/cloud",
         "questionCount": 0,
         "lessons": [
-          "Nova AI Cloud Systems Architect Tutor",
           "In-Depth Systems Engineering Theory",
           "Key Architectural Principles & Invariants",
           "Technical Interview & Systems Defense Questions"
@@ -1522,7 +1521,6 @@ export const VERIFIED_COURSE_CATALOG = {
         "route": "/learning/cloud/networking",
         "questionCount": 0,
         "lessons": [
-          "Nova AI Cloud Networking Architect Tutor",
           "In-Depth Systems & Protocol Theory",
           "Core Networking Invariants & Key Rules",
           "Technical Interview & Systems Defense Questions"
@@ -1536,7 +1534,6 @@ export const VERIFIED_COURSE_CATALOG = {
         "route": "/learning/cloud/compute",
         "questionCount": 0,
         "lessons": [
-          "Nova AI Cloud Compute Architect Tutor",
           "In-Depth Systems & Compute Theory",
           "Compute Invariants & Key Architectural Rules",
           "Technical Interview & Systems Defense Questions"
@@ -1549,9 +1546,7 @@ export const VERIFIED_COURSE_CATALOG = {
         "name": "Storage",
         "route": "/learning/cloud/storage",
         "questionCount": 0,
-        "lessons": [
-          "Nova AI Cloud Storage Architect Tutor"
-        ],
+        "lessons": [],
         "quizSampleCount": 0
       },
       {
@@ -1560,9 +1555,7 @@ export const VERIFIED_COURSE_CATALOG = {
         "name": "Databases",
         "route": "/learning/cloud/databases",
         "questionCount": 0,
-        "lessons": [
-          "Nova AI Cloud Database Architect Tutor"
-        ],
+        "lessons": [],
         "quizSampleCount": 0
       },
       {
@@ -1571,9 +1564,7 @@ export const VERIFIED_COURSE_CATALOG = {
         "name": "Architecture",
         "route": "/learning/cloud/architecture",
         "questionCount": 0,
-        "lessons": [
-          "Nova AI Principal Cloud Architect Tutor"
-        ],
+        "lessons": [],
         "quizSampleCount": 0
       },
       {

@@ -77,11 +77,13 @@ const interviewRoomContent = fs.readFileSync(interviewRoomPath, "utf8");
 assert(interviewRoomContent.includes("useAuth"), "InterviewRoom.jsx imports and uses useAuth");
 assert(interviewRoomContent.includes("logout()") || interviewRoomContent.includes("onClick={logout}"), "InterviewRoom.jsx has Logout button calling logout");
 
-// 4b. Verify Landingpage.jsx Sidebar & Header Dashboard Guard
+// 4b. Verify Landingpage.jsx & WorkspaceSidebar.jsx Auth-Guarded Dashboard Controls
 console.log("\nSUITE 4b: Landingpage.jsx Auth-Guarded Dashboard Controls");
 const landingPath = path.join(baseDir, "src/Pages/Landingpage.jsx");
 const landingContent = fs.readFileSync(landingPath, "utf8");
-assert(landingContent.includes("isAuthenticated && ("), "Landingpage.jsx guards sidebar Dashboard link behind isAuthenticated");
+const sidebarPath = path.join(baseDir, "src/Componets/WorkspaceSidebar.jsx");
+const sidebarContent = fs.readFileSync(sidebarPath, "utf8");
+assert(sidebarContent.includes("isAuthenticated && (") && landingContent.includes("WorkspaceSidebar"), "WorkspaceSidebar guards sidebar Dashboard link behind isAuthenticated");
 assert(!landingContent.includes('<Link to="/dashboard" onClick={() => setSidebarOpen(false)}'), "Landingpage.jsx does NOT render unconditional sidebar Dashboard link");
 
 // 5. Verify AuthContext.jsx Resilient Logout
@@ -101,8 +103,10 @@ assert(authContextContent.includes("window.location.replace(\"/\")") || authCont
 console.log("\nSUITE 6: Dashboard.jsx Logout Controls & Clean Sidebar");
 const dashboardPath = path.join(baseDir, "src/Pages/Dashboard.jsx");
 const dashboardContent = fs.readFileSync(dashboardPath, "utf8");
-const logoutOccurrences = (dashboardContent.match(/logout\(\)/g) || []).length;
-assert(logoutOccurrences >= 3, `Dashboard.jsx has ${logoutOccurrences} logout button triggers (sidebar, header, settings)`);
+const dashboardAndSidebarLogoutOccurrences =
+  (dashboardContent.match(/logout\(\)/g) || []).length +
+  (sidebarContent.match(/onLogout\(\)/g) || []).length;
+assert(dashboardAndSidebarLogoutOccurrences >= 3, `Dashboard + WorkspaceSidebar have ${dashboardAndSidebarLogoutOccurrences} logout button triggers (sidebar, header, settings)`);
 assert(!dashboardContent.includes("Landing Page"), "Dashboard.jsx does NOT contain 'Landing Page' navigation link");
 
 console.log("\n====================================================");

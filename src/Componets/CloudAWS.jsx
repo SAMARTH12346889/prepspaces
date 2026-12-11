@@ -47,10 +47,8 @@ import {
   Check,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
-import { SHOW_NOVA_AI } from "../config/features";
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 7: DEEP AWS ENGINEERING                             */
@@ -64,7 +62,6 @@ export default function CloudAWS() {
   const navigate = useNavigate();
 
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
   // Tool 1: AWS Service Selector & Decision Tree State
@@ -293,9 +290,6 @@ return (
         <ModuleNav
           track="cloud"
           currentModuleId="aws"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor((prev) => !prev)}
-          aiTutorLabel="Ask Nova AWS AI"
         />
 
         {/* HERO BANNER */}
@@ -874,30 +868,6 @@ return (
           </div>
         </div>
 
-        {/* EMBEDDED NOVA AI TUTOR DRAWER */}
-        {SHOW_NOVA_AI && showAiTutor && (
-          <div className="fixed bottom-6 right-6 z-50 w-full max-w-md shadow-2xl rounded-3xl overflow-hidden border border-orange-500/40 bg-white">
-            <div className="bg-[#18181b] px-4 py-3 text-white flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-xs">
-                <Sparkles size={16} className="text-orange-400" />
-                <span>Nova AI AWS Architect Tutor</span>
-              </div>
-              <button
-                onClick={() => setShowAiTutor(false)}
-                className="text-stone-400 hover:text-white text-xs font-mono"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="h-[480px]">
-              <LearningRo
-                module="aws"
-                currentTopic={`aws-${currentTopic.id}`}
-                subtopic={currentTopic.title}
-              />
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

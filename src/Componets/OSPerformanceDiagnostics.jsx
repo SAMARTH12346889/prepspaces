@@ -73,7 +73,6 @@ import {
   FolderTree,
   Folder,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -89,7 +88,6 @@ export default function OSPerformanceDiagnostics() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("processes");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -453,9 +451,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="diagnostics"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Breadcrumb Navigation */}
@@ -1460,13 +1455,6 @@ def lock_work(seconds):
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Performance Diagnostics"
-        defaultMessage="Hello! Ask me any question about vmstat, iostat, perf, strace, /proc virtual interfaces, PSI stalls, or bottleneck triage!"
-      />
     </div>
   );
 }

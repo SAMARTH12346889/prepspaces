@@ -71,7 +71,6 @@ export default function CybersecurityIntro() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(1);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-labs' | 'observation-lab' | 'case-study' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -464,9 +463,6 @@ return (
         <ModuleNav
           track="cybersecurity"
           currentModuleId="intro"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Cybersecurity Mentor"
         />
 
         {/* Hero Header Card */}

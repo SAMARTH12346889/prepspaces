@@ -240,7 +240,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="messaging"
-          aiTutorLabel="Ask Nova about Event Streaming"
         />
 
         {/* Hero Section */}

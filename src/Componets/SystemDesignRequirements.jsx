@@ -28,7 +28,6 @@ import {
   Database,
   GitBranch,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
@@ -45,7 +44,6 @@ export default function SystemDesignRequirements() {
   const ASSESSMENT_QUESTIONS = moduleData?.quiz || [];
   const navigate = useNavigate();
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(12);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive' | 'qa' | 'assessment' | 'lab' | 'reading'
 
   // Interactive Capacity Calculator State (Module 2 Baseline: 250k DAU)
@@ -596,17 +594,7 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="requirements"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Ask Nova System Architect"
         />
-
-        {/* AI Tutor Drawer (if toggled) */}
-        {showAiTutor && (
-          <div className="mb-8">
-            <LearningRo currentTopic="system-design-requirements" />
-          </div>
-        )}
 
         {/* Course & Module Hero Banner */}
         <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">

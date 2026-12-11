@@ -385,7 +385,6 @@ return (
         <ModuleNav
         track="networks"
         currentModuleId="threat-modeling"
-        showAiTutor={false}
       />
 
         {/* Breadcrumb Header */}

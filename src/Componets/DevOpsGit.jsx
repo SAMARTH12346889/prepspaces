@@ -34,7 +34,6 @@ import {
   Flame,
   Search,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -44,7 +43,6 @@ export default function DevOpsGit() {
 
   // Navigation & UI State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'dag-lab' | 'conflict-lab' | 'pr-review' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
 
@@ -456,9 +454,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="git"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Nova SRE Mentor"
         />
 
         {/* HERO SECTION */}
@@ -510,30 +505,6 @@ return (
             })}
           </div>
         </div>
-
-        {/* AI TUTOR EMBED */}
-        {showAiTutor && (
-          <div className="mb-10 rounded-2xl border border-orange-200 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between pb-4 border-b border-stone-200">
-              <div className="flex items-center gap-2">
-                <Sparkles size={18} className="text-orange-600" />
-                <h3 className="text-base font-bold text-stone-900">Nova AI: Git & Engineering Workflow Mentor</h3>
-              </div>
-              <button
-                onClick={() => setShowAiTutor(false)}
-                className="text-xs font-semibold text-stone-500 hover:text-stone-800"
-              >
-                Close
-              </button>
-            </div>
-            <div className="pt-4">
-              <LearningRo
-                currentTopic="devops-git-workflow"
-                moduleName="Module 2 — Git & Engineering Workflow"
-              />
-            </div>
-          </div>
-        )}
 
         {/* =================================================================== */}
         {/* TAB 1: THEORY & CURRICULUM TOPICS (10 TOPICS)                       */}

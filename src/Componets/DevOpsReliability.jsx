@@ -74,7 +74,6 @@ import {
   Minimize2,
   Share2,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -84,7 +83,6 @@ export default function DevOpsReliability() {
 
   // Navigation & UI State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'retry-lab' | 'breaker-lab' | 'bulkhead-lab' | 'shedding-lab' | 'dr-lab' | 'failure-drills' | 'readiness' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -971,9 +969,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="reliability"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Resilience AI"
         />
 
         {/* HERO SECTION */}
@@ -1014,30 +1009,6 @@ return (
             </div>
           </div>
         </div>
-
-        {/* AI TUTOR DRAWER */}
-        {showAiTutor && (
-          <div className="mt-6 rounded-3xl border border-stone-800 bg-[#18181b] p-6 shadow-2xl text-white">
-            <div className="flex items-center justify-between pb-4 border-b border-stone-800">
-              <div className="flex items-center gap-2">
-                <Sparkles size={18} className="text-orange-400" />
-                <h3 className="font-bold text-sm">Nova AI — Production Resilience Architect</h3>
-              </div>
-              <button
-                onClick={() => setShowAiTutor(false)}
-                className="text-stone-400 hover:text-white text-xs font-mono"
-              >
-                ✕ Close
-              </button>
-            </div>
-            <div className="mt-4">
-              <LearningRo
-                defaultSubject="Site Reliability & Production Resilience Patterns"
-                conceptName="Cascading Failures, Timeouts, Retries, Jitter, Circuit Breakers, Bulkheads & DR"
-              />
-            </div>
-          </div>
-        )}
 
         {/* PRIMARY MODULE NAVIGATION TABS */}
         <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">

@@ -50,7 +50,6 @@ import {
   Table,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
@@ -67,7 +66,6 @@ export default function CloudDatabases() {
   const navigate = useNavigate();
 
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
   // Buffer Pool & Cache Hit Ratio Simulator State
@@ -259,33 +257,7 @@ return (
         <ModuleNav
           track="cloud"
           currentModuleId="databases"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Nova Database AI"
         />
-
-        {/* AI TUTOR ACCORDION DRAWER */}
-        {showAiTutor && (
-          <section className="mb-8 overflow-hidden rounded-3xl border border-orange-200 bg-white/95 p-6 shadow-xl backdrop-blur-xl transition-all">
-            <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f97316] text-white">
-                  <Sparkles size={16} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#18181b]">
-                    Nova AI Cloud Database Architect Tutor
-                  </h3>
-                  <p className="text-[11px] text-stone-500">
-                    Ask questions about CMU 15-445 Buffer Pools, Write-Ahead Logging (WAL), PostgreSQL MVCC, DynamoDB Single-Table Design, or Aurora 6-copy storage quorums.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <LearningRo currentTopic={`databases-${currentTopic.id}`} />
-          </section>
-        )}
 
         {/* HERO BANNER */}
         <div className="mb-8 overflow-hidden rounded-3xl border border-[#27272a] bg-[#18181b] p-6 text-white shadow-2xl md:p-9 relative">

@@ -54,7 +54,6 @@ import {
   Gauge,
   ZapOff,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -70,7 +69,6 @@ export default function OSSecurity() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("identities");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -423,9 +421,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="security"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Hero Header Banner */}
@@ -1681,13 +1676,6 @@ ExecStart=/usr/local/bin/appsvc`}
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Security, Isolation & Reliability"
-        defaultMessage="Hello! Ask me any question about Linux capabilities, file permissions, setuid binaries, cgroup v2 limits, seccomp filters, Secure Boot, DoS overload controls, or STRIDE threat modeling!"
-      />
     </div>
   );
 }

@@ -437,7 +437,6 @@ export function createModuleContentRenderer(projectRoot) {
           !srcPath.includes("Logo") &&
           !srcPath.includes("Diagram") &&
           !srcPath.includes("ModuleNav") &&
-          !srcPath.includes("LearningRo") &&
           !srcPath.includes("PracticeCTA") &&
           !srcPath.includes("ModuleLoadingSkeleton") &&
           !srcPath.includes("ModuleErrorState") &&

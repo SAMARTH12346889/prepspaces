@@ -43,7 +43,6 @@ import {
   Share2,
   AlertTriangle,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -59,7 +58,6 @@ export default function OSAdvancedSync() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("primitives");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -325,9 +323,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="advanced-sync"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Sync AI Tutor"
       />
 
         {/* Module Hero Banner */}
@@ -1748,13 +1743,6 @@ int main(int argc, char **argv) {
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Advanced Synchronization & Multiprocessor Systems"
-        defaultMessage="Hello! Ask me any question about spinlocks, C11 atomics, memory ordering, acquire-release semantics, MESI cache coherence, false sharing, _Alignas(64), NUMA, atomic context, or RCU!"
-      />
     </div>
   );
 }

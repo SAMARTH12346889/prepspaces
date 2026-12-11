@@ -42,7 +42,6 @@ import {
   Split,
   FolderTree,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -58,7 +57,6 @@ export default function OSSyscalls() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(27);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'quiz' | 'checklist'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -234,9 +232,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="syscalls"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova Systems AI"
       />
 
         {/* Module Header Card */}
@@ -1286,30 +1281,6 @@ Timestamp: ${new Date().toISOString()}`;
         </section>
       </main>
 
-      {/* Floating AI Tutor Drawer */}
-      {showAiTutor && (
-        <aside className="fixed bottom-4 right-4 z-50 w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-stone-300 overflow-hidden flex flex-col h-[520px]">
-          <div className="bg-stone-900 text-white px-4 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-orange-400" />
-              <span className="font-semibold text-xs tracking-wide">Nova Systems AI Tutor</span>
-            </div>
-            <button
-              onClick={() => setShowAiTutor(false)}
-              className="text-stone-400 hover:text-white text-xs font-bold"
-            >
-              ✕
-            </button>
-          </div>
-          <div className="flex-1 overflow-hidden p-2">
-            <LearningRo
-              courseId="os"
-              moduleId="syscalls"
-              moduleTitle="OS Interfaces, System Calls & Program Execution"
-            />
-          </div>
-        </aside>
-      )}
     </div>
   );
 }

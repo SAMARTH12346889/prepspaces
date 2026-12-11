@@ -355,7 +355,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="consensus"
-          aiTutorLabel="Ask Nova about Consensus"
         />
 
         {/* Hero Section */}

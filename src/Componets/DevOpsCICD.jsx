@@ -53,7 +53,6 @@ import {
   HelpCircle,
   Table,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -63,7 +62,6 @@ export default function DevOpsCICD() {
 
   // Navigation & UI State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'pipeline-lab' | 'argocd-lab' | 'devsecops-gameday' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -1030,9 +1028,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="cicd"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Nova CI/CD AI"
         />
 
         {/* HERO SECTION */}
@@ -1085,16 +1080,6 @@ return (
             })}
           </div>
         </div>
-
-        {/* AI TUTOR EMBED */}
-        {showAiTutor && (
-          <div className="mb-10">
-            <LearningRo
-              currentTopic="devops-cicd-gitops"
-              onClose={() => setShowAiTutor(false)}
-            />
-          </div>
-        )}
 
         {/* =================================================================== */}
         {/* TAB 1: THEORY & CURRICULUM (10 TOPICS)                             */}

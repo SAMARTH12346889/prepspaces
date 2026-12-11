@@ -583,8 +583,6 @@ return (
       <ModuleNav
         track="system-design"
         currentModuleId="security"
-        showAiTutor={false}
-        onAiTutorToggle={() => {}}
       />
 
         {/* Module Header & Breadcrumb */}

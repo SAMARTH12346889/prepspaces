@@ -41,7 +41,6 @@ import {
   Search,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
@@ -58,7 +57,6 @@ export default function CloudNetworking() {
   const navigate = useNavigate();
 
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [showDetails, setShowDetails] = useState(true);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -169,33 +167,7 @@ return (
         <ModuleNav
           track="cloud"
           currentModuleId="networking"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor((prev) => !prev)}
-          aiTutorLabel="Ask Nova Networking AI"
         />
-
-        {/* AI TUTOR ACCORDION DRAWER */}
-        {showAiTutor && (
-          <section className="mb-8 overflow-hidden rounded-3xl border border-orange-200 bg-white/95 p-6 shadow-xl backdrop-blur-xl transition-all">
-            <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f97316] text-white">
-                  <Sparkles size={16} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#18181b]">
-                    Nova AI Cloud Networking Architect Tutor
-                  </h3>
-                  <p className="text-[11px] text-stone-500">
-                    Ask questions about CIDR math, longest prefix matching, NAT vs firewalls, TCP handshakes, or Direct Connect.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <LearningRo currentTopic={`networking-${currentTopic.id}`} />
-          </section>
-        )}
 
         {/* HERO BANNER */}
         <div className="mb-8 overflow-hidden rounded-3xl border border-[#27272a] bg-[#18181b] p-6 text-white shadow-2xl md:p-9 relative">

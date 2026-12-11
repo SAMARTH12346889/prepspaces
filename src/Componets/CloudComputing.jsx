@@ -40,7 +40,6 @@ import {
 } from "lucide-react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { autoCompleteModule } from "../services/unlockingService";
@@ -103,7 +102,6 @@ export default function CloudComputing() {
     };
   }, [selectedTopic, cloudTopics]);
 
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [showDetails, setShowDetails] = useState(true);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive' | 'qa'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -196,33 +194,7 @@ return (
         <ModuleNav
           track="cloud"
           currentModuleId="cloud"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor((prev) => !prev)}
-          aiTutorLabel="Ask Nova Cloud AI"
         />
-
-        {/* AI TUTOR ACCORDION DRAWER */}
-        {showAiTutor && (
-          <section className="mb-8 overflow-hidden rounded-3xl border border-orange-200 bg-white/95 p-6 shadow-xl backdrop-blur-xl transition-all">
-            <div className="mb-4 flex items-center justify-between border-b border-[#e7e3da] pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f97316] text-white">
-                  <Sparkles size={16} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#18181b]">
-                    Nova AI Cloud Systems Architect Tutor
-                  </h3>
-                  <p className="text-[11px] text-stone-500">
-                    Ask doubts about hypervisors, failure domains, multi-AZ resilience, or NIST characteristics.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <LearningRo currentTopic={`cloud-${currentTopic.id}`} />
-          </section>
-        )}
 
         {/* HERO BANNER - High-end Prepspaces Aesthetic */}
         <header className="mb-8 overflow-hidden rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs text-[#18181b] relative">

@@ -38,7 +38,6 @@ import {
   RefreshCw,
   Binary,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -54,7 +53,6 @@ export default function OSArchitecture() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'quiz' | 'checklist'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -194,9 +192,6 @@ return (
         <ModuleNav
           track="os"
           currentModuleId="architecture"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Architecture Tutor"
         />
 
         {/* Hero Header */}

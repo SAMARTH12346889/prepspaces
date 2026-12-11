@@ -29,7 +29,6 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
-import { useVoiceEngine } from "../voice/VoiceProvider.jsx";
 import { useSafeBack } from "../utils/navigation";
 import { SHOW_INTERVIEWS } from "../config/features";
 import InterviewComingSoon from "./InterviewComingSoon";
@@ -569,11 +568,6 @@ function InterviewRoomInner() {
     }),
     [buildInterviewHeaders]
   );
-  const {
-    engine,
-    registerInterviewActions,
-    unregisterInterviewActions,
-  } = useVoiceEngine();
 
   // Media references
   const cameraVideoRef = useRef(null);
@@ -1822,10 +1816,7 @@ function InterviewRoomInner() {
         });
       }
 
-      // 2. Synchronize with VoiceEngine
-      engine?.micManager?.setHardwareMute(!next);
-
-      // 3. Control speech recognition & recording cleanly
+      // 2. Control speech recognition & recording cleanly
       if (next) {
         if (isPlayingQuestionRef.current || turnStateRef.current === "AI_SPEAKING") {
           updateTurnState("AI_SPEAKING");
@@ -1841,7 +1832,7 @@ function InterviewRoomInner() {
 
       return next;
     });
-  }, [engine, startListening, stopListening, trackTextModeSelected, updateTurnState]);
+  }, [startListening, stopListening, trackTextModeSelected, updateTurnState]);
 
   const playQuestionAudio = useCallback(
     async (textToPlay = null) => {
@@ -4564,69 +4555,6 @@ function InterviewRoomInner() {
       },
     });
   }, [activeTab, guestQuotaError, auth?.gsiLoaded, auth?.renderGoogleButton, initializeSession, updateTurnState]);
-
-  /* =========================================================
-     NOVA UNIFIED VOICE INTEGRATION (INTERVIEW ROOM HANDLERS)
-  ========================================================= */
-  useEffect(() => {
-    if (!engine) return;
-
-    // Switch engine into interview mode
-    engine.setFeatureMode("interview");
-
-    registerInterviewActions({
-      onEndInterview: () => {
-        handleEndInterview("VOICE_COMMAND");
-      },
-      onMuteMic: () => {
-        stopListening();
-        engine.micManager?.setHardwareMute(true);
-      },
-      onUnmuteMic: () => {
-        startListening();
-        engine.micManager?.setHardwareMute(false);
-      },
-      onRepeatQuestion: () => {
-        playQuestionAudio();
-      },
-      onPauseInterview: () => {
-        console.log("[InterviewRoom] Voice command: pause interview");
-      },
-      onResumeInterview: () => {
-        console.log("[InterviewRoom] Voice command: resume interview");
-      },
-      onShowTranscript: () => {
-        const textarea = document.querySelector("textarea");
-        textarea?.scrollIntoView({ behavior: "smooth" });
-        textarea?.focus();
-      },
-      onAppendAnswer: (spokenText) => {
-        const activeQText = currentQuestionRef.current?.questionText || currentQuestionRef.current?.question || "";
-        if (isQuestionEcho(spokenText, activeQText)) {
-          console.log("[Nova Guard] Blocked question echo in appended answer:", spokenText);
-          return;
-        }
-        setTranscript((prev) => {
-          const next = prev ? `${prev} ${spokenText}` : spokenText;
-          finalTranscriptRef.current = next;
-          return next;
-        });
-      },
-    });
-
-    return () => {
-      engine.setFeatureMode("assistant");
-      unregisterInterviewActions();
-    };
-  }, [
-    engine,
-    registerInterviewActions,
-    unregisterInterviewActions,
-    handleEndInterview,
-    playQuestionAudio,
-    startListening,
-    stopListening,
-  ]);
 
   useEffect(() => {
     if (!lockedQuestionKey || !session || session.status !== "ACTIVE" || activeTab !== "interview" || !currentQuestion || isEndingRef.current) {

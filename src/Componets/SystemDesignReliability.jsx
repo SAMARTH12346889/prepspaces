@@ -853,8 +853,6 @@ return (
       <ModuleNav
         track="system-design"
         currentModuleId="reliability"
-        showAiTutor={false}
-        onAiTutorToggle={() => {}}
       />
 
         {/* Module Header & Breadcrumb */}

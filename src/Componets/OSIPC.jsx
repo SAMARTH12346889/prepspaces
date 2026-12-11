@@ -61,7 +61,6 @@ import {
   Power,
   Pause,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -77,7 +76,6 @@ export default function OSIPC() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("fundamentals");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -442,9 +440,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="ipc"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Breadcrumb Navigation */}
@@ -1834,13 +1829,6 @@ if __name__ == "__main__":
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: IPC & Shared Memory"
-        defaultMessage="Hello! Ask me any question about anonymous pipes, FIFOs, Unix domain sockets, POSIX shared memory, PTHREAD_PROCESS_SHARED mutexes, or signal handling!"
-      />
     </div>
   );
 }

@@ -45,7 +45,6 @@ import {
   GitBranch,
   Split,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -61,7 +60,6 @@ export default function OSThreads() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(30);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'checklist' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -469,9 +467,6 @@ return (
         <ModuleNav
           track="os"
           currentModuleId="threads"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Nova OS Tutor"
         />
 
         {/* Hero Section */}
@@ -564,12 +559,6 @@ return (
         </section>
 
         {/* AI Assistant Drawer */}
-        {showAiTutor && (
-          <div className="mb-8">
-            <LearningRo currentTopic="os-threads" />
-          </div>
-        )}
-
         {/* TAB 1: CURRICULUM & THEORY */}
         {activeTab === "theory" && (
           <div className="space-y-8">

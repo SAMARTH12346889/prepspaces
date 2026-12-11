@@ -473,7 +473,6 @@ return (
         <ModuleNav
         track="networks"
         currentModuleId="packet-analysis"
-        showAiTutor={false}
       />
 
         {/* Breadcrumb Header */}

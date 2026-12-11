@@ -48,7 +48,6 @@ import {
   Key,
   ShieldAlert,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -64,7 +63,6 @@ export default function OSConcurrency() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(31);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'checklist' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -426,9 +424,6 @@ return (
         <ModuleNav
           track="os"
           currentModuleId="concurrency"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Nova OS Tutor"
         />
 
         {/* Hero Section */}
@@ -521,12 +516,6 @@ return (
         </section>
 
         {/* AI Assistant Drawer */}
-        {showAiTutor && (
-          <div className="mb-8">
-            <LearningRo currentTopic="os-concurrency" />
-          </div>
-        )}
-
         {/* TAB 1: CURRICULUM & THEORY */}
         {activeTab === "theory" && (
           <div className="space-y-8">

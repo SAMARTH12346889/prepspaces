@@ -50,7 +50,6 @@ import {
   FileText,
   Search,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -66,7 +65,6 @@ export default function OSDesignTesting() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("requirements");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -363,9 +361,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="testing"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Verification AI Tutor"
       />
 
         {/* Module Hero Banner */}
@@ -1613,13 +1608,6 @@ int main(void) {
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: OS Design, Testing & Failure Analysis"
-        defaultMessage="Hello! Ask me any question about system invariants, pre/post conditions, model-based state machines, fault injection, ThreadSanitizer, AddressSanitizer, kernel panics, kdump, or evaluating systems research papers!"
-      />
     </div>
   );
 }

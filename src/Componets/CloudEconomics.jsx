@@ -63,10 +63,8 @@ import {
   Percent,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
-import { SHOW_NOVA_AI } from "../config/features";
 
 /* -------------------------------------------------------------------------- */
 /* CLOUD COMPUTING MODULE 12: CLOUD ECONOMICS & FINOPS                        */
@@ -81,7 +79,6 @@ export default function CloudEconomics() {
   const navigate = useNavigate();
 
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
   // Tool 1: FinOps Unit Economics & Hybrid Fleet Portfolio Simulator State
@@ -263,9 +260,6 @@ return (
         <ModuleNav
           track="cloud"
           currentModuleId="economics"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor((prev) => !prev)}
-          aiTutorLabel="Ask Nova FinOps AI"
         />
 
         {/* HERO HEADER */}
@@ -303,32 +297,6 @@ return (
             </div>
           </div>
         </div>
-
-        {/* EMBEDDED AI TUTOR */}
-        {SHOW_NOVA_AI && showAiTutor && (
-          <div className="mb-10 overflow-hidden rounded-3xl border border-orange-300 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between pb-4 border-b border-[#e7e3da]">
-              <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-500 text-white">
-                  <Sparkles size={16} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#18181b]">Nova Cloud Economics & FinOps Architect</h3>
-                  <p className="text-xs text-stone-500">Trained on FinOps Foundation Framework, FOCUS Specification & Cloud Pricing APIs</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowAiTutor(false)}
-                className="text-xs font-mono text-stone-400 hover:text-stone-700"
-              >
-                ✕ Close
-              </button>
-            </div>
-            <div className="mt-4">
-              <LearningRo module="economics" />
-            </div>
-          </div>
-        )}
 
         {/* MAIN LAYOUT: SYLLABUS TOPICS (LEFT) + DEEP CONTENT (RIGHT) */}
         <div className="grid gap-8 lg:grid-cols-12 mb-16">

@@ -666,7 +666,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="consistency"
-          aiTutorLabel="Ask Consistency AI"
         />
 
         {/* Hero Section */}

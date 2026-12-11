@@ -37,7 +37,6 @@ import {
   ShieldCheck,
   RefreshCw,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -54,7 +53,6 @@ export default function OSIntro() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'quiz' | 'checklist'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -157,9 +155,6 @@ export default function OSIntro() {
         <ModuleNav
           track="os"
           currentModuleId="intro"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Systems Tutor"
         />
 
         {/* Hero Header */}

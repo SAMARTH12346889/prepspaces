@@ -400,7 +400,6 @@ return (
         <ModuleNav
         track="networks"
         currentModuleId="enterprise-cloud"
-        showAiTutor={false}
       />
 
         {/* Breadcrumb Header */}

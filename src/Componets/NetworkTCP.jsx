@@ -499,9 +499,6 @@ return (
       <ModuleNav
         track="networks"
         currentModuleId="tcp"
-        showAiTutor={false}
-        onAiTutorToggle={() => {}}
-        aiTutorLabel="AI Assistant"
       />
 
         {/* Breadcrumb & Header */}

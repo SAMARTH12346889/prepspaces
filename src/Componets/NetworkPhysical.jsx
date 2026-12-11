@@ -56,7 +56,6 @@ export default function NetworkPhysical() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(3);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'shannon-calculator' | 'optical-budget' | 'line-coding' | 'diagnostics' | 'quiz' | 'report'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -258,9 +257,6 @@ return (
       <ModuleNav
         track="networks"
         currentModuleId="physical"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Networking Mentor"
       />
 
         {/* Module Header & University Alignment Badge */}

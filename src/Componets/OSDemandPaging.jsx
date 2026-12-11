@@ -59,7 +59,6 @@ import {
   SkipForward,
   CornerDownRight,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -75,7 +74,6 @@ export default function OSDemandPaging() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(34);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'checklist' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -638,9 +636,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="demand-paging"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Module Header / Hero Banner */}
@@ -2144,13 +2139,6 @@ def simulate_clock(refs, capacity):
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Demand Paging & Algorithms"
-        defaultMessage="Hello! Ask me any question about Demand Paging, minor vs major page faults, FIFO / Optimal / LRU / Clock algorithms, Belady's Anomaly, or memory thrashing!"
-      />
     </div>
   );
 }

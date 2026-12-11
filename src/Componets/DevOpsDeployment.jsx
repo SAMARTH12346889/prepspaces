@@ -57,7 +57,6 @@ import {
   Undo2,
   Calendar,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -67,7 +66,6 @@ export default function DevOpsDeployment() {
 
   // Navigation & UI State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'rolling-lab' | 'canary-lab' | 'expand-contract-lab' | 'project' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -711,9 +709,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="deployment"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Nova Deployment AI"
         />
 
         {/* HERO SECTION */}
@@ -765,16 +760,6 @@ return (
             })}
           </div>
         </div>
-
-        {/* AI TUTOR EMBED */}
-        {showAiTutor && (
-          <div className="mb-10">
-            <LearningRo
-              currentTopic="devops-deployment-strategies"
-              onClose={() => setShowAiTutor(false)}
-            />
-          </div>
-        )}
 
         {/* =================================================================== */}
         {/* TAB 1: CURRICULUM & THEORY (8 TOPICS)                              */}

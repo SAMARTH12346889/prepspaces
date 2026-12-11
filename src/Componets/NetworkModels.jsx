@@ -51,7 +51,6 @@ export default function NetworkModels() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(2);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'wireshark-lab' | 'encapsulation' | 'dependencies' | 'troubleshooting' | 'quiz' | 'report'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -331,9 +330,6 @@ return (
         <ModuleNav
           track="networks"
           currentModuleId="models"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Networking Mentor"
         />
 
         {/* Module Header Card */}

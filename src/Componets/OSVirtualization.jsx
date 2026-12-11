@@ -63,7 +63,6 @@ import {
   Monitor,
   Share2,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -79,7 +78,6 @@ export default function OSVirtualization() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(35);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'checklist' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -378,9 +376,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="virtualization"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Module Header / Hero Banner */}
@@ -1671,13 +1666,6 @@ finally:
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Virtualization & Containers"
-        defaultMessage="Hello! Ask me any question about MMIO, huge pages, NUMA, EPT two-stage translation, Linux namespaces, or cgroup v2 memory limits!"
-      />
     </div>
   );
 }

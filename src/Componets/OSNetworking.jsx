@@ -80,7 +80,6 @@ import {
   RadioTower,
   Filter,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -96,7 +95,6 @@ export default function OSNetworking() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("interfaces");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -433,9 +431,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="networking"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Hero Header Banner */}
@@ -2128,13 +2123,6 @@ def worker(host, port, requests):
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Networking & Network I/O"
-        defaultMessage="Hello! Ask me any question about the Linux networking stack, TCP/UDP sockets, non-blocking I/O, epoll vs select, socket buffers, application backpressure, or network namespaces!"
-      />
     </div>
   );
 }

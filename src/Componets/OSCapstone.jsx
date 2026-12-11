@@ -49,7 +49,6 @@ import {
   Binary,
   Compass,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -65,7 +64,6 @@ export default function OSCapstone() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("environment");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -289,9 +287,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="capstone"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="xv6 Capstone AI"
       />
 
         {/* Module Hero Banner */}
@@ -1143,13 +1138,6 @@ Discussion of PID recycling and unprivileged process boundaries.`,
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: xv6/RISC-V Capstone"
-        defaultMessage="Hello! Ask me any question about the xv6 RISC-V boot sequence, ecall/sret trap handling, getppid() system call implementation, kernel locking invariants, user/getppidtest.c, or the capstone technical report!"
-      />
     </div>
   );
 }

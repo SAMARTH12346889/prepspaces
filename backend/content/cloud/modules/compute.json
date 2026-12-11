@@ -549,13 +549,6 @@
   "theorySections": [
     {
       "badge": "",
-      "title": "Nova AI Cloud Compute Architect Tutor",
-      "paragraphs": [
-        "Ask questions about vCPU scheduling, Little's Law, GPU interconnects, Spot eviction handling, or EC2 vs GCE machine types."
-      ]
-    },
-    {
-      "badge": "",
       "title": "In-Depth Systems & Compute Theory",
       "paragraphs": []
     },

@@ -74,7 +74,6 @@ export default function CybersecurityNetworking() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(1);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'subnet-lab' | 'packet-inspector' | 'dns-tracer' | 'troubleshooter' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -364,9 +363,6 @@ return (
         <ModuleNav
           track="cybersecurity"
           currentModuleId="networking"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Networking Mentor"
         />
 
         {/* Hero Header Card */}

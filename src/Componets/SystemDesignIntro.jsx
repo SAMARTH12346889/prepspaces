@@ -26,7 +26,6 @@ import {
   CheckSquare,
   ExternalLink,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import PracticeCTA from "./PracticeCTA";
 import { useSyncedTopic } from "../utils/navigation";
@@ -46,7 +45,6 @@ export default function SystemDesignIntro() {
   const ASSESSMENT_QUESTIONS = moduleData?.quiz || [];
   const navigate = useNavigate();
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(10);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive' | 'qa' | 'assessment' | 'lab' | 'reading'
 
   // Interactive Capacity Calculator State
@@ -640,17 +638,7 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="intro"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-          aiTutorLabel="Ask Nova System Architect"
         />
-
-        {/* AI Tutor Drawer (if toggled) */}
-        {showAiTutor && (
-          <div className="mb-8">
-            <LearningRo currentTopic="system-design-intro" />
-          </div>
-        )}
 
         {/* Course & Module Hero Banner */}
         <div className="mb-8 rounded-3xl border border-[#e7e3da] bg-white/85 p-6 sm:p-8 backdrop-blur-xl shadow-xs">

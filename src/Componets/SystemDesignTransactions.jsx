@@ -422,7 +422,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="transactions"
-          aiTutorLabel="Ask Nova about Sagas & Transactions"
         />
 
         {/* Hero Section */}

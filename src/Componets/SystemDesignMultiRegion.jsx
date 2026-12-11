@@ -918,8 +918,6 @@ return (
       <ModuleNav
         track="system-design"
         currentModuleId="multi-region"
-        showAiTutor={false}
-        onAiTutorToggle={() => {}}
       />
 
         {/* Module Header & Breadcrumb */}

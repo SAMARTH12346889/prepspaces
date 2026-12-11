@@ -66,7 +66,6 @@ import {
   Archive,
   History,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -82,7 +81,6 @@ export default function OSCrashConsistency() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("volatile");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -339,9 +337,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="crash-consistency"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Breadcrumb Navigation */}
@@ -1563,13 +1558,6 @@ def recover(target_path):
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Crash Consistency & Durability"
-        defaultMessage="Hello! Ask me any question about write barriers, fsync(), atomic rename, journaling, copy-on-write, or disaster recovery!"
-      />
     </div>
   );
 }

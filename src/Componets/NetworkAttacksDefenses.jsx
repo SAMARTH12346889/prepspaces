@@ -463,7 +463,6 @@ return (
         <ModuleNav
         track="networks"
         currentModuleId="attacks"
-        showAiTutor={false}
       />
 
         {/* Breadcrumb Header */}

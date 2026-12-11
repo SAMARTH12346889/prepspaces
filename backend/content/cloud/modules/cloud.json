@@ -590,13 +590,6 @@
   "theorySections": [
     {
       "badge": "",
-      "title": "Nova AI Cloud Systems Architect Tutor",
-      "paragraphs": [
-        "Ask doubts about hypervisors, failure domains, multi-AZ resilience, or NIST characteristics."
-      ]
-    },
-    {
-      "badge": "",
       "title": "In-Depth Systems Engineering Theory",
       "paragraphs": []
     },

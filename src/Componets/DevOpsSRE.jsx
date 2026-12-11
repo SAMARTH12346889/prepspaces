@@ -65,7 +65,6 @@ import {
   LifeBuoy,
   ListChecks,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -75,7 +74,6 @@ export default function DevOpsSRE() {
 
   // Navigation & UI State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'slo-lab' | 'incident-lab' | 'capacity-lab' | 'toil-lab' | 'prr-checklist' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
   const [copiedCodeId, setCopiedCodeId] = useState(null);
@@ -554,9 +552,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="sre"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Nova SRE AI"
         />
 
         {/* HERO SECTION */}
@@ -609,16 +604,6 @@ return (
             })}
           </div>
         </div>
-
-        {/* AI TUTOR EMBED */}
-        {showAiTutor && (
-          <div className="mb-10">
-            <LearningRo
-              currentTopic="devops-sre-principles"
-              onClose={() => setShowAiTutor(false)}
-            />
-          </div>
-        )}
 
         {/* =================================================================== */}
         {/* TAB 1: THEORY & CURRICULUM (8 TOPICS)                              */}

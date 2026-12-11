@@ -71,7 +71,6 @@ import {
   PowerOff,
   SlidersHorizontal,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -87,7 +86,6 @@ export default function OSKernelArchitecture() {
 
   // Navigation & Workspace State
   const [activeLesson, setActiveLesson] = useState("responsibilities");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -351,9 +349,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="kernel-architecture"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Breadcrumb Navigation */}
@@ -1364,13 +1359,6 @@ int main(void) {
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Kernel Architecture & xv6"
-        defaultMessage="Hello! Ask me any question about the Linux boot flow, system call dispatch, trap handling, spinlocks, microkernels, or xv6 internals!"
-      />
     </div>
   );
 }

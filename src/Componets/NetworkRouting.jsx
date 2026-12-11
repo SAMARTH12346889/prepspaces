@@ -573,9 +573,6 @@ return (
       <ModuleNav
         track="networks"
         currentModuleId="routing"
-        showAiTutor={false}
-        onAiTutorToggle={() => {}}
-        aiTutorLabel="AI Assistant"
       />
 
         {/* Breadcrumb & Header */}

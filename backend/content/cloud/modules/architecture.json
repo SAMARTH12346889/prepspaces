@@ -617,13 +617,5 @@
     "hasScenarios": true,
     "theorySectionCount": 1
   },
-  "theorySections": [
-    {
-      "badge": "",
-      "title": "Nova AI Principal Cloud Architect Tutor",
-      "paragraphs": [
-        "Ask questions about AWS Well-Architected Framework, Circuit Breakers, Exponential Backoff + Jitter, Transactional Outbox pattern, Cell-Based architecture, or Uber DOMA."
-      ]
-    }
-  ]
+  "theorySections": []
 }

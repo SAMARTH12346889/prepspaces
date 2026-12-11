@@ -428,7 +428,6 @@ return (
         <ModuleNav
         track="networks"
         currentModuleId="network-automation"
-        showAiTutor={false}
       />
 
         {/* Breadcrumb Header */}

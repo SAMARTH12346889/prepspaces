@@ -71,7 +71,6 @@ import {
   Save,
   CheckCheck,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -87,7 +86,6 @@ export default function OSFilesystems() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(36);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'checklist' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -392,9 +390,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="filesystems"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Module Header / Hero Banner */}
@@ -1621,13 +1616,6 @@ def inspect_path(path):
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Filesystems & Storage Architecture"
-        defaultMessage="Hello! Ask me any question about inodes, directory entries, hard links vs symlinks, ext4 extents, journaling, or page cache writeback!"
-      />
     </div>
   );
 }

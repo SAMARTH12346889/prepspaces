@@ -296,7 +296,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="traffic"
-          aiTutorLabel="Ask Nova about Load Balancing & Traffic"
         />
 
         {/* Hero Section */}

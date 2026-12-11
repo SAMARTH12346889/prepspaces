@@ -62,7 +62,6 @@ import {
   Radio,
   ZapOff,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -78,7 +77,6 @@ export default function OSStorage() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(37);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'interactive-lab' | 'checklist' | 'quiz'
   const [copiedCodeId, setCopiedCodeId] = useState(null);
 
@@ -372,9 +370,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="storage"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Nova OS Tutor"
       />
 
         {/* Module Header / Hero Banner */}
@@ -1419,13 +1414,6 @@ python3 io_benchmark.py --size-mib 16 --chunk-kib 256 --sync-each  # Exp D: Sync
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Storage & I/O Scheduling"
-        defaultMessage="Hello! Ask me any question about HDDs, NAND flash SSDs, NVMe parallel queues, Little's Law, Linux I/O schedulers, or io_uring!"
-      />
     </div>
   );
 }

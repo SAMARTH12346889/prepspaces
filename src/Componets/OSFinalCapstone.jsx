@@ -53,7 +53,6 @@ import {
   Target,
   Send,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -69,7 +68,6 @@ export default function OSFinalCapstone() {
 
   // Navigation & Workspace State
   const [activeTab, setActiveTab] = useState("tracks");
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(null);
 
   // Sync with global topic index
@@ -389,9 +387,6 @@ return (
       <ModuleNav
         track="os"
         currentModuleId="final-capstone"
-        showAiTutor={showAiTutor}
-        onAiTutorToggle={() => setShowAiTutor(!showAiTutor)}
-        aiTutorLabel="Capstone Advisor"
       />
 
         {/* Module Hero Banner */}
@@ -1270,13 +1265,6 @@ return (
         </div>
       </main>
 
-      {/* Embedded Nova AI Tutor Drawer */}
-      <LearningRo
-        isOpen={showAiTutor}
-        onClose={() => setShowAiTutor(false)}
-        title="Nova OS Intelligence: Final Capstone Lab"
-        defaultMessage="Hello! Ask me any question about selecting your capstone project track (A through G), designing bounded queues with backpressure, configuring ThreadSanitizer, measuring tail latency, or assembling your 12-section technical engineering report!"
-      />
     </div>
   );
 }

@@ -778,7 +778,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="architecture"
-          aiTutorLabel="Ask Architecture AI"
         />
 
         {/* Hero Section */}

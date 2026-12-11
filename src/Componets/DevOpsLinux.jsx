@@ -33,7 +33,6 @@ import {
   BookOpen,
   Boxes,
 } from "lucide-react";
-import LearningRo from "./LearningRo";
 import ModuleNav from "./ModuleNav";
 import { useSyncedTopic } from "../utils/navigation";
 
@@ -43,7 +42,6 @@ export default function DevOpsLinux() {
 
   // Navigation & Workspace State
   const [selectedTopic, setSelectedTopic] = useSyncedTopic(25);
-  const [showAiTutor, setShowAiTutor] = useState(false);
   const [activeTab, setActiveTab] = useState("theory"); // 'theory' | 'terminal-lab' | 'permissions-lab' | 'gameday' | 'mastery'
   const [openMasteryIndex, setOpenMasteryIndex] = useState(null);
 
@@ -192,9 +190,6 @@ return (
         <ModuleNav
           track="devops"
           currentModuleId="linux"
-          showAiTutor={showAiTutor}
-          onAiTutorToggle={() => setShowAiTutor(prev => !prev)}
-          aiTutorLabel="Ask Nova Linux AI"
         />
 
         {/* HERO BANNER */}
@@ -233,29 +228,6 @@ return (
             </div>
           </div>
         </header>
-
-        {/* EMBEDDED AI TUTOR */}
-        {showAiTutor && (
-          <div className="mb-10 overflow-hidden rounded-3xl border border-orange-300 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-stone-600">
-                  Nova AI • Principal Linux & DevOps SRE Mentor
-                </span>
-              </div>
-              <button
-                onClick={() => setShowAiTutor(false)}
-                className="text-xs font-mono text-stone-400 hover:text-stone-700"
-              >
-                ✕ Close
-              </button>
-            </div>
-            <div className="mt-4">
-              <LearningRo currentTopic="devops-linux-foundations" />
-            </div>
-          </div>
-        )}
 
         {/* WORKSPACE NAVIGATION TABS */}
         <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-3">

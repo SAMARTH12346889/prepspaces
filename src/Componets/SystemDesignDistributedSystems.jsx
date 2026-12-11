@@ -624,7 +624,6 @@ return (
         <ModuleNav
           track="system-design"
           currentModuleId="distributed-systems"
-          aiTutorLabel="Ask Distributed Systems AI"
         />
 
         {/* Hero Section */}
