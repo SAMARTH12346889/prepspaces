@@ -331,10 +331,10 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           </section>
           <section style="background: #ffffff; border: 1px solid #e7e3da; border-radius: 1.5rem; padding: 1.75rem; margin-bottom: 2rem;">
             <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ea580c; margin: 0 0 0.4rem;">Sample report</p>
-            <h2 style="font-size: 1.35rem; font-weight: 800; color: #18181b; margin: 0 0 0.5rem;">Preview the Feedback You Get After Answering (Sample score: 8.0 / 10)</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #18181b; margin: 0 0 0.5rem;">Preview the Feedback You Get After Answering (Sample score: 82 / 100 · 3.3 / 4)</h2>
             <p style="font-size: 0.92rem; color: #44403c; margin: 0 0 0.75rem;">Prompt: &ldquo;When would you pick cache-aside over write-through, and how do you avoid thundering herds on cache expiration?&rdquo;</p>
-            <p style="font-size: 0.9rem; color: #166534; margin: 0 0 0.35rem;"><strong>Strengths identified:</strong> Correctly tied cache-aside to lazy population on read-heavy paths; mentioned TTL jitter and request coalescing.</p>
-            <p style="font-size: 0.9rem; color: #92400e; margin: 0;"><strong>What to improve:</strong> State stale-read behavior on invalidation failure and write-through latency trade-offs.</p>
+            <p style="font-size: 0.9rem; color: #166534; margin: 0 0 0.35rem;"><strong>Strengths identified:</strong> Correctly tied cache-aside to lazy population on read-heavy paths; mentioned TTL jitter and single-flight request coalescing.</p>
+            <p style="font-size: 0.9rem; color: #92400e; margin: 0;"><strong>Missing concepts &amp; what to improve:</strong> State stale-read recovery behavior when write-path invalidation fails and quantify write-through latency vs strong consistency needs. 5-section report unlocks: 01 Overall Performance, 02 Question Analysis, 03 Skill Gap Analysis, 04 Improvement Studio, 05 Personal Plan.</p>
           </section>
           <section style="margin-bottom: 2rem;">
             <h2 style="font-size: 1.5rem; font-weight: 800; color: #18181b; margin: 0 0 0.75rem;">All ${manifest.counts.trackCount} Engineering Tracks (${manifest.counts.moduleCount} Modules)</h2>
@@ -452,10 +452,10 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         <main>
           <section style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.5rem;">
             <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ea580c; margin: 0 0 0.4rem;">Sample report</p>
-            <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 0.5rem;">Preview the Feedback You Get After Answering (Sample score: 8.0 / 10)</h2>
+            <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 0.5rem;">Preview the Feedback You Get After Answering (Sample score: 82 / 100 · 3.3 / 4)</h2>
             <p style="font-size: 0.92rem; color: #44403c; margin: 0 0 0.5rem;"><strong>Prompt:</strong> &ldquo;When would you pick cache-aside over write-through, and how do you avoid thundering herds on cache expiration?&rdquo;</p>
             <p style="font-size: 0.9rem; color: #166534; margin: 0 0 0.3rem;"><strong>Strengths identified:</strong> Correctly tied cache-aside to lazy population on read-heavy paths; mentioned TTL jitter and single-flight coalescing.</p>
-            <p style="font-size: 0.9rem; color: #92400e; margin: 0;"><strong>What to improve:</strong> State stale-read behavior after writes and write-through latency trade-offs.</p>
+            <p style="font-size: 0.9rem; color: #92400e; margin: 0;"><strong>Missing concepts &amp; what to improve:</strong> State stale-read recovery behavior after write invalidation failure and write-through latency trade-offs. 5-section report unlocks: 01 Overall Performance, 02 Question Analysis, 03 Skill Gap Analysis, 04 Improvement Studio, 05 Personal Plan.</p>
           </section>
           <article style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.5rem;">
             <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Do Online AI Mock Interviews Work on PrepSpaces?</h2>
