@@ -114,6 +114,12 @@ async function run() {
         prog === expectedCounter && totalSec > 0 && totalSec <= 60,
         `${label}: counter='${prog}' == '${expectedCounter}', 60s timer='${timerTxt}' (${totalSec}s <= 60s)`
       );
+      const lockedEarlyDisabled = await page.locator('[data-testid="submit-answer-btn"]').isDisabled();
+      const lockedMsg = ((await page.locator('[data-testid="min-response-lock-notice"]').textContent().catch(() => "")) || "").trim();
+      assert(
+        lockedEarlyDisabled && lockedMsg.includes("Please spend at least 30 seconds answering this question before submitting."),
+        `${label}: submit button locked with exact 30s message while <30s elapsed`
+      );
       if (label !== "Expert") {
         // Test End button directly on Q1 for Beginner, Intermediate, Advanced!
         await page.getByRole("button", { name: /^End$/i }).click();
@@ -122,11 +128,49 @@ async function run() {
       }
     }
 
-    // Now on Expert (Q1 / 8), test ALL active interview buttons interactively!
-    // 1. Empty Submit/Next shows validation alert & stays on Q1
-    await page.getByRole("button", { name: /Submit Answer & Next Question/i }).click();
+    // Now on Expert (Q1 / 8), test ALL active interview buttons + 30s lock/anti-bypass!
+    const ta = page.locator("textarea").first();
+    await ta.fill("Attempting early bypass answer before 30 seconds.");
+    const stillDisabledWithAnswer = await page.locator('[data-testid="submit-answer-btn"]').isDisabled();
+    assert(stillDisabledWithAnswer, "Submit button stays disabled before 30s even when valid answer is typed");
+
+    // Verify anti-bypass: forcing button enabled & tampering sessionStorage is still blocked by JS/backend (<30s)
+    await page.evaluate(() => {
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && k.startsWith("prepspaces_q_start_")) {
+          sessionStorage.setItem(k, String(Date.now() - 35000));
+        }
+      }
+      const btn = document.querySelector('[data-testid="submit-answer-btn"]');
+      if (btn) btn.disabled = false;
+    });
+    await page.locator('[data-testid="submit-answer-btn"]').click();
+    await page.waitForTimeout(800);
+    const progAfterBypassAttempt = ((await page.locator('[data-testid="active-question-progress"]').textContent()) || "").trim();
+    assert(
+      progAfterBypassAttempt.includes("Q1 / 8"),
+      `Bypass attempt before 30s blocked cleanly without advancing (stayed on '${progAfterBypassAttempt}')`
+    );
+
+    // Wait for real 30-second countdown to complete on Q1 -> verify button unlocks automatically
+    await ta.fill("");
+    await page.waitForFunction(
+      () => {
+        const btn = document.querySelector('[data-testid="submit-answer-btn"]');
+        const lockEl = document.querySelector('[data-testid="min-response-lock-notice"]');
+        return Boolean(btn && !btn.disabled && !lockEl);
+      },
+      null,
+      { timeout: 38000 }
+    );
+    const lockNoticeGone = !(await page.locator('[data-testid="min-response-lock-notice"]').isVisible().catch(() => false));
+    assert(lockNoticeGone, "Submit button enabled automatically and 30s lock notice cleared once 30 seconds elapsed");
+
+    // 1. After 30s unlock, empty Submit/Next shows validation alert & stays on Q1
+    await page.locator('[data-testid="submit-answer-btn"]').click();
     const alertVisible = await page.locator('[role="alert"]').isVisible();
-    assert(alertVisible, "Empty Next click shows validation alert instead of failing silently");
+    assert(alertVisible, "Empty Next click after 30s shows validation alert instead of failing silently");
 
     // 2. Listen to Question / Stop Audio button
     const listenBtn = page.getByRole("button", { name: /Listen to Question|Stop Audio/i }).first();
@@ -134,18 +178,31 @@ async function run() {
     await page.waitForTimeout(250);
     assert(true, "Listen to Question button clicked cleanly without error");
 
-    // 3. Type text -> Clear button -> Refill -> Next advances Q1 -> Q2 -> Q3 -> Milestone -> Keep Going (+5 questions) -> Q4 / 8 -> End -> Report!
-    const ta = page.locator("textarea").first();
+    // 3. Type text -> Clear button -> Refill -> Next advances Q1 -> Q2 -> Q3 (each resets 30s lock!) -> Milestone -> Keep Going (+5) -> Q4 / 8
     await ta.fill("Testing clear button");
     await page.getByRole("button", { name: /^Clear$/i }).click();
     assert((await ta.inputValue()) === "", "Clear button cleared written answer cleanly");
 
     for (let q = 1; q <= 3; q++) {
+      if (q > 1) {
+        const resetLocked = await page.locator('[data-testid="submit-answer-btn"]').isDisabled();
+        const resetNotice = await page.locator('[data-testid="min-response-lock-notice"]').isVisible().catch(() => false);
+        assert(resetLocked && resetNotice, `Q${q}: 30s minimum countdown reset immediately when question appeared`);
+        await page.waitForFunction(
+          () => {
+            const btn = document.querySelector('[data-testid="submit-answer-btn"]');
+            const lockEl = document.querySelector('[data-testid="min-response-lock-notice"]');
+            return Boolean(btn && !btn.disabled && !lockEl);
+          },
+          null,
+          { timeout: 38000 }
+        );
+      }
       const prevProg = ((await page.locator('[data-testid="active-question-progress"]').textContent()) || "").trim();
       await ta.fill(
         `For question ${q}, vector indexing, BM25 term frequency saturation, caching, latency bounds, and edge-case failure isolation preserve reliability.`
       );
-      await page.getByRole("button", { name: /Submit|Complete 3-Question Sprint/i }).first().click();
+      await page.locator('[data-testid="submit-answer-btn"]').click();
       await page.waitForFunction(
         (oldP) => {
           if (document.body.innerText.includes("3-Question Sprint Complete")) return true;
@@ -165,7 +222,8 @@ async function run() {
     await keepBtn.click();
     await page.locator('[data-testid="active-question-progress"]').waitFor({ timeout: 15000 });
     const q4Prog = ((await page.locator('[data-testid="active-question-progress"]').textContent()) || "").trim();
-    assert(q4Prog.includes("Q4 / 8"), `Keep Going unlocked Q4 / 8 cleanly (got '${q4Prog}')`);
+    const q4Locked = await page.locator('[data-testid="submit-answer-btn"]').isDisabled();
+    assert(q4Prog.includes("Q4 / 8") && q4Locked, `Keep Going unlocked Q4 / 8 with fresh 30s lock cleanly (got '${q4Prog}')`);
 
     // End button works mid-Keep-Going (Q4) and navigates cleanly to results with partial Q1..Q3 saved
     await page.getByRole("button", { name: /^End$/i }).click();
@@ -173,7 +231,7 @@ async function run() {
     await page.locator("#section-01-overview").waitFor({ timeout: 15000 });
     assert(page.url().includes("/interview/results"), "End button after Keep Going saved report & loaded 5-section results");
 
-    // Test compulsory 60s expiration: expire Q1 deadline via sessionStorage, reload, verify auto-lock advances Q1->Q2 cleanly as timed_out
+    // Test compulsory real 60s expiration on fresh session (without bypassing 30s backend clock)
     await page.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });
     const utBtn = page.getByRole("button", { name: /Use text instead/i });
     await utBtn.waitFor({ state: "visible", timeout: 15000 });
@@ -186,59 +244,25 @@ async function run() {
     );
     await utBtn.click();
     await page.locator('[data-testid="active-question-progress"]').waitFor({ timeout: 15000 });
-    // Submit Q1 first so session enters ACTIVE resumable state with Q2 active, then expire Q2's 60s deadline
-    await page.locator("textarea").first().fill("Embeddings and vector retrieval preserve semantic recall across distributed LLM pipelines.");
-    await page.getByRole("button", { name: /Submit Answer & Next Question/i }).click();
     await page.waitForFunction(
       () => (document.querySelector('[data-testid="active-question-progress"]')?.textContent || "").includes("Q2 /"),
-      { timeout: 15000 }
+      null,
+      { timeout: 68000 }
     );
-    await page.evaluate(() => {
-      for (let i = 0; i < sessionStorage.length; i++) {
-        const k = sessionStorage.key(i);
-        if (k && k.startsWith("prepspaces_q_exp_") && k.includes("_1_")) {
-          sessionStorage.setItem(k, String(Date.now() - 2000));
-        }
-      }
-    });
-    await page.reload({ waitUntil: "domcontentloaded" });
-    try {
-      const resumeBtn = page.getByRole("button", { name: /^Resume Session$/i });
-      await resumeBtn.waitFor({ state: "visible", timeout: 10000 });
-      await resumeBtn.click();
-    } catch (re) {
-      const reloadDbg = await page.evaluate(() => ({
-        url: window.location.href,
-        lsId: localStorage.getItem("prepwise_interview_session_id"),
-        text: document.body.innerText.slice(0, 400),
-      }));
-      console.error("[RELOAD DBG]", JSON.stringify(reloadDbg));
-      throw re;
-    }
-    try {
-      await page.waitForFunction(
-        () => (document.querySelector('[data-testid="active-question-progress"]')?.textContent || "").includes("Q3 /"),
-        { timeout: 15000 }
-      );
-    } catch (e) {
-      const dbg = await page.evaluate(() => ({
-        url: window.location.href,
-        prog: document.querySelector('[data-testid="active-question-progress"]')?.textContent,
-        timer: document.querySelector("header")?.textContent?.match(/\d{2}:\d{2}/)?.[0],
-        ssKeys: Object.keys(sessionStorage).map((k) => [k, sessionStorage.getItem(k)]),
-        bodySample: document.body.innerText.slice(0, 300),
-      }));
-      console.error("[60s TIMEOUT DEBUG]", JSON.stringify(dbg));
-      throw e;
-    }
-    assert(true, "Compulsory 60s timer expiration auto-locks expired question and advances Q2 -> Q3 cleanly without resetting timer");
+    assert(true, "Compulsory 60s timer expiration auto-locks expired question and advances Q1 -> Q2 cleanly as timed_out");
     await page.getByRole("button", { name: /^End$/i }).click();
     await page.waitForURL("**/interview/results**", { timeout: 15000 });
 
-    // Test Voice Mode media controls (Start Voice -> Include Cam -> Mute -> Cam Off -> Use text -> End)
+    // Test Live Voice Mode 30s lock consistency & media controls
     await page.goto(`${FRONTEND_URL}/interview?courseId=ai-engineering&moduleId=all`, { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: /Allow Mic & Start Interview/i }).click();
     await page.locator('[data-testid="active-question-progress"]').waitFor({ timeout: 15000 });
+    const liveLocked = await page.locator('[data-testid="submit-answer-btn"]').isDisabled();
+    const liveLockMsg = ((await page.locator('[data-testid="min-response-lock-notice"]').textContent().catch(() => "")) || "").trim();
+    assert(
+      liveLocked && liveLockMsg.includes("Please spend at least 30 seconds answering this question before submitting."),
+      "Live interview mode enforces identical 30s disabled lock & countdown message"
+    );
     const useTextSwitch = page.getByRole("button", { name: /^Use text$/i });
     await useTextSwitch.click();
     await page.getByRole("button", { name: /^End$/i }).click();

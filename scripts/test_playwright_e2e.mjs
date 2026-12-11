@@ -105,7 +105,16 @@ async function runPlaywrightE2E() {
     const echoQuestionText = (await echoPage.locator('[data-testid="active-question-text"]').textContent()) || "";
     const echoTextarea = echoPage.locator("textarea").first();
     await echoTextarea.fill(echoQuestionText);
-    await echoPage.getByRole("button", { name: /Submit Q1 & View Feedback Preview/i }).click();
+    await echoPage.waitForFunction(
+      () => {
+        const b = document.querySelector('[data-testid="submit-answer-btn"]');
+        const lockEl = document.querySelector('[data-testid="min-response-lock-notice"]');
+        return Boolean(b && !b.disabled && !lockEl);
+      },
+      null,
+      { timeout: 38000 }
+    );
+    await echoPage.locator('[data-testid="submit-answer-btn"]').click();
 
     await echoPage.locator('[data-testid="q1-feedback-preview"]').waitFor({ timeout: 15000 });
     const echoRatingText = (await echoPage.locator('[data-testid="q1-preview-rating"]').textContent()) || "";
@@ -144,7 +153,16 @@ async function runPlaywrightE2E() {
     ).slice(0, 6);
     const q1Answer = `When designing reliable systems around ${q1Nouns.join(", ")}, engineers balance model accuracy, latency budgets, memory cache locality, attention representations, vector indexing, replication trade-offs, and strict failure handling across production workloads.`;
     await page.locator("textarea").first().fill(q1Answer);
-    await page.getByRole("button", { name: /Submit Q1 & View Feedback Preview/i }).click();
+    await page.waitForFunction(
+      () => {
+        const b = document.querySelector('[data-testid="submit-answer-btn"]');
+        const lockEl = document.querySelector('[data-testid="min-response-lock-notice"]');
+        return Boolean(b && !b.disabled && !lockEl);
+      },
+      null,
+      { timeout: 38000 }
+    );
+    await page.locator('[data-testid="submit-answer-btn"]').click();
 
     await page.locator('[data-testid="q1-feedback-preview"]').waitFor({ timeout: 15000 });
     const q1RatingText = (await page.locator('[data-testid="q1-preview-rating"]').textContent()) || "";
@@ -215,7 +233,16 @@ async function runPlaywrightE2E() {
       await textarea.waitFor({ timeout: 10000 });
       await textarea.fill(answerToType);
 
-      const submitBtn = page.locator("aside button", { hasText: /Submit|Evaluating/i }).first();
+      await page.waitForFunction(
+        () => {
+          const b = document.querySelector('[data-testid="submit-answer-btn"]');
+          const lockEl = document.querySelector('[data-testid="min-response-lock-notice"]');
+          return Boolean(b && !b.disabled && !lockEl);
+        },
+        null,
+        { timeout: 38000 }
+      );
+      const submitBtn = page.locator('[data-testid="submit-answer-btn"]');
       await submitBtn.click();
 
       await page.waitForFunction(

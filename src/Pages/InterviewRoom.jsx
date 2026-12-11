@@ -47,6 +47,7 @@ import {
   EXPERIENCE_LEVELS,
   DIFFICULTY_LEVELS,
   QUESTION_TIME_LIMIT_SECONDS,
+  QUESTION_MIN_RESPONSE_SECONDS,
   getCourseById,
   getModuleById,
   getRolesForConfig,
@@ -262,6 +263,7 @@ function buildInterviewReport(answers = [], trackName = "AI Engineering & Genera
 const DEFAULT_SESSION_QUESTIONS = 3; // Default 3-question sprint (3 min) with "Keep going" option
 const DEFAULT_SESSION_DURATION_SECONDS = 180;
 const QUESTION_WINDOW_SECONDS = QUESTION_TIME_LIMIT_SECONDS || 60;
+const MIN_RESPONSE_SECONDS = QUESTION_MIN_RESPONSE_SECONDS || 30;
 const MAX_QUESTIONS = 8;
 
 function normalizeClientSessionWithBlueprint(serverSess, fallbackExperience = "mid", previousQuestions = []) {
@@ -344,6 +346,7 @@ function normalizeClientSessionWithBlueprint(serverSess, fallbackExperience = "m
     maxQuestions: effectiveMax,
     difficultyDistribution: serverSess.difficultyDistribution || bp.difficultyDistribution,
     questionTimeLimitSec: serverSess.questionTimeLimitSec || QUESTION_WINDOW_SECONDS,
+    questionMinResponseSec: serverSess.questionMinResponseSec || MIN_RESPONSE_SECONDS,
     plannedDurationSeconds: serverSess.plannedDurationSeconds || bp.durationSeconds,
     timerDurationSeconds: hasServerLevelMeta
       ? serverSess.timerDurationSeconds || serverSess.durationSeconds || effectiveMax * QUESTION_WINDOW_SECONDS
@@ -742,11 +745,14 @@ function InterviewRoomInner() {
     [selectedModuleObj]
   );
 
-  // Compulsory 60-second per-question timer state + duplicate submission/timeout guards
+  // Compulsory 60-second per-question timer + mandatory 30-second minimum response time lock
   const [timeRemaining, setTimeRemaining] = useState(QUESTION_WINDOW_SECONDS);
+  const [minSubmitRemaining, setMinSubmitRemaining] = useState(MIN_RESPONSE_SECONDS);
   const [submitValidationNotice, setSubmitValidationNotice] = useState("");
   const [lockedQuestionKey, setLockedQuestionKey] = useState(null);
   const questionDeadlineRef = useRef(null);
+  const questionStartRef = useRef(null);
+  const submitBtnRef = useRef(null);
   const timeoutHandledForQuestionRef = useRef(new Set());
   const submissionKeyByQuestionRef = useRef(new Map());
   const handleSubmitAnswerRef = useRef(null);
@@ -3046,6 +3052,17 @@ function InterviewRoomInner() {
           } catch {}
         }
       }
+      if (questionStartRef.current) {
+        const nextStart = questionStartRef.current + pausedDuration;
+        questionStartRef.current = nextStart;
+        if (session?.id) {
+          const qIdx = session.currentQuestionIndex || 0;
+          const qId = currentQuestion?.id || qIdx;
+          try {
+            sessionStorage.setItem(`prepspaces_q_start_${session.id}_${qIdx}_${qId}`, String(nextStart));
+          } catch {}
+        }
+      }
     }
     pauseStartTimeRef.current = null;
     isExitWarningOpenRef.current = false;
@@ -3320,30 +3337,48 @@ function InterviewRoomInner() {
      * Automatically locks input and submits/records `timed_out` at 00:00
   ========================================================= */
   const initQuestionDeadline = useCallback((sessId, qIdx, qId, explicitDeadlineMs = null) => {
+    const now = Date.now();
     if (!sessId) {
-      const d = Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+      const d = now + QUESTION_WINDOW_SECONDS * 1000;
       questionDeadlineRef.current = d;
+      questionStartRef.current = now;
       setTimeRemaining(QUESTION_WINDOW_SECONDS);
+      setMinSubmitRemaining(MIN_RESPONSE_SECONDS);
       return d;
     }
     const qKey = `prepspaces_q_exp_${sessId}_${qIdx}_${qId ?? qIdx}`;
+    const startKey = `prepspaces_q_start_${sessId}_${qIdx}_${qId ?? qIdx}`;
     let deadline = null;
+    let qStart = null;
     try {
-      const stored = Number(sessionStorage.getItem(qKey));
-      if (stored && Number.isFinite(stored)) deadline = stored;
+      const storedExp = Number(sessionStorage.getItem(qKey));
+      if (storedExp && Number.isFinite(storedExp)) deadline = storedExp;
+      const storedStart = Number(sessionStorage.getItem(startKey));
+      if (storedStart && Number.isFinite(storedStart) && storedStart <= now) qStart = storedStart;
     } catch {}
     if (!deadline) {
       deadline =
-        explicitDeadlineMs && Number.isFinite(Number(explicitDeadlineMs)) && explicitDeadlineMs <= Date.now() + QUESTION_WINDOW_SECONDS * 1000 + 2000
+        explicitDeadlineMs && Number.isFinite(Number(explicitDeadlineMs)) && explicitDeadlineMs <= now + QUESTION_WINDOW_SECONDS * 1000 + 2000
           ? Number(explicitDeadlineMs)
-          : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+          : now + QUESTION_WINDOW_SECONDS * 1000;
       try {
         sessionStorage.setItem(qKey, String(deadline));
       } catch {}
     }
+    const minConsistentStart = deadline - QUESTION_WINDOW_SECONDS * 1000;
+    if (!qStart || qStart < minConsistentStart) {
+      qStart = Math.max(now, minConsistentStart);
+      if (qStart > now) qStart = now;
+      try {
+        sessionStorage.setItem(startKey, String(qStart));
+      } catch {}
+    }
     questionDeadlineRef.current = deadline;
-    const rem = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    questionStartRef.current = qStart;
+    const rem = Math.max(0, Math.ceil((deadline - now) / 1000));
+    const minRem = rem <= 0 ? 0 : Math.max(0, Math.ceil((qStart + MIN_RESPONSE_SECONDS * 1000 - now) / 1000));
     setTimeRemaining(rem);
+    setMinSubmitRemaining(minRem);
     if (rem > 0) setLockedQuestionKey(null);
     return deadline;
   }, []);
@@ -3355,29 +3390,50 @@ function InterviewRoomInner() {
     const qId = currentQuestion.id || qIdx;
     const timerKey = `${session.id}::${qIdx}::${qId}`;
     const qKey = `prepspaces_q_exp_${session.id}_${qIdx}_${qId}`;
+    const startKey = `prepspaces_q_start_${session.id}_${qIdx}_${qId}`;
+    const mountNow = Date.now();
 
     let deadline = null;
+    let qStart = null;
     try {
       const stored = Number(sessionStorage.getItem(qKey));
       if (stored && Number.isFinite(stored)) deadline = stored;
+      const storedStart = Number(sessionStorage.getItem(startKey));
+      if (storedStart && Number.isFinite(storedStart) && storedStart <= mountNow) qStart = storedStart;
     } catch {}
     if (!deadline) {
       const qExp = currentQuestion.questionExpiresAt || session.questionExpiresAt;
       deadline =
-        qExp && Number.isFinite(Number(qExp)) && qExp <= Date.now() + QUESTION_WINDOW_SECONDS * 1000 + 2000
+        qExp && Number.isFinite(Number(qExp)) && qExp <= mountNow + QUESTION_WINDOW_SECONDS * 1000 + 2000
           ? Number(qExp)
-          : Date.now() + QUESTION_WINDOW_SECONDS * 1000;
+          : mountNow + QUESTION_WINDOW_SECONDS * 1000;
       try {
         sessionStorage.setItem(qKey, String(deadline));
       } catch {}
     }
+    const minConsistentStart = deadline - QUESTION_WINDOW_SECONDS * 1000;
+    if (!qStart || qStart < minConsistentStart) {
+      qStart = mountNow;
+      try {
+        sessionStorage.setItem(startKey, String(qStart));
+      } catch {}
+    }
     questionDeadlineRef.current = deadline;
+    questionStartRef.current = qStart;
 
     const tick = () => {
       if (isInterviewPaused) return;
+      const now = Date.now();
       const activeDeadline = questionDeadlineRef.current || deadline;
-      const remaining = Math.max(0, Math.ceil((activeDeadline - Date.now()) / 1000));
+      const activeStart = questionStartRef.current || qStart;
+      const remaining = Math.max(0, Math.ceil((activeDeadline - now) / 1000));
+      const minRemaining =
+        remaining <= 0 ? 0 : Math.max(0, Math.ceil((activeStart + MIN_RESPONSE_SECONDS * 1000 - now) / 1000));
       setTimeRemaining(remaining);
+      setMinSubmitRemaining(minRemaining);
+      if (submitBtnRef.current && minRemaining > 0) {
+        submitBtnRef.current.disabled = true;
+      }
 
       if (remaining <= 0) {
         setLockedQuestionKey(timerKey);
@@ -3387,7 +3443,7 @@ function InterviewRoomInner() {
     };
 
     tick();
-    const interval = setInterval(tick, 1000);
+    const interval = setInterval(tick, 500);
 
     return () => {
       clearInterval(interval);
@@ -3740,6 +3796,13 @@ function InterviewRoomInner() {
     if (!session || !currentQuestion || isEndingRef.current || isSubmittingAnswer) return;
     const currentQKey = `${session.id}::${session.currentQuestionIndex || 0}::${currentQuestion.id || (session.currentQuestionIndex || 0)}`;
     if (!timedOutAuto && (lockedQuestionKey === currentQKey || timeRemaining <= 0)) return;
+    if (!timedOutAuto && minSubmitRemaining > 0) {
+      if (submitBtnRef.current) {
+        submitBtnRef.current.disabled = true;
+      }
+      setSubmitValidationNotice("Please spend at least 30 seconds answering this question before submitting.");
+      return;
+    }
     // Keep mobile speech synthesis unlocked synchronously across question transitions
     unlockSpeechAndAudio();
 
@@ -3891,7 +3954,13 @@ function InterviewRoomInner() {
       currentIdx + 1 === DEFAULT_SESSION_QUESTIONS &&
       maxQuestions === DEFAULT_SESSION_QUESTIONS &&
       levelTotalQuestions > DEFAULT_SESSION_QUESTIONS;
-    const shouldAwaitBackend = isGuestQ1Preview || canCheckFollowUp || !isFinalQuestion || isSprintBoundary;
+    const shouldAwaitBackend = Boolean(
+      (session.id && !String(session.id).startsWith("local_")) ||
+        isGuestQ1Preview ||
+        canCheckFollowUp ||
+        !isFinalQuestion ||
+        isSprintBoundary
+    );
     const awaitTimeoutMs = 15000;
 
     const syncAnswerWithCoordinator = async () => {
@@ -3938,6 +4007,15 @@ function InterviewRoomInner() {
 
         const data1 = await res1.json().catch(() => ({}));
 
+        if (res1.status === 400 && (data1.error === "MIN_RESPONSE_TIME_NOT_MET" || data1.error === "SKIP_NOT_ALLOWED")) {
+          return {
+            ...data1,
+            httpStatus: 400,
+            minTimeRejected: data1.error === "MIN_RESPONSE_TIME_NOT_MET",
+            skipRejected: data1.error === "SKIP_NOT_ALLOWED",
+          };
+        }
+
         if (res1.status === 202 && data1.fallbackPending) {
           setServiceCooldownNotice(
             data1.notificationMessage ||
@@ -3982,6 +4060,36 @@ function InterviewRoomInner() {
       } else {
         inFlightAnswerSyncsRef.current.push(syncPromise);
       }
+    }
+
+    if (syncData?.minTimeRejected || syncData?.skipRejected) {
+      answersRef.current = accumulatedAnswers.slice(0, -1);
+      submissionKeyByQuestionRef.current.delete(idempMapKey);
+      if (answerText) {
+        setTranscript(answerText);
+        finalTranscriptRef.current = answerText;
+      }
+      if (syncData.minTimeRejected) {
+        const remMin = Math.max(1, Number(syncData.remainingMinSeconds) || MIN_RESPONSE_SECONDS);
+        const repairedStart = Date.now() - Math.max(0, (MIN_RESPONSE_SECONDS - remMin) * 1000);
+        questionStartRef.current = repairedStart;
+        setMinSubmitRemaining(remMin);
+        if (session.id) {
+          try {
+            sessionStorage.setItem(
+              `prepspaces_q_start_${session.id}_${currentIdx}_${qToSubmit.id ?? currentIdx}`,
+              String(repairedStart)
+            );
+          } catch {}
+        }
+      }
+      setSubmitValidationNotice(
+        syncData.message ||
+          (syncData.minTimeRejected
+            ? "Please spend at least 30 seconds answering this question before submitting."
+            : "Please type or speak at least 3 words before submitting — questions cannot be skipped.")
+      );
+      return;
     }
 
     // Reconcile backend evaluation onto local newAnswer copy when returned in time
@@ -4269,9 +4377,11 @@ function InterviewRoomInner() {
     setInterimTranscript("");
     finalTranscriptRef.current = "";
     questionDeadlineRef.current = null;
+    questionStartRef.current = null;
     timeoutHandledForQuestionRef.current.clear();
     submissionKeyByQuestionRef.current.clear();
     setTimeRemaining(QUESTION_WINDOW_SECONDS);
+    setMinSubmitRemaining(MIN_RESPONSE_SECONDS);
     setSubmitValidationNotice("");
     setLockedQuestionKey(null);
     initLockRef.current = { key: "", ts: 0, promise: null };
@@ -5512,8 +5622,12 @@ function InterviewRoomInner() {
   const isQuestionLocked = Boolean(
     activeTab === "interview" && ((currentQuestionTimerKey && lockedQuestionKey === currentQuestionTimerKey) || timeRemaining <= 0)
   );
+  const isMinTimeLocked = Boolean(
+    activeTab === "interview" && currentQuestion && minSubmitRemaining > 0 && !isQuestionLocked
+  );
   const canManuallySubmit =
     !isQuestionLocked &&
+    !isMinTimeLocked &&
     (currentDraftWords >= 3 ||
       transcriptionFailureRef.current ||
       (micEnabledRef.current && Boolean(micError)));
@@ -6106,20 +6220,36 @@ function InterviewRoomInner() {
 
           {/* Action Bar (Pinned cleanly at bottom of Right Panel) */}
           <div className="shrink-0 border-t border-[#e7e3da] p-3.5 sm:p-4 bg-[#faf8f4]/95 backdrop-blur-md space-y-2">
-            {submitValidationNotice && (
+            {isMinTimeLocked ? (
+              <p
+                role="status"
+                data-testid="min-response-lock-notice"
+                className="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 flex items-center justify-center gap-2 flex-wrap"
+              >
+                <span>Please spend at least 30 seconds answering this question before submitting.</span>
+                <span
+                  data-testid="min-response-countdown"
+                  className="font-mono font-bold text-[#ea580c] tabular-nums"
+                >
+                  ({minSubmitRemaining}s)
+                </span>
+              </p>
+            ) : submitValidationNotice ? (
               <p
                 role="alert"
                 className="text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5"
               >
                 {submitValidationNotice}
               </p>
-            )}
+            ) : null}
             <button
+              ref={submitBtnRef}
               type="button"
+              data-testid="submit-answer-btn"
               onClick={() => handleSubmitAnswer({ timedOutAuto: false })}
-              disabled={!currentQuestion || isSubmittingAnswer || isQuestionLocked}
-              className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer ${
-                !canManuallySubmit ? "opacity-75" : ""
+              disabled={!currentQuestion || isSubmittingAnswer || isQuestionLocked || isMinTimeLocked}
+              className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
+                !canManuallySubmit && !isMinTimeLocked ? "opacity-75" : ""
               }`}
             >
               {isSubmittingAnswer ? (

@@ -14,6 +14,7 @@ import {
 } from "../backend/src/services/rateLimitAndKeyManager.js";
 import { fetchGroqWithFallback } from "../backend/src/services/groqClient.js";
 import { submitAnswer, endSession, createSession, startSession } from "../backend/src/services/interviewService.js";
+import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 
 function assert(cond, msg) {
   if (!cond) {
@@ -243,6 +244,7 @@ async function runIntegrationAndConcurrencyTests() {
 
   const flowSession = await createSession({ userId: "recovery_user", moduleId: "M01", env: envTest });
   await startSession(flowSession.id, envTest, { slotId: "slot_1", assignedKeyIndex: 1 });
+  await advanceMockQuestionElapsed(flowSession.id, envTest, 31000);
 
   // Q1 succeeds normally on Key 1 (standardized 0-4 rubric dimensions)
   const q1EvalFetch = async () =>
@@ -281,6 +283,7 @@ async function runIntegrationAndConcurrencyTests() {
   };
 
   // Phase 1: twoPhaseFallback=true -> returns notice BEFORE attempting Key 5, AND saves draft!
+  await advanceMockQuestionElapsed(flowSession.id, envTest, 31000);
   const q2Transcript = "Vectorization in NumPy operates over contiguous C arrays using SIMD instructions and avoids Python loop overhead.";
   const q2Phase1 = await submitAnswer({
     sessionId: flowSession.id,

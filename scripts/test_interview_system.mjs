@@ -11,6 +11,7 @@
  */
 
 import app from "../backend/src/index.js";
+import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 
 let totalTests = 0;
 let passedTests = 0;
@@ -167,9 +168,25 @@ async function runInterviewApiTests() {
     assert("Violation was recorded", data.violationsCount >= 1);
   }
 
-  // 5. Submit Answer & Evaluation
+  // 5. Submit Answer & Evaluation (verify 30s min lock first, then unlock at 31s)
   console.log("\n5. Testing Submit Answer & Rubric Evaluation (POST /api/interviews/:id/answers)...");
   {
+    const earlyRes = await app.request(
+      `/api/interviews/${sessionId}/answers`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId: firstQuestionId,
+          transcript: "Attempting early answer submission before 30 seconds elapsed.",
+        }),
+      },
+      mockEnv
+    );
+    const earlyJson = await earlyRes.json();
+    assert("Submit answer <30s blocked with HTTP 400 MIN_RESPONSE_TIME_NOT_MET", earlyRes.status === 400 && earlyJson.error === "MIN_RESPONSE_TIME_NOT_MET");
+
+    await advanceMockQuestionElapsed(sessionId, mockEnv, 31000);
     const res = await app.request(
       `/api/interviews/${sessionId}/answers`,
       {
@@ -280,6 +297,7 @@ async function runInterviewApiTests() {
     assert("Guest trial marks session.isGuest === true", gData.session?.isGuest === true);
     assert("Guest trial respects maxQuestions=3 & level=senior", gData.session?.maxQuestions === 3 && gData.session?.level === "senior");
 
+    await advanceMockQuestionElapsed(gData.session.id, mockEnv, 31000);
     const gAns1 = await app.request(
       `/api/interviews/${gData.session.id}/answers`,
       {

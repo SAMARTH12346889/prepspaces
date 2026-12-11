@@ -849,6 +849,19 @@ interviewRouter.post("/:id/answers", async (c) => {
       return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
     }
 
+    if (result.minTimeRejected) {
+      return c.json(
+        {
+          success: false,
+          error: result.error || "MIN_RESPONSE_TIME_NOT_MET",
+          message: result.message || "Please spend at least 30 seconds answering this question before submitting.",
+          remainingMinSeconds: result.remainingMinSeconds,
+          minResponseTimeSeconds: result.minResponseTimeSeconds || 30,
+        },
+        400
+      );
+    }
+
     if (result.skipRejected) {
       return c.json(
         {

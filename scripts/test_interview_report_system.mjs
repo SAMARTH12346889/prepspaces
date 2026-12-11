@@ -52,6 +52,7 @@ import {
   endSession,
 } from "../backend/src/services/interviewService.js";
 import { CentralizedRateLimitAndQueueManager } from "../backend/src/services/rateLimitAndKeyManager.js";
+import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 
 let passed = 0;
 let failed = 0;
@@ -313,6 +314,7 @@ const sess429 = await createSession({
   env: env429NoAi,
 });
 await startSession(sess429.id, env429NoAi, { assignedKeyIndex: 1 });
+await advanceMockQuestionElapsed(sess429.id, env429NoAi, 31000);
 const evalOkFetch = async () =>
   new Response(
     JSON.stringify({
@@ -464,6 +466,7 @@ const sessFallback = await createSession({
   moduleId: "rag-systems",
   env: envWithWorkersAi,
 });
+await advanceMockQuestionElapsed(sessFallback.id, envWithWorkersAi, 31000);
 await submitAnswer({
   sessionId: sessFallback.id,
   questionId: sessFallback.questions[0].id,
@@ -507,6 +510,7 @@ const sessBothFail = await createSession({
   moduleId: "all",
   env: envBothFail,
 });
+await advanceMockQuestionElapsed(sessBothFail.id, envBothFail, 31000);
 await submitAnswer({
   sessionId: sessBothFail.id,
   questionId: sessBothFail.questions[0].id,
@@ -578,6 +582,7 @@ const createRes = await hApp.request("/api/interviews", {
 });
 const created = await createRes.json();
 const aliceSessionId = created.session.id;
+await advanceMockQuestionElapsed(aliceSessionId, instrumentedEnv, 31000);
 
 // Submit Q1 answer
 await hApp.request(`/api/interviews/${aliceSessionId}/answers`, {
@@ -1119,6 +1124,7 @@ const gActiveStart = await app.request(
 );
 assert(gActiveStart.status === 200, "Guest A started interview session without pre-login wall");
 
+await advanceMockQuestionElapsed(gActiveId, migEnv, 31000);
 await app.request(
   `/api/interviews/${gActiveId}/answers`,
   {
@@ -1145,6 +1151,7 @@ const gCompRes = await app.request(
 );
 const gCompJson = await gCompRes.json();
 const gCompId = gCompJson.session.id;
+await advanceMockQuestionElapsed(gCompId, migEnv, 31000);
 await app.request(
   `/api/interviews/${gCompId}/answers`,
   {
@@ -1256,6 +1263,7 @@ const fuSession = await createSession({
   env: fuEnv,
 });
 await startSession(fuSession.id, fuEnv);
+await advanceMockQuestionElapsed(fuSession.id, fuEnv, 31000);
 const fuRootQ1 = fuSession.questions[0];
 const fuSlot2OriginalDiff = fuSession.questions[1]?.difficulty;
 const fuRootQ3 = fuSession.questions[2];
@@ -1280,6 +1288,7 @@ assert(
 );
 
 // Answering slotted follow-up evaluates independently, prevents follow-up loops, and advances to Q3!
+await advanceMockQuestionElapsed(fuSession.id, fuEnv, 31000);
 const step2Advance = await submitAnswer({
   sessionId: fuSession.id,
   questionId: step1FollowUp.nextQuestion.id,
@@ -1299,6 +1308,7 @@ assert(
 );
 
 // Low timer (<15s) skips follow-up cleanly even for partial answers while preserving slot difficulty
+await advanceMockQuestionElapsed(fuSession.id, fuEnv, 31000);
 const step3LowTimer = await submitAnswer({
   sessionId: fuSession.id,
   questionId: step2Advance.nextQuestion.id,

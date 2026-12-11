@@ -10,6 +10,7 @@
  */
 
 import app from "../backend/src/index.js";
+import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 import {
   PREPSPACES_COURSES,
   TECHNICAL_CATEGORIES,
@@ -201,6 +202,7 @@ async function runTests() {
     // Answer Q1 + End session verify report compatibility
     const startRes = await app.request(`/api/interviews/${compSess.session.id}/start`, { method: "POST" }, mockEnv);
     assert("Company session starts cleanly (200)", startRes.status === 200);
+    await advanceMockQuestionElapsed(compSess.session.id, mockEnv, 31000);
 
     const ansRes = await app.request(
       `/api/interviews/${compSess.session.id}/answers`,

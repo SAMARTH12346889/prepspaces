@@ -22,6 +22,7 @@ import {
   allocateInterviewQuestions,
   generateDynamicFollowUp,
 } from "../src/services/questionBankService.js";
+import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 
 let passed = 0;
 let failed = 0;
@@ -255,6 +256,7 @@ async function run() {
   const observedHttpQuestions = [customData.session.questions[0].questionText];
 
   for (let i = 0; i < 4; i++) {
+    await advanceMockQuestionElapsed(customId, assetsEnvNoKeys, 31000);
     const sesRes = await app.request(`/api/interviews/${customId}`, {
       method: "GET",
       headers: { Authorization: `Bearer ${authToken}` },
@@ -325,6 +327,7 @@ async function run() {
     env: assetsEnvNoKeys,
   });
   // Complete Q1 so session history stores asked fingerprints/texts on end or answer
+  await advanceMockQuestionElapsed(s1Res.id, assetsEnvNoKeys, 31000);
   await submitAnswer({
     sessionId: s1Res.id,
     questionId: s1Res.questions[0].id,
@@ -431,6 +434,7 @@ async function run() {
   );
 
   // Submit detailed technical answer triggering follow-up or next adaptive Groq question
+  await advanceMockQuestionElapsed(groqSessionRes.id, groqEnv, 31000);
   const turn2Res = await submitAnswer({
     sessionId: groqSessionRes.id,
     questionId: groqSessionRes.questions[0].id,
@@ -577,6 +581,7 @@ async function run() {
         resilientSession.questions[0].generationSource === "course-dynamic-fallback"
     );
 
+    await advanceMockQuestionElapsed(resilientSession.id, groqEnv, 31000);
     const turnRes = await submitAnswer({
       sessionId: resilientSession.id,
       questionId: resilientSession.questions[0].id,

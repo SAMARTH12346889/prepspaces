@@ -27,6 +27,7 @@ import {
   getExperienceBlueprint,
   mapDifficultyToTier,
   QUESTION_TIME_LIMIT_SECONDS,
+  QUESTION_MIN_RESPONSE_SECONDS,
   DEFAULT_SPRINT_QUESTIONS,
   MAX_LEVEL_QUESTIONS,
   toLegacyLevel,
@@ -1351,6 +1352,7 @@ export async function createSession({
     timerDurationSeconds: resolvedDurationSeconds,
     plannedDurationSeconds,
     questionTimeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+    questionMinResponseSec: QUESTION_MIN_RESPONSE_SECONDS,
     questionStartedAt: null,
     questionExpiresAt: null,
     currentQuestionIndex: 0,
@@ -1565,6 +1567,37 @@ export async function submitAnswer({
     };
   }
 
+  // Server-authoritative mandatory minimum 30-second response time per question (prevents API/timer/refresh bypasses)
+  const minResponseSec = Number(session.questionMinResponseSec || QUESTION_MIN_RESPONSE_SECONDS);
+  const minResponseMs = minResponseSec * 1000;
+  const serverPresentedAt = Number(
+    isFollowUp
+      ? session.activeFollowUp?.presentedAt || session.questionStartedAt || 0
+      : matchedSlotQ?.presentedAt ||
+          currentQ?.presentedAt ||
+          (currentIdx === (session.currentQuestionIndex || 0) ? session.questionStartedAt : 0) ||
+          0
+  );
+  const isSessionStarted = session.status !== "PENDING" && Boolean(session.startedAt || session.questionStartedAt);
+  const isFutureQuestionAttempt = !isFollowUp && currentIdx > (session.currentQuestionIndex || 0);
+  const elapsedSincePresentedMs = serverPresentedAt > 0 ? Math.max(0, Date.now() - serverPresentedAt) : 0;
+
+  if (!isSessionStarted || isFutureQuestionAttempt || !serverPresentedAt || elapsedSincePresentedMs < minResponseMs) {
+    const remainingMinSeconds =
+      serverPresentedAt > 0
+        ? Math.max(1, Math.ceil((minResponseMs - elapsedSincePresentedMs) / 1000))
+        : minResponseSec;
+    return {
+      minTimeRejected: true,
+      error: "MIN_RESPONSE_TIME_NOT_MET",
+      message: "Please spend at least 30 seconds answering this question before submitting.",
+      remainingMinSeconds,
+      minResponseTimeSeconds: minResponseSec,
+      elapsedSeconds: serverPresentedAt > 0 ? Math.floor(elapsedSincePresentedMs / 1000) : 0,
+      session,
+    };
+  }
+
   const submittedWords = String(transcript || "").trim().split(/\s+/).filter(Boolean);
   if (
     !timedOut &&
@@ -1647,6 +1680,11 @@ export async function submitAnswer({
 
   delete session.pendingDraft;
 
+  const effectiveDurationMs =
+    serverPresentedAt > 0
+      ? Math.max(Number(durationMs) || 0, elapsedSincePresentedMs)
+      : Number(durationMs) || 45000;
+
   const answerRecord = {
     questionId: targetQId,
     ...(resolvedParentQuestionId ? { parentQuestionId: resolvedParentQuestionId, parentQuestionNumber: currentQ.parentQuestionNumber || null, isFollowUp: true, isSlottedFollowUp, followUpQuestionText: resolvedFollowUpText || (isSlottedFollowUp ? evalQuestionObj.questionText : null) } : {}),
@@ -1662,7 +1700,7 @@ export async function submitAnswer({
     context: currentQ.context,
     transcript: transcript || "",
     inputMode,
-    durationMs,
+    durationMs: effectiveDurationMs,
     submittedAt: Date.now(),
     rating_0_4: evaluation.rating_0_4 ?? null,
     rating_label: evaluation.rating_label || "",
@@ -2132,10 +2170,31 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
 
   // Track genuinely new client answers so finalizeAndGenerateReport knows if report needs update
   const newlyMergedClientAnswers = [];
+  const endMinResponseMs = Number(session.questionMinResponseSec || QUESTION_MIN_RESPONSE_SECONDS) * 1000;
+  const endNow = Date.now();
 
   if (Array.isArray(clientAnswers) && clientAnswers.length > 0) {
     for (const ca of clientAnswers) {
       const caId = ca.questionId || ca.id;
+      const caTranscriptRaw = String(ca.candidateTranscript || ca.transcript || "").trim();
+      const isNonEmptyBypassAttempt =
+        caTranscriptRaw.length > 0 &&
+        !/^(no answer provided\.?|timed out\b)/i.test(caTranscriptRaw) &&
+        caTranscriptRaw.split(/\s+/).filter(Boolean).length >= 3;
+      if (isNonEmptyBypassAttempt) {
+        const targetQMeta = (session.questions || []).find(
+          (q) =>
+            (caId && q.id === caId) ||
+            (ca.parentQuestionId && q.id === ca.parentQuestionId) ||
+            (typeof ca.questionNumber === "number" && q.questionNumber === ca.questionNumber)
+        );
+        const qPresentedAt = Number(
+          targetQMeta?.presentedAt || (session.status === "ACTIVE" ? session.questionStartedAt : 0) || 0
+        );
+        if (!qPresentedAt || endNow - qPresentedAt < endMinResponseMs) {
+          continue;
+        }
+      }
       if (ca.parentQuestionId) {
         const fuKey = `${ca.parentQuestionId}::${ca.followUpQuestionText || caId || ""}`;
         if (!(caId && existingIds.has(caId)) && !existingFollowUpKeys.has(fuKey)) {

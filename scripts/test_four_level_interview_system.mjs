@@ -1,6 +1,7 @@
 import app from "../backend/src/index.js";
 import { InterviewCoordinatorDO } from "../backend/src/durableObjects/InterviewCoordinatorDO.js";
 import { saveSession as saveAuthSession } from "../backend/src/services/storageService.js";
+import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
 
 function createMemoryKV() {
   const map = new Map();
@@ -354,9 +355,31 @@ async function runTests() {
         `${spec.id}: Started with Q1 60s questionExpiresAt & PRESENTED status`
       );
 
-      // Step C: Complete initial 3Q sprint
+      // Step C: Complete initial 3Q sprint (verify 30s lock blocks early submit on Q1 first)
       let currentSession = startJson.session;
+      const earlyBlockRes = await app.request(
+        `/api/interviews/${s.id}/answers`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${userTok}` },
+          body: JSON.stringify({
+            questionId: currentSession.questions[0].id,
+            transcript: "Early answer before 30 seconds elapsed.",
+            inputMode: "typed",
+          }),
+        },
+        env
+      );
+      const earlyBlockJson = await earlyBlockRes.json();
+      assert(
+        earlyBlockRes.status === 400 &&
+          earlyBlockJson.error === "MIN_RESPONSE_TIME_NOT_MET" &&
+          earlyBlockJson.message === "Please spend at least 30 seconds answering this question before submitting.",
+        `${spec.id}: Q1 blocks API submission <30s with HTTP 400 MIN_RESPONSE_TIME_NOT_MET`
+      );
+
       for (let idx = 0; idx < 3; idx++) {
+        await advanceMockQuestionElapsed(s.id, env, 31000);
         const q = currentSession.questions[idx];
         const subRes = await app.request(
           `/api/interviews/${s.id}/answers`,
@@ -418,6 +441,7 @@ async function runTests() {
 
       // Step E: Answer remaining Keep Going questions (Q4..QN)
       for (let idx = 3; idx < spec.total; idx++) {
+        await advanceMockQuestionElapsed(s.id, env, 31000);
         const q = currentSession.questions[idx];
         const subRes = await app.request(
           `/api/interviews/${s.id}/answers`,
@@ -495,7 +519,58 @@ async function runTests() {
       });
       await startSession(cs.id, env);
 
-      // Q1: answered
+      // Direct POST /end bypass attempt with un-submitted <30s transcript MUST NOT credit bypass answer!
+      const bypassEnd = await endSession({
+        sessionId: cs.id,
+        reason: "USER_ENDED",
+        clientAnswers: [
+          {
+            questionId: cs.questions[0].id,
+            questionNumber: 1,
+            transcript: "Trying to bypass the 30-second minimum response lock by injecting an evaluated answer directly into /end.",
+            inputMode: "typed",
+          },
+        ],
+        env,
+      });
+      assert(
+        (bypassEnd.report?.answered_questions_count || 0) === 0,
+        "POST /end rejects un-submitted <30s clientAnswers bypass attempt"
+      );
+
+      // Re-open session clean state for remaining partial/timeout checks (start a fresh session for pt)
+      const cs2 = await createSession({
+        userId: "usr_pt_1",
+        courseId: "ai-engineering",
+        experienceLevel: "expert",
+        sprintMode: true,
+        env,
+      });
+      await startSession(cs2.id, env);
+      cs.id = cs2.id;
+      cs.questions = cs2.questions;
+
+      // Q1: verify spoofed timedOut <30s is rejected, then answer after 30s
+      const spoofTimeoutRes = await app.request(
+        `/api/interviews/${cs.id}/answers`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({
+            questionId: cs.questions[0].id,
+            transcript: "",
+            timedOut: true,
+          }),
+        },
+        env
+      );
+      const spoofTimeoutJson = await spoofTimeoutRes.json();
+      assert(
+        spoofTimeoutRes.status === 400 && spoofTimeoutJson.error === "MIN_RESPONSE_TIME_NOT_MET",
+        "Backend blocks spoofed timedOut=true bypass before 30s with HTTP 400 MIN_RESPONSE_TIME_NOT_MET"
+      );
+
+      await advanceMockQuestionElapsed(cs.id, env, 31000);
       await submitAnswer({
         sessionId: cs.id,
         questionId: cs.questions[0].id,
@@ -504,6 +579,29 @@ async function runTests() {
         submissionIdempotencyKey: "k_pt_1",
         env,
       });
+
+      // Q2: also test 29s (<30s) rejection, then advance to >=30s and test <3-word SKIP_NOT_ALLOWED
+      await advanceMockQuestionElapsed(cs.id, env, 29000);
+      const under30Res = await app.request(
+        `/api/interviews/${cs.id}/answers`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({
+            questionId: cs.questions[1].id,
+            transcript: "Complete answer attempted at 29 seconds.",
+            submissionIdempotencyKey: "k_pt_29s_attempt",
+          }),
+        },
+        env
+      );
+      const under30Json = await under30Res.json();
+      assert(
+        under30Res.status === 400 && under30Json.error === "MIN_RESPONSE_TIME_NOT_MET" && under30Json.remainingMinSeconds >= 1,
+        `Backend blocks 29s submission with HTTP 400 MIN_RESPONSE_TIME_NOT_MET (rem=${under30Json.remainingMinSeconds}s)`
+      );
+
+      await advanceMockQuestionElapsed(cs.id, env, 31000);
 
       // Q2 manual skip (< 3 words with timedOut=false) MUST be rejected with 400 SKIP_NOT_ALLOWED!
       const skipRes = await app.request(
@@ -565,6 +663,7 @@ async function runTests() {
       );
 
       // Q3: answered, then ends at Q3 sprint without Keep Going
+      await advanceMockQuestionElapsed(cs.id, env, 31000);
       await submitAnswer({
         sessionId: cs.id,
         questionId: cs.questions[2].id,
@@ -622,6 +721,7 @@ async function runTests() {
       const activeCount1 = Array.from(coord.mgr.activeSlots.values()).filter(Boolean).length;
       assert(activeCount1 === 1, "Guest Q1 holds 1 active DO slot during Q1");
 
+      await advanceMockQuestionElapsed(gs.id, env, 31000);
       const gSub1 = await app.request(
         `/api/interviews/${gs.id}/answers`,
         {
@@ -777,6 +877,7 @@ async function runTests() {
         env: envDual,
       });
       await startSession(ds.id, envDual);
+      await advanceMockQuestionElapsed(ds.id, envDual, 31000);
       const dTurn = await submitAnswer({
         sessionId: ds.id,
         questionId: ds.questions[0].id,
@@ -830,6 +931,7 @@ async function runTests() {
         env: env429,
       });
       await startSession(fbSession.id, env429);
+      await advanceMockQuestionElapsed(fbSession.id, env429, 31000);
       const fbTurn = await submitAnswer({
         sessionId: fbSession.id,
         questionId: fbSession.questions[0].id,
