@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, BookOpen, Compass, Layers, Mic } from "lucide-react";
 import PracticeCTA, { MobileStickyPracticeBar } from "./PracticeCTA";
+import FeedbackInvitationBanner from "./FeedbackInvitationBanner";
+import { getCachedCourseAccess, UNLOCK_UPDATED_EVENT } from "../services/unlockingService";
 import {
   buildInterviewUrl,
   getRelatedGuidesForTopic,
@@ -58,6 +60,35 @@ export default function ContentExperienceShell() {
   const moduleSlug = pathSegments.length >= 3 ? pathSegments[2] : "";
 
   const [relatedConcepts, setRelatedConcepts] = useState([]);
+  const [justCompletedModule, setJustCompletedModule] = useState(false);
+  const completedCountRef = useRef({});
+
+  useEffect(() => {
+    if (!isTrackOrModule || typeof window === "undefined") return;
+
+    const cached = getCachedCourseAccess(trackId);
+    if (completedCountRef.current[trackId] === undefined) {
+      completedCountRef.current[trackId] = Array.isArray(cached?.completedModuleIds)
+        ? cached.completedModuleIds.length
+        : null;
+    }
+
+    const handleUnlockUpdate = (event) => {
+      const detail = event?.detail;
+      if (!detail || detail.courseId !== trackId) return;
+      const nextCount = Array.isArray(detail.data?.completedModuleIds)
+        ? detail.data.completedModuleIds.length
+        : 0;
+      const prevCount = completedCountRef.current[trackId];
+      completedCountRef.current[trackId] = nextCount;
+      if (typeof prevCount === "number" && nextCount > prevCount) {
+        setJustCompletedModule(true);
+      }
+    };
+
+    window.addEventListener(UNLOCK_UPDATED_EVENT, handleUnlockUpdate);
+    return () => window.removeEventListener(UNLOCK_UPDATED_EVENT, handleUnlockUpdate);
+  }, [isTrackOrModule, trackId]);
 
   useEffect(() => {
     if (!isTrackOrModule) return;
@@ -106,6 +137,18 @@ export default function ContentExperienceShell() {
               variant="module-end"
               label="Take a mock interview on this module"
             />
+
+            {justCompletedModule && (
+              <FeedbackInvitationBanner
+                contextKey="module_completion"
+                category="Courses and learning"
+                entryPoint="module_completion"
+                title="Nice work completing this module!"
+                description="Was the explanation clear? Share quick feedback to help us improve this track."
+                ctaLabel="Share Course Feedback"
+                onDismissExtra={() => setJustCompletedModule(false)}
+              />
+            )}
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Linked Concept Deep Dives */}

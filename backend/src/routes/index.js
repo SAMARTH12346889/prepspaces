@@ -5,6 +5,7 @@ import { authRouter } from "./authRoutes.js";
 import { progressRouter } from "./progressRoutes.js";
 import { interviewRouter } from "./interviewRoutes.js";
 import { voiceRouter } from "./voiceRoutes.js";
+import { feedbackRouter } from "./feedbackRoutes.js";
 
 export const apiRouter = new Hono();
 
@@ -25,6 +26,7 @@ apiRouter.get("/", (c) => {
       interviews: "/api/interviews",
       voice: "/api/voice",
       transcribe: "/api/transcribe",
+      feedback: "/api/feedback",
     },
   });
 });
@@ -39,3 +41,4 @@ apiRouter.route("/progress", progressRouter);
 apiRouter.route("/interviews", interviewRouter);
 apiRouter.route("/voice", voiceRouter);
 apiRouter.route("/transcribe", voiceRouter);
+apiRouter.route("/feedback", feedbackRouter);

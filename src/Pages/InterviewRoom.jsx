@@ -67,6 +67,8 @@ import {
 import { parseInterviewPrefillParams } from "../utils/interviewParams";
 import { saveAuthReturnTarget } from "../utils/authRedirect";
 import { trackEvent } from "../services/analyticsService";
+import { useFeedback } from "../context/FeedbackContext";
+import FeedbackInvitationBanner from "../Componets/FeedbackInvitationBanner";
 
 const isLocalDevHost =
   typeof window !== "undefined" &&
@@ -753,6 +755,12 @@ function InterviewRoomInner() {
   const [activeTab, setActiveTab] = useState("preflight"); // 'preflight', 'interview', 'q1_preview', 'guest_gate', 'milestone', 'report'
   const [resumableSession, setResumableSession] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
+  const { setFloatingSuppressed } = useFeedback();
+
+  useEffect(() => {
+    setFloatingSuppressed(activeTab === "interview");
+    return () => setFloatingSuppressed(false);
+  }, [activeTab, setFloatingSuppressed]);
 
   // Analytics deduplication refs & selection refs (avoids re-binding startCamera / stale closures)
   const selectedCourseRef = useRef(selectedCourse);
@@ -4624,23 +4632,37 @@ function InterviewRoomInner() {
   ========================================================= */
   if (isResultsRoute || activeTab === "report") {
     return (
-      <InterviewReportShell
-        report={finalReport}
-        studio={reportStudio}
-        pastReports={pastReports}
-        loading={reportLoading}
-        error={reportError}
-        isAuthenticated={Boolean(auth?.isAuthenticated)}
-        onSelectPastReport={handleSelectPastReport}
-        onRetrySynthesis={handleRetrySynthesis}
-        isRetryingSynthesis={retryingSynthesis}
-        retryError={retryError}
-        onRequestRewrite={handleRequestRewrite}
-        onSubmitPractice={handleSubmitPractice}
-        onStartNewInterview={handleRetake}
-        onBack={() => goBack("/dashboard")}
-        onLogout={() => logout()}
-      />
+      <>
+        <InterviewReportShell
+          report={finalReport}
+          studio={reportStudio}
+          pastReports={pastReports}
+          loading={reportLoading}
+          error={reportError}
+          isAuthenticated={Boolean(auth?.isAuthenticated)}
+          onSelectPastReport={handleSelectPastReport}
+          onRetrySynthesis={handleRetrySynthesis}
+          isRetryingSynthesis={retryingSynthesis}
+          retryError={retryError}
+          onRequestRewrite={handleRequestRewrite}
+          onSubmitPractice={handleSubmitPractice}
+          onStartNewInterview={handleRetake}
+          onBack={() => goBack("/dashboard")}
+          onLogout={() => logout()}
+        />
+        <div className="bg-[#f6f4ee] px-4 sm:px-6 pb-10">
+          <div className="max-w-6xl mx-auto">
+            <FeedbackInvitationBanner
+              contextKey="interview_report"
+              category="AI Interview experience"
+              entryPoint="interview_report"
+              title="How was this AI interview?"
+              description="Tell us what worked well or what we should improve in the interview experience or report."
+              ctaLabel="Give Interview Feedback"
+            />
+          </div>
+        </div>
+      </>
     );
   }
 

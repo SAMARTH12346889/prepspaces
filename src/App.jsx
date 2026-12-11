@@ -326,6 +326,9 @@ import CookieConsentBanner from "./Componets/CookieConsentBanner";
 import ContentExperienceShell from "./Componets/ContentExperienceShell";
 import ProtectedRoute from "./Componets/ProtectedRoute";
 import PublicOnlyRoute from "./Componets/PublicOnlyRoute";
+import { FeedbackProvider } from "./context/FeedbackContext";
+import FeedbackFloatingButton from "./Componets/FeedbackFloatingButton";
+import FeedbackModal from "./Componets/FeedbackModal";
 
 const GLOBAL_COMPANY_SLUGS = new Set([
   "google",
@@ -373,6 +376,7 @@ function App() {
         <CookieConsentBanner />
         <AuthProvider>
         <NavigationProvider>
+          <FeedbackProvider>
           <React.Suspense fallback={<ModuleLoadingSkeleton />}>
             <Routes>
             {/* LANDING PAGE */}
@@ -2442,6 +2446,9 @@ function App() {
           </Routes>
           <ContentExperienceShell />
           </React.Suspense>
+          <FeedbackFloatingButton />
+          <FeedbackModal />
+          </FeedbackProvider>
         </NavigationProvider>
   </AuthProvider>
 </SmartBrowserRouter>

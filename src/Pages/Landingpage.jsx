@@ -7,6 +7,7 @@ import WorkspaceSidebar from "../Componets/WorkspaceSidebar";
 import TrackedLink from "../Componets/TrackedLink";
 import PracticeCTA from "../Componets/PracticeCTA";
 import SampleInterviewReport from "../Componets/SampleInterviewReport";
+import FeedbackAnnouncement from "../Componets/FeedbackAnnouncement";
 import { getSynchronousInitialProgress, PROGRESS_UPDATED_EVENT } from "../services/progressService";
 import { getPendingGuestInterview } from "../services/interviewGuestService";
 import { openConsentPreferences } from "../services/consentService";
@@ -335,6 +336,8 @@ export default function Landingpage() {
               </div>
             </div>
           </section>
+
+          <FeedbackAnnouncement />
 
           {resumeBanner && (
             <section
