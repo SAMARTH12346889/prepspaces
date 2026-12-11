@@ -67,7 +67,7 @@ import {
 import { parseInterviewPrefillParams } from "../utils/interviewParams";
 import { saveAuthReturnTarget } from "../utils/authRedirect";
 import { trackEvent } from "../services/analyticsService";
-import { useFeedback } from "../context/FeedbackContext";
+import { PENDING_INTERVIEW_FEEDBACK_KEY, useFeedback } from "../context/FeedbackContext";
 import FeedbackInvitationBanner from "../Componets/FeedbackInvitationBanner";
 
 const isLocalDevHost =
@@ -755,12 +755,31 @@ function InterviewRoomInner() {
   const [activeTab, setActiveTab] = useState("preflight"); // 'preflight', 'interview', 'q1_preview', 'guest_gate', 'milestone', 'report'
   const [resumableSession, setResumableSession] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
-  const { setFloatingSuppressed } = useFeedback();
+  const { setFloatingSuppressed, openFeedback } = useFeedback();
 
   useEffect(() => {
     setFloatingSuppressed(activeTab === "interview");
     return () => setFloatingSuppressed(false);
   }, [activeTab, setFloatingSuppressed]);
+
+  useEffect(() => {
+    if (!(isResultsRoute || activeTab === "report") || reportLoading || !finalReport) {
+      return;
+    }
+    try {
+      const pendingId = sessionStorage.getItem(PENDING_INTERVIEW_FEEDBACK_KEY);
+      if (pendingId) {
+        openFeedback({
+          category: "AI Interview experience",
+          entryPoint: "interview_completion_compulsory",
+          required: true,
+          interviewId: pendingId,
+        });
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [isResultsRoute, activeTab, reportLoading, finalReport, openFeedback]);
 
   // Analytics deduplication refs & selection refs (avoids re-binding startCamera / stale closures)
   const selectedCourseRef = useRef(selectedCourse);
@@ -3204,6 +3223,7 @@ function InterviewRoomInner() {
                   try {
                     localStorage.setItem("prepspaces_last_report_id", currentSessionId);
                     sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
+                    sessionStorage.setItem(PENDING_INTERVIEW_FEEDBACK_KEY, currentSessionId);
                   } catch {}
                   navigate(`/interview/results?id=${encodeURIComponent(currentSessionId)}`, { replace: true });
                   return;
@@ -3225,6 +3245,10 @@ function InterviewRoomInner() {
               localStorage.setItem("prepspaces_last_report_id", report.interview_id);
             }
             sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(report));
+            sessionStorage.setItem(
+              PENDING_INTERVIEW_FEEDBACK_KEY,
+              report.interview_id || currentSessionId || "latest"
+            );
           } catch {}
           navigate(
             report.interview_id

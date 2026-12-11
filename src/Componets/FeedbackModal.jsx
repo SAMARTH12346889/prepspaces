@@ -32,6 +32,7 @@ export default function FeedbackModal() {
     isOpen,
     defaultCategory,
     entryPoint,
+    isRequired,
     closeFeedback,
     markFeedbackSubmitted,
   } = useFeedback();
@@ -66,6 +67,9 @@ export default function FeedbackModal() {
     }
   }, [isOpen, defaultCategory]);
 
+  const submittedRef = useRef(false);
+  submittedRef.current = Boolean(submittedRecord);
+
   // Body scroll lock & Escape handler while modal is open
   useEffect(() => {
     if (!isOpen) return;
@@ -74,7 +78,7 @@ export default function FeedbackModal() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && !submittingRef.current) {
+      if (e.key === "Escape" && !submittingRef.current && (!isRequired || submittedRef.current)) {
         closeFeedback();
       }
     };
@@ -89,12 +93,14 @@ export default function FeedbackModal() {
       window.removeEventListener("keydown", handleKeyDown);
       window.clearTimeout(focusTimer);
     };
-  }, [isOpen, closeFeedback]);
+  }, [isOpen, isRequired, closeFeedback]);
 
   if (!isOpen) return null;
 
+  const canClose = !isSubmitting && (!isRequired || Boolean(submittedRecord));
+
   const handleClose = () => {
-    if (submittingRef.current) return;
+    if (!canClose) return;
     if (submittedRecord) {
       setMessage("");
       setOneThingToChange("");
@@ -161,7 +167,7 @@ export default function FeedbackModal() {
     <div
       className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4 font-sans"
       onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
+        if (e.target === e.currentTarget && canClose) handleClose();
       }}
     >
       <div
@@ -180,25 +186,31 @@ export default function FeedbackModal() {
             </div>
             <div className="min-w-0">
               <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f97316]">
-                PrepSpaces Voice
+                {isRequired && !submittedRecord
+                  ? "PrepSpaces Voice • Required Before Report"
+                  : "PrepSpaces Voice"}
               </span>
               <h2
                 id="prepspaces-voice-modal-title"
                 className="text-base sm:text-lg font-extrabold tracking-tight text-white truncate"
               >
-                Share Your Feedback
+                {isRequired && !submittedRecord
+                  ? "How Was Your Interview?"
+                  : "Share Your Feedback"}
               </h2>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={handleClose}
-            disabled={isSubmitting}
-            aria-label="Close feedback form"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-stone-300 hover:bg-white/10 hover:text-white transition cursor-pointer disabled:opacity-50"
-          >
-            <X size={18} />
-          </button>
+          {canClose && (
+            <button
+              type="button"
+              onClick={handleClose}
+              disabled={isSubmitting}
+              aria-label="Close feedback form"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-stone-300 hover:bg-white/10 hover:text-white transition cursor-pointer disabled:opacity-50"
+            >
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         {/* Body */}
@@ -225,12 +237,19 @@ export default function FeedbackModal() {
                   onClick={handleClose}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition cursor-pointer"
                 >
-                  Back to PrepSpaces
+                  {isRequired ? "View Interview Report" : "Back to PrepSpaces"}
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              {isRequired && (
+                <div className="rounded-2xl border border-orange-200 bg-orange-50/70 px-4 py-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  <span className="font-bold text-[#18181b]">Interview complete!</span> Please
+                  share quick feedback on your interview experience to unlock your full AI
+                  interview report.
+                </div>
+              )}
               {/* Honeypot field for basic spam protection */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="prepspaces-feedback-website">Website</label>
@@ -420,7 +439,9 @@ export default function FeedbackModal() {
               {/* Submit Footer */}
               <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#e7e3da] pt-4">
                 <p className="text-[11px] text-stone-500">
-                  No account required. Sent directly to the PrepSpaces team.
+                  {isRequired
+                    ? "Required to view your interview report. Sent directly to the PrepSpaces team."
+                    : "No account required. Sent directly to the PrepSpaces team."}
                 </p>
                 <button
                   type="submit"
