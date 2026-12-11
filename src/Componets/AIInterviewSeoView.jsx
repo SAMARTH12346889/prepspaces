@@ -82,7 +82,7 @@ export default function AIInterviewSeoView({ page }) {
               to={page.internalLinks?.startPracticeUrl || "/interview"}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#18181b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#ea580c] transition-colors shadow-2xs whitespace-nowrap"
             >
-              <span>Practice Free</span>
+              <span>Practice</span>
               <span aria-hidden="true">→</span>
             </TrackedLink>
           </nav>
@@ -189,7 +189,7 @@ export default function AIInterviewSeoView({ page }) {
               to={page.internalLinks?.startPracticeUrl || "/interview"}
               className="inline-flex items-center gap-2 rounded-xl bg-[#ea580c] px-5 py-3 text-sm font-semibold text-white hover:bg-[#c2410c] transition-colors shadow-xs"
             >
-              <span>Start Free {page.shortTitle} AI Mock</span>
+              <span>Start {page.shortTitle} AI Mock</span>
               <span aria-hidden="true">→</span>
             </TrackedLink>
             <a
@@ -684,7 +684,7 @@ export default function AIInterviewSeoView({ page }) {
               <p className="mt-1.5 font-medium text-zinc-900">{page.mockInterviewGuide?.sessionFormat}</p>
             </div>
             <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-4">
-              <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Free Guest Access</div>
+              <div className="font-mono text-[11px] font-bold uppercase text-stone-500">Guest Access</div>
               <p className="mt-1.5 font-medium text-zinc-900">{page.mockInterviewGuide?.guestTrial}</p>
             </div>
             <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-4">
@@ -948,7 +948,7 @@ export default function AIInterviewSeoView({ page }) {
             <div className="text-sm font-bold text-white">PrepSpaces AI Interview Platform</div>
             <p className="mt-1 max-w-xl text-xs leading-relaxed text-stone-400">
               Voice-enabled technical &amp; behavioral mock interviews across 111 categories and
-              company simulations with structured 1–10 rubric feedback.
+              company simulations with structured rubric feedback.
               {page.isCompany
                 ? ` Company tracks are independent simulations not endorsed by ${page.shortTitle}.`
                 : ""}

@@ -34,7 +34,7 @@ export const HOME_PAGE = {
   title: "AI Mock Interview Practice for Engineers | PrepSpaces",
   description:
     "Practice voice AI mock interviews for software, system design and data roles. Get instant feedback, then learn with free courses and concept guides.",
-  h1: "Free AI Mock Interview Practice and Engineering Courses",
+  h1: "AI Mock Interview Practice and Engineering Courses",
   whatIsPrepSpaces: `PrepSpaces is a technical career preparation platform for software, data, cloud, and AI engineers. Practice timed voice-based AI mock interviews across ${generatedManifest.counts.interviewTrackCount} tracks with automated 1-10 rubric feedback, then strengthen weak areas using ${generatedManifest.counts.trackCount} structured courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides, and ${generatedManifest.counts.guideCount} interview playbooks.`,
   faqs: [
     {
@@ -190,7 +190,7 @@ export const AI_INTERVIEW_PAGE = {
     {
       title: "Try Question 1 Before Signing In",
       detail:
-        "Experience a real interview question and see instant Question 1 scoring before creating a free account with Google to save your full report.",
+        "Experience a real interview question and see instant Question 1 scoring before creating an account with Google to save your full report.",
     },
   ],
   faqs: [
@@ -202,12 +202,12 @@ export const AI_INTERVIEW_PAGE = {
     {
       question: "How does an AI interview work on PrepSpaces?",
       answer:
-        "Choose a track and experience level in two taps, start in voice mode or text-only mode, and answer Question 1 free without signing in to see an instant Q1 feedback summary. Sign in free with Google to save your session and finish the 3-question sprint (with a Keep going option).",
+        "Choose a track and experience level in two taps, start in voice mode or text-only mode, and answer Question 1 without signing in to see an instant Q1 feedback summary. Sign in with Google to save your session and finish the interview.",
     },
     {
       question: "How can I practice technical interviews online for free?",
       answer:
-        "All learning modules, concepts, and guides are open without login, and you can jump straight into prepspaces.com/interview to practice Question 1 free right away (voice or text, no credit card needed).",
+        "All learning modules, concepts, and guides are open without login, and you can jump straight into prepspaces.com/interview to practice Question 1 right away in voice or text mode.",
     },
     {
       question: "Do I need a webcam or microphone to start?",
@@ -287,8 +287,8 @@ export const ABOUT_PAGE = {
     summary: `PrepSpaces is a browser-based engineering interview preparation platform combining ${generatedManifest.counts.trackCount} technical courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides across ${generatedManifest.counts.conceptCategoryCount} topic hubs, ${generatedManifest.counts.guideCount} interview playbooks, and voice or text AI mock interviews.`,
     workflowSteps: [
       "Browse any public course module, concept guide, or interview playbook free with no registration required.",
-      "Click Start a free mock interview (2 min) or take a module-linked mock round in Voice Mode or zero-permission Text-Only Mode.",
-      "Answer Question 1 as a guest before signing in to inspect an instant 1–10 feedback card, then sign in free with Google or email to save reports and finish the 3-question sprint.",
+      "Click Start Mock Interview or take a module-linked mock round in Voice Mode or zero-permission Text-Only Mode.",
+      "Answer Question 1 as a guest before signing in to inspect an instant feedback card, then sign in with Google or email to save reports and finish the interview.",
       "Review covered concepts, missed technical points, ideal expected answers, and study the linked course module or concept deep dive.",
     ],
   },
@@ -301,7 +301,7 @@ export const ABOUT_PAGE = {
     {
       title: "Voice & Text AI Mock Interviews",
       detail:
-        "Our live interview engine lets learners test what they study right away: answer Question 1 free before signing in, speak aloud or type without a mic or webcam, and complete 3-question sprints (with Keep going option) graded on a 1–10 rubric.",
+        "Our live interview engine lets learners test what they study right away: answer Question 1 before signing in, speak aloud or type without a mic or webcam, and complete multi-level interviews graded on a structured rubric.",
     },
     {
       title: "People-First & Grounded Standards",
@@ -444,7 +444,7 @@ export const INTERVIEW_GUIDES = [
       { title: "AI Engineering Foundations & Python", route: "/learning/ai" },
       { title: "Backend API Design & Validation", route: "/learning/backend-engineering/http-api-design" },
     ],
-    recommendedTrack: { label: "Read Full 1–10 Scoring Rubric", to: "/guides/ai-mock-interview-scoring-rubric", secondaryLabel: "Start Free Mock Q1", secondaryTo: "/interview" },
+    recommendedTrack: { label: "Read Full 1–10 Scoring Rubric", to: "/guides/ai-mock-interview-scoring-rubric", secondaryLabel: "Start Mock Q1", secondaryTo: "/interview" },
     citations: [
       { label: "W3C Web Speech & Media Capture Standards", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" },
       { label: "NIST AI Risk Management Framework Overview", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
@@ -586,7 +586,7 @@ export const INTERVIEW_GUIDES = [
       { title: "Operating Systems Advanced Sync & Deadlocks", route: "/learning/os/advanced-sync" },
       { title: "Computer Networks TCP & Congestion", route: "/learning/networks/tcp" },
     ],
-    recommendedTrack: { label: "Start Free 2-Min Mock Interview", to: "/interview", secondaryLabel: "Inspect 1–10 Scoring Rubric", secondaryTo: "/guides/ai-mock-interview-scoring-rubric" },
+    recommendedTrack: { label: "Start Mock Interview", to: "/interview", secondaryLabel: "Inspect 1–10 Scoring Rubric", secondaryTo: "/guides/ai-mock-interview-scoring-rubric" },
     citations: [
       { label: "PrepSpaces AI Interview Practice", url: "https://prepspaces.com/ai-interview" },
       { label: "MIT OpenCourseWare Systems Resources", url: "https://ocw.mit.edu/" },

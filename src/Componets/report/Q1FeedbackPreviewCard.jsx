@@ -302,7 +302,7 @@ export default function Q1FeedbackPreviewCard({
                   ? "Your Question 1 answer and rubric evaluation are persisted. Finish Questions 2 through " +
                     totalQuestions +
                     " (including live follow-ups) to generate your complete 5-section report."
-                  : "Sign in or create a free account now. Your Question 1 response and evaluation will migrate automatically into your private interview record so you resume right at Question 2 without starting over."}
+                  : "Sign in or create an account now. Your Question 1 response and evaluation will migrate automatically into your private interview record so you resume right at Question 2 without starting over."}
               </p>
             </div>
 
@@ -334,7 +334,7 @@ export default function Q1FeedbackPreviewCard({
                     onClick={onRegister}
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-600 bg-stone-800/80 hover:bg-stone-700 text-white font-semibold px-5 py-2.5 text-sm transition cursor-pointer"
                   >
-                    <span>Create Free Account</span>
+                    <span>Create Account</span>
                   </button>
                 </>
               )}

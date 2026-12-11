@@ -113,7 +113,7 @@ export default function Dashboard() {
 
   const recentlyStudied = summary.recentlyStudied || (allCourses.length > 0 ? allCourses[0] : null);
 
-  const studentDisplayName = user?.name || "Student Scholar";
+  const studentDisplayName = user?.name || "Student";
   const studentEmail = user?.email || "";
   const avatarUrl = user?.picture;
   const pendingGuestSession = getPendingGuestInterview();
@@ -159,7 +159,7 @@ export default function Dashboard() {
         title: "Start your first interview.",
         description:
           "Take a 3-question AI mock interview in voice or text mode and see your personalized rubric feedback.",
-        ctaLabel: "Start a free mock interview (2 min)",
+        ctaLabel: "Start Mock Interview",
         to: "/interview",
         mode: "interview",
       };
@@ -267,11 +267,6 @@ export default function Dashboard() {
                 <Mic size={18} className={activeTab === "interviews" ? "text-white" : "text-stone-400"} />
                 <span>AI Interviews</span>
               </div>
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                activeTab === "interviews" ? "bg-white/20 text-white" : "bg-orange-100 text-[#ea580c]"
-              }`}>
-                Active
-              </span>
             </button>
 
             <Link
@@ -567,10 +562,6 @@ export default function Dashboard() {
               {/* ================= AI INTERVIEW PRACTICE BANNER ================= */}
               <section className="rounded-3xl border border-orange-200/90 bg-gradient-to-r from-orange-50/90 via-amber-50/60 to-white p-6 sm:p-7 shadow-[0_4px_24px_rgba(249,115,22,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-orange-100 border border-orange-200 px-3 py-1 text-[11px] font-bold text-[#ea580c] mb-2.5">
-                    <Mic size={13} className="text-[#f97316]" />
-                    <span>AI INTERVIEW ENGINE</span>
-                  </div>
                   <h3 className="text-xl font-extrabold text-stone-900 tracking-tight">
                     Practice Technical Interviews with AI
                   </h3>
@@ -937,9 +928,6 @@ export default function Dashboard() {
                   <div>
                     <h3 className="text-lg font-bold text-stone-900">{studentDisplayName}</h3>
                     <p className="text-xs text-stone-500">{studentEmail}</p>
-                    <span className="inline-flex items-center gap-1 mt-1 rounded-full bg-orange-50 border border-orange-200 px-2.5 py-0.5 text-[10px] font-bold text-[#ea580c]">
-                      Verified Student Scholar
-                    </span>
                   </div>
                 </div>
 

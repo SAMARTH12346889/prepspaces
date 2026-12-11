@@ -320,14 +320,14 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         </header>
         <main>
           <section style="background: #18181b; color: #ffffff; border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem;">
-            <p style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fdba74; margin: 0 0 0.65rem;">${manifest.counts.trackCount} Tracks &bull; ${manifest.counts.moduleCount} Modules &bull; Free AI Interviews</p>
+            <p style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fdba74; margin: 0 0 0.65rem;">${manifest.counts.trackCount} Tracks &bull; ${manifest.counts.moduleCount} Modules &bull; AI Interviews</p>
             <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.2; margin: 0 0 0.85rem; color: #ffffff;">${escapeHtml(HOME_PAGE.h1)}</h1>
             <p style="font-size: 1rem; line-height: 1.65; color: #d6d3d1; max-width: 48rem; margin: 0 0 1.25rem;">${escapeHtml(HOME_PAGE.whatIsPrepSpaces)}</p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-              <a href="/interview?topic=system-design&role=backend" style="display: inline-flex; align-items: center; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Start a free mock interview (2 min) &rarr;</a>
-              <a href="/learning" style="display: inline-flex; align-items: center; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; text-decoration: none;">Browse free courses</a>
+              <a href="/interview?topic=system-design&role=backend" style="display: inline-flex; align-items: center; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Start Mock Interview &rarr;</a>
+              <a href="/learning" style="display: inline-flex; align-items: center; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; text-decoration: none;">Browse courses</a>
             </div>
-            <p style="font-size: 0.85rem; color: #a8a29e; margin: 0.75rem 0 0;">Free, no card needed &bull; Answer Question 1 before signing in</p>
+            <p style="font-size: 0.85rem; color: #a8a29e; margin: 0.75rem 0 0;">Answer Question 1 before signing in</p>
           </section>
           <section style="background: #ffffff; border: 1px solid #e7e3da; border-radius: 1.5rem; padding: 1.75rem; margin-bottom: 2rem;">
             <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ea580c; margin: 0 0 0.4rem;">Sample report</p>
@@ -380,17 +380,17 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 1rem; color: #18181b;">Structured Technical Learning Tracks</h1>
           <p style="font-size: 1.125rem; line-height: 1.6; color: #44403c; max-width: 56rem; margin-bottom: 1.25rem;">${escapeHtml(meta.description)}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.65rem;">
-            <a href="/interview?topic=system-design&role=backend" style="display: inline-flex; align-items: center; padding: 0.75rem 1.4rem; font-size: 0.9rem; font-weight: 700; color: white; background-color: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min) &rarr;</a>
-            <a href="#tracks-grid" style="display: inline-flex; align-items: center; padding: 0.75rem 1.4rem; font-size: 0.9rem; font-weight: 700; color: #18181b; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse free courses</a>
+            <a href="/interview?topic=system-design&role=backend" style="display: inline-flex; align-items: center; padding: 0.75rem 1.4rem; font-size: 0.9rem; font-weight: 700; color: white; background-color: #f97316; border-radius: 0.75rem; text-decoration: none;">Start Mock Interview &rarr;</a>
+            <a href="#tracks-grid" style="display: inline-flex; align-items: center; padding: 0.75rem 1.4rem; font-size: 0.9rem; font-weight: 700; color: #18181b; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse courses</a>
           </div>
-          <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Free, no card needed &bull; Answer Question 1 before signing in</p>
+          <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Answer Question 1 before signing in</p>
         </header>
         <main>
           <div id="tracks-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
             ${curriculumCardsHtml}
             <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
               <h2 style="font-size: 1.15rem; font-weight: 700; color: #18181b; margin-bottom: 0.5rem;"><a href="/ai-interview" style="color: #ea580c; text-decoration: none;">AI Interview Practice Platform</a></h2>
-              <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">Voice or zero-permission text 3-question sprints across ${manifest.counts.interviewTrackCount} interview tracks and ${manifest.counts.interviewModuleCount} modules — try Question 1 free before signing in.</p>
+              <p style="font-size: 0.875rem; color: #57534e; line-height: 1.5; margin-bottom: 1rem;">Voice or zero-permission text 3-question sprints across ${manifest.counts.interviewTrackCount} interview tracks and ${manifest.counts.interviewModuleCount} modules — try Question 1 before signing in.</p>
               <a href="/ai-interview" style="font-size: 0.875rem; font-weight: 700; color: #ea580c; text-decoration: none;">Explore AI Interviews &rarr;</a>
             </div>
             <div style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.5rem;">
@@ -444,10 +444,10 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <p style="font-size: 0.8rem; color: #78716c; margin-bottom: 0.65rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <p style="font-size: 1.05rem; line-height: 1.6; color: #44403c; margin-bottom: 1rem;">${escapeHtml(AI_INTERVIEW_PAGE.directDefinition)}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.65rem;">
-            <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min) &rarr;</a>
-            <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse ${manifest.counts.trackCount} free courses</a>
+            <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start Mock Interview &rarr;</a>
+            <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse ${manifest.counts.trackCount} courses</a>
           </div>
-          <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Free, no card needed &bull; Answer Question 1 before signing in</p>
+          <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Answer Question 1 before signing in</p>
         </header>
         <main>
           <section style="background: white; border: 1px solid #e7e3da; border-radius: 1.25rem; padding: 1.75rem; margin-bottom: 1.5rem;">
@@ -471,8 +471,8 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           </article>
           ${renderInterviewDirectoryHtml()}
           <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min)</a>
-            <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse free courses</a>
+            <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start Mock Interview</a>
+            <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse courses</a>
             <a href="/guides/ai-mock-interview-scoring-rubric" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">1–10 Scoring Rubric</a>
             <a href="/guides/prepspaces-vs-traditional-mock-interviews" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">PrepSpaces vs Traditional Mocks</a>
             <a href="/guides" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">All Interview Guides</a>
@@ -587,7 +587,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <p style="font-size: 1rem; color: #44403c; margin-bottom: 1.25rem;">${escapeHtml(matchedGuide.directAnswer)}</p>
           <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Key Takeaways</h2>
           <ul style="line-height: 1.7; color: #44403c; padding-left: 1.25rem; margin-bottom: 1rem;">${takeawaysHtml}</ul>
-          <p style="margin-bottom: 1.5rem;"><a href="/interview?topic=${escapeHtml(matchedGuide.slug)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Practice Free (2 min) &rarr;</a></p>
+          <p style="margin-bottom: 1.5rem;"><a href="/interview?topic=${escapeHtml(matchedGuide.slug)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Start Practice &rarr;</a></p>
           ${stepsHtml}
           ${tablesHtml}
           ${sectionsHtml}
@@ -690,7 +690,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <p style="font-size: 0.8rem; color: #78716c;">Category: ${escapeHtml(catObj.title)} &bull; Subcategory: ${escapeHtml(matchedConcept.subcategory)} &bull; Published: ${matchedConcept.publishedAt} &bull; Last updated: ${matchedConcept.updatedAt} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <h1 style="font-size: 2rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">${escapeHtml(matchedConcept.title)}</h1>
           <p style="font-size: 1rem; color: #44403c; margin-bottom: 1rem;">${escapeHtml(matchedConcept.directAnswer)}</p>
-          <p style="margin-bottom: 1.25rem;"><a href="${escapeHtml(matchedConcept.practiceAction.to)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Practice Free (2 min) &rarr;</a></p>
+          <p style="margin-bottom: 1.25rem;"><a href="${escapeHtml(matchedConcept.practiceAction.to)}" style="display: inline-flex; padding: 0.65rem 1.2rem; border-radius: 0.75rem; background: #f97316; color: #ffffff; font-weight: 700; text-decoration: none;">Start Practice &rarr;</a></p>
           ${sectionsHtml}
           ${codeHtml}
           <section style="margin-bottom: 1.5rem;"><h2 style="font-size: 1.25rem; font-weight: 700;">Common Mistakes</h2><ul style="line-height: 1.7; color: #44403c; padding-left: 1.25rem;">${mistakesHtml}</ul></section>
@@ -734,14 +734,14 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     semanticContent = `<div id="root">
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 48rem; margin: 4rem auto; padding: 2rem 1.5rem; text-align: center; color: #1c1917;">
         <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">AI Technical Interview Studio</h1>
-        <p style="font-size: 1rem; color: #57534e; margin-bottom: 2rem;">Try Question 1 free without logging in (voice mode or zero-permission text-only mode) across ${manifest.counts.interviewTrackCount} engineering interview tracks (${manifest.counts.interviewModuleCount} interview modules; ${manifest.counts.trackCount} full courses on PrepSpaces). Sign in free with Google after Question 1 to save your full report.</p>
+        <p style="font-size: 1rem; color: #57534e; margin-bottom: 2rem;">Try Question 1 without logging in (voice mode or zero-permission text-only mode) across ${manifest.counts.interviewTrackCount} engineering interview tracks (${manifest.counts.interviewModuleCount} interview modules; ${manifest.counts.trackCount} full courses on PrepSpaces). Sign in with Google after Question 1 to save your full report.</p>
         <a href="/ai-interview" style="display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #f97316; border-radius: 0.75rem; text-decoration: none;">Explore AI Interview Practice &rarr;</a>
       </div>
     </div>`;
   } else if (route === "/login" || route === "/register" || route === "/dashboard") {
     const utilityHeadings = {
       "/login": "Sign In to PrepSpaces",
-      "/register": "Create Your Free PrepSpaces Account",
+      "/register": "Create Your PrepSpaces Account",
       "/dashboard": "Student Progress & Learning Dashboard",
     };
     semanticContent = `<div id="root">
@@ -749,7 +749,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
         <h1 style="font-size: 2rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">${utilityHeadings[route]}</h1>
         <p style="font-size: 1rem; line-height: 1.6; color: #44403c; margin-bottom: 1.5rem;">${escDesc}</p>
         <nav style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-          <a href="/ai-interview" style="padding: 0.7rem 1.35rem; font-weight: 700; color: #ffffff; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Try Free AI Interview</a>
+          <a href="/ai-interview" style="padding: 0.7rem 1.35rem; font-weight: 700; color: #ffffff; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Try AI Interview</a>
           <a href="/learning" style="padding: 0.7rem 1.35rem; font-weight: 700; color: #18181b; background: #ffffff; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse ${manifest.counts.trackCount} Courses</a>
           <a href="/" style="padding: 0.7rem 1.35rem; font-weight: 700; color: #44403c; background: #ffffff; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Home</a>
         </nav>
@@ -798,10 +798,10 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <h1 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.85rem; color: #18181b;">${escapeHtml(cleanTitle)}</h1>
           <p style="font-size: 1.08rem; line-height: 1.6; color: #44403c; max-width: 56rem; margin-bottom: 1rem;">${escDesc}</p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 0.5rem;">
-            <a href="/interview?topic=${encodeURIComponent(interviewTopic)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #f97316; border-radius: 0.75rem; text-decoration: none;">Start a free mock interview (2 min) &rarr;</a>
-            <a href="${escapeHtml(isTrackHub ? "/learning" : trackRoute)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #18181b; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">${isTrackHub ? "Browse free courses" : `Browse ${escapeHtml(trackTitle)}`}</a>
+            <a href="/interview?topic=${encodeURIComponent(interviewTopic)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: white; background-color: #f97316; border-radius: 0.75rem; text-decoration: none;">Start Mock Interview &rarr;</a>
+            <a href="${escapeHtml(isTrackHub ? "/learning" : trackRoute)}" style="display: inline-flex; align-items: center; padding: 0.7rem 1.35rem; font-size: 0.875rem; font-weight: 700; color: #18181b; background-color: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">${isTrackHub ? "Browse courses" : `Browse ${escapeHtml(trackTitle)}`}</a>
           </div>
-          <p style="font-size: 0.8rem; color: #57534e; margin: 0;">Free open lesson &bull; Voice or text Question 1 mock preview without login</p>
+          <p style="font-size: 0.8rem; color: #57534e; margin: 0;">Open lesson &bull; Voice or text Question 1 preview without login</p>
         </header>
 
         <main>
@@ -810,7 +810,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
             ${lessonBodyHtml}
             <div style="background-color: #18181b; color: #ffffff; border-radius: 1rem; padding: 1.25rem; margin-top: 2rem;">
               <h2 style="font-size: 1.1rem; font-weight: 800; color: #ffffff; margin: 0 0 0.4rem;">Take a mock interview on this module</h2>
-              <p style="font-size: 0.875rem; color: #d6d3d1; margin: 0 0 0.85rem;">Apply what you studied aloud or by text — Question 1 is free without signing in.</p>
+              <p style="font-size: 0.875rem; color: #d6d3d1; margin: 0 0 0.85rem;">Apply what you studied aloud or by text — try Question 1 before signing in.</p>
               <a href="/interview?topic=${encodeURIComponent(interviewTopic)}" style="display: inline-flex; align-items: center; padding: 0.65rem 1.2rem; font-size: 0.85rem; font-weight: 700; color: #ffffff; background-color: #f97316; border-radius: 0.65rem; text-decoration: none;">Practice this question out loud with AI &rarr;</a>
             </div>
           </article>

@@ -4744,7 +4744,7 @@ function InterviewRoomInner() {
               className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#e7e3da] bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:border-orange-300 hover:text-[#f97316] transition shadow-2xs"
             >
               <ArrowLeft size={15} />
-              <span>Browse free courses</span>
+              <span>Browse courses</span>
             </Link>
             <Logo size="xs" suffix="Trial Report" />
           </div>
@@ -4833,7 +4833,7 @@ function InterviewRoomInner() {
                   Sign in with Google to save the full report and continue.
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-600 max-w-lg mx-auto">
-                  Your Question 1 answer is saved right now. Sign in once (free, no card needed) to merge this session into your account and continue to Questions 2 and 3.
+                  Your Question 1 answer is saved right now. Sign in once to merge this session into your account and continue to Questions 2 and 3.
                 </p>
               </div>
 
@@ -5046,7 +5046,7 @@ function InterviewRoomInner() {
                 <AlertCircle size={20} className="shrink-0 mt-0.5 text-amber-600" />
                 <div className="space-y-1">
                   <h2 className="text-base font-extrabold text-[#18181b]">
-                    Free Guest Trial Quota Reached
+                    Guest Trial Quota Reached
                   </h2>
                   <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{guestQuotaError}</p>
                 </div>
@@ -5069,16 +5069,6 @@ function InterviewRoomInner() {
           <div className="grid md:grid-cols-2 gap-5 sm:gap-8 items-start">
             {/* Left Panel: Mode Explanation, Microphone Privacy Notice & Optional Camera Preview */}
             <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-7 shadow-sm space-y-5">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                  <ShieldCheck size={13} />
-                  <span>{auth?.isAuthenticated ? "Signed-In Practice Ready" : "No Login Required for Q1"}</span>
-                </span>
-                <span className="font-mono text-[11px] font-semibold text-stone-500">
-                  Free, no card needed
-                </span>
-              </div>
-
               {textOnlyMode ? (
                 <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-5 space-y-3">
                   <div className="flex items-center gap-2.5">
@@ -5679,11 +5669,6 @@ function InterviewRoomInner() {
                 }`}
               />
               <span>{textOnlyMode ? "Text-Only Mode" : isFullscreen ? "Full-Screen" : "Voice Mode"}</span>
-            </div>
-
-            <div className="hidden md:flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50/60 border border-emerald-200/60 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/80" />
-              <span>{!auth?.isAuthenticated && currentIdx === 0 ? "Free Trial Q1" : "Live"}</span>
             </div>
 
             {auth?.isAuthenticated ? (

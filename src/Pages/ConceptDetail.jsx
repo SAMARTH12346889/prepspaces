@@ -349,7 +349,7 @@ export default function ConceptDetail() {
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2.5 text-xs font-bold text-white transition"
               >
                 <Mic size={14} />
-                <span>Start Free Practice</span>
+                <span>Start Practice</span>
               </TrackedLink>
             </div>
 

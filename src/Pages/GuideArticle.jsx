@@ -47,7 +47,7 @@ export default function GuideArticle() {
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white transition"
           >
             <Mic size={14} />
-            <span>Start Free Interview</span>
+            <span>Start Interview</span>
           </TrackedLink>
         </div>
       </header>
@@ -253,7 +253,7 @@ export default function GuideArticle() {
             <div>
               <h2 className="text-base sm:text-lg font-extrabold">Put This Strategy Into Live Practice</h2>
               <p className="mt-1 text-xs text-stone-300">
-                Run a free 3-question voice or text AI mock interview (Keep going up to 7) across {BRAND_INFO.courseCount} engineering tracks.
+                Run a voice or text AI mock interview (5 to 8 questions by level) across {BRAND_INFO.courseCount} engineering tracks.
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5 shrink-0">

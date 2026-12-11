@@ -107,10 +107,6 @@ export default function Register() {
           <div className="rounded-3xl border border-[#e7e3da] bg-white/95 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
             {/* Header */}
             <div className="text-center mb-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 border border-orange-200/80 px-3 py-1 text-[11px] font-bold text-[#ea580c] mb-3">
-                <Sparkles size={13} className="text-[#f97316]" />
-                <span>START YOUR LEARNING JOURNEY</span>
-              </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#18181b] tracking-tight">
                 Create Student Account
               </h1>

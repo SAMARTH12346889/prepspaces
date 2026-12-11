@@ -20,7 +20,7 @@ export default function PracticeCTA({
   ctaId = "contextual_practice_cta",
   variant = "card",
   secondaryTo = "/learning",
-  secondaryLabel = "Browse free courses",
+  secondaryLabel = "Browse courses",
   showTrustCopy = true,
   className = "",
 }) {
@@ -48,7 +48,7 @@ export default function PracticeCTA({
           <span>{label || "Practice this question out loud with AI"}</span>
           <ArrowRight size={12} className="shrink-0" />
         </TrackedLink>
-        <span className="text-[11px] text-stone-400">Free Question 1 trial • Voice or text</span>
+        <span className="text-[11px] text-stone-400">Question 1 • Voice or text</span>
       </div>
     );
   }
@@ -67,11 +67,11 @@ export default function PracticeCTA({
             {label || "Take a mock interview on this module"}
           </h2>
           <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-            Test yourself aloud or by text on Question 1 immediately without logging in. Get an instant 1–10 rubric check.
+            Test yourself aloud or by text on Question 1 immediately without logging in. Get an instant rubric check.
           </p>
           {showTrustCopy && (
             <p className="text-[11px] text-stone-400">
-              Free, no card needed • Voice or text-only • Audio stays off your permanent profile
+              Voice or text-only • Audio stays off your permanent profile
             </p>
           )}
         </div>
@@ -147,7 +147,7 @@ export default function PracticeCTA({
         </p>
         {showTrustCopy && (
           <p className="text-[11px] text-stone-500">
-            Free, no card needed • Try Question 1 in voice or text mode before signing in
+            Try Question 1 in voice or text mode before signing in
           </p>
         )}
       </div>
@@ -160,7 +160,7 @@ export default function PracticeCTA({
         className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-95 shrink-0 min-h-[44px]"
       >
         <Mic size={14} />
-        <span>Practice Free (2 min)</span>
+        <span>Start Practice</span>
         <ArrowRight size={13} />
       </TrackedLink>
     </div>
@@ -238,7 +238,7 @@ export function MobileStickyPracticeBar({
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur-md px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-2"
     >
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-bold text-[#18181b] truncate">Free, no card needed</p>
+        <p className="text-[11px] font-bold text-[#18181b] truncate">AI Mock Interview</p>
         <p className="text-[10px] text-stone-500 truncate">Try Question 1 in voice or text</p>
       </div>
 

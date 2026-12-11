@@ -561,7 +561,7 @@ export default function Learning() {
           </h1>
 
           <p className="mt-2 sm:mt-3 max-w-3xl text-xs sm:text-sm md:text-base leading-relaxed text-stone-600">
-            Open engineering tracks paired directly with live AI mock interviews. Pick any track to start reading Module 1 free, or jump straight into Question 1 mock practice.
+            Open engineering tracks paired directly with live AI mock interviews. Pick any track to start reading Module 1, or jump straight into Question 1 mock practice.
           </p>
 
           <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -581,7 +581,7 @@ export default function Learning() {
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-[#e7e3da] bg-white hover:border-orange-300 hover:text-[#ea580c] px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold text-stone-800 shadow-2xs transition"
             >
               <BookOpen size={15} className="text-[#f97316]" />
-              <span>Browse free courses</span>
+              <span>Browse courses</span>
             </a>
           </div>
           <p className="mt-2 text-[11px] sm:text-xs text-stone-500 font-medium">

@@ -447,28 +447,28 @@ check("Phase 2 SXO: entry pages, track pages, concepts, guides & modules expose 
   ];
   for (const rel of entryPages) {
     const html = fs.readFileSync(path.join(distDir, rel), "utf8");
-    assert.ok(html.includes("Start a free mock interview (2 min)"), `Missing hero mock CTA on ${rel}`);
-    assert.ok(html.includes("Browse free courses"), `Missing secondary browse courses CTA on ${rel}`);
+    assert.ok(html.includes("Start Mock Interview"), `Missing hero mock CTA on ${rel}`);
+    assert.ok(html.includes("Browse courses"), `Missing secondary browse courses CTA on ${rel}`);
   }
 
   for (const rel of ["index.html", "ai-interview.html"]) {
     const html = fs.readFileSync(path.join(distDir, rel), "utf8");
     assert.ok(html.includes("Sample report"), `Missing Sample report preview on ${rel}`);
-    assert.ok(html.includes("Free, no card needed"), `Missing verified trust copy on ${rel}`);
+    assert.ok(html.includes("Answer Question 1 before signing in"), `Missing Question 1 instruction copy on ${rel}`);
   }
 
   const conceptHtml = fs.readFileSync(
     path.join(distDir, "concepts/system-design/cache-aside-vs-write-through.html"),
     "utf8"
   );
-  assert.ok(conceptHtml.includes("Practice Free (2 min)"), "Missing PracticeCTA under Direct Definition");
+  assert.ok(conceptHtml.includes("Start Practice"), "Missing PracticeCTA under Direct Definition");
   assert.ok(conceptHtml.includes("Practice this question out loud with AI"), "Missing inline question PracticeCTA");
 
   const guideHtml = fs.readFileSync(
     path.join(distDir, "guides/ai-interview-preparation-guide.html"),
     "utf8"
   );
-  assert.ok(guideHtml.includes("Practice Free (2 min)"), "Missing PracticeCTA next to Key Takeaways on guide");
+  assert.ok(guideHtml.includes("Start Practice"), "Missing PracticeCTA next to Key Takeaways on guide");
 
   const moduleHtml = fs.readFileSync(path.join(distDir, "learning/cloud/compute.html"), "utf8");
   assert.ok(moduleHtml.includes("Take a mock interview on this module"), "Missing module-end mock CTA");

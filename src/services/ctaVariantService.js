@@ -13,21 +13,21 @@ const VARIANT_STORAGE_KEY = "prepspaces_cta_variant_v1";
 export const HERO_CTA_VARIANTS = {
   A: {
     id: "A",
-    label: "Start a free mock interview (2 min)",
-    shortLabel: "Start Mock Interview (2 min)",
-    trustCopy: "Free, no card needed • Answer Question 1 before signing in",
+    label: "Start Mock Interview",
+    shortLabel: "Start Mock Interview",
+    trustCopy: "Answer Question 1 before signing in",
   },
   B: {
     id: "B",
-    label: "Try 1 mock question free (2 min)",
-    shortLabel: "Try Question 1 Free",
-    trustCopy: "Free, no card needed • Voice or text mode • Instant feedback",
+    label: "Try Question 1",
+    shortLabel: "Try Question 1",
+    trustCopy: "Voice or text mode • Instant feedback",
   },
   C: {
     id: "C",
-    label: "Answer Question 1 Free (2 min)",
-    shortLabel: "Answer Q1 Free",
-    trustCopy: "No login needed for Question 1 • Free AI rubric report",
+    label: "Answer Question 1",
+    shortLabel: "Answer Q1",
+    trustCopy: "No login needed for Question 1 • AI rubric report",
   },
 };
 

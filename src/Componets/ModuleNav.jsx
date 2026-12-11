@@ -943,7 +943,7 @@ export default function ModuleNav({
             className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs transition"
           >
             <Mic size={13} />
-            <span>Start a free mock interview (2 min)</span>
+            <span>Start Mock Interview</span>
             <ArrowRight size={13} />
           </TrackedLink>
 
@@ -963,12 +963,12 @@ export default function ModuleNav({
             className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 rounded-xl border border-stone-200 bg-white hover:border-orange-300 hover:text-[#ea580c] px-3 py-1.5 text-xs font-semibold text-stone-700 transition"
           >
             <BookOpen size={13} className="text-[#f97316]" />
-            <span>Browse free courses</span>
+            <span>Browse courses</span>
           </Link>
         </div>
 
         <span className="hidden lg:inline text-[11px] font-medium text-stone-500">
-          Free, no card needed • Voice or text Q1 preview
+          Voice or text Q1 preview
         </span>
       </div>
 

@@ -381,7 +381,7 @@ export default function Landingpage() {
               {/* Badge */}
               <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/10 border border-white/15 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                 <Mic size={12} className="text-[#f97316]" />
-                <span>{BRAND_INFO.trackCount} TRACKS &bull; {BRAND_INFO.totalModuleCount} MODULES &bull; FREE AI INTERVIEWS</span>
+                <span>{BRAND_INFO.trackCount} TRACKS &bull; {BRAND_INFO.totalModuleCount} MODULES &bull; AI INTERVIEWS</span>
               </div>
 
               <h1 className="mt-2.5 sm:mt-4 text-xl sm:text-2xl font-extrabold tracking-tight text-white md:text-4xl leading-tight">
@@ -399,7 +399,7 @@ export default function Landingpage() {
                   role="backend"
                   ctaId="home_hero_start_interview"
                   secondaryTo="/learning"
-                  secondaryLabel="Browse free courses"
+                  secondaryLabel="Browse courses"
                   showTrustCopy
                 />
               </div>

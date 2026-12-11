@@ -115,7 +115,7 @@ export default function AIInterviewLanding() {
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition shrink-0"
             >
               <Mic size={14} />
-              <span>{isAuthenticated ? "Start Interview" : "Try Free (2 min)"}</span>
+              <span>Start Interview</span>
             </TrackedLink>
           </nav>
         </div>
@@ -138,7 +138,7 @@ export default function AIInterviewLanding() {
               <Sparkles size={13} className="text-[#f97316]" />
               <span>
                 {prefill.hasPrefill
-                  ? `Focused Round Ready • ${prefill.courseTitle || activeTopic}`
+                  ? `Focused Round • ${prefill.courseTitle || activeTopic}`
                   : "Live Voice or Text AI Mock Interviews"}
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function AIInterviewLanding() {
             </h1>
 
             <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-stone-300 max-w-2xl">
-              Answer Question 1 free right now in voice or zero-permission text mode without signing in. Get an instant 1–10 rubric check, strengths, and ideal answer comparisons, then save your full report free.
+              Answer Question 1 right now in voice or zero-permission text mode without signing in. Get an instant rubric check, strengths, and ideal answer comparisons, then save your full report.
             </p>
 
             <div className="mt-5 sm:mt-7">
@@ -160,7 +160,7 @@ export default function AIInterviewLanding() {
                 question={prefill.promptFocusQuestion}
                 ctaId="ai_interview_hero_start"
                 secondaryTo="/learning"
-                secondaryLabel="Browse free courses"
+                secondaryLabel="Browse courses"
                 showTrustCopy
               />
             </div>
@@ -180,12 +180,6 @@ export default function AIInterviewLanding() {
                 How it works
               </a>
             </div>
-
-            {isAuthenticated && user?.name && (
-              <p className="mt-4 text-xs text-stone-400">
-                Signed in as <strong className="text-stone-200">{user.name}</strong> — ready to launch a live 3-question mock sprint immediately.
-              </p>
-            )}
           </div>
         </section>
 
