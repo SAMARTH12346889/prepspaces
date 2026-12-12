@@ -32,9 +32,7 @@ import { buildCatalogImprovementPlan } from "./courseCatalogMapper.js";
 import {
   getInterviewSessionRecord,
   getInterviewReportRecord,
-  saveInterviewReportRecord,
   getUserReportsIndex,
-  upsertUserReportsIndex,
   getStudioRecord,
   saveStudioRecord,
   getCachedStudioOperation,
@@ -742,9 +740,7 @@ export async function finalizeAndGenerateReport({
         updated_at: nowIso,
       };
 
-      await saveInterviewReportRecord(baseReport, env);
-
-      // Step 4: ONE compact synthesis call (reusing saved evaluations)
+      // Step 4: ONE compact synthesis call (kept in memory/response, never written to KV)
       const synthResult = await generateReportSynthesis({
         session,
         answerEvaluations: normalizedEvaluations,
@@ -786,7 +782,7 @@ export async function finalizeAndGenerateReport({
         report_status: finalStatus,
         status_detail: isPartial
           ? {
-              message: "All scores and question evaluations are saved. AI executive synthesis is temporarily deferred due to provider capacity and can be retried after cooldown.",
+              message: "All scores and question evaluations are ready. AI executive synthesis is temporarily deferred due to provider capacity and can be retried after cooldown.",
               partial_ready: true,
               next_retry_at: nextRetryAt,
               retry_after_seconds: synthResult.errorInfo?.retryAfterSeconds || 60,
@@ -811,37 +807,6 @@ export async function finalizeAndGenerateReport({
         last_error: synthResult.errorInfo?.message || null,
         updated_at: new Date().toISOString(),
       };
-
-      await saveInterviewReportRecord(finalReport, env);
-      await coordinator
-        .recordReportJobStatus({
-          interviewId,
-          status: finalStatus,
-          retryCount: finalReport.retry_count,
-          nextRetryAt,
-          lastError: finalReport.last_error,
-        })
-        .catch(() => {});
-
-      const ownerKey = resolveOwnerKey(session);
-      if (ownerKey) {
-        await upsertUserReportsIndex(
-          ownerKey,
-          {
-            report_id: finalReport.report_id,
-            interview_id: interviewId,
-            course_id: finalReport.course_id,
-            course_title: finalReport.course_title,
-            module_name: finalReport.module_name,
-            overall_score: finalReport.overall_score,
-            grade: finalReport.grade,
-            report_status: finalReport.report_status,
-            evaluated_questions_count: finalReport.evaluated_questions_count,
-            interview_date: finalReport.interview_date,
-          },
-          env
-        );
-      }
 
       return { report: finalReport, idempotentHit: false };
     } finally {
@@ -966,18 +931,87 @@ export async function listCandidateReports({ requester = null, env = null }) {
 }
 
 /**
+ * Resolves a report from historical KV storage or, for non-persisted session-only reports,
+ * verifies ownership against the session record and uses the provided snapshot or session answers.
+ */
+async function resolveReportForOperation({
+  interviewId,
+  requester = null,
+  reportSnapshot = null,
+  requireSnapshot = false,
+  env = null,
+  fetchFn = null,
+}) {
+  const persistedReport = await getInterviewReportRecord(interviewId, env);
+  if (persistedReport) {
+    const ownCheck = verifyCandidateOwnership(persistedReport, requester);
+    if (!ownCheck.allowed) {
+      return { errorRes: { status: ownCheck.status, error: "Forbidden", message: ownCheck.message } };
+    }
+    return { report: persistedReport, isPersistedHistorical: true };
+  }
+
+  const session = await getInterviewSessionRecord(interviewId, env);
+  if (!session) {
+    return { errorRes: { status: 404, error: "Not Found", message: "Report not found." } };
+  }
+  const ownCheck = verifyCandidateOwnership(session, requester);
+  if (!ownCheck.allowed) {
+    return { errorRes: { status: ownCheck.status, error: "Forbidden", message: ownCheck.message } };
+  }
+
+  if (
+    reportSnapshot &&
+    typeof reportSnapshot === "object" &&
+    (!reportSnapshot.interview_id || reportSnapshot.interview_id === interviewId)
+  ) {
+    return { report: reportSnapshot, isPersistedHistorical: false };
+  }
+
+  if (requireSnapshot) {
+    return { errorRes: { status: 404, error: "Not Found", message: "Report not found." } };
+  }
+
+  const { category, normalizedEvaluations } = await collectAndNormalizeEvaluations({
+    session,
+    env,
+    fetchFn,
+  });
+  return {
+    report: {
+      interview_id: interviewId,
+      rubric_version: RUBRIC_VERSION,
+      interview_category: category,
+      course_id: session.courseId,
+      course_title: session.courseTitle || "AI Engineering & Generative AI",
+      module_name: session.role || session.courseTitle || "Mock Interview",
+      answer_evaluations: normalizedEvaluations,
+    },
+    isPersistedHistorical: false,
+  };
+}
+
+/**
  * Safely retries ONLY the synthesis step for a `ready_partial` or `failed` report,
  * respecting cooldown windows and concurrency locks without modifying immutable evaluations or scores.
  */
-export async function retryPartialReportSynthesis({ interviewId, requester = null, env = null, fetchFn = null }) {
-  const report = await getInterviewReportRecord(interviewId, env);
-  if (!report) {
-    return { status: 404, error: "Not Found", message: "Report not found." };
-  }
-  const ownCheck = verifyCandidateOwnership(report, requester);
-  if (!ownCheck.allowed) {
-    return { status: ownCheck.status, error: "Forbidden", message: ownCheck.message };
-  }
+export async function retryPartialReportSynthesis({
+  interviewId,
+  requester = null,
+  reportSnapshot = null,
+  env = null,
+  fetchFn = null,
+}) {
+  const resolved = await resolveReportForOperation({
+    interviewId,
+    requester,
+    reportSnapshot,
+    requireSnapshot: true,
+    env,
+    fetchFn,
+  });
+  if (resolved.errorRes) return resolved.errorRes;
+  const report = resolved.report;
 
   if (report.report_status === "ready") {
     return { status: 200, report, alreadyReady: true };
@@ -1070,7 +1104,6 @@ export async function retryPartialReportSynthesis({ interviewId, requester = nul
       updated_at: new Date().toISOString(),
     };
 
-    await saveInterviewReportRecord(updatedReport, env);
     return { status: 200, report: updatedReport };
   } finally {
     await coordinator.releaseReportGenerationLock({ interviewId }).catch(() => {});
@@ -1078,37 +1111,41 @@ export async function retryPartialReportSynthesis({ interviewId, requester = nul
 }
 
 /**
- * Answer Improvement Studio A & B: On-demand AI Rewrite + Comparison (cached, never alters original report).
+ * Answer Improvement Studio A & B: On-demand AI Rewrite + Comparison (cached only for historical KV reports).
  */
 export async function requestStudioRewrite({
   interviewId,
   questionId,
   requester = null,
+  reportSnapshot = null,
   env = null,
   fetchFn = null,
 }) {
-  const report = await getInterviewReportRecord(interviewId, env);
-  if (!report) {
-    return { status: 404, error: "Not Found", message: "Report not found." };
-  }
-  const ownCheck = verifyCandidateOwnership(report, requester);
-  if (!ownCheck.allowed) {
-    return { status: ownCheck.status, error: "Forbidden", message: ownCheck.message };
-  }
+  const resolved = await resolveReportForOperation({
+    interviewId,
+    requester,
+    reportSnapshot,
+    env,
+    fetchFn,
+  });
+  if (resolved.errorRes) return resolved.errorRes;
+  const { report, isPersistedHistorical } = resolved;
 
   const targetEval = (report.answer_evaluations || []).find((q) => q.questionId === questionId);
   if (!targetEval) {
     return { status: 404, error: "Not Found", message: `Question '${questionId}' not found in report.` };
   }
 
-  // 1. Check persistent cache first (0 tokens on repeat!)
+  // 1. Check persistent cache only for historical KV reports
   const cacheKey = `rewrite:${interviewId}:${questionId}:${report.rubric_version}:${hashText(targetEval.student_answer)}`;
-  const cached = await getCachedStudioOperation(cacheKey, env);
-  if (cached) {
-    return {
-      status: 200,
-      rewrite: { ...cached, cached: true },
-    };
+  if (isPersistedHistorical) {
+    const cached = await getCachedStudioOperation(cacheKey, env);
+    if (cached) {
+      return {
+        status: 200,
+        rewrite: { ...cached, cached: true },
+      };
+    }
   }
 
   // 2. Enforce Studio hourly rate limit
@@ -1139,12 +1176,14 @@ export async function requestStudioRewrite({
     generated_at: new Date().toISOString(),
   };
 
-  await saveCachedStudioOperation(cacheKey, savedRewrite, env);
+  if (isPersistedHistorical) {
+    await saveCachedStudioOperation(cacheKey, savedRewrite, env);
 
-  const studio = await getStudioRecord(interviewId, env);
-  studio.rewrites = studio.rewrites || {};
-  studio.rewrites[questionId] = savedRewrite;
-  await saveStudioRecord(interviewId, studio, env);
+    const studio = await getStudioRecord(interviewId, env);
+    studio.rewrites = studio.rewrites || {};
+    studio.rewrites[questionId] = savedRewrite;
+    await saveStudioRecord(interviewId, studio, env);
+  }
 
   return {
     status: 200,
@@ -1154,7 +1193,7 @@ export async function requestStudioRewrite({
 
 /**
  * Answer Improvement Studio C: Evaluate a new practice attempt against the exact original rubric,
- * save separately, and return score/concept delta without altering original report records.
+ * and return score/concept delta without altering original report records or writing new reports to KV.
  */
 export async function submitStudioPracticeAttempt({
   interviewId,
@@ -1162,17 +1201,19 @@ export async function submitStudioPracticeAttempt({
   transcript = "",
   inputMode = "typed",
   requester = null,
+  reportSnapshot = null,
   env = null,
   fetchFn = null,
 }) {
-  const report = await getInterviewReportRecord(interviewId, env);
-  if (!report) {
-    return { status: 404, error: "Not Found", message: "Report not found." };
-  }
-  const ownCheck = verifyCandidateOwnership(report, requester);
-  if (!ownCheck.allowed) {
-    return { status: ownCheck.status, error: "Forbidden", message: ownCheck.message };
-  }
+  const resolved = await resolveReportForOperation({
+    interviewId,
+    requester,
+    reportSnapshot,
+    env,
+    fetchFn,
+  });
+  if (resolved.errorRes) return resolved.errorRes;
+  const { report, isPersistedHistorical } = resolved;
 
   const targetEval = (report.answer_evaluations || []).find((q) => q.questionId === questionId);
   if (!targetEval) {
@@ -1184,9 +1225,9 @@ export async function submitStudioPracticeAttempt({
     return { status: 400, error: "Bad Request", message: "Please provide an answer before evaluating." };
   }
 
-  // Check cache for identical retry text
+  // Check cache only for historical KV reports
   const retryCacheKey = `retry:${interviewId}:${questionId}:${report.rubric_version}:${hashText(cleanAnswer)}`;
-  let practiceEval = await getCachedStudioOperation(retryCacheKey, env);
+  let practiceEval = isPersistedHistorical ? await getCachedStudioOperation(retryCacheKey, env) : null;
   let fromCache = Boolean(practiceEval);
 
   if (!practiceEval) {
@@ -1217,7 +1258,9 @@ export async function submitStudioPracticeAttempt({
       priority: "studio_improvement",
     });
 
-    await saveCachedStudioOperation(retryCacheKey, practiceEval, env);
+    if (isPersistedHistorical) {
+      await saveCachedStudioOperation(retryCacheKey, practiceEval, env);
+    }
   }
 
   const origScore = targetEval.score_100 ?? 0;
@@ -1262,13 +1305,17 @@ export async function submitStudioPracticeAttempt({
     created_at: new Date().toISOString(),
   };
 
-  // Persist separately under studio record — original report & answers remain 100% immutable!
-  const studio = await getStudioRecord(interviewId, env);
-  studio.retries = studio.retries || {};
-  const list = Array.isArray(studio.retries[questionId]) ? studio.retries[questionId] : [];
-  list.unshift(attemptRecord);
-  studio.retries[questionId] = list.slice(0, 15);
-  await saveStudioRecord(interviewId, studio, env);
+  let allAttempts = [attemptRecord];
+  if (isPersistedHistorical) {
+    // Persist separately under studio record only for existing historical KV reports
+    const studio = await getStudioRecord(interviewId, env);
+    studio.retries = studio.retries || {};
+    const list = Array.isArray(studio.retries[questionId]) ? studio.retries[questionId] : [];
+    list.unshift(attemptRecord);
+    studio.retries[questionId] = list.slice(0, 15);
+    await saveStudioRecord(interviewId, studio, env);
+    allAttempts = studio.retries[questionId];
+  }
 
   return {
     status: 200,
@@ -1279,6 +1326,6 @@ export async function submitStudioPracticeAttempt({
       rating_0_4: origRating04,
       excluded_from_score: Boolean(targetEval.excluded_from_score),
     },
-    allAttemptsForQuestion: studio.retries[questionId],
+    allAttemptsForQuestion: allAttempts,
   };
 }

@@ -83,6 +83,10 @@ const SpeechRecognitionAPI =
     ? window.SpeechRecognition || window.webkitSpeechRecognition
     : null;
 
+// Ephemeral in-memory store for current frontend session only (not persisted across page reloads)
+const SESSION_REPORT_MEMORY_CACHE = new Map();
+const SESSION_STUDIO_MEMORY_CACHE = new Map();
+
 const FALLBACK_AI_QUESTION = {
   id: "M01-001",
   moduleId: "M01",
@@ -618,7 +622,22 @@ function InterviewRoomInner() {
   const stopQuestionAudioRef = useRef(null);
   const [sessionLoading, setSessionLoading] = useState(true);
   const [finalReport, setFinalReport] = useState(() => {
-    if (!isResultsRoute || !targetReportId) return null;
+    if (!isResultsRoute) return null;
+    const stateReport = location.state?.report;
+    if (
+      stateReport &&
+      (!targetReportId || stateReport?.interview_id === targetReportId) &&
+      (!auth?.user?.id || !stateReport?.owner_user_id || stateReport.owner_user_id === auth.user.id)
+    ) {
+      return stateReport;
+    }
+    if (targetReportId && SESSION_REPORT_MEMORY_CACHE.has(targetReportId)) {
+      const memReport = SESSION_REPORT_MEMORY_CACHE.get(targetReportId);
+      if (!auth?.user?.id || !memReport?.owner_user_id || memReport.owner_user_id === auth.user.id) {
+        return memReport;
+      }
+    }
+    if (!targetReportId) return null;
     try {
       const raw = sessionStorage.getItem("prepspaces_last_interview_report");
       if (raw) {
@@ -635,7 +654,12 @@ function InterviewRoomInner() {
   });
   const finalReportRef = useRef(null);
   finalReportRef.current = finalReport;
-  const [reportStudio, setReportStudio] = useState({ rewrites: {}, retries: {} });
+  const [reportStudio, setReportStudio] = useState(() => {
+    if (isResultsRoute && targetReportId && SESSION_STUDIO_MEMORY_CACHE.has(targetReportId)) {
+      return SESSION_STUDIO_MEMORY_CACHE.get(targetReportId);
+    }
+    return { rewrites: {}, retries: {} };
+  });
   const [pastReports, setPastReports] = useState([]);
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState(null);
@@ -2476,13 +2500,18 @@ function InterviewRoomInner() {
         }
       } catch {}
 
-      if (!lookupId) {
-        try {
-          lookupId = localStorage.getItem("prepspaces_last_report_id");
-        } catch {}
-      }
       if (!lookupId && fetchedPastList.length > 0) {
         lookupId = fetchedPastList[0].interview_id;
+      }
+
+      if (lookupId && SESSION_REPORT_MEMORY_CACHE.has(lookupId)) {
+        const memReport = SESSION_REPORT_MEMORY_CACHE.get(lookupId);
+        if (!auth?.user?.id || !memReport?.owner_user_id || memReport.owner_user_id === auth.user.id) {
+          setFinalReport(memReport);
+          setReportStudio(SESSION_STUDIO_MEMORY_CACHE.get(lookupId) || { rewrites: {}, retries: {} });
+          setReportLoading(false);
+          return;
+        }
       }
 
       if (lookupId && !String(lookupId).startsWith("local_")) {
@@ -2493,12 +2522,12 @@ function InterviewRoomInner() {
           if (res.ok) {
             const data = await res.json();
             if (data.report) {
+              SESSION_REPORT_MEMORY_CACHE.set(lookupId, data.report);
+              if (data.studio) {
+                SESSION_STUDIO_MEMORY_CACHE.set(lookupId, data.studio);
+              }
               setFinalReport(data.report);
               setReportStudio(data.studio || { rewrites: {}, retries: {} });
-              try {
-                localStorage.setItem("prepspaces_last_report_id", lookupId);
-                sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
-              } catch {}
               setReportLoading(false);
               return;
             }
@@ -2514,7 +2543,7 @@ function InterviewRoomInner() {
         }
       }
 
-      // Offline / local mock report fallback strictly scoped to current user's sessionStorage record
+      // Offline / E2E seed fallback if already present in sessionStorage (read-only)
       try {
         const cachedRaw = sessionStorage.getItem("prepspaces_last_interview_report");
         if (cachedRaw) {
@@ -2530,7 +2559,7 @@ function InterviewRoomInner() {
       setFinalReport(null);
       setReportLoading(false);
     },
-    [buildAuthHeaders, targetReportId]
+    [auth?.user?.id, buildAuthHeaders, targetReportId]
   );
 
   /* =========================================================
@@ -3127,7 +3156,7 @@ function InterviewRoomInner() {
      * Redirect to /interview/results with full performance report
   ========================================================= */
   const handleEndInterview = useCallback(
-    async (reason = "USER_REQUESTED", overrideAnswers = null) => {
+    async (reason = "USER_REQUESTED", overrideAnswers = null, preGeneratedReport = null) => {
       if (isEndingRef.current) return;
       isEndingRef.current = true;
       try {
@@ -3231,6 +3260,24 @@ function InterviewRoomInner() {
 
           clearPendingGuestInterview();
 
+          if (preGeneratedReport && currentSessionId && !currentSessionId.startsWith("local_")) {
+            fetch(`${API_URL}/api/interviews/${currentSessionId}/leave-queue`, {
+              method: "POST",
+              headers: buildInterviewHeaders(true).headers,
+            }).catch(() => {});
+            const reportKey = preGeneratedReport.interview_id || currentSessionId;
+            SESSION_REPORT_MEMORY_CACHE.set(reportKey, preGeneratedReport);
+            try {
+              sessionStorage.setItem(PENDING_INTERVIEW_FEEDBACK_KEY, reportKey);
+              syncPendingInterviewFeedback();
+            } catch {}
+            navigate(`/interview/results?id=${encodeURIComponent(reportKey)}`, {
+              replace: true,
+              state: { report: preGeneratedReport },
+            });
+            return;
+          }
+
           if (currentSessionId && !currentSessionId.startsWith("local_")) {
             try {
               const res = await fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
@@ -3241,13 +3288,16 @@ function InterviewRoomInner() {
               if (res.ok) {
                 const data = await res.json();
                 if (data.report) {
+                  const reportKey = data.report.interview_id || currentSessionId;
+                  SESSION_REPORT_MEMORY_CACHE.set(reportKey, data.report);
                   try {
-                    localStorage.setItem("prepspaces_last_report_id", currentSessionId);
-                    sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
-                    sessionStorage.setItem(PENDING_INTERVIEW_FEEDBACK_KEY, currentSessionId);
+                    sessionStorage.setItem(PENDING_INTERVIEW_FEEDBACK_KEY, reportKey);
                     syncPendingInterviewFeedback();
                   } catch {}
-                  navigate(`/interview/results?id=${encodeURIComponent(currentSessionId)}`, { replace: true });
+                  navigate(`/interview/results?id=${encodeURIComponent(reportKey)}`, {
+                    replace: true,
+                    state: { report: data.report },
+                  });
                   return;
                 }
               }
@@ -3256,28 +3306,23 @@ function InterviewRoomInner() {
             }
           }
 
-          // Direct auto-exit to Results page with structured local fallback report when offline
+          // Direct auto-exit to Results page with structured local fallback report in memory when offline
           const report = buildInterviewReport(
             accumulatedAnswers,
             session?.courseTitle || session?.track || "AI Engineering & Generative AI",
             session?.courseId || selectedCourse
           );
+          const fallbackReportKey = report.interview_id || currentSessionId || "latest";
+          SESSION_REPORT_MEMORY_CACHE.set(fallbackReportKey, report);
           try {
-            if (report.interview_id) {
-              localStorage.setItem("prepspaces_last_report_id", report.interview_id);
-            }
-            sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(report));
-            sessionStorage.setItem(
-              PENDING_INTERVIEW_FEEDBACK_KEY,
-              report.interview_id || currentSessionId || "latest"
-            );
+            sessionStorage.setItem(PENDING_INTERVIEW_FEEDBACK_KEY, fallbackReportKey);
             syncPendingInterviewFeedback();
           } catch {}
           navigate(
             report.interview_id
               ? `/interview/results?id=${encodeURIComponent(report.interview_id)}`
               : "/interview/results",
-            { replace: true }
+            { replace: true, state: { report } }
           );
           return;
         }
@@ -4314,7 +4359,7 @@ function InterviewRoomInner() {
         activeFollowUp: null,
         answers: finalAccumulatedAnswers,
       }));
-      handleEndInterview("MAX_QUESTIONS_REACHED", finalAccumulatedAnswers);
+      handleEndInterview("MAX_QUESTIONS_REACHED", finalAccumulatedAnswers, syncData?.report || null);
       return;
     }
 
@@ -4410,6 +4455,10 @@ function InterviewRoomInner() {
     if (session?.id) {
       sessionStorage.removeItem(`prepspaces_interview_start_${session.id}`);
     }
+    if (finalReport?.interview_id) {
+      SESSION_REPORT_MEMORY_CACHE.delete(finalReport.interview_id);
+      SESSION_STUDIO_MEMORY_CACHE.delete(finalReport.interview_id);
+    }
     sessionStorage.removeItem("prepspaces_last_interview_report");
     localStorage.removeItem("prepwise_interview_session_id");
     clearPendingGuestInterview();
@@ -4443,10 +4492,12 @@ function InterviewRoomInner() {
     try {
       const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/report/retry`, {
         method: "POST",
-        headers: buildAuthHeaders(),
+        headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ reportSnapshot: finalReport }),
       });
       const data = await res.json().catch(() => ({}));
       if (data.report) {
+        SESSION_REPORT_MEMORY_CACHE.set(id, data.report);
         setFinalReport(data.report);
       }
       if (res.status === 202 && data.message) {
@@ -4464,51 +4515,64 @@ function InterviewRoomInner() {
   const handleRequestRewrite = async (questionId) => {
     const id = finalReport?.interview_id;
     if (!id || String(id).startsWith("local_")) {
-      throw new Error("On-demand AI rewrite requires a saved backend interview report.");
+      throw new Error("On-demand AI rewrite requires a completed backend interview session.");
     }
     const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/studio/rewrite`, {
       method: "POST",
       headers: buildAuthHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ questionId }),
+      body: JSON.stringify({ questionId, reportSnapshot: finalReport }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.rewrite) {
       throw new Error(data.message || "Could not generate rewrite right now.");
     }
-    setReportStudio((prev) => ({
-      ...prev,
-      rewrites: {
-        ...(prev?.rewrites || {}),
-        [questionId]: data.rewrite,
-      },
-    }));
+    setReportStudio((prev) => {
+      const nextStudio = {
+        ...prev,
+        rewrites: {
+          ...(prev?.rewrites || {}),
+          [questionId]: data.rewrite,
+        },
+      };
+      SESSION_STUDIO_MEMORY_CACHE.set(id, nextStudio);
+      return nextStudio;
+    });
     return data.rewrite;
   };
 
   const handleSubmitPractice = async (questionId, transcriptText, inputMode = "typed") => {
     const id = finalReport?.interview_id;
     if (!id || String(id).startsWith("local_")) {
-      throw new Error("Practice re-evaluation requires a saved backend interview report.");
+      throw new Error("Practice re-evaluation requires a completed backend interview session.");
     }
     const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/studio/retry`, {
       method: "POST",
       headers: buildAuthHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ questionId, transcript: transcriptText, inputMode }),
+      body: JSON.stringify({
+        questionId,
+        transcript: transcriptText,
+        inputMode,
+        reportSnapshot: finalReport,
+      }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.attempt) {
       throw new Error(data.message || "Could not evaluate practice attempt right now.");
     }
-    setReportStudio((prev) => ({
-      ...prev,
-      retries: {
-        ...(prev?.retries || {}),
-        [questionId]: data.allAttemptsForQuestion || [
-          data.attempt,
-          ...((prev?.retries?.[questionId] || [])),
-        ],
-      },
-    }));
+    setReportStudio((prev) => {
+      const nextStudio = {
+        ...prev,
+        retries: {
+          ...(prev?.retries || {}),
+          [questionId]: data.allAttemptsForQuestion || [
+            data.attempt,
+            ...((prev?.retries?.[questionId] || [])),
+          ],
+        },
+      };
+      SESSION_STUDIO_MEMORY_CACHE.set(id, nextStudio);
+      return nextStudio;
+    });
     return data.attempt;
   };
 

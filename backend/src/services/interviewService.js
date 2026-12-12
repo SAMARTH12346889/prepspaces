@@ -57,7 +57,6 @@ import {
   getInterviewHistoryRecord,
   saveInterviewHistoryRecord,
   upsertUserSessionsIndex,
-  saveUserInterviewReport,
 } from "./storageService.js";
 
 export { normalizeModuleId };
@@ -1751,6 +1750,7 @@ export async function submitAnswer({
 
   let nextQuestion = null;
   let guestAuthRequired = false;
+  let generatedReport = null;
 
   const hasStaticBankForSession = hasStaticQuestionBank(session.courseId, session.companyId);
   const alreadyAskedFollowUpForCurrent = (session.conversationHistory || []).some(
@@ -1849,11 +1849,7 @@ export async function submitAnswer({
         session.status = "COMPLETED";
         session.completedAt = session.completedAt || Date.now();
         const { report } = await finalizeAndGenerateReport({ session, env, fetchFn });
-        session.report = report;
-        session.reportId = report?.report_id || `rpt_${session.id}`;
-        if (!session.isGuest && String(session.ownerAuthUserId || session.candidateId || "").startsWith("usr_")) {
-          await persistAccountReportSummary(session, report, env);
-        }
+        generatedReport = report;
       }
     } else {
       const existingSlot = session.questions[nextIdx];
@@ -2055,46 +2051,10 @@ export async function submitAnswer({
     session,
     nextQuestion,
     evaluation,
+    report: generatedReport,
     guestAuthRequired,
     sprintMilestoneReached: Boolean(session.sprintMilestoneReached && session.status === "ACTIVE"),
   };
-}
-
-async function persistAccountReportSummary(session, report, env) {
-  const ownerId = session?.ownerAuthUserId || session?.candidateId;
-  if (!session?.id || !ownerId) return;
-  const answers = Array.isArray(session.answers) ? session.answers : [];
-  const weakest = [...answers]
-    .filter((a) => typeof (a.score_100 ?? a.rating_0_4) === "number")
-    .sort((a, b) => (a.score_100 ?? a.rating_0_4 * 25) - (b.score_100 ?? b.rating_0_4 * 25))[0];
-
-  const overallScore100 = Number(report?.overall_score ?? report?.overallScore ?? 0);
-  const overallRating04 = Number(report?.overall_rating_0_4 ?? Number(((overallScore100 / 100) * 4).toFixed(2)));
-  const summary = {
-    id: session.id,
-    courseId: session.courseId,
-    moduleId: session.moduleId || "all",
-    topic: session.courseTitle || session.role || "Technical Mock Interview",
-    level: session.level || "mid",
-    experienceLevel: session.experienceLevel || "intermediate",
-    companyId: session.companyId || null,
-    companyName: session.companyName || null,
-    subtype: session.subtype || "core-engineering",
-    interviewRound: session.interviewRound || null,
-    date: new Date(session.completedAt || Date.now()).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    }),
-    completedAt: session.completedAt || Date.now(),
-    answeredCount: answers.length,
-    overallScore: overallScore100,
-    overall_rating_0_4: overallRating04,
-    grade: report?.grade || "B",
-    weakestTopic: weakest?.questionType || weakest?.topic || session.courseId,
-    weakestScore: weakest ? Number(weakest.rating_0_4 ?? 0) : overallRating04,
-  };
-  await saveUserInterviewReport(ownerId, summary, env);
 }
 
 /**
@@ -2246,7 +2206,7 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
     }
   }
 
-  // Generate & persist authoritative backend report (handles single compact synthesis + fallback + partial status)
+  // Generate report without persisting report records to KV
   const { report, idempotentHit } = await finalizeAndGenerateReport({
     session,
     clientAnswers: [],
@@ -2254,13 +2214,8 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
     env,
     fetchFn,
   });
-  session.report = report;
-  session.reportId = report?.report_id || `rpt_${session.id}`;
 
   await saveInterviewSessionRecord(session, env);
-  if (!session.isGuest && String(session.ownerAuthUserId || session.candidateId || "").startsWith("usr_")) {
-    await persistAccountReportSummary(session, report, env);
-  }
 
   return {
     session,

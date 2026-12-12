@@ -910,6 +910,7 @@ interviewRouter.post("/:id/answers", async (c) => {
       session: result.session,
       nextQuestion: result.nextQuestion,
       evaluation: result.evaluation,
+      report: result.report || null,
       guestAuthRequired: Boolean(result.guestAuthRequired),
       sprintMilestoneReached: Boolean(result.sprintMilestoneReached),
       notificationMessage: result.evaluation?.notificationMessage || null,
@@ -1083,10 +1084,12 @@ interviewRouter.get("/:id/report", async (c) => {
 interviewRouter.post("/:id/report/retry", async (c) => {
   const sessionId = c.req.param("id");
   try {
+    const body = await c.req.json().catch(() => ({}));
     const requester = await resolveInterviewUser(c);
     const res = await retryPartialReportSynthesis({
       interviewId: sessionId,
       requester,
+      reportSnapshot: body?.reportSnapshot || body?.report || null,
       env: c.env,
     });
 
@@ -1143,7 +1146,7 @@ interviewRouter.post("/:id/studio/rewrite", async (c) => {
   const sessionId = c.req.param("id");
   try {
     const body = await c.req.json().catch(() => ({}));
-    const { questionId } = body;
+    const { questionId, reportSnapshot = null, report = null } = body;
     if (!questionId) {
       return c.json({ error: "Bad Request", message: "questionId is required." }, 400);
     }
@@ -1153,6 +1156,7 @@ interviewRouter.post("/:id/studio/rewrite", async (c) => {
       interviewId: sessionId,
       questionId,
       requester,
+      reportSnapshot: reportSnapshot || report,
       env: c.env,
     });
 
@@ -1185,7 +1189,13 @@ interviewRouter.post("/:id/studio/retry", async (c) => {
   const sessionId = c.req.param("id");
   try {
     const body = await c.req.json().catch(() => ({}));
-    const { questionId, transcript = "", inputMode = "typed" } = body;
+    const {
+      questionId,
+      transcript = "",
+      inputMode = "typed",
+      reportSnapshot = null,
+      report = null,
+    } = body;
     if (!questionId) {
       return c.json({ error: "Bad Request", message: "questionId is required." }, 400);
     }
@@ -1197,6 +1207,7 @@ interviewRouter.post("/:id/studio/retry", async (c) => {
       transcript,
       inputMode,
       requester,
+      reportSnapshot: reportSnapshot || report,
       env: c.env,
     });
 

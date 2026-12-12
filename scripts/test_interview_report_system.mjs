@@ -30,6 +30,7 @@ import {
   getInterviewSessionRecord,
   getInterviewReportRecord,
   saveInterviewReportRecord,
+  upsertUserReportsIndex,
   getStudioRecord,
 } from "../backend/src/services/storageService.js";
 import {
@@ -381,13 +382,23 @@ assert(
   "Partial report records cooldown retry window"
 );
 
-// Verify safe cooldown deferral & recovery via POST /api/interviews/:id/report/retry
+// Verify newly generated partial report is NOT persisted in KV
+assert(
+  (await kv1.get(`interview:report:${sess429.id}`, "json")) === null,
+  "Newly generated partial report is NOT stored in KV"
+);
+
+// Verify safe cooldown deferral & recovery via POST /api/interviews/:id/report/retry using session reportSnapshot
 const aliceRetryToken = "tok_retry_alice";
 await saveAuthSession(aliceRetryToken, { userId: "usr_alice", email: "alice429@test.com", name: "Alice" }, env429NoAi);
 
 const deferredRetryRes = await app.request(
   `/api/interviews/${sess429.id}/report/retry`,
-  { method: "POST", headers: { Authorization: `Bearer ${aliceRetryToken}` } },
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${aliceRetryToken}` },
+    body: JSON.stringify({ reportSnapshot: partialResult.report }),
+  },
   env429NoAi
 );
 assert(
@@ -395,10 +406,14 @@ assert(
   `POST /report/retry respects active cooldown window (HTTP ${deferredRetryRes.status} deferred)`
 );
 
-// Simulate cooldown window elapsed & provider AI recovered
-const storedPartial = await kv1.get(`interview:report:${sess429.id}`, "json");
-storedPartial.status_detail.next_retry_at = new Date(Date.now() - 5000).toISOString();
-await kv1.put(`interview:report:${sess429.id}`, storedPartial);
+// Simulate cooldown window elapsed & provider AI recovered on in-session snapshot
+const elapsedSnapshot = {
+  ...partialResult.report,
+  status_detail: {
+    ...partialResult.report.status_detail,
+    next_retry_at: new Date(Date.now() - 5000).toISOString(),
+  },
+};
 
 const recoveredEnv = {
   ...env429NoAi,
@@ -417,15 +432,20 @@ const recoveredEnv = {
 };
 const recoveredRetryRes = await app.request(
   `/api/interviews/${sess429.id}/report/retry`,
-  { method: "POST", headers: { Authorization: `Bearer ${aliceRetryToken}` } },
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${aliceRetryToken}` },
+    body: JSON.stringify({ reportSnapshot: elapsedSnapshot }),
+  },
   recoveredEnv
 );
 const recoveredRetryData = await recoveredRetryRes.json();
 assert(
   recoveredRetryRes.status === 200 &&
     recoveredRetryData.report?.report_status === "ready" &&
-    recoveredRetryData.report?.overall_score === partialResult.report.overall_score,
-  `POST /report/retry upgrades partial report to 'ready' once cooldown expires without changing overall_score (${recoveredRetryData.report?.overall_score})`
+    recoveredRetryData.report?.overall_score === partialResult.report.overall_score &&
+    (await kv1.get(`interview:report:${sess429.id}`, "json")) === null,
+  `POST /report/retry upgrades partial snapshot to 'ready' without KV writes (${recoveredRetryData.report?.overall_score})`
 );
 
 // Scenario B: Both Groq 5xx + Cloudflare Workers AI fallback returns identical compatible schema!
@@ -621,34 +641,108 @@ const origScoreSnapshot = endAData.report.overall_score;
 const origQ1ScoreSnapshot = endAData.report.answer_evaluations[0].score_100;
 const origQ1TranscriptSnapshot = endAData.report.answer_evaluations[0].student_answer;
 
-// Page Refresh: GET /:id/report multiple times -> 0 LLM calls!
+// Verify newly generated report is NOT persisted in KV or indexes
+const storedNewReport = await routeKV.get(`interview:report:${aliceSessionId}`, "json");
+const storedNewSess = await routeKV.get(`interview:session:${aliceSessionId}`, "json");
+const storedReportsIdx = await routeKV.get("interview:reports:user:auth:usr_alice_api", "json");
+const storedUserReports = await routeKV.get("interview:user:usr_alice_api:reports", "json");
+assert(
+  storedNewReport === null &&
+    !storedNewSess?.report &&
+    storedReportsIdx === null &&
+    storedUserReports === null,
+  "Newly completed interview report is NOT written to KV, user report index, or embedded in session"
+);
+
+// Verify Studio works on newly generated non-persisted report without writing to KV
+const newRewriteRes = await hApp.request(`/api/interviews/${aliceSessionId}/studio/rewrite`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: `Bearer ${authAliceToken}` },
+  body: JSON.stringify({
+    questionId: created.currentQuestion.id,
+    reportSnapshot: endAData.report,
+  }),
+});
+const newRewriteData = await newRewriteRes.json();
+const newStudioRetryRes = await hApp.request(`/api/interviews/${aliceSessionId}/studio/retry`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Authorization: `Bearer ${authAliceToken}` },
+  body: JSON.stringify({
+    questionId: created.currentQuestion.id,
+    transcript:
+      "Artificial intelligence covers intelligent systems, ML learns statistical patterns, deep learning uses multi-layer neural networks, and generative AI creates novel outputs.",
+    inputMode: "typed",
+    reportSnapshot: endAData.report,
+  }),
+});
+assert(
+  newRewriteRes.status === 200 &&
+    Boolean(newRewriteData.rewrite?.improved_answer) &&
+    newStudioRetryRes.status === 200 &&
+    (await routeKV.get(`interview:studio:${aliceSessionId}`, "json")) === null,
+  "Studio rewrite and practice retry work on non-persisted reports without writing studio records to KV"
+);
+
+// Historical report preservation & ownership tests (pre-existing KV report remains readable)
+const historicalId = "int_historical_alice_1";
+await saveInterviewReportRecord(
+  {
+    ...endAData.report,
+    report_id: `rpt_${historicalId}`,
+    interview_id: historicalId,
+    owner_type: "authenticated",
+    owner_user_id: "usr_alice_api",
+    candidate_id: "usr_alice_api",
+  },
+  instrumentedEnv
+);
+await upsertUserReportsIndex(
+  "auth:usr_alice_api",
+  {
+    report_id: `rpt_${historicalId}`,
+    interview_id: historicalId,
+    course_id: endAData.report.course_id,
+    course_title: endAData.report.course_title,
+    module_name: endAData.report.module_name,
+    overall_score: origScoreSnapshot,
+    grade: endAData.report.grade,
+    report_status: "ready",
+    evaluated_questions_count: 1,
+    interview_date: endAData.report.interview_date,
+  },
+  instrumentedEnv
+);
+
+// Page Refresh on historical report: GET /:id/report multiple times -> 0 LLM calls!
 const callsBeforeRefresh = externalCallsCount;
-const refresh1 = await hApp.request(`/api/interviews/${aliceSessionId}/report`, {
+const refresh1 = await hApp.request(`/api/interviews/${historicalId}/report`, {
   headers: { Authorization: `Bearer ${authAliceToken}` },
 });
-const refresh2 = await hApp.request(`/api/interviews/${aliceSessionId}/report`, {
+const refresh2 = await hApp.request(`/api/interviews/${historicalId}/report`, {
   headers: { Authorization: `Bearer ${authAliceToken}` },
 });
 assert(
   refresh1.status === 200 && refresh2.status === 200 && externalCallsCount === callsBeforeRefresh,
-  `Report refresh triggers ZERO additional LLM calls (calls=${externalCallsCount - callsBeforeRefresh})`
+  `Historical report refresh triggers ZERO additional LLM calls (calls=${externalCallsCount - callsBeforeRefresh})`
 );
 
-// Past reports list endpoint
+// Past reports list endpoint lists historical report only (not newly completed report)
 const listRes = await hApp.request("/api/interviews/reports", {
   headers: { Authorization: `Bearer ${authAliceToken}` },
 });
 const listData = await listRes.json();
 assert(
-  listRes.status === 200 && listData.reports.some((r) => r.interview_id === aliceSessionId),
-  "GET /api/interviews/reports lists Alice's persisted historical report"
+  listRes.status === 200 &&
+    listData.reports.some((r) => r.interview_id === historicalId) &&
+    !listData.reports.some((r) => r.interview_id === aliceSessionId),
+  "GET /api/interviews/reports lists historical reports while excluding newly generated non-persisted reports"
 );
 
 // Ownership Security Tests (401 unauthenticated, 403 cross-user)
-const unauthReportRes = await hApp.request(`/api/interviews/${aliceSessionId}/report`);
+const unauthReportRes = await hApp.request(`/api/interviews/${historicalId}/report`);
 assert(unauthReportRes.status === 401, `Unauthenticated access to Alice's report blocked with HTTP ${unauthReportRes.status}`);
 
-const bobReportRes = await hApp.request(`/api/interviews/${aliceSessionId}/report`, {
+const bobReportRes = await hApp.request(`/api/interviews/${historicalId}/report`, {
   headers: { Authorization: `Bearer ${authBobToken}` },
 });
 assert(bobReportRes.status === 403, `Different user (Bob) accessing Alice's report blocked with HTTP ${bobReportRes.status}`);
@@ -660,14 +754,14 @@ const bobRetryRes = await hApp.request(`/api/interviews/${aliceSessionId}/studio
 });
 assert(bobRetryRes.status === 403, `Cross-user Studio mutation blocked with HTTP ${bobRetryRes.status}`);
 
-// Studio Rewrite: On-demand generation + Cache Hit
-const rewrite1Res = await hApp.request(`/api/interviews/${aliceSessionId}/studio/rewrite`, {
+// Historical Studio Rewrite: On-demand generation + Cache Hit
+const rewrite1Res = await hApp.request(`/api/interviews/${historicalId}/studio/rewrite`, {
   method: "POST",
   headers: { "Content-Type": "application/json", Authorization: `Bearer ${authAliceToken}` },
   body: JSON.stringify({ questionId: created.currentQuestion.id }),
 });
 const rewrite1Data = await rewrite1Res.json();
-const rewrite2Res = await hApp.request(`/api/interviews/${aliceSessionId}/studio/rewrite`, {
+const rewrite2Res = await hApp.request(`/api/interviews/${historicalId}/studio/rewrite`, {
   method: "POST",
   headers: { "Content-Type": "application/json", Authorization: `Bearer ${authAliceToken}` },
   body: JSON.stringify({ questionId: created.currentQuestion.id }),
@@ -678,11 +772,11 @@ assert(
     Boolean(rewrite1Data.rewrite?.improved_answer) &&
     rewrite1Data.rewrite?.cached === false &&
     rewrite2Data.rewrite?.cached === true,
-  "Answer Improvement Studio generates rewrite on demand and serves cached repeat with 0 extra calls"
+  "Historical Answer Improvement Studio generates rewrite on demand and serves cached repeat with 0 extra calls"
 );
 
-// Studio Practice Retry: separate persistence + deltas + ZERO alteration to original report!
-const retryRes = await hApp.request(`/api/interviews/${aliceSessionId}/studio/retry`, {
+// Historical Studio Practice Retry: separate persistence + deltas + ZERO alteration to original report!
+const retryRes = await hApp.request(`/api/interviews/${historicalId}/studio/retry`, {
   method: "POST",
   headers: { "Content-Type": "application/json", Authorization: `Bearer ${authAliceToken}` },
   body: JSON.stringify({
@@ -700,7 +794,7 @@ assert(
   `Studio practice attempt re-evaluated against same rubric (practice=${retryData.attempt?.score_100}/100, delta=${retryData.attempt?.score_delta_100})`
 );
 
-const afterStudioReportRes = await hApp.request(`/api/interviews/${aliceSessionId}/report`, {
+const afterStudioReportRes = await hApp.request(`/api/interviews/${historicalId}/report`, {
   headers: { Authorization: `Bearer ${authAliceToken}` },
 });
 const afterStudioReport = await afterStudioReportRes.json();
@@ -709,7 +803,7 @@ assert(
     afterStudioReport.report.answer_evaluations[0].score_100 === origQ1ScoreSnapshot &&
     afterStudioReport.report.answer_evaluations[0].student_answer === origQ1TranscriptSnapshot &&
     afterStudioReport.studio?.retries?.[created.currentQuestion.id]?.length === 1,
-  "Original interview score and answer stayed 100% immutable after practice retry; retry saved separately"
+  "Historical interview score and answer stayed 100% immutable after practice retry; retry saved separately"
 );
 
 // ------------------------------------------------------------------
@@ -1201,8 +1295,8 @@ const mig1 = await migrateGuestToUser([guestA], "usr_alice_mig", migEnv, {
   sessionIds: [gActiveId, gCompId, gBId],
 });
 assert(
-  mig1.success === true && mig1.migratedSessions >= 2 && mig1.migratedReports >= 1 && mig1.migratedStudioRecords >= 1,
-  `Migrated guest active session, completed report, and studio (sessions=${mig1.migratedSessions}, reports=${mig1.migratedReports}, studios=${mig1.migratedStudioRecords})`
+  mig1.success === true && mig1.migratedSessions >= 2 && mig1.migratedReports === 0 && mig1.migratedStudioRecords === 0,
+  `Migrated guest active/completed sessions without persisting or migrating new reports (sessions=${mig1.migratedSessions}, reports=${mig1.migratedReports})`
 );
 
 // Second idempotent migration run (simulating retry after network blip) -> no duplicates!
@@ -1225,23 +1319,22 @@ assert(
   "Active guest interview preserved ID, Q1 answer, index=1, and bound ownership to Alice"
 );
 assert(
-  migratedCompReport?.owner_user_id === "usr_alice_mig" &&
-    migratedStudio?.rewrites &&
-    Object.keys(migratedStudio.rewrites).length === 1,
-  "Completed guest report & studio rewrite preserved and rebound to Alice"
+  migratedCompReport === null &&
+    Object.keys(migratedStudio?.rewrites || {}).length === 0,
+  "Completed guest interview report & studio rewrite were NOT persisted to KV during migration"
 );
 assert(
   !untouchedGuestB.ownerAuthUserId && untouchedGuestB.guestSessionId === guestB,
   "Cross-user guest session hijacking strictly prevented during migration"
 );
 
-// Bare guest header can no longer view Alice's migrated private report without Alice's bearer token!
+// Bare guest header can no longer view Alice's migrated private session without Alice's bearer token!
 const staleGuestAccess = await app.request(
-  `/api/interviews/${gCompId}/report`,
+  `/api/interviews/${gCompId}`,
   { headers: { "x-guest-session-id": guestA } },
   migEnv
 );
-assert(staleGuestAccess.status === 401 || staleGuestAccess.status === 403, `Anonymous header blocked from migrated private report (status=${staleGuestAccess.status})`);
+assert(staleGuestAccess.status === 401 || staleGuestAccess.status === 403, `Anonymous header blocked from migrated private session (status=${staleGuestAccess.status})`);
 
 // ------------------------------------------------------------------
 // SUITE 8: Live Dynamic Follow-Up Questions & Folding Lifecycle

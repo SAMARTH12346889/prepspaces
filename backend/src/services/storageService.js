@@ -444,15 +444,6 @@ export async function migrateGuestToUser(guestIdOrIds, userId, env, options = {}
         migratedAt: sess.migratedAt || nowIso,
       };
 
-      if (updatedSession.report && typeof updatedSession.report === "object") {
-        updatedSession.report = {
-          ...updatedSession.report,
-          owner_type: "authenticated",
-          owner_user_id: userId,
-          migrated_from_guest_id: updatedSession.report.migrated_from_guest_id || guestId,
-        };
-      }
-
       await saveInterviewSessionRecord(updatedSession, env);
       await upsertUserSessionsIndex(
         `auth:${userId}`,
@@ -473,93 +464,9 @@ export async function migrateGuestToUser(guestIdOrIds, userId, env, options = {}
         migratedSessionIds.add(sessId);
         totalMigratedSessions++;
       }
-
-      // If session already completed and has embedded report without separate report key, materialize it
-      if (updatedSession.report?.report_id) {
-        const existingRpt = await getInterviewReportRecord(sessId, env);
-        if (!existingRpt) {
-          await saveInterviewReportRecord(updatedSession.report, env);
-        }
-      }
     }
 
-    // 4. Migrate Completed & Partial Interview Reports + Answer Improvement Studio records
-    const candidateReportIds = Array.from(
-      new Set([
-        ...guestRptIdx.map((r) => r.interview_id),
-        ...candRptIdx.map((r) => r.interview_id),
-        ...candidateSessionIds,
-      ].filter(Boolean))
-    );
-
-    for (const rptId of candidateReportIds) {
-      const rpt = await getInterviewReportRecord(rptId, env);
-      if (!rpt) continue;
-
-      if (rpt.owner_type === "authenticated" && rpt.owner_user_id && rpt.owner_user_id !== userId) {
-        continue;
-      }
-
-      const belongsToGuest =
-        guestIdSet.has(rpt.guest_session_id) ||
-        guestIdSet.has(rpt.candidate_id) ||
-        guestIdSet.has(rpt.migrated_from_guest_id) ||
-        migratedSessionIds.has(rptId);
-
-      if (!belongsToGuest && rpt.owner_user_id !== userId) {
-        continue;
-      }
-
-      const updatedRpt = {
-        ...rpt,
-        owner_type: "authenticated",
-        owner_user_id: userId,
-        migrated_from_guest_id: rpt.migrated_from_guest_id || guestId,
-        updated_at: rpt.updated_at || nowIso,
-      };
-
-      await saveInterviewReportRecord(updatedRpt, env);
-      await upsertUserReportsIndex(
-        `auth:${userId}`,
-        {
-          report_id: updatedRpt.report_id,
-          interview_id: updatedRpt.interview_id,
-          course_id: updatedRpt.course_id,
-          course_title: updatedRpt.course_title,
-          module_name: updatedRpt.module_name,
-          overall_score: updatedRpt.overall_score,
-          overall_rating_0_4: updatedRpt.overall_rating_0_4,
-          grade: updatedRpt.grade,
-          report_status: updatedRpt.report_status,
-          evaluated_questions_count: updatedRpt.evaluated_questions_count,
-          interview_date: updatedRpt.interview_date,
-        },
-        env
-      );
-
-      if (!migratedReportIds.has(rptId)) {
-        migratedReportIds.add(rptId);
-        totalMigratedReports++;
-      }
-
-      // Migrate Answer Improvement Studio record metadata cleanly
-      const studio = await getStudioRecord(rptId, env);
-      const hasStudioContent =
-        Object.keys(studio?.rewrites || {}).length > 0 ||
-        Object.keys(studio?.retries || {}).length > 0;
-      if (hasStudioContent) {
-        await saveStudioRecord(
-          rptId,
-          {
-            ...studio,
-            owner_user_id: userId,
-            migrated_from_guest_id: studio.migrated_from_guest_id || guestId,
-          },
-          env
-        );
-        totalMigratedStudio++;
-      }
-    }
+    // 4. Historical interview reports are not modified or migrated (no new report KV writes).
 
     // 5. Merge Interview Question History across all courses (union fingerprints without losing user history)
     for (const cId of ALL_KNOWN_COURSE_IDS) {
