@@ -18,8 +18,10 @@ test.describe("PrepSpaces Voice Feedback UI", () => {
 
     const announcement = page.getByRole("region", { name: "PrepSpaces Voice announcement" });
     await expect(announcement).toBeVisible();
-    await expect(announcement).toContainText("Help us make PrepSpaces better.");
-    await expect(announcement).toContainText("Your voice matters. Every suggestion helps us improve.");
+    await expect(announcement).toContainText("Help Shape the Future of PrepSpaces.");
+    await expect(announcement).toContainText(
+      "Your voice matters. Every suggestion brings PrepSpaces one step forward."
+    );
 
     // Verify announcement sits below the hero section
     const heroBox = await heroHeading.boundingBox();
