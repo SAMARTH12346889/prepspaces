@@ -92,7 +92,7 @@ export const COMPANIES_GLOBAL_SEO = {
     faqs: [
       { question: "Is PrepSpaces affiliated officially with Google?", answer: "No. This is an independent PrepSpaces practice simulation tailored to publicly documented Google software engineering interview expectations." },
       { question: "Does PrepSpaces cover Google coding signal structure and System Design?", answer: "Yes, plus a focused subtopic module at /ai-interview/companies/google/system-design-scalability." },
-      { question: "Can I practice Google behavioral ('Googleyness') aloud?", answer: "Yes! Voice Mode captures clarity, zero-ego reflection, and structured pacing alongside 1–10 scoring." },
+      { question: "Can I practice Google behavioral ('Googleyness') aloud?", answer: "Yes! Voice Mode captures clarity, zero-ego reflection, and structured pacing alongside 0–100 scoring." },
       { question: "Is Question 1 free before signing in?", answer: "Yes, start Question 1 immediately in browser Voice or Text mode." },
       { question: "Can I type explanations silently?", answer: "Yes, Text-Only Mode needs zero microphone or webcam permissions." },
     ],

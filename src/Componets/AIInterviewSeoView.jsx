@@ -4,6 +4,7 @@ import Logo from "./Logo";
 import TrackedLink from "./TrackedLink";
 import AccordionPanel from "./AccordionPanel";
 import SampleInterviewReport from "./SampleInterviewReport";
+import { INTERVIEW_CATEGORY_ROUTES } from "../../backend/src/seo/urlRegistry.js";
 
 const DIFFICULTY_BADGE_CLASSES = {
   Easy: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -67,7 +68,7 @@ export default function AIInterviewSeoView({ page }) {
               to="/ai-interview"
               className="hidden sm:inline-block text-stone-600 hover:text-zinc-900 transition-colors"
             >
-              All 111 Interview Tracks
+              All {INTERVIEW_CATEGORY_ROUTES.length} Interview Tracks
             </Link>
             <Link
               to="/guides"
@@ -618,6 +619,66 @@ export default function AIInterviewSeoView({ page }) {
                     )}
                   </div>
 
+                  {(q.whatEvaluatorsTest || q.strongDemonstrates || (Array.isArray(q.commonMistakes) && q.commonMistakes.length > 0)) && (
+                    <div className="grid gap-3 sm:grid-cols-2 text-xs leading-relaxed text-stone-700">
+                      {q.whatEvaluatorsTest && (
+                        <div className="rounded-xl border border-[#e7e3da] bg-white p-3.5">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-700">
+                            What the Interviewer Tests
+                          </div>
+                          <p className="mt-1">{renderFormattedInline(q.whatEvaluatorsTest)}</p>
+                        </div>
+                      )}
+                      {q.strongDemonstrates && (
+                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                            What a Strong Answer Demonstrates
+                          </div>
+                          <p className="mt-1">{renderFormattedInline(q.strongDemonstrates)}</p>
+                        </div>
+                      )}
+                      {Array.isArray(q.commonMistakes) && q.commonMistakes.length > 0 && (
+                        <div className="rounded-xl border border-rose-200/80 bg-rose-50/40 p-3.5 sm:col-span-2">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                            Common Mistakes to Avoid
+                          </div>
+                          <ul className="mt-1.5 list-disc pl-4 space-y-1">
+                            {q.commonMistakes.map((cm, cIdx) => (
+                              <li key={cIdx}>{renderFormattedInline(cm)}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {q.answerComparison && (q.answerComparison.weak || q.answerComparison.strong) && (
+                    <div className="grid gap-3 sm:grid-cols-2 text-xs leading-relaxed">
+                      {q.answerComparison.weak && (
+                        <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3.5 text-stone-700">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                            Weak Answer (Illustrative ~1–2 / 4)
+                          </div>
+                          <p className="mt-1">{renderFormattedInline(q.answerComparison.weak)}</p>
+                        </div>
+                      )}
+                      {q.answerComparison.strong && (
+                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-stone-700">
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                            Strong Answer (Illustrative 4 / 4)
+                          </div>
+                          <p className="mt-1">{renderFormattedInline(q.answerComparison.strong)}</p>
+                        </div>
+                      )}
+                      {q.answerComparison.whyStrongWins && (
+                        <div className="sm:col-span-2 rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-stone-700">
+                          <strong className="font-semibold text-zinc-900">Why the Strong Answer Wins:</strong>{" "}
+                          {renderFormattedInline(q.answerComparison.whyStrongWins)}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {q.codeExample?.code && (
                     <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 text-stone-100">
                       <div
@@ -707,7 +768,7 @@ export default function AIInterviewSeoView({ page }) {
             >
               <table className="w-full min-w-[540px] border-collapse text-left text-xs sm:text-sm">
                 <caption className="sr-only">
-                  PrepSpaces evaluation rubric axes and 1 to 10 scoring criteria for {page.shortTitle}.
+                  PrepSpaces evaluation rubric axes and 0–100 (0–4) scoring criteria for {page.shortTitle}.
                 </caption>
                 <thead className="bg-[#f6f4ee] text-[11px] font-mono uppercase tracking-wider text-stone-600">
                   <tr>
@@ -718,7 +779,7 @@ export default function AIInterviewSeoView({ page }) {
                       Scale
                     </th>
                     <th scope="col" className="border-b border-[#e7e3da] px-4 py-3 font-bold">
-                      What Scores 8–10
+                      What Scores 3–4 (75–100%)
                     </th>
                   </tr>
                 </thead>
@@ -947,8 +1008,8 @@ export default function AIInterviewSeoView({ page }) {
           <div>
             <div className="text-sm font-bold text-white">PrepSpaces AI Interview Platform</div>
             <p className="mt-1 max-w-xl text-xs leading-relaxed text-stone-400">
-              Voice-enabled technical &amp; behavioral mock interviews across 111 categories and
-              company simulations with structured rubric feedback.
+              Voice-enabled technical &amp; behavioral mock interviews across {INTERVIEW_CATEGORY_ROUTES.length}+ categories and
+              company simulations with structured 0–100 (0–4) rubric feedback.
               {page.isCompany
                 ? ` Company tracks are independent simulations not endorsed by ${page.shortTitle}.`
                 : ""}

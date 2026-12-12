@@ -730,7 +730,7 @@ check("Phase 5.2 – 5.6: Answer-first, accessible tables, freshness/reviewer + 
   assert.ok(aboutHtml.includes("What Is PrepSpaces?"), "/about missing What Is PrepSpaces entity section");
 
   const rubricHtml = fs.readFileSync(path.join(distDir, "guides/ai-mock-interview-scoring-rubric.html"), "utf8");
-  for (const crit of ["Relevance", "Technical Correctness", "Depth", "Clarity", "Communication"]) {
+  for (const crit of ["Technical Accuracy", "Problem-Solving", "Completeness &amp; Depth", "Practical Application", "Communication Clarity"]) {
     assert.ok(rubricHtml.includes(crit), `Scoring rubric guide missing criterion ${crit}`);
   }
 
@@ -769,10 +769,10 @@ check("Phase 5.2 – 5.6: Answer-first, accessible tables, freshness/reviewer + 
   assert.ok(seoContentSrc.includes("TODO(editorial)"), "Missing Rule 4 editorial TODO marker for founder/reviewer bio");
 });
 
-check("Phase 6: All 139 AI Interview category, company, and module SEO pages + redirect alias", () => {
-  assert.strictEqual(INTERVIEW_CATEGORY_ROUTES.length, 111, "Expected 111 category & company landing pages");
+check("Phase 6: All 141 AI Interview category, role, company & module SEO pages + pilot depth + redirect alias", () => {
+  assert.strictEqual(INTERVIEW_CATEGORY_ROUTES.length, 113, "Expected 113 category, role & company landing pages");
   assert.strictEqual(INTERVIEW_CURATED_MODULE_ROUTES.length, 28, "Expected 28 curated deep module pages");
-  assert.strictEqual(ALL_INTERVIEW_SEO_ROUTES.length, 139, "Expected 139 total AI interview SEO routes");
+  assert.strictEqual(ALL_INTERVIEW_SEO_ROUTES.length, 141, "Expected 141 total AI interview SEO routes");
 
   const aiHubHtml = fs.readFileSync(path.join(distDir, "ai-interview.html"), "utf8");
   const sitemapXml = fs.readFileSync(path.join(distDir, "sitemap.xml"), "utf8");
@@ -818,7 +818,7 @@ await checkAsync("Phase 6 API: Backend GET /seo/manifest and GET /seo/page retur
   const mRes = await interviewRouter.request("http://localhost/seo/manifest");
   assert.strictEqual(mRes.status, 200);
   const mJson = await mRes.json();
-  assert.strictEqual(mJson.totalSeoPages, 139);
+  assert.strictEqual(mJson.totalSeoPages, 141);
 
   const pRes = await interviewRouter.request("http://localhost/seo/page?path=/ai-interview/companies/google");
   assert.strictEqual(pRes.status, 200);
@@ -831,6 +831,21 @@ await checkAsync("Phase 6 API: Backend GET /seo/manifest and GET /seo/page retur
   const aJson = await aRes.json();
   assert.strictEqual(aJson.isRedirectAlias, true);
   assert.strictEqual(aJson.redirectTo, "/ai-interview/database/sql-dbms");
+
+  for (const pilotPath of [
+    "/ai-interview/software-engineer",
+    "/ai-interview/backend-developer",
+    "/ai-interview/companies/tcs",
+    "/ai-interview/companies/infosys",
+  ]) {
+    const pilotRes = await interviewRouter.request(`http://localhost/seo/page?path=${encodeURIComponent(pilotPath)}`);
+    assert.strictEqual(pilotRes.status, 200, `Pilot route ${pilotPath} must resolve via API`);
+    const pilotJson = await pilotRes.json();
+    assert.ok(
+      (pilotJson.page?.questions || []).length >= 20,
+      `Pilot route ${pilotPath} must contain >= 20 questions, got ${(pilotJson.page?.questions || []).length}`
+    );
+  }
 });
 
 console.log(`\n==============================================`);

@@ -144,6 +144,13 @@ export function renderInterviewSeoPageHtml(page, breadcrumbHtml) {
         Array.isArray(q.followUps) && q.followUps.length > 0
           ? `<ul style="font-size: 0.85rem; color: #57534e; padding-left: 1.2rem; margin: 0.5rem 0 0;">${q.followUps.map((f) => `<li>${escapeHtmlLocal(f)}</li>`).join("")}</ul>`
           : "";
+      const extraFieldsHtml = [
+        q.whatEvaluatorsTest ? `<p style="font-size: 0.86rem; color: #44403c; margin: 0 0 0.35rem;"><strong>What Interviewers Test:</strong> ${escapeHtmlLocal(q.whatEvaluatorsTest)}</p>` : "",
+        q.strongDemonstrates ? `<p style="font-size: 0.86rem; color: #065f46; margin: 0 0 0.35rem;"><strong>What a Strong Answer Demonstrates:</strong> ${escapeHtmlLocal(q.strongDemonstrates)}</p>` : "",
+        Array.isArray(q.commonMistakes) && q.commonMistakes.length > 0 ? `<p style="font-size: 0.86rem; color: #9f1239; margin: 0 0 0.35rem;"><strong>Common Mistakes:</strong> ${escapeHtmlLocal(q.commonMistakes.join(" | "))}</p>` : "",
+        q.answerComparison?.weak ? `<p style="font-size: 0.85rem; color: #9f1239; margin: 0 0 0.25rem;"><strong>Weak Answer (Illustrative):</strong> ${escapeHtmlLocal(q.answerComparison.weak)}</p>` : "",
+        q.answerComparison?.strong ? `<p style="font-size: 0.85rem; color: #065f46; margin: 0 0 0.35rem;"><strong>Strong Answer (Illustrative):</strong> ${escapeHtmlLocal(q.answerComparison.strong)}</p>` : "",
+      ].filter(Boolean).join("");
       return `<article style="background: #faf8f4; border: 1px solid #e7e3da; border-radius: 1rem; padding: 1.25rem; margin-bottom: 1rem;">
         <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #ea580c; margin: 0 0 0.3rem;">${escapeHtmlLocal(q.difficulty || "Core")} &bull; Question ${idx + 1}</p>
         <h3 style="font-size: 1.08rem; font-weight: 700; color: #18181b; margin: 0 0 0.65rem;">${escapeHtmlLocal(q.question)}</h3>
@@ -152,6 +159,7 @@ export function renderInterviewSeoPageHtml(page, breadcrumbHtml) {
         </div>
         <p style="font-size: 0.88rem; color: #44403c; margin: 0 0 0.4rem;"><strong>Why Interviewers Ask This:</strong> ${escapeHtmlLocal(q.explanation)}</p>
         ${q.practicalExample ? `<p style="font-size: 0.88rem; color: #44403c; margin: 0 0 0.4rem;"><strong>Practical Scenario:</strong> ${escapeHtmlLocal(q.practicalExample)}</p>` : ""}
+        ${extraFieldsHtml}
         ${codeBlock}
         ${followUps}
         <p style="margin: 0.65rem 0 0; font-size: 0.85rem; font-weight: 700;"><a href="${escapeHtmlLocal(qPracticeUrl)}" style="color: #ea580c; text-decoration: none;">Practice this question live with AI &rarr;</a></p>
@@ -217,7 +225,7 @@ export function renderInterviewSeoPageHtml(page, breadcrumbHtml) {
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid #e7e3da; padding-bottom: 0.85rem;">
           <a href="/" style="font-weight: 800; font-size: 1.2rem; color: #18181b; text-decoration: none;">PrepSpaces Interview</a>
           <nav aria-label="Primary Interview Navigation" style="display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; font-weight: 600;">
-            <a href="/ai-interview" style="color: #ea580c; text-decoration: none;">All 111 Interview Tracks</a>
+            <a href="/ai-interview" style="color: #ea580c; text-decoration: none;">All ${INTERVIEW_CATEGORY_ROUTES.length} Interview Tracks</a>
             <a href="/guides" style="color: #44403c; text-decoration: none;">Study Guides</a>
             <a href="${escapeHtmlLocal(page.internalLinks?.startPracticeUrl || "/interview")}" style="color: #18181b; text-decoration: none;">Practice Free</a>
           </nav>
@@ -281,12 +289,12 @@ export function renderInterviewSeoPageHtml(page, breadcrumbHtml) {
           <p style="font-size: 0.92rem; color: #44403c; margin: 0 0 0.85rem;">${escapeHtmlLocal(page.mockInterviewGuide?.guestTrial)} &bull; ${escapeHtmlLocal(page.mockInterviewGuide?.modalities)}</p>
           <div tabindex="0" role="region" aria-labelledby="${escapeHtmlLocal(rubricTableId)}" style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
-              <caption style="text-align: left; font-size: 0.82rem; color: #57534e; margin-bottom: 0.5rem;">1 to 10 rubric evaluation axes for ${escapeHtmlLocal(page.shortTitle)}.</caption>
+              <caption style="text-align: left; font-size: 0.82rem; color: #57534e; margin-bottom: 0.5rem;">0–100 (0–4) rubric evaluation axes for ${escapeHtmlLocal(page.shortTitle)}.</caption>
               <thead>
                 <tr>
                   <th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #f6f4ee;">Criterion</th>
                   <th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #f6f4ee;">Scale</th>
-                  <th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #f6f4ee;">What Scores 8–10</th>
+                  <th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #f6f4ee;">What Scores 3–4 (75–100%)</th>
                 </tr>
               </thead>
               <tbody>${rubricRowsHtml}</tbody>

@@ -153,6 +153,28 @@ export default function About() {
           </div>
         </section>
 
+        {/* Editorial Standards, Scoring Methodology & Privacy Transparency */}
+        {ABOUT_PAGE.editorialStandards && (
+          <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#18181b]">
+                {ABOUT_PAGE.editorialStandards.heading}
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                {ABOUT_PAGE.editorialStandards.intro}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {ABOUT_PAGE.editorialStandards.points.map((item) => (
+                <article key={item.title} className="rounded-2xl border border-stone-200/80 bg-[#faf8f4] p-4 space-y-1.5">
+                  <h3 className="text-sm font-bold text-[#18181b]">{item.title}</h3>
+                  <p className="text-xs leading-relaxed text-stone-600">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Academic & Technical Source Grounding */}
         <section className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs">
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#18181b]">

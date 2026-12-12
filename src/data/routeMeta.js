@@ -8,12 +8,12 @@ export const routeMeta = {
   },
   "/ai-interview": {
     title: "Free AI Mock Interview Practice Online | PrepSpaces",
-    description: "Practice voice or text AI mock interviews across 10 tracks. Try Question 1 free without login and get instant 1–10 rubric feedback and model answers.",
+    description: "Practice voice or text AI mock interviews across tracks & roles. Try Q1 free without login and get 0–100 (0–4) rubric feedback and model answers.",
     canonical: `${BASE_URL}/ai-interview`,
   },
   "/about": {
     title: "About PrepSpaces: AI Interviews & Courses | PrepSpaces",
-    description: "Learn how PrepSpaces combines free systems engineering courses, concise concept guides, and AI mock interviews with 1–10 rubric scoring.",
+    description: "Learn how PrepSpaces combines free systems engineering courses, concise concept guides, and AI mock interviews with 0–100 (0–4) rubric scoring.",
     canonical: `${BASE_URL}/about`,
   },
   "/guides": {
@@ -23,17 +23,17 @@ export const routeMeta = {
   },
   "/guides/ai-interview-preparation-guide": {
     title: "How to Prepare for an AI Mock Interview | PrepSpaces",
-    description: "Structure spoken answers cleanly for AI mock interviews, improve transcription clarity, and raise your 1–10 rubric score with targeted practice.",
+    description: "Structure spoken answers cleanly for AI mock interviews, improve transcription clarity, and raise your 0–100 (0–4) rubric score with practice.",
     canonical: `${BASE_URL}/guides/ai-interview-preparation-guide`,
   },
   "/guides/how-ai-mock-interviews-work": {
     title: "How AI Mock Interviews Work & Are Scored | PrepSpaces",
-    description: "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and score answers on a 5-part rubric.",
+    description: "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and score answers on a 5-dimension rubric.",
     canonical: `${BASE_URL}/guides/how-ai-mock-interviews-work`,
   },
   "/guides/ai-mock-interview-scoring-rubric": {
-    title: "AI Interview Scoring Rubric (1–10 Scale) | PrepSpaces",
-    description: "Understand how PrepSpaces grades mock interview answers from 1–10 across Relevance, Technical Correctness, Depth, Clarity, and Communication.",
+    title: "AI Interview Scoring Rubric (0–100 / 0–4) | PrepSpaces",
+    description: "Understand how PrepSpaces calculates weighted 0–100 (0–4) interview scores across Technical Accuracy, Problem-Solving, Depth, Practicality & Clarity.",
     canonical: `${BASE_URL}/guides/ai-mock-interview-scoring-rubric`,
   },
   "/guides/prepspaces-vs-traditional-mock-interviews": {

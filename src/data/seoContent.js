@@ -16,8 +16,8 @@ export const BRAND_INFO = {
   email: "support@prepspaces.com",
   instagram: "https://www.instagram.com/prepspaces/",
   tagline: "AI Interview Practice & Technical Systems Learning Platform",
-  lastUpdated: "December 3, 2026",
-  lastUpdatedIso: "2026-12-03",
+  lastUpdated: "December 12, 2026",
+  lastUpdatedIso: "2026-12-12",
   reviewerAttribution: "Reviewed by PrepSpaces Engineering Team",
   // TODO(editorial): Replace generic engineering-team attribution with named founder/reviewer bio, credentials, and LinkedIn profile URL once supplied.
   trackCount: generatedManifest.counts.trackCount,
@@ -27,7 +27,7 @@ export const BRAND_INFO = {
   conceptCount: generatedManifest.counts.conceptCount,
   conceptCategoryCount: generatedManifest.counts.conceptCategoryCount,
   guideCount: generatedManifest.counts.guideCount,
-  questionsPerSession: 7,
+  questionsPerSession: 8,
 };
 
 export const HOME_PAGE = {
@@ -35,7 +35,7 @@ export const HOME_PAGE = {
   description:
     "Practice voice AI mock interviews for software, system design and data roles. Get instant feedback, then learn with free courses and concept guides.",
   h1: "AI Mock Interview Practice and Engineering Courses",
-  whatIsPrepSpaces: `PrepSpaces is a technical career preparation platform for software, data, cloud, and AI engineers. Practice timed voice-based AI mock interviews across ${generatedManifest.counts.interviewTrackCount} tracks with automated 1-10 rubric feedback, then strengthen weak areas using ${generatedManifest.counts.trackCount} structured courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides, and ${generatedManifest.counts.guideCount} interview playbooks.`,
+  whatIsPrepSpaces: `PrepSpaces is a technical career preparation platform for software, data, cloud, and AI engineers. Practice timed voice-based AI mock interviews across ${generatedManifest.counts.interviewTrackCount} flagship engineering tracks and ${generatedManifest.counts.interviewSeoCategoryCount}+ role, skill, and company simulations with automated 0–100 (0–4) weighted rubric feedback, then strengthen weak areas using ${generatedManifest.counts.trackCount} structured courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides, and ${generatedManifest.counts.guideCount} interview playbooks.`,
   faqs: [
     {
       question: "What is PrepSpaces?",
@@ -49,7 +49,7 @@ export const HOME_PAGE = {
     {
       question: "How does the voice AI mock interview work?",
       answer:
-        "Pick your track and experience level in two taps, choose voice mode (with optional camera preview) or text-only mode, and complete a default 3-question sprint (3 min, with a Keep going option) before reviewing 1-10 rubric scores and ideal answers.",
+        "Pick your track and experience level in two taps, choose voice mode (with optional camera preview) or text-only mode, and complete a default 3-question sprint (3 min, with a Keep going option up to 5–8 questions) before reviewing 0–100 (0–4) weighted rubric scores and ideal answers.",
     },
     {
       question: "Which engineering tracks are included on PrepSpaces?",
@@ -114,9 +114,9 @@ export const AI_INTERVIEW_PAGE = {
   route: "/ai-interview",
   title: "Free AI Mock Interview Practice Online | PrepSpaces",
   description:
-    "Practice voice or text AI mock interviews across 10 tracks. Try Question 1 free without login and get instant 1–10 rubric feedback and model answers.",
+    "Practice voice or text AI mock interviews across role, stack, and company tracks. Try Q1 free with 0–100 (0–4) rubric scoring and ideal answers.",
   directDefinition:
-    `PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering ${generatedManifest.counts.interviewTrackCount} computer science and software engineering tracks (${generatedManifest.counts.interviewModuleCount} curriculum modules) backed by ${generatedManifest.counts.trackCount} full learning tracks (${generatedManifest.counts.moduleCount} total modules). Candidates choose a track and level in two taps, answer Question 1 free without signing in (in voice mode with optional camera preview, or zero-permission text-only mode), complete a 3-question sprint (3 min, with a Keep going option), and review per-question 1–10 rubric feedback alongside ideal expected answers.`,
+    `PrepSpaces AI Interview Practice is a live, browser-based technical mock interview simulator covering ${generatedManifest.counts.interviewTrackCount} core computer science tracks (${generatedManifest.counts.interviewModuleCount} curriculum modules) plus specialized role, stack, and company tracks backed by ${generatedManifest.counts.trackCount} full learning tracks (${generatedManifest.counts.moduleCount} total modules). Candidates choose a track and level in two taps, answer Question 1 free without signing in (in voice mode with optional camera preview, or zero-permission text-only mode), complete a 3-question sprint (3 min, with a Keep going option up to 5–8 questions), and review weighted 0–100 (0–4 per-question) rubric feedback alongside ideal expected answers.`,
   howItWorksSteps: [
     {
       step: "01",
@@ -144,9 +144,9 @@ export const AI_INTERVIEW_PAGE = {
     },
     {
       step: "05",
-      title: "Review Your 1–10 Rubric Report",
+      title: "Review Your 0–100 Rubric Report",
       detail:
-        "Inspect overall score, per-question feedback, covered points, and ideal expected answer comparisons tied directly back to PrepSpaces courses.",
+        "Inspect your weighted 0–100 score (0–4 per-question rating), covered points, missed concepts, and ideal expected answer comparisons tied directly back to PrepSpaces courses.",
     },
   ],
   audiences: [
@@ -180,7 +180,7 @@ export const AI_INTERVIEW_PAGE = {
     {
       title: "Fast 3-Question Sprints + Keep Going",
       detail:
-        "Focused 3-question (3-minute) sessions prevent interview fatigue while applying semantic checks so you can always Keep going up to 5 or 7 questions.",
+        "Focused 3-question (3-minute) sessions prevent interview fatigue while applying semantic checks so you can always Keep going up to 5–8 questions by level.",
     },
     {
       title: "Voice OR Zero-Permission Text Mode",
@@ -237,29 +237,29 @@ export const AI_INTERVIEW_PAGE = {
   ],
   rubricCriteria: [
     {
-      criterion: "Relevance",
-      scale: "1–10",
-      whatIsChecked: "Directly answers the interview prompt and covers expected technical focus areas rather than drifting off-topic.",
+      criterion: "Technical Accuracy (30%)",
+      scale: "0–4 (0–100%)",
+      whatIsChecked: "Correctness of core computer science, runtime, protocol, SQL/API, or architectural facts and cause-and-effect reasoning.",
     },
     {
-      criterion: "Technical Correctness",
-      scale: "1–10",
-      whatIsChecked: "Accuracy of underlying computer science, systems, data, or security facts and cause-and-effect reasoning.",
+      criterion: "Problem-Solving & Reasoning (25%)",
+      scale: "0–4 (0–100%)",
+      whatIsChecked: "Logical diagnosis, decomposition, edge-case handling, and direct alignment with the question constraints.",
     },
     {
-      criterion: "Depth",
-      scale: "1–10",
-      whatIsChecked: "Concrete examples, quantitative constraints, edge cases, and architectural trade-offs instead of surface buzzwords.",
+      criterion: "Completeness & Depth (20%)",
+      scale: "0–4 (0–100%)",
+      whatIsChecked: "Concrete examples, quantitative constraints, failure modes, and essential subtopic coverage instead of surface buzzwords.",
     },
     {
-      criterion: "Clarity",
-      scale: "1–10",
-      whatIsChecked: "Logical progression from high-level definition through execution flow and failure handling.",
+      criterion: "Practical Application (15%)",
+      scale: "0–4 (0–100%)",
+      whatIsChecked: "Real-world trade-offs, production impact, scalability boundaries, and applied engineering usage context.",
     },
     {
-      criterion: "Communication",
-      scale: "1–10",
-      whatIsChecked: "Confidence, engineering vocabulary, pacing, and low filler-word density ('um', 'uh', 'like' in spoken mode).",
+      criterion: "Communication Clarity (10%)",
+      scale: "0–4 (0–100%)",
+      whatIsChecked: "Coherent flow from definition through execution and clear engineering phrasing without penalizing accents or minor grammar.",
     },
   ],
   comparisonTable: {
@@ -267,9 +267,9 @@ export const AI_INTERVIEW_PAGE = {
     headers: ["Dimension", "PrepSpaces AI Mock Interview", "Peer / Friend Mock Interview", "Paid Human Coach / Agency"],
     rows: [
       ["Price & Trial Access", "Free ($0); open courses and Question 1 mock preview without login", "Free via mutual time-swap", "Paid per session; requires scheduling and payment"],
-      ["Availability & Session Length", "On-demand 24/7 in browser; default 3-question sprint (3 min, Keep going up to 7)", "Scheduled around partner timezone (45–60 min)", "Booked days ahead (45–60 min)"],
+      ["Availability & Session Length", "On-demand 24/7 in browser; default 3-question sprint (3 min, Keep going up to 5–8)", "Scheduled around partner timezone (45–60 min)", "Booked days ahead (45–60 min)"],
       ["Mic, Webcam & Text Options", "Spoken voice mode (optional camera off by default) OR zero-permission Text-Only Mode", "Live audio/video call required", "Live audio/video call required"],
-      ["Scoring & Written Recap", "Instant 1–10 scores across 5 rubric criteria, covered/missed points, and expected answer", "Subjective verbal notes depending on peer experience", "Detailed human feedback after session ends"],
+      ["Scoring & Written Recap", "Instant 0–100 (0–4) weighted scores across 5 rubric dimensions, covered/missed points, and expected answer", "Subjective verbal notes depending on peer experience", "Detailed human feedback after session ends"],
       ["Connected Study Material", `Directly linked to ${generatedManifest.counts.trackCount} courses (${generatedManifest.counts.moduleCount} modules) & ${generatedManifest.counts.conceptCount} concept pages`, "External problem sheets", "Varies by coach notes"],
     ],
   },
@@ -279,16 +279,16 @@ export const ABOUT_PAGE = {
   route: "/about",
   title: "About PrepSpaces: AI Interviews & Courses | PrepSpaces",
   description:
-    "Learn how PrepSpaces combines free systems engineering courses, concise concept guides, and AI mock interviews with 1–10 rubric scoring.",
+    "Learn how PrepSpaces combines free systems engineering courses, concept guides, and AI mock interviews with 0–100 (0–4) rubric scoring.",
   missionSummary:
-    "PrepSpaces (prepspaces.com) is an open technical learning workspace and live AI mock interview platform built for computer science students, freshers, and practicing engineers. Candidates read structured engineering tracks free without logging in and immediately verify spoken or written fluency across 10 interview tracks with a 5-criteria 1–10 rubric.",
+    "PrepSpaces (prepspaces.com) is an open technical learning workspace and live AI mock interview platform built for computer science students, freshers, and practicing engineers. Candidates read structured engineering tracks free without logging in and immediately verify spoken or written fluency with a transparent 0–100 (0–4) weighted rubric.",
   whatIsPrepSpacesEntity: {
     heading: "What Is PrepSpaces?",
     summary: `PrepSpaces is a browser-based engineering interview preparation platform combining ${generatedManifest.counts.trackCount} technical courses (${generatedManifest.counts.moduleCount} modules), ${generatedManifest.counts.conceptCount} concept guides across ${generatedManifest.counts.conceptCategoryCount} topic hubs, ${generatedManifest.counts.guideCount} interview playbooks, and voice or text AI mock interviews.`,
     workflowSteps: [
       "Browse any public course module, concept guide, or interview playbook free with no registration required.",
       "Click Start Mock Interview or take a module-linked mock round in Voice Mode or zero-permission Text-Only Mode.",
-      "Answer Question 1 as a guest before signing in to inspect an instant feedback card, then sign in with Google or email to save reports and finish the interview.",
+      "Answer Question 1 as a guest before signing in to inspect an instant feedback card, then sign in with Google or email to finish the interview and view your 5-section report.",
       "Review covered concepts, missed technical points, ideal expected answers, and study the linked course module or concept deep dive.",
     ],
   },
@@ -301,7 +301,7 @@ export const ABOUT_PAGE = {
     {
       title: "Voice & Text AI Mock Interviews",
       detail:
-        "Our live interview engine lets learners test what they study right away: answer Question 1 before signing in, speak aloud or type without a mic or webcam, and complete multi-level interviews graded on a structured rubric.",
+        "Our live interview engine lets learners test what they study right away: answer Question 1 before signing in, speak aloud or type without a mic or webcam, and complete multi-level interviews graded on a deterministic 0–100 (0–4) rubric.",
     },
     {
       title: "People-First & Grounded Standards",
@@ -312,11 +312,38 @@ export const ABOUT_PAGE = {
   platformFacts: [
     { label: "Official Domain", value: "https://prepspaces.com" },
     { label: "Learning Curriculum", value: `${generatedManifest.counts.trackCount} Tracks (${generatedManifest.counts.moduleCount} Modules)` },
-    { label: "Unlocked Interview Courses", value: `${generatedManifest.counts.interviewTrackCount} Interview Tracks (${generatedManifest.counts.interviewModuleCount} Modules)` },
-    { label: "Interview Session Format", value: "3-Question Sprint (Keep Going up to 7) • Voice or Text • 1–10 Rubric" },
+    { label: "Unlocked Interview Courses", value: `${generatedManifest.counts.interviewTrackCount} Core Interview Tracks (${generatedManifest.counts.interviewModuleCount} Modules)` },
+    { label: "Interview Session Format", value: "3-Question Sprint (Keep Going up to 5–8) • Voice or Text • 0–100 (0–4) Weighted Rubric" },
     { label: "Guest Trial Access", value: "Open Public Modules • Question 1 Mock Interview Free Before Sign-In" },
     { label: "Contact & Community", value: "support@prepspaces.com • @prepspaces (Instagram)" },
   ],
+  editorialStandards: {
+    heading: "Editorial & Evaluation Methodology Standards",
+    intro:
+      "PrepSpaces maintains clear separation between verifiable technical facts, illustrative practice questions, and automated AI feedback so candidates can prepare honestly without inflated claims:",
+    points: [
+      {
+        title: "Deterministic 0–100 / 0–4 Rubric Architecture",
+        detail:
+          "Per-question dimension ratings (0–4) are aggregated into weighted 0–100 session scores (Technical Accuracy 30%, Problem-Solving 25%, Completeness & Depth 20%, Practical Application 15%, Communication Clarity 10%). Technical capture or transcription failures are excluded rather than graded as zero.",
+      },
+      {
+        title: "Independent Company Simulation Notice",
+        detail:
+          "Company-focused interview pages reflect publicly documented hiring patterns and engineering fundamentals. PrepSpaces is not affiliated with or endorsed by Google, Amazon, TCS, Infosys, or any listed employer.",
+      },
+      {
+        title: "No Fabricated Reviews or Outcomes",
+        detail:
+          "Sample reports and weak-vs-strong answer comparisons on public pages are clearly labeled as illustrative examples. PrepSpaces does not publish unverified testimonials, aggregate star ratings, or invented pass rates.",
+      },
+      {
+        title: "Transient Session Reports & Privacy",
+        detail:
+          "Voice mode audio is transcribed in-session without persistent raw audio storage, and newly generated post-interview AI reports live transiently in browser session memory rather than persistent database history.",
+      },
+    ],
+  },
 };
 
 export const INTERVIEW_GUIDES = [
@@ -326,12 +353,12 @@ export const INTERVIEW_GUIDES = [
     category: "AI Interview Practice",
     readTime: "7 min read",
     publishedDate: "2026-11-25",
-    updatedDate: "2026-12-03",
+    updatedDate: "2026-12-12",
     reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "How to Prepare for an AI Mock Interview (Complete Candidate Guide)",
     metaTitle: "How to Prepare for an AI Mock Interview | PrepSpaces",
     description:
-      "Structure spoken answers cleanly for AI mock interviews, improve transcription clarity, and raise your 1–10 rubric score with targeted practice.",
+      "Structure spoken answers cleanly for AI mock interviews, improve transcription clarity, and raise your 0–100 (0–4) rubric score with practice.",
     directAnswer:
       "To prepare effectively for an AI mock interview, treat the session like a live engineering discussion: test your microphone or choose Text-Only Mode, lead every answer with a 1-sentence core definition before explaining mechanisms and trade-offs, speak in clear clauses, and verify gaps against ideal expected answers.",
     keyTakeaways: [
@@ -349,8 +376,8 @@ export const INTERVIEW_GUIDES = [
       {
         heading: "How Do AI Interview Evaluators Grade Responses?",
         paragraphs: [
-          "Unlike multiple-choice quizzes, a modern technical AI interview evaluates unstructured spoken reasoning. Automated evaluators check Relevance, Technical Correctness, Depth, Clarity, and Communication across the 1–10 rubric scale.",
-          "Shallow keyword-dropping without explanation typically receives mid-range scores, while answers that combine accurate terminology with cause-and-effect reasoning earn higher rubric scores.",
+          "Unlike multiple-choice quizzes, a modern technical AI interview evaluates unstructured spoken reasoning. Automated evaluators score 5 weighted dimensions on a 0–4 scale aggregated into a 0–100 session score (Technical Accuracy 30%, Problem-Solving 25%, Completeness & Depth 20%, Practical Application 15%, and Communication Clarity 10%).",
+          "Shallow keyword-dropping without explanation typically lands in the 0–2 (Developing/Needs Foundation) range, while answers that combine accurate terminology with cause-and-effect reasoning and concrete edge cases reach 3–4 (75–100%).",
         ],
       },
       {
@@ -394,18 +421,18 @@ export const INTERVIEW_GUIDES = [
     category: "AEO & Technology",
     readTime: "7 min read",
     publishedDate: "2026-11-25",
-    updatedDate: "2026-12-03",
+    updatedDate: "2026-12-12",
     reviewedBy: BRAND_INFO.reviewerAttribution,
     title: "How Does the PrepSpaces AI Mock Interview Work & Get Scored?",
     metaTitle: "How AI Mock Interviews Work & Are Scored | PrepSpaces",
     description:
-      "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and score answers on a 5-part rubric.",
+      "See how PrepSpaces AI mock interviews select questions, run TTS voice or text mode, transcribe speech, and score answers on a 5-dimension rubric.",
     directAnswer:
-      `PrepSpaces AI mock interviews select non-repeating questions across ${generatedManifest.counts.interviewTrackCount} engineering tracks (${generatedManifest.counts.interviewModuleCount} interview modules), deliver prompts via neural speech playback and on-screen text, capture voice or typed answers (without storing raw server audio), and grade every response from 1–10 across five rubric criteria.`,
+      `PrepSpaces AI mock interviews select non-repeating questions across ${generatedManifest.counts.interviewTrackCount} core engineering tracks (${generatedManifest.counts.interviewModuleCount} interview modules) plus specialized role and company tracks, deliver prompts via speech playback and on-screen text, capture voice or typed answers (without storing raw server audio), and grade every response on a 0–4 per-question scale weighted to 0–100 overall.`,
     keyTakeaways: [
-      "Three core stages power every round: anti-repeat question allocation, dual voice/text capture, and 5-criteria rubric grading.",
+      "Three core stages power every round: anti-repeat question allocation, dual voice/text capture, and deterministic 0–100 (0–4) weighted rubric grading.",
       "Question 1 is open to guests before login so candidates can verify question quality and feedback speed first.",
-      "Blank or <3-word skips record 0/10 locally without hallucinating credit, while valid answers receive covered/missed point breakdowns.",
+      "Blank or <3-word skips record 0/100 cleanly, while capture/transcription failures are excluded instead of penalized as 0.",
     ],
     steps: [
       "Select any of the 10 interview tracks (full-course or single module M01–M24) and difficulty level.",
@@ -431,7 +458,7 @@ export const INTERVIEW_GUIDES = [
       {
         heading: "How Does the Scoring Pipeline Grade Each Answer?",
         paragraphs: [
-          "Submitted transcripts with 3 or more words are evaluated primarily via Groq (Llama 3.3 70B Versatile, low temperature 0.2 structured JSON) with key rotation and resilient Cloudflare Workers AI / deterministic local rubric fallbacks across Relevance, Technical Correctness, Depth, Clarity, and Communication (1–10 scale).",
+          "Submitted transcripts with 3 or more words are evaluated primarily via Groq (Llama 3.3 70B Versatile, low temperature structured JSON) with key rotation and resilient Cloudflare Workers AI / deterministic local rubric fallbacks across 5 weighted dimensions on a 0–4 per-question scale aggregated deterministically to 0–100 overall.",
         ],
       },
     ],
@@ -444,7 +471,7 @@ export const INTERVIEW_GUIDES = [
       { title: "AI Engineering Foundations & Python", route: "/learning/ai" },
       { title: "Backend API Design & Validation", route: "/learning/backend-engineering/http-api-design" },
     ],
-    recommendedTrack: { label: "Read Full 1–10 Scoring Rubric", to: "/guides/ai-mock-interview-scoring-rubric", secondaryLabel: "Start Mock Q1", secondaryTo: "/interview" },
+    recommendedTrack: { label: "Read Full 0–100 (0–4) Scoring Rubric", to: "/guides/ai-mock-interview-scoring-rubric", secondaryLabel: "Start Mock Q1", secondaryTo: "/interview" },
     citations: [
       { label: "W3C Web Speech & Media Capture Standards", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" },
       { label: "NIST AI Risk Management Framework Overview", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
@@ -456,49 +483,49 @@ export const INTERVIEW_GUIDES = [
     category: "Evaluation & Scoring",
     readTime: "6 min read",
     publishedDate: "2026-12-03",
-    updatedDate: "2026-12-03",
+    updatedDate: "2026-12-12",
     reviewedBy: BRAND_INFO.reviewerAttribution,
-    title: "AI Mock Interview Scoring Rubric: 5 Criteria & Grade Bands",
-    metaTitle: "AI Interview Scoring Rubric (1–10 Scale) | PrepSpaces",
+    title: "AI Mock Interview Scoring Rubric: 5 Weighted Dimensions & Grade Bands",
+    metaTitle: "AI Interview Scoring Rubric (0–100 / 0–4) | PrepSpaces",
     description:
-      "Understand how PrepSpaces grades mock interview answers from 1–10 across Relevance, Technical Correctness, Depth, Clarity, and Communication.",
+      "Understand how PrepSpaces calculates weighted 0–100 (0–4) interview scores across Technical Accuracy, Problem-Solving, Depth, Practicality & Clarity.",
     directAnswer:
-      "PrepSpaces scores every mock interview answer from 1 to 10 across five unweighted criteria—Relevance, Technical Correctness, Depth, Clarity, and Communication—while skipping blank or under-3-word inputs cleanly at 0/10. Session averages map to transparent overall ratings and letter grades (A at >=8.5, B at >=7.0, C at >=5.0, F below 5.0).",
+      "PrepSpaces scores every mock interview response from 0 to 4 across five weighted dimensions—Technical Accuracy (30%), Problem-Solving & Reasoning (25%), Completeness & Depth (20%), Practical Application (15%), and Communication Clarity (10%)—deterministically aggregated into a 0–100 overall score (Grade A >=85, B >=70, C >=50, D >=30, F <30). Capture or transcription failures are excluded rather than graded as zero.",
     keyTakeaways: [
-      "Memorized buzzwords without concrete trade-offs rarely score above 6/10 because Depth is graded explicitly.",
-      "Voice Mode transcripts also check verbal pacing and filler words ('um', 'uh', 'like') inside the Communication criterion.",
-      "Every question card returns Covered Points, Missed Points, Strengths, Improvements, and an Expected Answer alongside scores.",
+      "Memorized buzzwords without concrete trade-offs rarely score 3–4 because Completeness & Depth (20%) and Practical Application (15%) require mechanisms and failure modes.",
+      "Category-specific rubrics adapt dimensions for technical, coding, system design, behavioral, and HR sessions.",
+      "Every question card returns Covered Points, Missed Points, Strengths, Improvements, and a Reference Answer alongside dimension scores.",
     ],
     steps: [
-      "Ensure every submitted response clearly addresses the question prompt with more than superficial keywords.",
-      "Name mechanisms and concrete trade-offs (e.g., throughput vs tail latency, consistency vs availability) to maximize Technical Correctness and Depth.",
-      "Organize points aloud cleanly (definition -> flow -> edge case) to keep Clarity and Communication at 8–10.",
-      "Audit Missed Points inside the post-session report and jump directly back to the paired PrepSpaces module.",
+      "Ensure every submitted response clearly addresses the question prompt with accurate definitions and mechanics.",
+      "Name concrete trade-offs (latency vs throughput, consistency vs availability, time/space bounds) to maximize Depth and Practical Application.",
+      "Organize points aloud cleanly (definition -> flow -> edge case) to hit 3–4 across Communication Clarity.",
+      "Audit Missed Points inside the 5-section report and jump directly to the paired PrepSpaces study module.",
     ],
     tables: [
       {
-        heading: "PrepSpaces 5-Criteria Interview Evaluation Rubric (1–10 Scale)",
-        caption: "Exact criteria implemented in the PrepSpaces evaluation service",
-        headers: ["Criterion", "Scale", "What Evaluators Measure"],
+        heading: "PrepSpaces 5-Dimension Technical Evaluation Rubric (0–4 Scale -> 0–100 Weighted)",
+        caption: "Exact criteria and weights implemented in backend scoringRubrics.js (v2026.1)",
+        headers: ["Dimension (Weight)", "Per-Q Scale", "What Evaluators Measure"],
         rows: [
-          ["Relevance", "1–10", "Directly answers the asked question and covers expected focus points instead of drifting."],
-          ["Technical Correctness", "1–10", "Factual accuracy across CS, architecture, database, cloud, security, or data concepts."],
-          ["Depth", "1–10", "Concrete examples, failure modes, edge cases, and quantified engineering trade-offs."],
-          ["Clarity", "1–10", "Logical progression from high-level summary to implementation detail."],
-          ["Communication", "1–10", "Confidence, crisp technical vocabulary, pacing, and low filler-word frequency in voice answers."],
+          ["Technical Accuracy (30%)", "0–4 (0–100%)", "Correctness of core CS concepts, runtime mechanics, definitions, and terminology."],
+          ["Problem-Solving & Reasoning (25%)", "0–4 (0–100%)", "Logical causality, step-by-step diagnosis, and structured analytical reasoning."],
+          ["Completeness & Depth (20%)", "0–4 (0–100%)", "Coverage of essential mechanisms, edge cases, constraints, and nuances."],
+          ["Practical Application (15%)", "0–4 (0–100%)", "Real-world engineering trade-offs, production impact, and concrete usage context."],
+          ["Communication Clarity (10%)", "0–4 (0–100%)", "Coherent flow and clear explanation without penalizing accent or minor grammar."],
         ],
       },
       {
-        heading: "Overall Session Grade Mapping & Edge-Case Rules",
+        heading: "Overall Session Grade Mapping & Edge-Case Rules (0–100)",
         caption: "Deterministic session scoring boundaries on PrepSpaces",
         headers: ["Score / Condition", "Outcome", "How It Is Handled"],
         rows: [
-          ["< 3 words / skipped", "0 / 10 (Skipped Filter)", "Skips LLM call cleanly and records 'No answer provided' with missed expectations listed."],
-          ["Honest uncertainty (< 15 words)", "2 / 10 (Clarification Filter)", "Credits honest scope boundaries (Clarity/Communication 5) while flagging knowledge gap to review."],
-          ["Overall >= 8.5", "Grade A", "Strong technical accuracy, deep trade-offs, and clear delivery."],
-          ["Overall 7.0 – 8.4", "Grade B", "Solid core answer with one or two missed edge cases or optimization points."],
-          ["Overall 5.0 – 6.9", "Grade C", "Partial conceptual recall lacking depth, structure, or concrete examples."],
-          ["Overall < 5.0", "Grade F", "Major technical inaccuracies or incomplete responses requiring module revision."],
+          ["Technical failure (mic/ASR/eval)", "Excluded from score", "Never penalized as 0; flagged as partial or unavailable score_status cleanly."],
+          ["Blank / < 3 words / echo", "0 / 4 (0 / 100)", "Skips LLM call cleanly and lists expected points to study."],
+          ["Overall >= 85 (3.4–4.0 / 4)", "Grade A · Strong Readiness", "Strong technical accuracy, deep trade-offs, edge cases, and clear delivery."],
+          ["Overall 70 – 84 (2.8–3.39 / 4)", "Grade B · Good Foundation", "Solid core answer with one or two missed edge cases or optimization details."],
+          ["Overall 50 – 69 (2.0–2.79 / 4)", "Grade C · Developing", "Partial conceptual recall lacking depth, structure, or concrete examples."],
+          ["Overall 30 – 49 / < 30", "Grade D / F · Review Needed", "Targeted or foundational revision recommended in paired curriculum modules."],
         ],
       },
     ],
@@ -544,7 +571,7 @@ export const INTERVIEW_GUIDES = [
     description:
       "Compare PrepSpaces free AI mock interviews with peer practice and paid human coaches across cost, scheduling, feedback rubric, and study links.",
     directAnswer:
-      "PrepSpaces AI mock interviews replace slow scheduling and subjective notes with instant, free 3-question sprints grounded in 216 curriculum interview modules and a 5-criteria 1–10 rubric. Use PrepSpaces daily for rapid repetition and blind-spot checks, then add human peer or mentor mocks before final onsite panels for whiteboard rapport and culture calibration.",
+      "PrepSpaces AI mock interviews replace slow scheduling and subjective notes with instant, free 3-question sprints grounded in 216 curriculum interview modules and a deterministic 0–100 (0–4) rubric. Use PrepSpaces daily for rapid repetition and blind-spot checks, then add human peer or mentor mocks before final onsite panels for whiteboard rapport and culture calibration.",
     keyTakeaways: [
       "PrepSpaces removes cold-start friction: Question 1 starts immediately in browser Voice or Text-Only Mode with zero credit card or booking.",
       "Human coaches remain valuable for company-specific cultural nuance, while PrepSpaces excels at unlimited foundational and systems repetition.",
@@ -586,7 +613,7 @@ export const INTERVIEW_GUIDES = [
       { title: "Operating Systems Advanced Sync & Deadlocks", route: "/learning/os/advanced-sync" },
       { title: "Computer Networks TCP & Congestion", route: "/learning/networks/tcp" },
     ],
-    recommendedTrack: { label: "Start Mock Interview", to: "/interview", secondaryLabel: "Inspect 1–10 Scoring Rubric", secondaryTo: "/guides/ai-mock-interview-scoring-rubric" },
+    recommendedTrack: { label: "Start Mock Interview", to: "/interview", secondaryLabel: "Inspect 0–100 Scoring Rubric", secondaryTo: "/guides/ai-mock-interview-scoring-rubric" },
     citations: [
       { label: "PrepSpaces AI Interview Practice", url: "https://prepspaces.com/ai-interview" },
       { label: "MIT OpenCourseWare Systems Resources", url: "https://ocw.mit.edu/" },

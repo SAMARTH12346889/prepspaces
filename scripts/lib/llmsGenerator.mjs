@@ -51,7 +51,7 @@ export function generateLlmsFiles(manifest) {
 
   const llmsTxt = `# PrepSpaces — AI Mock Interview Practice & Engineering Curriculum
 
-> PrepSpaces (${BASE_URL}/) is an engineering interview preparation and open technical learning platform. Learners can practice voice-based AI mock interviews across ${counts.interviewSeoCategoryCount} specialized interview categories & company simulations and ${counts.interviewSeoModuleCount} deep module guides with automated 1–10 rubric reports, plus study ${counts.trackCount} free engineering tracks (${counts.moduleCount} total modules), ${counts.conceptCount} technical concept guides across ${counts.conceptCategoryCount} topic hubs, and ${counts.guideCount} interview playbooks.
+> PrepSpaces (${BASE_URL}/) is an engineering interview preparation and open technical learning platform. Learners can practice voice-based AI mock interviews across ${counts.interviewSeoCategoryCount} specialized interview categories, roles & company simulations and ${counts.interviewSeoModuleCount} deep module guides with deterministic 0–100 (0–4) rubric reports, plus study ${counts.trackCount} free engineering tracks (${counts.moduleCount} total modules), ${counts.conceptCount} technical concept guides across ${counts.conceptCategoryCount} topic hubs, and ${counts.guideCount} interview playbooks.
 
 ## Core Pages
 - [PrepSpaces Home](${BASE_URL}/) — ${HOME_PAGE.description}

@@ -1,18 +1,132 @@
-import * as LucideIcons from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  Archive,
+  Award,
+  BarChart3,
+  Blocks,
+  BookOpen,
+  Box,
+  Boxes,
+  Brain,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Cloud,
+  Code2,
+  Compass,
+  Copy,
+  Cpu,
+  Database,
+  DollarSign,
+  Eye,
+  FileCode,
+  FileText,
+  FolderTree,
+  Gauge,
+  GitBranch,
+  Globe,
+  HardDrive,
+  HelpCircle,
+  Layers,
+  Layout,
+  Lightbulb,
+  LineChart,
+  Lock,
+  MessageSquare,
+  Mic,
+  Network,
+  Play,
+  Radio,
+  RefreshCw,
+  Search,
+  Server,
+  Share2,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Sliders,
+  Sparkles,
+  Split,
+  Table,
+  Terminal,
+  TrendingUp,
+  User,
+  Workflow,
+  Zap,
+} from "lucide-react";
+
+const ICON_REGISTRY = {
+  Activity,
+  AlertTriangle,
+  Archive,
+  Award,
+  BarChart3,
+  Blocks,
+  BookOpen,
+  Box,
+  Boxes,
+  Brain,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Cloud,
+  Code2,
+  Compass,
+  Copy,
+  Cpu,
+  Database,
+  DollarSign,
+  Eye,
+  FileCode,
+  FileText,
+  FolderTree,
+  Gauge,
+  GitBranch,
+  Globe,
+  HardDrive,
+  HelpCircle,
+  Layers,
+  Layout,
+  Lightbulb,
+  LineChart,
+  Lock,
+  MessageSquare,
+  Mic,
+  Network,
+  Play,
+  Radio,
+  RefreshCw,
+  Search,
+  Server,
+  Share2,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Sliders,
+  Sparkles,
+  Split,
+  Table,
+  Terminal,
+  TrendingUp,
+  User,
+  Workflow,
+  Zap,
+};
 
 /**
- * Safely resolves a Lucide icon by string name or component function.
- * Falls back gracefully to Server icon without ever throwing ReferenceError.
+ * Safely resolves a Lucide icon by explicit named registry lookup or component function.
+ * Avoids wildcard `import * as LucideIcons` so Vite bundles only used icons.
  */
-export function getLucideIcon(iconOrName, Fallback = LucideIcons.Server) {
+export function getLucideIcon(iconOrName, Fallback = Server) {
   if (typeof iconOrName === "function") return iconOrName;
-  if (typeof iconOrName === "object" && iconOrName !== null && typeof iconOrName.render === "function") {
+  if (typeof iconOrName === "object" && iconOrName !== null && (typeof iconOrName.render === "function" || iconOrName.$$typeof)) {
     return iconOrName;
   }
-  if (typeof iconOrName === "string" && LucideIcons[iconOrName]) {
-    return LucideIcons[iconOrName];
+  if (typeof iconOrName === "string" && ICON_REGISTRY[iconOrName]) {
+    return ICON_REGISTRY[iconOrName];
   }
-  return Fallback || LucideIcons.Server;
+  return Fallback || Server;
 }
 
 export default getLucideIcon;

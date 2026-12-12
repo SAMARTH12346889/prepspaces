@@ -439,7 +439,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
       <div style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; color: #1c1917; background-color: #f6f4ee;">
         ${breadcrumbHtml}
         <header style="margin-bottom: 2rem;">
-          <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">AI Interview Practice Across ${manifest.counts.interviewTrackCount} Engineering Interview Tracks</h1>
+          <h1 style="font-size: 2.25rem; font-weight: 800; color: #18181b; margin-bottom: 0.75rem;">AI Interview Practice Across ${manifest.counts.interviewSeoCategoryCount}+ Engineering, Role &amp; Company Tracks</h1>
           <!-- TODO(editorial): Add named reviewer bio & LinkedIn URL once supplied -->
           <p style="font-size: 0.8rem; color: #78716c; margin-bottom: 0.65rem;">Last updated: ${escapeHtml(BRAND_INFO.lastUpdated)} &bull; ${escapeHtml(BRAND_INFO.reviewerAttribution)}</p>
           <p style="font-size: 1.05rem; line-height: 1.6; color: #44403c; margin-bottom: 1rem;">${escapeHtml(AI_INTERVIEW_PAGE.directDefinition)}</p>
@@ -462,7 +462,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
             <ol style="line-height: 1.75; color: #44403c; padding-left: 1.25rem; margin-bottom: 1.5rem;">${stepsHtml}</ol>
             <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">${manifest.counts.interviewTrackCount} Unlocked Technical Interview Tracks (${manifest.counts.interviewModuleCount} Interview Modules)</h2>
             <ul style="line-height: 1.75; color: #44403c; padding-left: 1.25rem; margin-bottom: 1.5rem;">${coursesHtml}</ul>
-            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Are Answers Scored on the 1–10 Rubric?</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Are Answers Scored on the 0–100 (0–4) Rubric?</h2>
             <div style="overflow-x: auto; margin-bottom: 1.5rem;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">Criterion</th><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">Scale</th><th scope="col" style="padding: 0.65rem; border-bottom: 1px solid #e7e3da; text-align: left; background: #faf8f4;">What Evaluators Check</th></tr></thead><tbody>${rubricRowsHtml}</tbody></table></div>
             <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">How Does PrepSpaces Compare to Traditional Mock Interviews?</h2>
             <div style="overflow-x: auto; margin-bottom: 1.5rem;" tabindex="0"><table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;"><thead><tr>${compHeadersHtml}</tr></thead><tbody>${compRowsHtml}</tbody></table></div>
@@ -473,7 +473,7 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
           <nav style="display: flex; gap: 1rem; flex-wrap: wrap;">
             <a href="/interview?topic=system-design&role=backend" style="padding: 0.75rem 1.5rem; font-weight: 700; color: white; background: #f97316; border-radius: 0.75rem; text-decoration: none;">Start Mock Interview</a>
             <a href="/learning" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">Browse courses</a>
-            <a href="/guides/ai-mock-interview-scoring-rubric" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">1–10 Scoring Rubric</a>
+            <a href="/guides/ai-mock-interview-scoring-rubric" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">0–100 (0–4) Scoring Rubric</a>
             <a href="/guides/prepspaces-vs-traditional-mock-interviews" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">PrepSpaces vs Traditional Mocks</a>
             <a href="/guides" style="padding: 0.75rem 1.5rem; font-weight: 700; color: #18181b; background: white; border: 1px solid #e7e3da; border-radius: 0.75rem; text-decoration: none;">All Interview Guides</a>
           </nav>

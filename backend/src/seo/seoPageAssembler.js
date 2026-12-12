@@ -33,11 +33,11 @@ const DEFAULT_GUIDES_BY_GROUP = {
 };
 
 const RUBRIC_DESCRIPTIONS = {
-  relevance: "Directly addresses the interview question and hits the expected subtopic constraints without drifting.",
-  technical_accuracy: "Correctness of runtime mechanics, complexity bounds, protocols, SQL/API semantics, or architectural reasoning.",
-  depth: "Concrete examples, failure modes, edge cases, and quantitative trade-offs instead of generic definitions.",
-  clarity: "Logical answer progression from high-level definition through execution flow and boundary behavior.",
-  communication: "Structured engineering phrasing, steady pacing, and low filler density in voice or text responses.",
+  technical_accuracy: "Correctness of core computer science concepts, runtime mechanics, complexity bounds, protocols, SQL/API semantics, or architectural reasoning (30% weight).",
+  problem_solving: "Logical diagnosis, decomposition, edge-case handling, and direct alignment with the interview prompt constraints (25% weight).",
+  completeness_depth: "Coverage of essential mechanisms, concrete examples, failure modes, edge cases, and quantitative trade-offs (20% weight).",
+  practical_application: "Real-world production impact, scalability boundaries, and applied engineering context instead of rote theory (15% weight).",
+  communication_clarity: "Coherent flow from definition through execution and clear engineering phrasing without penalizing accents or minor grammar (10% weight).",
 };
 
 function buildInterviewLaunchUrl(entry, moduleId = null, extras = {}) {
@@ -52,7 +52,8 @@ function buildInterviewLaunchUrl(entry, moduleId = null, extras = {}) {
   if (targetMod && targetMod !== "all") {
     params.set("module", targetMod);
   }
-  if (extras.role) params.set("role", extras.role);
+  const roleVal = extras.role || entry.launchRole;
+  if (roleVal) params.set("role", roleVal);
   if (extras.round) params.set("round", extras.round);
   if (extras.level) params.set("level", extras.level);
   return `/interview?${params.toString()}`;
@@ -137,7 +138,7 @@ export function assembleInterviewSeoPage(entry, authoredRecord) {
     ...Object.entries(RUBRIC_DESCRIPTIONS).map(([key, description]) => ({
       key,
       label: key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-      scale: "1–10",
+      scale: "0–4 (0–100%)",
       description,
     })),
     ...(rubricObj?.name && rubricObj?.focus
@@ -145,7 +146,7 @@ export function assembleInterviewSeoPage(entry, authoredRecord) {
           {
             key: rubricObj.id || "domain_focus",
             label: rubricObj.name,
-            scale: "1–10",
+            scale: "0–4 (0–100%)",
             description: rubricObj.focus,
           },
         ]
@@ -168,9 +169,9 @@ export function assembleInterviewSeoPage(entry, authoredRecord) {
     h1: entry.h1,
     metaTitle: entry.metaTitle,
     metaDescription: entry.metaDescription,
-    publishedDate: EDITORIAL_PUBLISHED,
-    lastUpdated: EDITORIAL_LAST_UPDATED,
-    reviewerAttribution: "PrepSpaces Engineering Curriculum Team",
+    publishedDate: authoredRecord.publishedDate || EDITORIAL_PUBLISHED,
+    lastUpdated: authoredRecord.lastUpdated || EDITORIAL_LAST_UPDATED,
+    reviewerAttribution: authoredRecord.reviewerAttribution || "PrepSpaces Engineering Curriculum Team",
     breadcrumbs: buildBreadcrumbs(entry, parentEntry),
 
     // AEO & GEO Extractable Block
@@ -220,9 +221,9 @@ export function assembleInterviewSeoPage(entry, authoredRecord) {
 
     mockInterviewGuide: {
       startUrl: buildInterviewLaunchUrl(entry),
-      practiceTip: authoredRecord.practiceTip || `Answer Question 1 free before signing in using Voice Mode or Text-Only Mode, then compare your explanation against the model answer and rubric breakdown.`,
-      sessionFormat: "3-question AI sprint (approx. 3 min), with Keep going option up to 5 or 7 questions",
-      guestTrial: "Question 1 evaluated immediately without login; sign in free with Google or email to save your full report",
+      practiceTip: authoredRecord.practiceTip || `Answer Question 1 free before signing in using Voice Mode or Text-Only Mode, then compare your explanation against the model answer and 0–100 (0–4) rubric breakdown.`,
+      sessionFormat: "3-question AI sprint (approx. 3 min), with Keep going option up to 5–8 questions by seniority",
+      guestTrial: "Question 1 evaluated immediately without login; sign in free with Google or email to continue Q2–Q3 and view your 5-section report",
       modalities: "Spoken Voice Mode (neural TTS + transient speech-to-text, camera optional off by default) or zero-permission Text-Only Mode",
       rubricItems,
       nonAffiliationNote: isCompany

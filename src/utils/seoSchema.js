@@ -307,7 +307,7 @@ export function buildPageJsonLdMap(pathname, meta, {
         `${BRAND_INFO.trackCount} full self-paced courses (${BRAND_INFO.totalModuleCount} modules total)`,
         `${BRAND_INFO.questionsPerSession} non-repeating technical interview questions per session`,
         "Spoken voice playback with visible text prompts",
-        "Real-time voice transcription and automated 1-10 rubric scoring",
+        "Real-time voice transcription and weighted 0–100 (0–4) rubric scoring",
         "Question-by-question report with ideal expected answers",
       ],
       "offers": {

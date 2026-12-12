@@ -144,7 +144,7 @@ export default function AIInterviewLanding() {
             </div>
 
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.12] text-white">
-              AI Interview Practice Across 10 Engineering Tracks
+              AI Interview Practice Across {INTERVIEW_CATEGORY_ROUTES.length}+ Engineering, Role &amp; Company Tracks
             </h1>
 
             <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-stone-300 max-w-2xl">
@@ -229,7 +229,7 @@ export default function AIInterviewLanding() {
             <div className="rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-4">
               <div className="flex items-center gap-2 text-[#ea580c] font-bold text-xs mb-1.5">
                 <BarChart3 size={15} />
-                <span>1–10 Rubric Scoring</span>
+                <span>0–100 (0–4) Rubric Scoring</span>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed">
                 Each spoken or written answer is graded individually against technical correctness, clarity, and key concepts.
@@ -396,7 +396,7 @@ export default function AIInterviewLanding() {
               Complete Category &amp; Company Practice Directory
             </span>
             <h2 id="complete-interview-directory" className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#18181b]">
-              Explore All 111 AI Mock Interview Categories &amp; Profiles
+              Explore All {INTERVIEW_CATEGORY_ROUTES.length} AI Mock Interview Categories &amp; Profiles
             </h2>
             <p className="mt-2 max-w-3xl text-xs sm:text-sm text-stone-600 leading-relaxed">
               Every specialized language, stack, database, testing, mobile, HR/behavioral role, and company
@@ -458,7 +458,7 @@ export default function AIInterviewLanding() {
           </div>
         </section>
 
-        {/* 1-10 Scoring Rubric & Traditional Mock Comparison (AEO Structured Tables) */}
+        {/* 0-100 / 0-4 Scoring Rubric & Traditional Mock Comparison (AEO Structured Tables) */}
         <section aria-labelledby="rubric-and-comparison" className="space-y-6">
           <div className="rounded-3xl border border-[#e7e3da] bg-white p-6 sm:p-8 shadow-2xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -467,7 +467,7 @@ export default function AIInterviewLanding() {
                   Transparent Evaluation
                 </span>
                 <h2 id="rubric-and-comparison" className="mt-1 text-xl sm:text-2xl font-extrabold text-[#18181b]">
-                  How Are Answers Scored on the 1–10 Rubric?
+                  How Are Answers Scored on the 0–100 (0–4) Rubric?
                 </h2>
               </div>
               <Link
@@ -478,11 +478,11 @@ export default function AIInterviewLanding() {
               </Link>
             </div>
             <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Every response with 3 or more words is evaluated across 5 criteria from 1 to 10 (skipped or blank answers under 3 words record 0/10 locally). Voice mode audio is processed in-session for transcription and not stored persistently on PrepSpaces servers.
+              Every response with 3 or more words is evaluated across 5 weighted dimensions on a 0–4 per-question scale aggregated to a 0–100 session score (skipped or blank answers under 3 words record 0/100 locally, while capture failures are excluded cleanly). Voice mode audio is processed in-session without persistent audio storage.
             </p>
             <div className="overflow-x-auto rounded-2xl border border-stone-200" tabIndex={0}>
               <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                <caption className="sr-only">PrepSpaces 5-Criteria 1–10 Interview Scoring Rubric</caption>
+                <caption className="sr-only">PrepSpaces 5-Criteria 0–100 (0–4) Interview Scoring Rubric</caption>
                 <thead className="bg-[#faf8f4] border-b border-stone-200 text-stone-800">
                   <tr>
                     <th scope="col" className="p-3.5 font-bold">Criterion</th>
@@ -620,7 +620,7 @@ export default function AIInterviewLanding() {
               to="/guides/ai-mock-interview-scoring-rubric"
               className="rounded-xl border border-stone-200 bg-[#faf8f4] p-4 hover:border-orange-300 transition"
             >
-              <h3 className="text-xs font-bold text-[#18181b]">1–10 Scoring Rubric</h3>
+              <h3 className="text-xs font-bold text-[#18181b]">0–100 (0–4) Scoring Rubric</h3>
               <p className="mt-1 text-[11px] text-stone-600">
                 Inspect all 5 evaluation dimensions, grade bands, and local fallback checks.
               </p>

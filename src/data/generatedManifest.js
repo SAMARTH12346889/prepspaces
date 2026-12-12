@@ -8,14 +8,14 @@ export const GENERATED_MANIFEST = {
     "moduleCount": 285,
     "interviewTrackCount": 10,
     "interviewModuleCount": 216,
-    "interviewSeoCategoryCount": 111,
+    "interviewSeoCategoryCount": 113,
     "interviewSeoModuleCount": 28,
-    "interviewSeoTotalCount": 139,
+    "interviewSeoTotalCount": 141,
     "conceptCategoryCount": 15,
     "conceptCount": 82,
     "guideCount": 8,
-    "indexablePageCount": 543,
-    "prerenderedPageCount": 547
+    "indexablePageCount": 545,
+    "prerenderedPageCount": 549
   },
   "tracks": [
     {
@@ -732,6 +732,8 @@ export const GENERATED_MANIFEST = {
     "/ai-interview/specializations/business-intelligence",
     "/ai-interview/specializations/computer-vision",
     "/ai-interview/specializations/nlp",
+    "/ai-interview/software-engineer",
+    "/ai-interview/backend-developer",
     "/ai-interview/hr",
     "/ai-interview/behavioral",
     "/ai-interview/managerial",

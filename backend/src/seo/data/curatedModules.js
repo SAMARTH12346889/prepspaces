@@ -2347,7 +2347,7 @@ livenessProbe:
       },
     ],
     faqs: [
-      { question: "Does PrepSpaces check my spoken STAR pacing and clarity?", answer: "Yes! Practice directly at `/interview?course=behavioral-interview&module=star-method` with instant 1–10 rubric feedback." },
+      { question: "Does PrepSpaces check my spoken STAR pacing and clarity?", answer: "Yes! Practice directly at `/interview?course=behavioral-interview&module=star-method` with instant 0–100 (0–4) rubric feedback." },
       { question: "Should I pair STAR Workshop with Amazon LP & HR tracks?", answer: "Yes, combine cleanly with /ai-interview/companies/amazon/leadership-principles-behavioral and /ai-interview/behavioral." },
       { question: "Is Question 1 free before signing in?", answer: "Yes, answer Question 1 immediately in Voice or Text mode." },
       { question: "Can I type STAR stories silently?", answer: "Yes, Text-Only Mode runs completely without mic setup." },

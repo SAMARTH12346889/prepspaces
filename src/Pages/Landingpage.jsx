@@ -407,9 +407,9 @@ export default function Landingpage() {
                             <Icon size={17} />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h4 className="text-xs sm:text-sm font-bold text-[#18181b] group-hover:text-[#ea580c] transition truncate">
+                            <h3 className="text-xs sm:text-sm font-bold text-[#18181b] group-hover:text-[#ea580c] transition truncate">
                               {track.title}
-                            </h4>
+                            </h3>
                             <p className="text-[11px] text-stone-500 truncate">
                               {track.subtitle}
                             </p>
@@ -452,7 +452,7 @@ export default function Landingpage() {
                     Self-Paced
                   </span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#18181b]">Discover Your Next Topic</h3>
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#18181b]">Discover Your Next Topic</h2>
                 <p className="mt-1 text-xs md:text-sm text-stone-500 leading-relaxed">
                   Choose a learning track and continue exploring technical concepts at your own pace.
                 </p>
@@ -470,9 +470,9 @@ export default function Landingpage() {
                           <Compass size={17} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs sm:text-sm font-bold text-[#18181b] group-hover:text-[#ea580c] transition truncate">
+                          <h3 className="text-xs sm:text-sm font-bold text-[#18181b] group-hover:text-[#ea580c] transition truncate">
                             {topic.title}
-                          </h4>
+                          </h3>
                           <p className="text-[11px] text-stone-500 truncate">
                             {topic.track}
                           </p>
@@ -511,9 +511,9 @@ export default function Landingpage() {
                 <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-stone-400">
                   CURRICULUM OVERVIEW
                 </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#18181b] mt-0.5 sm:mt-1">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#18181b] mt-0.5 sm:mt-1">
                   Ready to start learning?
-                </h3>
+                </h2>
                 <p className="mt-1 text-xs md:text-sm text-stone-500 max-w-xl">
                   Dive into Linux administration, container orchestration, multi-cloud architectures, and scalable system design.
                 </p>
@@ -616,9 +616,9 @@ export default function Landingpage() {
           <footer className="mt-12 pt-8 border-t border-[#e7e3da] text-stone-600">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 text-xs">
               <div>
-                <h4 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
+                <h2 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
                   Masterclass Tracks
-                </h4>
+                </h2>
                 <ul className="space-y-2">
                   <li>
                     <Link to="/learning" className="hover:text-[#ea580c] transition font-semibold text-stone-800">
@@ -659,9 +659,9 @@ export default function Landingpage() {
               </div>
 
               <div>
-                <h4 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
+                <h2 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
                   System Design Deep Dives
-                </h4>
+                </h2>
                 <ul className="space-y-2">
                   <li>
                     <Link to="/learning/system-design/architecture" className="hover:text-[#ea580c] transition">
@@ -692,9 +692,9 @@ export default function Landingpage() {
               </div>
 
               <div>
-                <h4 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
+                <h2 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
                   Systems &amp; Security
-                </h4>
+                </h2>
                 <ul className="space-y-2">
                   <li>
                     <Link to="/learning/os/processes" className="hover:text-[#ea580c] transition">
@@ -725,9 +725,9 @@ export default function Landingpage() {
               </div>
 
               <div>
-                <h4 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
+                <h2 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
                   Cloud &amp; DevOps
-                </h4>
+                </h2>
                 <ul className="space-y-2">
                   <li>
                     <Link to="/learning/devops/linux" className="hover:text-[#ea580c] transition">
@@ -758,9 +758,9 @@ export default function Landingpage() {
               </div>
 
               <div>
-                <h4 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
+                <h2 className="font-bold text-stone-900 uppercase tracking-wider mb-3 text-[11px]">
                   Community &amp; Social
-                </h4>
+                </h2>
                 <p className="text-xs text-stone-600 mb-3 leading-relaxed">
                   Daily visual architecture breakdowns, interview scenarios &amp; engineering roadmaps.
                 </p>
@@ -786,6 +786,22 @@ export default function Landingpage() {
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-medium">
                 <Link to="/ai-interview" className="hover:text-[#ea580c] transition">
                   AI Interview
+                </Link>
+                <span className="text-stone-300">•</span>
+                <Link to="/ai-interview/software-engineer" className="hover:text-[#ea580c] transition">
+                  Software Engineer Mock
+                </Link>
+                <span className="text-stone-300">•</span>
+                <Link to="/ai-interview/backend-developer" className="hover:text-[#ea580c] transition">
+                  Backend Mock
+                </Link>
+                <span className="text-stone-300">•</span>
+                <Link to="/ai-interview/companies/tcs" className="hover:text-[#ea580c] transition">
+                  TCS Prep
+                </Link>
+                <span className="text-stone-300">•</span>
+                <Link to="/ai-interview/companies/infosys" className="hover:text-[#ea580c] transition">
+                  Infosys Prep
                 </Link>
                 <span className="text-stone-300">•</span>
                 <Link to="/concepts" className="hover:text-[#ea580c] transition">
