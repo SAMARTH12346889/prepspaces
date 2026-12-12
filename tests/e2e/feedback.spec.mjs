@@ -170,7 +170,9 @@ test.describe("PrepSpaces Voice Feedback UI", () => {
       });
     });
 
+    let feedbackRequests = 0;
     await page.route("**/api/feedback", async (route) => {
+      feedbackRequests += 1;
       await route.fulfill({
         status: 201,
         contentType: "application/json",
@@ -186,22 +188,73 @@ test.describe("PrepSpaces Voice Feedback UI", () => {
 
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("heading", { name: /How Was Your Interview\?/i })).toBeVisible();
+    const heading = dialog.getByRole("heading", { name: /How Was Your Interview\?/i });
+    await expect(heading).toBeVisible();
 
-    // Compulsory mode: no close button and Escape does not dismiss
-    await expect(dialog.getByRole("button", { name: /Close feedback form/i })).toHaveCount(0);
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeVisible();
+    // Compulsory mode: X close button is visible, type="button", and does not overlap title
+    const closeBtn = dialog.getByRole("button", { name: /Close feedback form/i });
+    await expect(closeBtn).toBeVisible();
+    await expect(closeBtn).toHaveAttribute("type", "button");
+
+    const headingBox = await heading.boundingBox();
+    const closeBox = await closeBtn.boundingBox();
+    expect(closeBox.x).toBeGreaterThanOrEqual(headingBox.x + headingBox.width);
 
     // Category defaults to AI Interview experience
     await expect(
       dialog.getByRole("button", { name: "AI Interview experience" })
     ).toHaveAttribute("aria-pressed", "true");
 
+    // Enter draft feedback before closing
+    await dialog.getByRole("button", { name: "Bug report" }).click();
+    await dialog.getByRole("button", { name: "Rate 4 out of 5" }).click();
     await dialog
       .getByLabel(/Your Feedback/i)
       .fill("The follow-up question felt realistic and paced well.");
+    await dialog
+      .getByLabel(/If you could change just ONE thing/i)
+      .fill("Allow pausing timer between questions.");
+    await dialog.getByLabel(/Email Address/i).fill("ada@example.com");
+
+    // Clicking X closes modal without submitting and keeps report locked
+    await closeBtn.click();
+    await expect(dialog).toBeHidden();
+    expect(feedbackRequests).toBe(0);
+    await expect(page.getByText("Your Interview Report Is Ready")).toBeVisible();
+    await expect(page.getByText("Explain consistent hashing.")).toHaveCount(0);
+
+    // Reopening via locked-report CTA preserves entered feedback
+    await page.getByRole("button", { name: /Share Feedback to Unlock Report/i }).click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Bug report" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    await expect(dialog.getByRole("button", { name: "Rate 4 out of 5" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    await expect(dialog.getByLabel(/Your Feedback/i)).toHaveValue(
+      "The follow-up question felt realistic and paced well."
+    );
+    await expect(dialog.getByLabel(/If you could change just ONE thing/i)).toHaveValue(
+      "Allow pausing timer between questions."
+    );
+    await expect(dialog.getByLabel(/Email Address/i)).toHaveValue("ada@example.com");
+
+    // Closing via X again and reopening via floating Feedback button also keeps report locked & draft preserved
+    await closeBtn.click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText("Explain consistent hashing.")).toHaveCount(0);
+    await page.getByRole("button", { name: /Open PrepSpaces feedback form/i }).click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: /How Was Your Interview\?/i })).toBeVisible();
+    await expect(dialog.getByLabel(/Your Feedback/i)).toHaveValue(
+      "The follow-up question felt realistic and paced well."
+    );
+
     await dialog.getByRole("button", { name: /Submit Feedback/i }).click();
+    expect(feedbackRequests).toBe(1);
 
     await expect(dialog.getByText("Thank you for your feedback!")).toBeVisible();
     await dialog.getByRole("button", { name: /View Interview Report/i }).click();

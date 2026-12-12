@@ -21,7 +21,7 @@ function inferCategoryForPath(pathname = "/") {
 
 export default function FeedbackFloatingButton() {
   const { pathname } = useLocation();
-  const { isOpen, floatingSuppressed, openFeedback } = useFeedback();
+  const { isOpen, floatingSuppressed, pendingInterviewFeedbackId, openFeedback } = useFeedback();
 
   if (isOpen || floatingSuppressed) {
     return null;
@@ -37,12 +37,21 @@ export default function FeedbackFloatingButton() {
   return (
     <button
       type="button"
-      onClick={() =>
+      onClick={() => {
+        if (cleanPath.startsWith("/interview") && pendingInterviewFeedbackId) {
+          openFeedback({
+            category: "AI Interview experience",
+            entryPoint: "interview_completion_compulsory",
+            required: true,
+            interviewId: pendingInterviewFeedbackId,
+          });
+          return;
+        }
         openFeedback({
           category: inferCategoryForPath(cleanPath),
           entryPoint: "floating_button",
-        })
-      }
+        });
+      }}
       aria-label="Open PrepSpaces feedback form"
       className={`fixed right-4 sm:right-6 z-40 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-stone-800 bg-[#18181b]/95 px-3.5 py-2 text-xs font-bold text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-all hover:border-[#f97316] hover:bg-[#18181b] active:scale-95 cursor-pointer touch-manipulation select-none ${
         hasMobileStickyBar

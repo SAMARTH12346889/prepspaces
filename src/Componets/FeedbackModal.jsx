@@ -52,12 +52,17 @@ export default function FeedbackModal() {
   const submittingRef = useRef(false);
   const dialogRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const prevDefaultCategoryRef = useRef(null);
+  const handleCloseRef = useRef(null);
 
-  // Sync default category and clear previous confirmation when re-opening
+  // Sync default category on fresh open and clear previous confirmation when re-opening
   useEffect(() => {
     if (isOpen) {
       previousFocusRef.current = document.activeElement;
-      setCategory(defaultCategory || "General feedback");
+      if (prevDefaultCategoryRef.current !== defaultCategory) {
+        setCategory(defaultCategory || "General feedback");
+        prevDefaultCategoryRef.current = defaultCategory;
+      }
       setSubmitError("");
       setFieldErrors({});
       setSubmittedRecord(null);
@@ -67,9 +72,6 @@ export default function FeedbackModal() {
     }
   }, [isOpen, defaultCategory]);
 
-  const submittedRef = useRef(false);
-  submittedRef.current = Boolean(submittedRecord);
-
   // Body scroll lock & Escape handler while modal is open
   useEffect(() => {
     if (!isOpen) return;
@@ -78,8 +80,8 @@ export default function FeedbackModal() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && !submittingRef.current && (!isRequired || submittedRef.current)) {
-        closeFeedback();
+      if (e.key === "Escape" && !submittingRef.current) {
+        handleCloseRef.current?.();
       }
     };
 
@@ -93,11 +95,11 @@ export default function FeedbackModal() {
       window.removeEventListener("keydown", handleKeyDown);
       window.clearTimeout(focusTimer);
     };
-  }, [isOpen, isRequired, closeFeedback]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const canClose = !isSubmitting && (!isRequired || Boolean(submittedRecord));
+  const canClose = !isSubmitting;
 
   const handleClose = () => {
     if (!canClose) return;
@@ -110,6 +112,7 @@ export default function FeedbackModal() {
     }
     closeFeedback();
   };
+  handleCloseRef.current = handleClose;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -153,6 +156,7 @@ export default function FeedbackModal() {
 
       setSubmittedRecord(res.data);
       markFeedbackSubmitted();
+      prevDefaultCategoryRef.current = null;
       setMessage("");
       setOneThingToChange("");
       setRating(null);
@@ -179,10 +183,10 @@ export default function FeedbackModal() {
         className="w-full sm:max-w-xl max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[#e7e3da] bg-[#ffffff] text-[#18181b] shadow-2xl outline-none custom-scrollbar"
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#e7e3da] bg-[#18181b] px-5 py-4 text-white">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#e7e3da] bg-[#18181b] px-4 sm:px-5 py-3.5 sm:py-4 text-white">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f97316] text-white shadow-xs">
-              <MessageSquarePlus size={18} />
+              <MessageSquarePlus size={18} aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f97316]">
@@ -200,17 +204,16 @@ export default function FeedbackModal() {
               </h2>
             </div>
           </div>
-          {canClose && (
-            <button
-              type="button"
-              onClick={handleClose}
-              disabled={isSubmitting}
-              aria-label="Close feedback form"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-stone-300 hover:bg-white/10 hover:text-white transition cursor-pointer disabled:opacity-50"
-            >
-              <X size={18} />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleClose}
+            disabled={isSubmitting}
+            aria-label="Close feedback form"
+            title="Close"
+            className="inline-flex h-11 w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/90 hover:border-[#f97316] hover:bg-[#f97316] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2 focus-visible:ring-offset-[#18181b] active:scale-95 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
         </div>
 
         {/* Body */}

@@ -28,6 +28,8 @@ import {
   LogOut,
   ShieldCheck,
   User,
+  Lock,
+  MessageSquarePlus,
 } from "lucide-react";
 import { useSafeBack } from "../utils/navigation";
 import { SHOW_INTERVIEWS } from "../config/features";
@@ -755,7 +757,13 @@ function InterviewRoomInner() {
   const [activeTab, setActiveTab] = useState("preflight"); // 'preflight', 'interview', 'q1_preview', 'guest_gate', 'milestone', 'report'
   const [resumableSession, setResumableSession] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
-  const { setFloatingSuppressed, openFeedback } = useFeedback();
+  const {
+    setFloatingSuppressed,
+    openFeedback,
+    pendingInterviewFeedbackId,
+    syncPendingInterviewFeedback,
+  } = useFeedback();
+  const compulsoryPromptedForIdRef = useRef(null);
 
   useEffect(() => {
     setFloatingSuppressed(activeTab === "interview");
@@ -768,7 +776,13 @@ function InterviewRoomInner() {
     }
     try {
       const pendingId = sessionStorage.getItem(PENDING_INTERVIEW_FEEDBACK_KEY);
-      if (pendingId) {
+      if (!pendingId) {
+        compulsoryPromptedForIdRef.current = null;
+        return;
+      }
+      if (compulsoryPromptedForIdRef.current !== pendingId) {
+        compulsoryPromptedForIdRef.current = pendingId;
+        syncPendingInterviewFeedback();
         openFeedback({
           category: "AI Interview experience",
           entryPoint: "interview_completion_compulsory",
@@ -779,7 +793,14 @@ function InterviewRoomInner() {
     } catch {
       // Ignore storage access errors
     }
-  }, [isResultsRoute, activeTab, reportLoading, finalReport, openFeedback]);
+  }, [
+    isResultsRoute,
+    activeTab,
+    reportLoading,
+    finalReport,
+    openFeedback,
+    syncPendingInterviewFeedback,
+  ]);
 
   // Analytics deduplication refs & selection refs (avoids re-binding startCamera / stale closures)
   const selectedCourseRef = useRef(selectedCourse);
@@ -3224,6 +3245,7 @@ function InterviewRoomInner() {
                     localStorage.setItem("prepspaces_last_report_id", currentSessionId);
                     sessionStorage.setItem("prepspaces_last_interview_report", JSON.stringify(data.report));
                     sessionStorage.setItem(PENDING_INTERVIEW_FEEDBACK_KEY, currentSessionId);
+                    syncPendingInterviewFeedback();
                   } catch {}
                   navigate(`/interview/results?id=${encodeURIComponent(currentSessionId)}`, { replace: true });
                   return;
@@ -3249,6 +3271,7 @@ function InterviewRoomInner() {
               PENDING_INTERVIEW_FEEDBACK_KEY,
               report.interview_id || currentSessionId || "latest"
             );
+            syncPendingInterviewFeedback();
           } catch {}
           navigate(
             report.interview_id
@@ -3276,7 +3299,7 @@ function InterviewRoomInner() {
         navigate("/");
       }
     },
-    [session, currentQuestion, transcript, interimTranscript, micError, stopListening, exitFullscreen, navigate, stopQuestionAudio, buildInterviewHeaders]
+    [session, currentQuestion, transcript, interimTranscript, micError, stopListening, exitFullscreen, navigate, stopQuestionAudio, buildInterviewHeaders, syncPendingInterviewFeedback]
   );
 
   const handleConfirmLeaveInterview = async () => {
@@ -4655,6 +4678,99 @@ function InterviewRoomInner() {
      RENDER: FIVE-SECTION INTERACTIVE AI INTERVIEW REPORT
   ========================================================= */
   if (isResultsRoute || activeTab === "report") {
+    const isFeedbackLocked =
+      Boolean(pendingInterviewFeedbackId) &&
+      !reportLoading &&
+      !reportError &&
+      Boolean(finalReport);
+
+    if (isFeedbackLocked) {
+      return (
+        <div className="min-h-screen bg-[#f6f4ee] text-zinc-900 font-sans">
+          <header className="sticky top-0 z-30 bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e7e3da]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => goBack("/dashboard")}
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:border-zinc-400 text-xs sm:text-sm font-medium text-zinc-700 cursor-pointer transition-colors"
+                >
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                  <span>Back</span>
+                </button>
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="w-7 h-7 rounded-lg bg-[#f97316] flex items-center justify-center text-white text-xs font-extrabold shrink-0">
+                    P
+                  </div>
+                  <span className="font-bold text-sm sm:text-base text-zinc-900 block truncate">
+                    PrepSpaces Interview Report
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleRetake}
+                  className="inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-xl bg-zinc-900 hover:bg-[#f97316] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">New Interview</span>
+                  <span className="sm:hidden">New</span>
+                </button>
+                {Boolean(auth?.isAuthenticated) && (
+                  <button
+                    type="button"
+                    onClick={() => logout()}
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl bg-white border border-[#e7e3da] hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-semibold text-zinc-700 transition-colors cursor-pointer"
+                    title="Sign out"
+                  >
+                    <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Logout</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </header>
+
+          <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+            <div className="bg-white rounded-3xl border border-[#e7e3da] shadow-sm p-6 sm:p-10 text-center space-y-5">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#18181b] text-[#f97316] shadow-xs">
+                <Lock className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div className="space-y-2">
+                <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#ea580c]">
+                  PrepSpaces Voice • Feedback Required
+                </span>
+                <h1 className="text-xl sm:text-2xl font-extrabold text-[#18181b] tracking-tight">
+                  Your Interview Report Is Ready
+                </h1>
+                <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
+                  Please share quick feedback on your interview experience to unlock your full AI interview report, question evaluations, and study plan.
+                </p>
+              </div>
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openFeedback({
+                      category: "AI Interview experience",
+                      entryPoint: "interview_completion_compulsory",
+                      required: true,
+                      interviewId: pendingInterviewFeedbackId,
+                    })
+                  }
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f97316] focus-visible:ring-offset-2 transition cursor-pointer"
+                >
+                  <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
+                  <span>Share Feedback to Unlock Report</span>
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
     return (
       <>
         <InterviewReportShell

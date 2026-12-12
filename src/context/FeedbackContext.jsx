@@ -37,6 +37,15 @@ function isAnnouncementInitiallyDismissed() {
   return Date.now() - Number(data.dismissedAt) < CAMPAIGN_DURATION_MS;
 }
 
+function readPendingInterviewFeedbackId() {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage.getItem(PENDING_INTERVIEW_FEEDBACK_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
 export function FeedbackProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const [defaultCategory, setDefaultCategory] = useState("General feedback");
@@ -44,11 +53,18 @@ export function FeedbackProvider({ children }) {
   const [isRequired, setIsRequired] = useState(false);
   const [requiredInterviewId, setRequiredInterviewId] = useState(null);
   const [hasSubmittedCurrent, setHasSubmittedCurrent] = useState(false);
+  const [pendingInterviewFeedbackId, setPendingInterviewFeedbackId] = useState(() =>
+    readPendingInterviewFeedbackId()
+  );
   const [floatingSuppressed, setFloatingSuppressed] = useState(false);
   const [announcementDismissed, setAnnouncementDismissed] = useState(() =>
     isAnnouncementInitiallyDismissed()
   );
   const [promptStateVersion, setPromptStateVersion] = useState(0);
+
+  const syncPendingInterviewFeedback = useCallback(() => {
+    setPendingInterviewFeedbackId(readPendingInterviewFeedbackId());
+  }, []);
 
   const openFeedback = useCallback((options = {}) => {
     setDefaultCategory(options.category || "General feedback");
@@ -56,18 +72,18 @@ export function FeedbackProvider({ children }) {
     setIsRequired(Boolean(options.required));
     setRequiredInterviewId(options.interviewId || null);
     setHasSubmittedCurrent(false);
+    setPendingInterviewFeedbackId(readPendingInterviewFeedbackId() || (options.required ? options.interviewId || null : null));
     setIsOpen(true);
   }, []);
 
   const closeFeedback = useCallback(() => {
-    if (isRequired && !hasSubmittedCurrent) {
-      return;
-    }
     setIsOpen(false);
-    setIsRequired(false);
-    setRequiredInterviewId(null);
-    setHasSubmittedCurrent(false);
-  }, [isRequired, hasSubmittedCurrent]);
+    if (hasSubmittedCurrent) {
+      setIsRequired(false);
+      setRequiredInterviewId(null);
+      setHasSubmittedCurrent(false);
+    }
+  }, [hasSubmittedCurrent]);
 
   const dismissAnnouncement = useCallback(() => {
     setAnnouncementDismissed(true);
@@ -77,6 +93,7 @@ export function FeedbackProvider({ children }) {
   const markFeedbackSubmitted = useCallback(() => {
     writeJsonStorage(FEEDBACK_SUBMITTED_KEY, { submittedAt: Date.now() });
     setHasSubmittedCurrent(true);
+    setPendingInterviewFeedbackId(null);
     if (typeof window !== "undefined") {
       try {
         const pendingId =
@@ -134,11 +151,13 @@ export function FeedbackProvider({ children }) {
       entryPoint,
       isRequired,
       hasSubmittedCurrent,
+      pendingInterviewFeedbackId,
       floatingSuppressed,
       setFloatingSuppressed,
       announcementDismissed,
       openFeedback,
       closeFeedback,
+      syncPendingInterviewFeedback,
       dismissAnnouncement,
       markFeedbackSubmitted,
       dismissInvitation,
@@ -150,10 +169,12 @@ export function FeedbackProvider({ children }) {
       entryPoint,
       isRequired,
       hasSubmittedCurrent,
+      pendingInterviewFeedbackId,
       floatingSuppressed,
       announcementDismissed,
       openFeedback,
       closeFeedback,
+      syncPendingInterviewFeedback,
       dismissAnnouncement,
       markFeedbackSubmitted,
       dismissInvitation,
