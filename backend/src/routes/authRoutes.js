@@ -8,8 +8,18 @@ import {
   deleteSession,
   normalizeEmail,
   migrateGuestToUser,
+  hashIdentifier,
+  timingSafeEqual,
+  checkAndIncrementRateLimit,
 } from "../services/storageService.js";
 import { scheduleConsentedReengagement } from "../services/reengagementService.js";
+import {
+  AUTH_COOKIE_NAME,
+  buildCookieHeader,
+  buildClearCookieHeader,
+  extractAuthToken,
+  extractGuestCredentials,
+} from "../middlewares/security.js";
 
 export const authRouter = new Hono();
 
@@ -20,12 +30,24 @@ async function runPostAuthGuestMigration(c, body, userId) {
       ...(Array.isArray(body?.guestIds) ? body.guestIds : []),
       c.req.header("x-guest-session-id"),
     ].filter(Boolean);
-    if (guestIds.length === 0) return null;
+    const cookieGuest = extractGuestCredentials(c);
+    if (guestIds.length === 0 && !cookieGuest.guestToken) return null;
     const sessionIds = [
       body?.sessionId,
       ...(Array.isArray(body?.sessionIds) ? body.sessionIds : []),
+      ...(cookieGuest.boundSessionId ? [cookieGuest.boundSessionId] : []),
     ].filter(Boolean);
-    return await migrateGuestToUser(guestIds, userId, c.env, { sessionIds });
+    const rawTokens = [
+      c.req.header("x-guest-session-token"),
+      body?.guestToken,
+      ...(Array.isArray(body?.guestTokens) ? body.guestTokens : []),
+      cookieGuest.guestToken,
+    ].filter((t) => typeof t === "string" && t.trim().startsWith("gst_"));
+    const guestTokenHashes = await Promise.all(rawTokens.map((t) => hashIdentifier(t.trim())));
+    if (guestIds.length === 0 && cookieGuest.boundSessionId) {
+      guestIds.push(`guest_${cookieGuest.boundSessionId}`);
+    }
+    return await migrateGuestToUser(guestIds, userId, c.env, { sessionIds, guestTokenHashes });
   } catch (err) {
     console.warn("[Auth] Non-fatal guest migration notice:", err);
     return null;
@@ -34,22 +56,88 @@ async function runPostAuthGuestMigration(c, body, userId) {
 
 const GOOGLE_CLIENT_ID_FALLBACK =
   "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com";
+const PBKDF2_ITERATIONS = 100000;
+const MIN_PASSWORD_LEN = 8;
+const MAX_PASSWORD_LEN = 128;
+
+function bytesToHex(bytes) {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function hexToBytes(hex) {
+  if (typeof hex !== "string" || hex.length % 2 !== 0) return new Uint8Array(0);
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
 
 /**
- * Web Crypto SHA-256 password hashing with unique salt
+ * Web Crypto PBKDF2-SHA256 password hashing with unique 16-byte CSPRNG salt.
  */
-async function hashPassword(password, salt = crypto.randomUUID()) {
+async function hashPassword(password, existingSaltHex = null) {
   const enc = new TextEncoder();
-  const data = enc.encode(`${salt}:${password}`);
-  const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-  return { hash: hashHex, salt };
+  const saltBytes = existingSaltHex
+    ? hexToBytes(existingSaltHex)
+    : crypto.getRandomValues(new Uint8Array(16));
+  const saltHex = existingSaltHex || bytesToHex(saltBytes);
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const derivedBits = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt: saltBytes,
+      iterations: PBKDF2_ITERATIONS,
+      hash: "SHA-256",
+    },
+    keyMaterial,
+    256
+  );
+  const hashHex = bytesToHex(new Uint8Array(derivedBits));
+  return {
+    hash: `pbkdf2_sha256$${PBKDF2_ITERATIONS}$${saltHex}$${hashHex}`,
+    salt: saltHex,
+  };
+}
+
+/**
+ * Legacy SHA-256 verification helper solely for transparent upgrade of existing pre-PBKDF2 accounts.
+ */
+async function hashLegacySha256(password, salt) {
+  const enc = new TextEncoder();
+  const hashBuffer = await crypto.subtle.digest("SHA-256", enc.encode(`${salt}:${password}`));
+  return bytesToHex(new Uint8Array(hashBuffer));
 }
 
 async function verifyPassword(password, salt, expectedHash) {
-  const { hash } = await hashPassword(password, salt);
-  return hash === expectedHash;
+  if (!password || typeof expectedHash !== "string") {
+    return { valid: false, needsRehash: false };
+  }
+  if (expectedHash.startsWith("pbkdf2_sha256$")) {
+    const parts = expectedHash.split("$");
+    if (parts.length !== 4) return { valid: false, needsRehash: false };
+    const [, iterStr, saltHex] = parts;
+    const iterations = Math.max(10000, Math.min(300000, Number(iterStr) || PBKDF2_ITERATIONS));
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+    const derivedBits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", salt: hexToBytes(saltHex), iterations, hash: "SHA-256" },
+      keyMaterial,
+      256
+    );
+    const computed = `pbkdf2_sha256$${iterations}$${saltHex}$${bytesToHex(new Uint8Array(derivedBits))}`;
+    return { valid: timingSafeEqual(computed, expectedHash), needsRehash: iterations < PBKDF2_ITERATIONS };
+  }
+
+  // Legacy single SHA-256 hash: verify constant-time and flag for seamless PBKDF2 upgrade
+  const legacyHash = await hashLegacySha256(password, salt);
+  return { valid: timingSafeEqual(legacyHash, expectedHash), needsRehash: true };
 }
 
 /**
@@ -69,11 +157,24 @@ function generateToken() {
  */
 authRouter.post("/google", async (c) => {
   try {
+    const ipHash = await hashIdentifier(c.req.header("cf-connecting-ip") || "unknown");
+    const rl = await checkAndIncrementRateLimit(
+      { namespace: "auth_google_ip", key: ipHash, maxRequests: 20, windowSeconds: 900 },
+      c.env
+    );
+    if (!rl.allowed) {
+      return c.json(
+        { error: "Too Many Requests", message: "Too many sign-in attempts. Please wait and retry.", retryAfterSeconds: rl.retryAfterSeconds },
+        429,
+        { "Retry-After": String(rl.retryAfterSeconds) }
+      );
+    }
+
     const body = await c.req.json().catch(() => ({}));
     const credential = body.credential || body.idToken;
     const emailConsent = Boolean(body.emailConsent);
 
-    if (!credential || typeof credential !== "string") {
+    if (!credential || typeof credential !== "string" || credential.length > 8192) {
       return c.json(
         { error: "Bad Request", message: "Google ID token credential is required." },
         400
@@ -98,11 +199,23 @@ authRouter.post("/google", async (c) => {
 
     const payload = await googleRes.json();
 
-    // Verify audience
+    // Verify audience, issuer, and verified email status (F-06)
     if (payload.aud !== expectedClientId) {
       console.error("[Google Auth] Audience mismatch:", payload.aud, "expected:", expectedClientId);
       return c.json(
         { error: "Unauthorized", message: "Google ID token audience mismatch." },
+        401
+      );
+    }
+    if (payload.iss && !["accounts.google.com", "https://accounts.google.com"].includes(payload.iss)) {
+      return c.json(
+        { error: "Unauthorized", message: "Invalid Google ID token issuer." },
+        401
+      );
+    }
+    if (payload.email_verified !== true && payload.email_verified !== "true") {
+      return c.json(
+        { error: "Unauthorized", message: "Google account email must be verified." },
         401
       );
     }
@@ -124,8 +237,25 @@ authRouter.post("/google", async (c) => {
     let isNewUser = false;
 
     if (user) {
-      // Update Google metadata without overwriting password or other providers
+      // Prevent pre-account takeover and silent account merging: do not silently link Google onto a password account
+      if (user.passwordHash && user.googleId !== googleId) {
+        return c.json(
+          {
+            error: "Conflict",
+            code: "EMAIL_ACCOUNT_REQUIRES_VERIFICATION",
+            message: "An email/password account already exists for this address. Please sign in with your password.",
+          },
+          409
+        );
+      }
+      if (user.googleId && googleId && user.googleId !== googleId) {
+        return c.json(
+          { error: "Forbidden", message: "Google account subject mismatch." },
+          403
+        );
+      }
       user.googleId = googleId;
+      user.emailVerified = true;
       if (picture && !user.picture) user.picture = picture;
       if (!user.name || user.name === "Student") user.name = name;
       if (emailConsent && !user.emailConsent) {
@@ -144,6 +274,7 @@ authRouter.post("/google", async (c) => {
         picture,
         authProvider: "google",
         googleId,
+        emailVerified: true,
         emailConsent,
         emailConsentAt: emailConsent ? new Date().toISOString() : null,
         createdAt: new Date().toISOString(),
@@ -183,6 +314,15 @@ authRouter.post("/google", async (c) => {
       createdAt: user.createdAt,
     };
 
+    c.header(
+      "Set-Cookie",
+      buildCookieHeader(AUTH_COOKIE_NAME, token, {
+        reqUrl: c.req.url,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        env: c.env,
+      })
+    );
+
     return c.json({
       success: true,
       isNewUser,
@@ -206,34 +346,47 @@ authRouter.post("/google", async (c) => {
  */
 authRouter.post("/register", async (c) => {
   try {
+    const ipHash = await hashIdentifier(c.req.header("cf-connecting-ip") || "unknown");
+    const rl = await checkAndIncrementRateLimit(
+      { namespace: "auth_reg_ip", key: ipHash, maxRequests: 5, windowSeconds: 3600 },
+      c.env
+    );
+    if (!rl.allowed) {
+      return c.json(
+        { error: "Too Many Requests", message: "Registration limit reached. Please try again later.", retryAfterSeconds: rl.retryAfterSeconds },
+        429,
+        { "Retry-After": String(rl.retryAfterSeconds) }
+      );
+    }
+
     const body = await c.req.json().catch(() => ({}));
     const { name, email, password, emailConsent = false } = body;
 
     const normEmail = normalizeEmail(email);
 
-    if (!normEmail || !normEmail.includes("@")) {
+    if (!normEmail || !normEmail.includes("@") || normEmail.length > 254) {
       return c.json(
         { error: "Bad Request", message: "A valid email address is required." },
         400
       );
     }
 
-    if (!password || typeof password !== "string" || password.length < 6) {
+    if (!password || typeof password !== "string" || password.length < MIN_PASSWORD_LEN || password.length > MAX_PASSWORD_LEN) {
       return c.json(
-        { error: "Bad Request", message: "Password must be at least 6 characters long." },
+        { error: "Bad Request", message: `Password must be between ${MIN_PASSWORD_LEN} and ${MAX_PASSWORD_LEN} characters.` },
         400
       );
     }
 
-    // Check if account already exists
+    // Check if account already exists (neutral message/status to reduce enumeration signal - F-17)
     const existing = await getUserByEmail(normEmail, c.env);
     if (existing) {
       return c.json(
         {
-          error: "Conflict",
-          message: "An account with this email already exists. Please sign in or use Google.",
+          error: "Bad Request",
+          message: "Unable to complete registration with those details.",
         },
-        409
+        400
       );
     }
 
@@ -242,9 +395,10 @@ authRouter.post("/register", async (c) => {
     const user = {
       id: `usr_${crypto.randomUUID()}`,
       email: normEmail,
-      name: (name && String(name).trim()) || normEmail.split("@")[0] || "Student",
+      name: (name && String(name).trim().slice(0, 120)) || normEmail.split("@")[0] || "Student",
       picture: "",
       authProvider: "email",
+      emailVerified: false,
       passwordHash: hash,
       passwordSalt: salt,
       emailConsent: Boolean(emailConsent),
@@ -284,6 +438,15 @@ authRouter.post("/register", async (c) => {
       createdAt: user.createdAt,
     };
 
+    c.header(
+      "Set-Cookie",
+      buildCookieHeader(AUTH_COOKIE_NAME, token, {
+        reqUrl: c.req.url,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        env: c.env,
+      })
+    );
+
     return c.json({
       success: true,
       isNewUser: true,
@@ -307,43 +470,65 @@ authRouter.post("/register", async (c) => {
  */
 authRouter.post("/login", async (c) => {
   try {
+    const ipHash = await hashIdentifier(c.req.header("cf-connecting-ip") || "unknown");
+    const ipRl = await checkAndIncrementRateLimit(
+      { namespace: "auth_login_ip", key: ipHash, maxRequests: 30, windowSeconds: 900 },
+      c.env
+    );
+    if (!ipRl.allowed) {
+      return c.json(
+        { error: "Too Many Requests", message: "Too many login attempts. Please wait and try again.", retryAfterSeconds: ipRl.retryAfterSeconds },
+        429,
+        { "Retry-After": String(ipRl.retryAfterSeconds) }
+      );
+    }
+
     const body = await c.req.json().catch(() => ({}));
     const { email, password } = body;
 
     const normEmail = normalizeEmail(email);
 
-    if (!normEmail || !password) {
+    if (!normEmail || !password || typeof password !== "string" || password.length > MAX_PASSWORD_LEN) {
       return c.json(
         { error: "Bad Request", message: "Email and password are required." },
         400
       );
     }
 
+    const acctKey = `${ipHash}:${await hashIdentifier(normEmail)}`;
+    const acctRl = await checkAndIncrementRateLimit(
+      { namespace: "auth_login_acct", key: acctKey, maxRequests: 10, windowSeconds: 900 },
+      c.env
+    );
+    if (!acctRl.allowed) {
+      return c.json(
+        { error: "Too Many Requests", message: "Too many login attempts for this account. Please wait before retrying.", retryAfterSeconds: acctRl.retryAfterSeconds },
+        429,
+        { "Retry-After": String(acctRl.retryAfterSeconds) }
+      );
+    }
+
     const user = await getUserByEmail(normEmail, c.env);
-    if (!user) {
+    if (!user || !user.passwordHash || !user.passwordSalt) {
       return c.json(
         { error: "Unauthorized", message: "Invalid email or password." },
         401
       );
     }
 
-    // Handle user that only has Google login (no password set)
-    if (!user.passwordHash || !user.passwordSalt) {
-      return c.json(
-        {
-          error: "Unauthorized",
-          message: "This account was created with Google. Please use 'Continue with Google'.",
-        },
-        401
-      );
-    }
-
-    const valid = await verifyPassword(password, user.passwordSalt, user.passwordHash);
-    if (!valid) {
+    const check = await verifyPassword(password, user.passwordSalt, user.passwordHash);
+    if (!check.valid) {
       return c.json(
         { error: "Unauthorized", message: "Invalid email or password." },
         401
       );
+    }
+
+    // Transparently upgrade legacy SHA-256 hashes to PBKDF2-SHA256 upon successful login
+    if (check.needsRehash) {
+      const upgraded = await hashPassword(password);
+      user.passwordHash = upgraded.hash;
+      user.passwordSalt = upgraded.salt;
     }
 
     user.lastLoginAt = new Date().toISOString();
@@ -373,6 +558,15 @@ authRouter.post("/login", async (c) => {
       createdAt: user.createdAt,
     };
 
+    c.header(
+      "Set-Cookie",
+      buildCookieHeader(AUTH_COOKIE_NAME, token, {
+        reqUrl: c.req.url,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        env: c.env,
+      })
+    );
+
     return c.json({
       success: true,
       isNewUser: false,
@@ -394,8 +588,7 @@ authRouter.post("/login", async (c) => {
  * GET /api/auth/me
  */
 authRouter.get("/me", async (c) => {
-  const authHeader = c.req.header("Authorization") || "";
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  const { token } = extractAuthToken(c);
 
   if (!token) {
     return c.json({ error: "Unauthorized", message: "Authentication token required." }, 401);
@@ -429,13 +622,13 @@ authRouter.get("/me", async (c) => {
  * POST /api/auth/logout
  */
 authRouter.post("/logout", async (c) => {
-  const authHeader = c.req.header("Authorization") || "";
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  const { token } = extractAuthToken(c);
 
   if (token) {
     await deleteSession(token, c.env);
   }
 
+  c.header("Set-Cookie", buildClearCookieHeader(AUTH_COOKIE_NAME, { reqUrl: c.req.url, env: c.env }));
   return c.json({ success: true, message: "Logged out successfully." });
 });
 
@@ -465,7 +658,7 @@ authRouter.get("/admin/signups", async (c) => {
 
   const authHeader = c.req.header("Authorization") || "";
   const providedKey = authHeader.replace(/^Bearer\s+/i, "").trim();
-  if (!timingSafeStringEqual(providedKey, configuredKey)) {
+  if (!timingSafeEqual(providedKey, configuredKey)) {
     return c.json({ error: "Unauthorized", message: "Invalid admin token." }, 401);
   }
 

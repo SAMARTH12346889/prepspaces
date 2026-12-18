@@ -137,7 +137,11 @@ export async function fetchGroqWithFallback(
   const preferredKeyIndex = options.preferredKeyIndex || options.assignedKeyIndex || null;
   const sessionId = options.sessionId || null;
   const slotId = options.slotId || null;
-  const serviceType = callLabel.toLowerCase().includes("whisper") ? "whisper" : "llm";
+  const serviceType = callLabel.toLowerCase().includes("whisper")
+    ? "whisper"
+    : callLabel.toLowerCase().includes("tts")
+    ? "tts"
+    : "llm";
   const model = options.model || (serviceType === "whisper" ? "whisper-large-v3-turbo" : "llama-3.3-70b-versatile");
   const estimatedTokens = Number(options.estimatedTokens || options.tokens || 600);
   const priority = options.priority || (callLabel.toLowerCase().includes("report") ? "report_synthesis" : callLabel.toLowerCase().includes("studio") ? "studio_improvement" : "live_evaluation");
@@ -306,22 +310,46 @@ export async function fetchGroqWithFallback(
 
     const maskedKey = `${key.slice(0, 7)}...${key.slice(-4)}`;
     let transientAttempt = 0;
+    const timeoutMs = Number(options.timeoutMs || 0);
 
     while (true) {
+      let attemptTimeoutId = null;
+      let attemptController = null;
+      let onOuterAbort = null;
       try {
         const headers = new Headers(init.headers || {});
         headers.set("Authorization", `Bearer ${key}`);
 
+        let fetchSignal = init.signal;
+        if (timeoutMs > 0) {
+          attemptController = new AbortController();
+          if (init.signal) {
+            if (init.signal.aborted) {
+              attemptController.abort(init.signal.reason);
+            } else {
+              onOuterAbort = () => attemptController.abort(init.signal.reason);
+              init.signal.addEventListener("abort", onOuterAbort, { once: true });
+            }
+          }
+          attemptTimeoutId = setTimeout(() => {
+            const timeoutErr = new Error(`Groq request timed out after ${timeoutMs}ms`);
+            timeoutErr.name = "TimeoutError";
+            attemptController.abort(timeoutErr);
+          }, timeoutMs);
+          fetchSignal = attemptController.signal;
+        }
+
         const res = await fetchFn(url, {
           ...init,
           headers,
+          ...(fetchSignal ? { signal: fetchSignal } : {}),
         });
 
         const plainHeaders = serializeHeaders(res.headers);
 
         if (res.ok) {
           let actualTokens = estimatedTokens;
-          if (serviceType === "llm") {
+          if (serviceType === "llm" && (plainHeaders["content-type"] || "").includes("json")) {
             try {
               const cloned = res.clone();
               const jsonPreview = await cloned.json().catch(() => null);
@@ -454,7 +482,13 @@ export async function fetchGroqWithFallback(
         return res;
       } catch (err) {
         lastError = err;
-        if (transientAttempt < maxTransientRetries) {
+        const isTimeoutOrAbort =
+          Boolean(init.signal?.aborted) ||
+          Boolean(attemptController?.signal?.aborted) ||
+          err?.name === "AbortError" ||
+          err?.name === "TimeoutError";
+
+        if (!isTimeoutOrAbort && transientAttempt < maxTransientRetries) {
           transientAttempt++;
           console.warn(
             `[GroqClient:${callLabel}] Transient network error on Key #${keyIndex} (${maskedKey}), retrying (${transientAttempt}/${maxTransientRetries}): ${err.message}`
@@ -466,7 +500,7 @@ export async function fetchGroqWithFallback(
         await recordOutcome({
           reservationId,
           keyIndex,
-          status: 503,
+          status: isTimeoutOrAbort ? 504 : 503,
           headers: {},
           errorBodyText: err.message || "Network error",
           serviceType,
@@ -479,7 +513,15 @@ export async function fetchGroqWithFallback(
         console.warn(
           `[GroqClient:${callLabel}] Network error on Key #${keyIndex} (${maskedKey}): ${err.message}.`
         );
+        if (isTimeoutOrAbort) {
+          throw err;
+        }
         break;
+      } finally {
+        if (attemptTimeoutId) clearTimeout(attemptTimeoutId);
+        if (onOuterAbort && init.signal) {
+          init.signal.removeEventListener("abort", onOuterAbort);
+        }
       }
     }
   }

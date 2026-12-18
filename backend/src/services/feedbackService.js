@@ -1,4 +1,5 @@
 import {
+  checkAndIncrementRateLimit,
   getKvOrMemoryStore,
   getSession,
   hashIdentifier,
@@ -215,95 +216,83 @@ export function validateFeedbackPayload(rawBody) {
  * Checks per-IP/device rate limits and short-window duplicate submission protection.
  */
 export async function checkFeedbackRateLimit({ ipHash, deviceHash, dedupHash }, env) {
-  const now = Date.now();
-  const minuteBucket = Math.floor(now / 60000);
-  const hourBucket = Math.floor(now / 3600000);
+  const dedupCheck = await checkAndIncrementRateLimit(
+    {
+      namespace: "feedback-dedup",
+      key: dedupHash,
+      maxRequests: 1,
+      windowSeconds: DEDUP_WINDOW_SECONDS,
+      increment: true,
+    },
+    env
+  );
 
-  const dedupKey = `feedback:dedup:${dedupHash}`;
-  const ipMinuteKey = `feedback:rl:ip:${ipHash}:m:${minuteBucket}`;
-  const ipHourKey = `feedback:rl:ip:${ipHash}:h:${hourBucket}`;
-  const devHourKey = deviceHash ? `feedback:rl:dev:${deviceHash}:h:${hourBucket}` : null;
-
-  const [existingDedup, ipMinuteRaw, ipHourRaw, devHourRaw] = await Promise.all([
-    rawStoreGetJson(dedupKey, env),
-    rawStoreGetJson(ipMinuteKey, env),
-    rawStoreGetJson(ipHourKey, env),
-    devHourKey ? rawStoreGetJson(devHourKey, env) : Promise.resolve(null),
-  ]);
-
-  if (existingDedup) {
+  if (!dedupCheck.allowed) {
     return {
       allowed: false,
       status: 429,
       error: "duplicate_submission",
-      retryAfterSeconds: DEDUP_WINDOW_SECONDS,
+      retryAfterSeconds: dedupCheck.retryAfterSeconds || DEDUP_WINDOW_SECONDS,
       message: "You already submitted this feedback recently. Thank you for helping us improve!",
     };
   }
 
-  const ipMinuteCount = Number(ipMinuteRaw?.count ?? 0) || 0;
-  const ipHourCount = Number(ipHourRaw?.count ?? 0) || 0;
-  const devHourCount = Number(devHourRaw?.count ?? 0) || 0;
+  const [ipMinCheck, ipHourCheck, devHourCheck] = await Promise.all([
+    checkAndIncrementRateLimit(
+      {
+        namespace: "feedback-ip-m",
+        key: ipHash,
+        maxRequests: RATE_LIMIT_PER_MINUTE,
+        windowSeconds: 60,
+        increment: true,
+      },
+      env
+    ),
+    checkAndIncrementRateLimit(
+      {
+        namespace: "feedback-ip-h",
+        key: ipHash,
+        maxRequests: RATE_LIMIT_PER_HOUR,
+        windowSeconds: 3600,
+        increment: true,
+      },
+      env
+    ),
+    deviceHash
+      ? checkAndIncrementRateLimit(
+          {
+            namespace: "feedback-dev-h",
+            key: deviceHash,
+            maxRequests: RATE_LIMIT_PER_HOUR,
+            windowSeconds: 3600,
+            increment: true,
+          },
+          env
+        )
+      : Promise.resolve({ allowed: true }),
+  ]);
 
-  if (ipMinuteCount >= RATE_LIMIT_PER_MINUTE) {
+  if (!ipMinCheck.allowed) {
     return {
       allowed: false,
       status: 429,
       error: "rate_limited",
-      retryAfterSeconds: 60,
+      retryAfterSeconds: ipMinCheck.retryAfterSeconds || 60,
       message: "Too many feedback submissions in a short time. Please wait a minute and try again.",
     };
   }
 
-  if (ipHourCount >= RATE_LIMIT_PER_HOUR || (devHourKey && devHourCount >= RATE_LIMIT_PER_HOUR)) {
+  if (!ipHourCheck.allowed || !devHourCheck.allowed) {
     return {
       allowed: false,
       status: 429,
       error: "rate_limited",
-      retryAfterSeconds: 3600,
+      retryAfterSeconds: Math.max(ipHourCheck.retryAfterSeconds || 3600, devHourCheck.retryAfterSeconds || 0),
       message: "Hourly feedback submission limit reached. Please try again later.",
     };
   }
 
-  return {
-    allowed: true,
-    keys: {
-      dedupKey,
-      ipMinuteKey,
-      ipMinuteCount,
-      ipHourKey,
-      ipHourCount,
-      devHourKey,
-      devHourCount,
-    },
-  };
-}
-
-async function recordFeedbackRateLimitUsage(keys, env) {
-  const now = Date.now();
-  await Promise.all([
-    rawStorePutJson(keys.dedupKey, { recordedAt: now }, env, DEDUP_WINDOW_SECONDS),
-    rawStorePutJson(
-      keys.ipMinuteKey,
-      { count: keys.ipMinuteCount + 1, updatedAt: now },
-      env,
-      120
-    ),
-    rawStorePutJson(
-      keys.ipHourKey,
-      { count: keys.ipHourCount + 1, updatedAt: now },
-      env,
-      7200
-    ),
-    keys.devHourKey
-      ? rawStorePutJson(
-          keys.devHourKey,
-          { count: keys.devHourCount + 1, updatedAt: now },
-          env,
-          7200
-        )
-      : Promise.resolve(),
-  ]);
+  return { allowed: true };
 }
 
 /**
@@ -528,13 +517,6 @@ export async function submitFeedback({ rawBody, authToken, clientIp, deviceId },
       error: "storage_failed",
       message: "We could not save your feedback right now. Please try again in a moment.",
     };
-  }
-
-  // Record rate-limit & dedup counters best-effort after durable save
-  try {
-    await recordFeedbackRateLimitUsage(rateCheck.keys, env);
-  } catch (err) {
-    console.warn("[FeedbackService] Rate limit counter update warning:", err?.message || err);
   }
 
   // Step 2: Attempt email notification SECOND (failure never deletes or fails feedback)

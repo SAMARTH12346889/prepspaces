@@ -20,7 +20,6 @@ healthRouter.get("/", (c) => {
     status: "healthy",
     service: "prepspaces-backend",
     version: "1.0.0",
-    environment: c.env.ENVIRONMENT || "development",
     timestamp: new Date().toISOString(),
     uptimeMs: uptime,
   });

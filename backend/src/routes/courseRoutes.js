@@ -35,7 +35,7 @@ courseRouter.get("/", async (c) => {
     });
   } catch (error) {
     console.error("Error fetching courses catalog:", error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", message: "Failed to fetch courses catalog." }, 500);
   }
 });
 
@@ -58,7 +58,7 @@ courseRouter.get("/:courseId", async (c) => {
     return c.json(course);
   } catch (error) {
     console.error(`Error fetching course '${courseId}':`, error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", message: "Failed to fetch course metadata." }, 500);
   }
 });
 
@@ -85,7 +85,7 @@ courseRouter.get("/:courseId/modules", async (c) => {
     });
   } catch (error) {
     console.error(`Error fetching modules for course '${courseId}':`, error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", message: "Failed to fetch course modules." }, 500);
   }
 });
 
@@ -109,7 +109,7 @@ courseRouter.get("/:courseId/modules/:moduleId", async (c) => {
     return c.json(modulePayload);
   } catch (error) {
     console.error(`Error fetching module '${moduleId}' in course '${courseId}':`, error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", message: "Failed to fetch module content." }, 500);
   }
 });
 
@@ -133,6 +133,6 @@ courseRouter.get("/:courseId/modules/:moduleId/quiz", async (c) => {
     return c.json(quizPayload);
   } catch (error) {
     console.error(`Error fetching quiz for '${moduleId}' in course '${courseId}':`, error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", message: "Failed to fetch module quiz." }, 500);
   }
 });

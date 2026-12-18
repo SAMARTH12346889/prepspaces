@@ -16,7 +16,7 @@
   "kv_namespaces": [
     {
       "binding": "PREPSPACES_DB",
-      "id": "875fa82d4cc244ba838eddb8e16ff727"
+      "id": "REPLACE_WITH_DEV_KV_NAMESPACE_ID"
     }
   ],
   "durable_objects": {
@@ -35,15 +35,17 @@
       ]
     }
   ],
-  "routes": [
-    {
-      "pattern": "api.prepspaces.com",
-      "custom_domain": true
-    }
-  ],
   "vars": {
     "ENVIRONMENT": "development",
-    "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com"
+    "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com",
+    "GROQ_TTS_MODEL": "canopylabs/orpheus-v1-english",
+    "GROQ_TTS_VOICE": "austin",
+    "GEMINI_PRIMARY_MODEL": "gemini-3.5-flash-lite",
+    "CF_STT_MODEL": "@cf/openai/whisper",
+    "CF_TTS_MODEL": "@cf/deepgram/aura-1",
+    "CF_TTS_VOICE": "asteria",
+    "OPENROUTER_FALLBACK_ENABLED": "false",
+    "MAX_QUEUE_CAPACITY": "100"
   },
   "env": {
     "production": {
@@ -73,7 +75,15 @@
       },
       "vars": {
         "ENVIRONMENT": "production",
-        "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com"
+        "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com",
+        "GROQ_TTS_MODEL": "canopylabs/orpheus-v1-english",
+        "GROQ_TTS_VOICE": "austin",
+        "GEMINI_PRIMARY_MODEL": "gemini-3.5-flash-lite",
+        "CF_STT_MODEL": "@cf/openai/whisper",
+        "CF_TTS_MODEL": "@cf/deepgram/aura-1",
+        "CF_TTS_VOICE": "asteria",
+        "OPENROUTER_FALLBACK_ENABLED": "false",
+        "MAX_QUEUE_CAPACITY": "100"
       }
     },
     "staging": {
@@ -84,7 +94,7 @@
       "kv_namespaces": [
         {
           "binding": "PREPSPACES_DB",
-          "id": "875fa82d4cc244ba838eddb8e16ff727"
+          "id": "ae04905af77a48688d6f1098ca3eff17"
         }
       ],
       "durable_objects": {
@@ -97,7 +107,16 @@
       },
       "vars": {
         "ENVIRONMENT": "staging",
-        "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com"
+        "CLOUDFLARE_ACCOUNT_ID": "20035ee194fc8b36e7795c9b283578a2",
+        "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com",
+        "GROQ_TTS_MODEL": "canopylabs/orpheus-v1-english",
+        "GROQ_TTS_VOICE": "austin",
+        "GEMINI_PRIMARY_MODEL": "gemini-3.5-flash-lite",
+        "CF_STT_MODEL": "@cf/openai/whisper",
+        "CF_TTS_MODEL": "@cf/deepgram/aura-1",
+        "CF_TTS_VOICE": "asteria",
+        "OPENROUTER_FALLBACK_ENABLED": "false",
+        "MAX_QUEUE_CAPACITY": "100"
       }
     }
   }

@@ -27,12 +27,17 @@ export class InterviewCoordinatorDO {
     });
   }
 
+  _hasAnyActiveOrQueued() {
+    const hasGroqActive = Array.from(this.manager.activeSlots.values()).some(Boolean);
+    const hasMpActive = Array.from(this.manager.multiProviderSlots.values()).some(Boolean);
+    const hasQueue = this.manager.waitingQueue.length > 0;
+    return hasGroqActive || hasMpActive || hasQueue;
+  }
+
   async _persistAndScheduleAlarm() {
     await this.ctx.storage.put("coordinator_state", this.manager.exportState());
 
-    const hasActive = Array.from(this.manager.activeSlots.values()).some(Boolean);
-    const hasQueue = this.manager.waitingQueue.length > 0;
-    if (hasActive || hasQueue) {
+    if (this._hasAnyActiveOrQueued()) {
       const currentAlarm = await this.ctx.storage.getAlarm();
       if (!currentAlarm) {
         // Wake up in 20 seconds to reap any disconnected / abandoned sessions
@@ -49,15 +54,22 @@ export class InterviewCoordinatorDO {
     if (result.reapedSlots.length > 0 || result.autoAdmitted.length > 0) {
       await this.ctx.storage.put("coordinator_state", this.manager.exportState());
     }
-    const hasActive = Array.from(this.manager.activeSlots.values()).some(Boolean);
-    const hasQueue = this.manager.waitingQueue.length > 0;
-    if (hasActive || hasQueue) {
+    if (this._hasAnyActiveOrQueued()) {
       await this.ctx.storage.setAlarm(Date.now() + 20000);
     }
   }
 
   _applyEnvMeta(envMeta) {
     if (!envMeta) return;
+    if (envMeta.MAX_QUEUE_CAPACITY !== undefined && envMeta.MAX_QUEUE_CAPACITY !== null && String(envMeta.MAX_QUEUE_CAPACITY).trim() !== "") {
+      const parsedCap = Number(envMeta.MAX_QUEUE_CAPACITY);
+      if (Number.isFinite(parsedCap) && parsedCap >= 5) {
+        this.manager.maxQueueCapacity = Math.floor(parsedCap);
+      }
+    }
+    if (envMeta.multiProvider) {
+      this.manager.multiProviderRegistry.syncEnvMeta(envMeta.multiProvider);
+    }
     for (let i = 1; i <= 5; i++) {
       const state = this.manager.keyStates.get(i);
       if (!state) continue;
@@ -133,6 +145,24 @@ export class InterviewCoordinatorDO {
         case "reconcileQuota":
           result = await this.manager.reconcileQuota(payload);
           break;
+        case "reserveMultiProviderGemini":
+          result = await this.manager.reserveMultiProviderGemini(payload);
+          break;
+        case "reconcileMultiProviderGemini":
+          result = await this.manager.reconcileMultiProviderGemini(payload);
+          break;
+        case "reserveMultiProviderOpenRouter":
+          result = await this.manager.reserveMultiProviderOpenRouter(payload);
+          break;
+        case "recordOpenRouterOutcome":
+          result = await this.manager.recordOpenRouterOutcome(payload);
+          break;
+        case "reserveMultiProviderCloudflare":
+          result = await this.manager.reserveMultiProviderCloudflare(payload);
+          break;
+        case "reconcileMultiProviderCloudflare":
+          result = await this.manager.reconcileMultiProviderCloudflare(payload);
+          break;
         case "acquireReportGenerationLock":
           result = await this.manager.acquireReportGenerationLock(payload);
           break;
@@ -148,6 +178,9 @@ export class InterviewCoordinatorDO {
           break;
         case "checkAndRecordStudioRateLimit":
           result = await this.manager.checkAndRecordStudioRateLimit(payload);
+          break;
+        case "checkAtomicBucket":
+          result = await this.manager.checkAtomicBucket(payload);
           break;
         case "reapStaleSessions":
           result = this.manager.reapStaleSessions();

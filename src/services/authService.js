@@ -1,17 +1,40 @@
 import { API_BASE_URL } from "../config/auth";
 
-const TOKEN_STORAGE_KEY = "prepspaces_auth_token";
+const LEGACY_TOKEN_KEY = "prepspaces_auth_token";
+const LEGACY_TOKEN_ALT_KEY = "prepspaces_token";
+const AUTH_COOKIE_FLAG_KEY = "prepspaces_auth_active";
 const USER_STORAGE_KEY = "prepspaces_auth_user";
 
+export const COOKIE_SESSION_MARKER = "cookie_session";
+
 /**
- * Retrieve stored authentication token
+ * Retrieve active authentication indicator (or legacy non-browser override if present in memory).
+ * Raw session tokens are stored in HttpOnly cookies rather than localStorage (F-18).
  */
 export function getStoredToken() {
   try {
-    return localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (localStorage.getItem(AUTH_COOKIE_FLAG_KEY) === COOKIE_SESSION_MARKER) {
+      return COOKIE_SESSION_MARKER;
+    }
+    const legacy = localStorage.getItem(LEGACY_TOKEN_KEY);
+    if (legacy) {
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
+    }
+    return null;
   } catch {
     return null;
   }
+}
+
+/**
+ * Builds Authorization headers only when a real explicit bearer token exists (not for HttpOnly cookie markers).
+ */
+export function buildAuthHeaders(token = getStoredToken(), extra = {}) {
+  const headers = { ...extra };
+  if (token && token !== COOKIE_SESSION_MARKER) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
 }
 
 /**
@@ -27,12 +50,14 @@ export function getStoredUser() {
 }
 
 /**
- * Save auth session to localStorage
+ * Save user metadata cleanly without storing sensitive session bearer tokens in localStorage.
  */
 export function setStoredSession(token, user) {
   try {
-    if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token);
-    else localStorage.removeItem(TOKEN_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_ALT_KEY);
+    if (token || user) localStorage.setItem(AUTH_COOKIE_FLAG_KEY, COOKIE_SESSION_MARKER);
+    else localStorage.removeItem(AUTH_COOKIE_FLAG_KEY);
 
     if (user) localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
     else localStorage.removeItem(USER_STORAGE_KEY);
@@ -46,7 +71,9 @@ export function setStoredSession(token, user) {
  */
 export function clearStoredSession() {
   try {
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_ALT_KEY);
+    localStorage.removeItem(AUTH_COOKIE_FLAG_KEY);
     localStorage.removeItem(USER_STORAGE_KEY);
   } catch (err) {
     console.error("[authService] Failed to clear session:", err);
@@ -76,6 +103,7 @@ function collectLocalGuestContext() {
 export async function loginWithGoogle(credential, options = {}) {
   const res = await fetch(`${API_BASE_URL}/api/auth/google`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       credential,
@@ -90,7 +118,7 @@ export async function loginWithGoogle(credential, options = {}) {
     throw new Error(data.message || "Google authentication failed. Please try again.");
   }
 
-  setStoredSession(data.token, data.user);
+  setStoredSession(COOKIE_SESSION_MARKER, data.user);
   return data;
 }
 
@@ -100,6 +128,7 @@ export async function loginWithGoogle(credential, options = {}) {
 export async function loginWithEmail(email, password) {
   const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password, ...collectLocalGuestContext() }),
   });
@@ -110,7 +139,7 @@ export async function loginWithEmail(email, password) {
     throw new Error(data.message || "Invalid email or password.");
   }
 
-  setStoredSession(data.token, data.user);
+  setStoredSession(COOKIE_SESSION_MARKER, data.user);
   return data;
 }
 
@@ -120,6 +149,7 @@ export async function loginWithEmail(email, password) {
 export async function registerWithEmail(name, email, password, options = {}) {
   const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name,
@@ -136,12 +166,12 @@ export async function registerWithEmail(name, email, password, options = {}) {
     throw new Error(data.message || "Registration failed. Please try again.");
   }
 
-  setStoredSession(data.token, data.user);
+  setStoredSession(COOKIE_SESSION_MARKER, data.user);
   return data;
 }
 
 /**
- * Validate session token with backend and fetch current profile
+ * Validate session token/cookie with backend and fetch current profile
  */
 export async function getCurrentUser(token) {
   if (!token) return null;
@@ -149,9 +179,8 @@ export async function getCurrentUser(token) {
   try {
     const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      credentials: "include",
+      headers: buildAuthHeaders(token),
     });
 
     if (!res.ok) {
@@ -163,7 +192,7 @@ export async function getCurrentUser(token) {
 
     const data = await res.json();
     if (data.user) {
-      setStoredSession(token, data.user);
+      setStoredSession(COOKIE_SESSION_MARKER, data.user);
       return data.user;
     }
     return null;
@@ -178,17 +207,14 @@ export async function getCurrentUser(token) {
  * Logout session
  */
 export async function logoutUser(token) {
-  if (token) {
-    try {
-      await fetch(`${API_BASE_URL}/api/auth/logout`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-    } catch (err) {
-      console.warn("[authService] Logout network error:", err);
-    }
+  try {
+    await fetch(`${API_BASE_URL}/api/auth/logout`, {
+      method: "POST",
+      credentials: "include",
+      headers: buildAuthHeaders(token),
+    });
+  } catch (err) {
+    console.warn("[authService] Logout network error:", err);
   }
   clearStoredSession();
 }

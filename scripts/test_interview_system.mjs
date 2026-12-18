@@ -38,6 +38,7 @@ async function runInterviewApiTests() {
 
   const testUserId = `test_candidate_${Date.now()}`;
   let sessionId = null;
+  let sessionGuestToken = null;
   let firstQuestionId = null;
 
   // 1. Create Interview Session
@@ -66,8 +67,10 @@ async function runInterviewApiTests() {
     assert("Duration is 180 seconds", data.session?.durationSeconds === 180);
     assert("First question is allocated", !!data.session?.currentQuestion?.question);
     assert("Current question has expected points", Array.isArray(data.session?.currentQuestion?.expected_points));
+    assert("Server issues cryptographic guestToken for unauthenticated session", typeof data.guestToken === "string" && data.guestToken.startsWith("gst_"));
 
     sessionId = data.session?.id;
+    sessionGuestToken = data.guestToken;
     firstQuestionId = data.session?.currentQuestion?.id;
   }
 
@@ -124,11 +127,18 @@ async function runInterviewApiTests() {
   // 2. Fetch Interview Session
   console.log("\n2. Testing Fetch Session (GET /api/interviews/:id)...");
   {
-    const res = await app.request(`/api/interviews/${sessionId}`, { method: "GET" }, mockEnv);
+    const unauthRes = await app.request(`/api/interviews/${sessionId}`, { method: "GET" }, mockEnv);
+    assert("Unauthenticated fetch without guestToken is rejected (401)", unauthRes.status === 401);
+
+    const res = await app.request(
+      `/api/interviews/${sessionId}`,
+      { method: "GET", headers: { "x-guest-session-token": sessionGuestToken } },
+      mockEnv
+    );
     assert("Fetch returns HTTP 200", res.status === 200);
     const data = await res.json();
     assert("Fetched session ID matches", data.session?.id === sessionId);
-    assert("Fetched candidate matches", data.session?.candidateId === testUserId);
+    assert("Fetched session ignores untrusted body.candidateId spoofing", data.session?.candidateId !== testUserId && String(data.session?.candidateId || "").startsWith("guest_"));
   }
 
   // 3. Start Interview
@@ -136,7 +146,7 @@ async function runInterviewApiTests() {
   {
     const res = await app.request(
       `/api/interviews/${sessionId}/start`,
-      { method: "POST" },
+      { method: "POST", headers: { "x-guest-session-token": sessionGuestToken } },
       mockEnv
     );
     assert("Start returns HTTP 200", res.status === 200);
@@ -155,7 +165,7 @@ async function runInterviewApiTests() {
       `/api/interviews/${sessionId}/violation`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-guest-session-token": sessionGuestToken },
         body: JSON.stringify({
           type: "FULLSCREEN_EXIT",
           details: "Candidate pressed ESC",
@@ -175,7 +185,7 @@ async function runInterviewApiTests() {
       `/api/interviews/${sessionId}/answers`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-guest-session-token": sessionGuestToken },
         body: JSON.stringify({
           questionId: firstQuestionId,
           transcript: "Attempting early answer submission before 30 seconds elapsed.",
@@ -191,7 +201,7 @@ async function runInterviewApiTests() {
       `/api/interviews/${sessionId}/answers`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-guest-session-token": sessionGuestToken },
         body: JSON.stringify({
           questionId: firstQuestionId,
           transcript: "Budget alert thresholds and model tier routing differ in practical use because budget alerts trigger notifications when spending limits are reached, whereas model tier routing dynamically directs requests to lighter or larger models based on complexity and cost constraints to optimize latency and resource utilization.",
@@ -223,7 +233,7 @@ async function runInterviewApiTests() {
       `/api/interviews/${sessionId}/end`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-guest-session-token": sessionGuestToken },
         body: JSON.stringify({ reason: "TIME_EXPIRED" }),
       },
       mockEnv
@@ -240,11 +250,26 @@ async function runInterviewApiTests() {
   // 7. Voice Transcribe Endpoint Guard & Validation
   console.log("\n7. Testing Voice Transcribe Route Guard (POST /api/voice/transcribe & POST /api/transcribe)...");
   {
-    const res = await app.request(
+    const unauthVoice = await app.request(
       "/api/voice/transcribe",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      },
+      mockEnv
+    );
+    assert("Unauthenticated request without owned session returns HTTP 401", unauthVoice.status === 401);
+
+    const res = await app.request(
+      "/api/voice/transcribe",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-session-id": sessionId,
+          "x-guest-session-token": sessionGuestToken,
+        },
         body: JSON.stringify({}),
       },
       mockEnv
@@ -258,7 +283,11 @@ async function runInterviewApiTests() {
       "/api/transcribe",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-session-id": sessionId,
+          "x-guest-session-token": sessionGuestToken,
+        },
         body: JSON.stringify({}),
       },
       mockEnv
@@ -302,7 +331,11 @@ async function runInterviewApiTests() {
       `/api/interviews/${gData.session.id}/answers`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-guest-session-id": guestId },
+        headers: {
+          "Content-Type": "application/json",
+          "x-guest-session-id": guestId,
+          "x-guest-session-token": gData.guestToken,
+        },
         body: JSON.stringify({
           questionId: gData.currentQuestion.id,
           transcript: "Cache-aside populates on read misses while write-through updates cache synchronously on writes; use jittered TTLs and request coalescing to stop stampedes.",
@@ -320,7 +353,11 @@ async function runInterviewApiTests() {
       `/api/interviews/${gData.session.id}/answers`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-guest-session-id": guestId },
+        headers: {
+          "Content-Type": "application/json",
+          "x-guest-session-id": guestId,
+          "x-guest-session-token": gData.guestToken,
+        },
         body: JSON.stringify({
           questionId: gData.session.questions[1].id,
           transcript: "Trying to bypass guest Q1 cap.",
@@ -390,8 +427,14 @@ async function runInterviewApiTests() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${regJson.token}`,
           "x-guest-session-id": guestId,
+          "x-guest-session-token": gData.guestToken,
         },
-        body: JSON.stringify({ sessionId: gData.session.id, guestId, targetMaxQuestions: 3 }),
+        body: JSON.stringify({
+          sessionId: gData.session.id,
+          guestId,
+          guestToken: gData.guestToken,
+          targetMaxQuestions: 3,
+        }),
       },
       mockEnv
     );

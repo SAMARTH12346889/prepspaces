@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { getSession } from "../services/storageService.js";
+import { extractAuthToken } from "../middlewares/security.js";
 import {
   getCourseProgress,
   saveCourseProgress,
@@ -8,11 +9,41 @@ import {
   getAllGuestProgress,
   migrateGuestToUser,
 } from "../services/storageService.js";
-import { getCoursesCatalog, isValidIdentifier } from "../services/courseContentService.js";
+import { getCoursesCatalog, getCourseModules, isValidIdentifier } from "../services/courseContentService.js";
+import { isValidCourseId, getCourseById } from "../config/courseInterviewConfig.js";
 import {
   computeCourseAccessState,
   validateAndCompleteModule,
 } from "../services/unlockingService.js";
+
+async function resolveValidCourseAndModules(courseId, env, requestUrl) {
+  if (!isValidIdentifier(courseId)) return { validCourse: false, allowedModules: new Set() };
+  const allowed = new Set();
+  let validCourse = isValidCourseId(courseId);
+
+  const staticCourse = getCourseById(courseId);
+  if (staticCourse?.modules) {
+    for (const m of staticCourse.modules) {
+      if (m?.id) allowed.add(String(m.id));
+      if (m?.slug) allowed.add(String(m.slug));
+    }
+  }
+
+  if (env?.ASSETS) {
+    try {
+      const mods = await getCourseModules(courseId, env, requestUrl);
+      if (Array.isArray(mods) && mods.length > 0) {
+        validCourse = true;
+        for (const m of mods) {
+          if (m?.id) allowed.add(String(m.id));
+          if (m?.slug) allowed.add(String(m.slug));
+        }
+      }
+    } catch (_) {}
+  }
+
+  return { validCourse, allowedModules: allowed };
+}
 
 export const progressRouter = new Hono();
 
@@ -22,9 +53,8 @@ const GUEST_ID_PATTERN = /^[a-z0-9_-]{8,64}$/i;
  * Validates or resolves either an authenticated user or an anonymous guest.
  */
 async function resolveUserOrGuest(c) {
-  // 1. Check for authenticated Bearer token
-  const authHeader = c.req.header("Authorization") || "";
-  const token = authHeader.replace(/^Bearer\s+/i, "").trim();
+  // 1. Check for authenticated Bearer token OR HttpOnly auth cookie
+  const { token } = extractAuthToken(c);
 
   if (token) {
     const session = await getSession(token, c.env);
@@ -325,19 +355,31 @@ progressRouter.post("/sync", async (c) => {
     const localProgress = body.localProgress && typeof body.localProgress === "object" ? body.localProgress : {};
     const synced = {};
 
-    for (const [courseId, lp] of Object.entries(localProgress)) {
+    for (const [courseId, lp] of Object.entries(localProgress).slice(0, 25)) {
       if (!isValidIdentifier(courseId) || !lp || typeof lp !== "object") continue;
+      const { validCourse, allowedModules } = await resolveValidCourseAndModules(courseId, c.env, c.req.url);
+      if (!validCourse) continue;
+
       const serverProg = (await getCourseProgress(user.userId, courseId, c.env)) || {
         courseId,
         completedModuleIds: [],
       };
 
-      const mergedIds = Array.from(
-        new Set([
-          ...(Array.isArray(serverProg.completedModuleIds) ? serverProg.completedModuleIds : []),
-          ...(Array.isArray(lp.completedModuleIds) ? lp.completedModuleIds : []),
-        ])
+      const validLocalCompleted = (Array.isArray(lp.completedModuleIds) ? lp.completedModuleIds : []).filter(
+        (mId) => typeof mId === "string" && allowedModules.has(mId)
       );
+      const validServerCompleted = (Array.isArray(serverProg.completedModuleIds) ? serverProg.completedModuleIds : []).filter(
+        (mId) => typeof mId === "string" && (allowedModules.size === 0 || allowedModules.has(mId))
+      );
+
+      const mergedIds = Array.from(
+        new Set([...validServerCompleted, ...validLocalCompleted])
+      ).slice(0, 100);
+
+      const validCurrentMod =
+        typeof lp.currentModuleId === "string" && allowedModules.has(lp.currentModuleId)
+          ? lp.currentModuleId
+          : null;
 
       const serverTs = serverProg.lastAccessedAt ? new Date(serverProg.lastAccessedAt).getTime() : 0;
       const localTs = lp.lastAccessedAt ? new Date(lp.lastAccessedAt).getTime() : 0;
@@ -347,11 +389,11 @@ progressRouter.post("/sync", async (c) => {
         ...serverProg,
         courseId,
         completedModuleIds: mergedIds,
-        currentModuleId: (preferLocalCursor ? lp.currentModuleId : serverProg.currentModuleId) || lp.currentModuleId || serverProg.currentModuleId || null,
-        currentModuleName: (preferLocalCursor ? lp.currentModuleName : serverProg.currentModuleName) || lp.currentModuleName || serverProg.currentModuleName || null,
-        currentModuleRoute: (preferLocalCursor ? lp.currentModuleRoute : serverProg.currentModuleRoute) || lp.currentModuleRoute || serverProg.currentModuleRoute || null,
+        currentModuleId: (preferLocalCursor ? validCurrentMod : serverProg.currentModuleId) || validCurrentMod || serverProg.currentModuleId || null,
+        currentModuleName: (preferLocalCursor && validCurrentMod ? lp.currentModuleName : serverProg.currentModuleName) || serverProg.currentModuleName || null,
+        currentModuleRoute: (preferLocalCursor && validCurrentMod ? lp.currentModuleRoute : serverProg.currentModuleRoute) || serverProg.currentModuleRoute || null,
         lastAccessedAt: new Date(Math.max(serverTs, localTs, Date.now())).toISOString(),
-        status: mergedIds.length > 0 || lp.currentModuleId || serverProg.currentModuleId ? "in-progress" : "not-started",
+        status: mergedIds.length > 0 || validCurrentMod || serverProg.currentModuleId ? "in-progress" : "not-started",
       };
 
       await saveCourseProgress(user.userId, courseId, merged, c.env);
@@ -395,8 +437,21 @@ progressRouter.post("/:courseId", async (c) => {
   }
 
   try {
+    const { validCourse, allowedModules } = await resolveValidCourseAndModules(courseId, c.env, c.req.url);
+    if (!validCourse) {
+      return c.json({ error: "Invalid course identifier", courseId }, 400);
+    }
+
     const body = await c.req.json().catch(() => ({}));
     const { moduleId, moduleName, moduleRoute, completed } = body;
+
+    if (moduleId && moduleId !== "all" && !allowedModules.has(String(moduleId))) {
+      return c.json(
+        { error: "Invalid module identifier", message: `Module '${moduleId}' does not exist in course '${courseId}'.` },
+        400
+      );
+    }
+
     const userOrGuest = await resolveUserOrGuest(c);
 
     const existing = userOrGuest.isGuest

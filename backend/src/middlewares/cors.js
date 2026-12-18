@@ -13,12 +13,37 @@ const PROD_ORIGINS = [
  */
 const LOCAL_ORIGINS = [
   "http://localhost:5173",
+  "http://localhost:4173",
   "http://localhost:4176",
   "http://localhost:3000",
   "http://127.0.0.1:5173",
+  "http://127.0.0.1:4173",
   "http://127.0.0.1:4176",
   "http://127.0.0.1:3000",
 ];
+
+/**
+ * Shared trusted origin validator for CORS and CSRF protection.
+ */
+export function isTrustedOrigin(origin, env = null) {
+  if (!origin || typeof origin !== "string") return false;
+  const isProduction = env?.ENVIRONMENT === "production";
+
+  if (PROD_ORIGINS.includes(origin)) {
+    return true;
+  }
+  if (
+    !isProduction &&
+    (origin === "https://prepspaces.pages.dev" ||
+      /^https:\/\/[a-zA-Z0-9-]+\.prepspaces\.pages\.dev$/.test(origin))
+  ) {
+    return true;
+  }
+  if (!isProduction && LOCAL_ORIGINS.includes(origin)) {
+    return true;
+  }
+  return false;
+}
 
 /**
  * CORS middleware configured for PrepSpaces.
@@ -29,44 +54,32 @@ export const prepspacesCors = cors({
     if (!origin) {
       return undefined;
     }
-
-    // 1. Authoritative production domains (always allowed)
-    if (PROD_ORIGINS.includes(origin)) {
-      return origin;
-    }
-
-    // 2. Approved Cloudflare Pages preview/staging deployments for PrepSpaces
-    // Strictly scoped to prepspaces.pages.dev and *.prepspaces.pages.dev
-    if (
-      origin === "https://prepspaces.pages.dev" ||
-      /^https:\/\/[a-zA-Z0-9-]+\.prepspaces\.pages\.dev$/.test(origin)
-    ) {
-      return origin;
-    }
-
-    // 3. Localhost development origins (strictly disallowed in production)
-    const isProduction = c.env?.ENVIRONMENT === "production";
-    if (!isProduction && LOCAL_ORIGINS.includes(origin)) {
-      return origin;
-    }
-
-    // Disallow all other origins
-    return null;
+    return isTrustedOrigin(origin, c.env) ? origin : null;
   },
   allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowHeaders: [
     "Content-Type",
     "Authorization",
     "X-Requested-With",
+    "X-Admin-Key",
+    "x-admin-key",
     "x-guest-session-id",
     "X-Guest-Session-Id",
+    "x-guest-session-token",
+    "X-Guest-Session-Token",
     "x-device-id",
     "X-Device-Id",
     "x-prepspaces-client",
     "X-PrepSpaces-TwoPhase-Fallback",
     "x-prepspaces-twophase-fallback",
   ],
-  exposeHeaders: ["Content-Length", "X-Request-Id", "X-PrepSpaces-Fallback-Pending"],
+  exposeHeaders: [
+    "Content-Length",
+    "X-Request-Id",
+    "X-PrepSpaces-Fallback-Pending",
+    "X-TTS-Cache",
+    "Retry-After",
+  ],
   maxAge: 86400,
   credentials: true,
 });

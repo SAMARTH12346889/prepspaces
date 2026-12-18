@@ -48,6 +48,8 @@ import {
   generateQuestionWithGroq,
 } from "./aiQuestionGenerator.js";
 import { evaluateAnswer } from "./aiEvaluationService.js";
+import { generateInterviewQuestionsWithGemini } from "./geminiClient.js";
+import { resolveGeminiCredentialConfigs, resolveOpenRouterCredentialConfigs } from "./multiProviderRegistry.js";
 import { finalizeAndGenerateReport } from "./reportService.js";
 import { ANSWER_STATUS, isTechnicalFailureStatus, resolveInterviewCategory } from "./scoringRubrics.js";
 import {
@@ -57,7 +59,24 @@ import {
   getInterviewHistoryRecord,
   saveInterviewHistoryRecord,
   upsertUserSessionsIndex,
+  generateCryptographicToken,
+  hashIdentifier,
+  timingSafeEqual,
 } from "./storageService.js";
+
+/**
+ * Strips sensitive server-only cryptographic hashes and internal fields before returning a session to clients.
+ */
+export function sanitizeSessionForClient(session) {
+  if (!session || typeof session !== "object") return session;
+  const {
+    ownerGuestTokenHash,
+    _issuedGuestToken,
+    ipHash,
+    ...safeSession
+  } = session;
+  return safeSession;
+}
 
 export { normalizeModuleId };
 
@@ -1200,11 +1219,17 @@ export async function createSession({
 
   const resolvedAuthId =
     ownerAuthUserId || (!isGuest && userId && String(userId).startsWith("usr_") ? userId : null);
-  const resolvedGuestId = guestSessionId || null;
-  const ownerType = resolvedAuthId ? "authenticated" : resolvedGuestId ? "guest" : "anonymous";
+  const resolvedGuestId = !resolvedAuthId
+    ? guestSessionId || (userId && String(userId).startsWith("guest_") ? userId : `guest_${crypto.randomUUID()}`)
+    : null;
+  const ownerType = resolvedAuthId ? "authenticated" : "guest";
+  const effectiveCandidateId = resolvedAuthId || resolvedGuestId;
+  const issuedGuestToken = !resolvedAuthId ? generateCryptographicToken("gst_") : null;
+  const ownerGuestTokenHash = issuedGuestToken ? await hashIdentifier(issuedGuestToken) : null;
+  const guestTokenExpiresAt = issuedGuestToken ? Date.now() + 2 * 60 * 60 * 1000 : null;
 
   // Load recent question history for this candidate + category/company to prevent cross-session repeats
-  const historyKey = `interview:history:${resolvedCourseId}${resolvedCompanyId ? `:${resolvedCompanyId}` : ""}:${userId || "anonymous"}`;
+  const historyKey = `interview:history:${resolvedCourseId}${resolvedCompanyId ? `:${resolvedCompanyId}` : ""}:${effectiveCandidateId}`;
   const history = (await getInterviewHistoryRecord(historyKey, env)) || {
     recentFingerprints: [],
     recentModules: [],
@@ -1316,14 +1341,16 @@ export async function createSession({
 
   const session = {
     id: sessionId,
-    candidateId: userId,
+    candidateId: effectiveCandidateId,
     candidateName: user?.name || "Candidate",
     candidateEmail: user?.email || "",
     ownerType,
     ownerAuthUserId: resolvedAuthId,
     guestSessionId: resolvedGuestId,
-    isGuest: Boolean(isGuest),
-    guestQuestionLimit: isGuest ? 1 : null,
+    ownerGuestTokenHash,
+    guestTokenExpiresAt,
+    isGuest: Boolean(resolvedAuthId ? false : isGuest),
+    guestQuestionLimit: !resolvedAuthId && isGuest ? 1 : null,
     guestStageCompleted: false,
     deviceId: deviceId || null,
     ipHash: ipHash || null,
@@ -1421,11 +1448,11 @@ export async function createSession({
     if (resolvedGuestId) {
       await upsertUserSessionsIndex(`guest:${resolvedGuestId}`, sessionSummary, env);
     }
-    if (userId) {
-      await upsertUserSessionsIndex(`cand:${userId}`, sessionSummary, env);
-    }
   }
-  return session;
+  return {
+    ...sanitizeSessionForClient(session),
+    ...(issuedGuestToken ? { _issuedGuestToken: issuedGuestToken } : {}),
+  };
 }
 
 /**
@@ -1438,9 +1465,103 @@ export async function getSession(sessionId, env) {
 /**
  * 3. Start the interview session (Transitions to ACTIVE)
  */
-export async function startSession(sessionId, env, slotMetadata = {}) {
+export async function startSession(sessionId, env, slotMetadata = {}, fetchFn = null) {
   const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
+
+  // Immutable engine assignment once admitted (never migrate active sessions across engines)
+  if (!session.engine) {
+    session.engine = slotMetadata.engine || "groq_legacy";
+  }
+
+  if (slotMetadata.slotId) session.slotId = slotMetadata.slotId;
+  if (session.engine === "groq_legacy" && slotMetadata.assignedKeyIndex) {
+    session.assignedKeyIndex = slotMetadata.assignedKeyIndex;
+  } else if (session.engine === "multi_provider") {
+    session.assignedKeyIndex = null;
+  }
+  if (slotMetadata.ticketId) session.queueTicketId = slotMetadata.ticketId;
+  if (slotMetadata.sessionLease) session.sessionLease = slotMetadata.sessionLease;
+
+  // Engine B (multi_provider): generate interview question set ONCE per interview via Gemini (never Groq)
+  const hasMultiProviderLlm =
+    resolveGeminiCredentialConfigs(env).length > 0 || resolveOpenRouterCredentialConfigs(env).length > 0;
+  if (
+    session.engine === "multi_provider" &&
+    !session.multiProviderQuestionsInitialized &&
+    (hasMultiProviderLlm || typeof fetchFn === "function")
+  ) {
+    const courseObj =
+      session.courseMeta ||
+      findExactCourseById(session.courseId, session.companyId) ||
+      buildDynamicCourseDescriptor({ courseId: session.courseId, courseTitle: session.courseTitle });
+    const targetModObj =
+      (courseObj.modules || []).find((m) => m.id === session.moduleId || m.slug === session.moduleId) ||
+      getModuleById(courseObj.id, session.moduleId, session.companyId);
+
+    const targetCount = Math.max(1, Number(session.questions?.length || session.maxQuestions || 7));
+    const geminiQRes = await generateInterviewQuestionsWithGemini({
+      course: courseObj,
+      moduleObj: targetModObj,
+      role: session.role,
+      experienceLevel: session.experienceLevel || session.level || "intermediate",
+      difficulty: session.difficulty || "adaptive",
+      interviewRound: session.interviewRound || "technical",
+      count: targetCount,
+      previousQuestions: session.askedFingerprints || [],
+      env,
+      fetchFn,
+    });
+
+    if (geminiQRes.ok && Array.isArray(geminiQRes.questions) && geminiQRes.questions.length > 0) {
+      const hasFocusQ1 = session.questions?.[0]?.generationSource === "focus-prompt";
+      const preservedQ1 = hasFocusQ1 ? session.questions[0] : null;
+      const formatted = geminiQRes.questions.map((concept, idx) =>
+        formatQuestionObject({
+          courseObj,
+          modObj: targetModObj,
+          modKey: targetModObj?.id || session.moduleId || "all",
+          concept,
+          index: idx,
+          difficulty: concept.difficulty || (idx < 2 ? "easy" : idx < 5 ? "medium" : "hard"),
+          slotType: concept.questionType || "conceptual",
+          companyId: session.companyId || null,
+          companyName: session.companyName || null,
+          experienceLevel: session.experienceLevel || "intermediate",
+          interviewRound: session.interviewRound || "technical",
+          role: session.role || null,
+        })
+      );
+
+      if (preservedQ1) {
+        session.questions = [preservedQ1, ...formatted.slice(0, Math.max(0, targetCount - 1))];
+      } else {
+        session.questions = formatted;
+      }
+      if (session.questions[0]) {
+        session.currentQuestion = session.questions[0];
+        if (Array.isArray(session.askedQuestions) && session.askedQuestions.length <= 1) {
+          session.askedQuestions = [
+            {
+              id: session.questions[0].id,
+              fingerprint: session.questions[0].fingerprint,
+              questionText: session.questions[0].questionText,
+              moduleId: session.questions[0].moduleId,
+              generationSource: session.questions[0].generationSource,
+              askedAt: Date.now(),
+            },
+          ];
+          session.askedFingerprints = [session.questions[0].fingerprint].filter(Boolean);
+        }
+        if (Array.isArray(session.conversationHistory) && session.conversationHistory.length === 1 && session.conversationHistory[0].role === "interviewer") {
+          session.conversationHistory[0].text = session.questions[0].questionText;
+          session.conversationHistory[0].questionId = session.questions[0].id;
+          session.conversationHistory[0].generationSource = session.questions[0].generationSource;
+        }
+      }
+    }
+    session.multiProviderQuestionsInitialized = true;
+  }
 
   if (session.status !== "ACTIVE") {
     const now = Date.now();
@@ -1457,8 +1578,6 @@ export async function startSession(sessionId, env, slotMetadata = {}) {
       session.questions[0].questionExpiresAt = session.questionExpiresAt;
     }
   }
-  if (slotMetadata.slotId) session.slotId = slotMetadata.slotId;
-  if (slotMetadata.assignedKeyIndex) session.assignedKeyIndex = slotMetadata.assignedKeyIndex;
 
   await saveInterviewSessionRecord(session, env);
   return session;
@@ -1654,6 +1773,7 @@ export async function submitAnswer({
     sessionId,
     slotId: slotId || session.slotId || null,
     assignedKeyIndex: assignedKeyIndex || session.assignedKeyIndex || null,
+    engine: session.engine || "groq_legacy",
     twoPhaseFallback,
     allowBackupFallback,
     onBeforeFallback,
@@ -1855,11 +1975,14 @@ export async function submitAnswer({
       const existingSlot = session.questions[nextIdx];
       const existingSlotValid =
         existingSlot && !isQuestionDuplicateOrSimilar(existingSlot, priorAsked, 0.45);
+      const isMultiProvider = session.engine === "multi_provider";
       const shouldCallGroqQGen =
+        !isMultiProvider &&
         !hasStaticBankForSession &&
         !existingSlotValid &&
         (typeof fetchFn === "function" || hasRealGroqCredentials(env));
       const forceGroqForDynamicCourseTest =
+        !isMultiProvider &&
         !hasStaticBankForSession &&
         typeof fetchFn === "function" &&
         (typeof fetchFn === "function" || hasRealGroqCredentials(env));
@@ -2206,7 +2329,7 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
     }
   }
 
-  // Generate report without persisting report records to KV
+  // Generate report without persisting report records to KV; keep authoritative retry lifecycle state on session
   const { report, idempotentHit } = await finalizeAndGenerateReport({
     session,
     clientAnswers: [],
@@ -2214,6 +2337,15 @@ export async function endSession({ sessionId, reason = "USER_ENDED", clientAnswe
     env,
     fetchFn,
   });
+
+  if (report) {
+    session.reportStatus = report.report_status || "ready";
+    session.reportRetryMeta = {
+      retry_count: report.retry_count || 0,
+      status_detail: report.status_detail || null,
+      overall_score: report.overall_score ?? null,
+    };
+  }
 
   await saveInterviewSessionRecord(session, env);
 
@@ -2275,7 +2407,35 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
       if (bankPick) generated = bankPick;
     }
 
-    if (!generated && !hasStaticBank && (hasRealGroqCredentials(env) || typeof fetchFn === "function")) {
+    if (session.engine === "multi_provider" && !generated && !hasStaticBank && (resolveGeminiCredentialConfigs(env).length > 0 || typeof fetchFn === "function")) {
+      const targetMod = (courseObj.modules || []).find((m) => m.id !== "all" && (!session.moduleId || session.moduleId === "all" || m.id === session.moduleId)) || null;
+      const gemGen = await generateInterviewQuestionsWithGemini({
+        course: courseObj,
+        moduleObj: targetMod,
+        role: session.role,
+        experienceLevel: session.experienceLevel || session.level,
+        difficulty: slotDifficulty,
+        interviewRound: session.interviewRound || "technical",
+        count: 1,
+        previousQuestions: prior,
+        fetchFn,
+        env,
+      });
+      if (gemGen.ok && gemGen.questions?.[0]) {
+        generated = {
+          id: `EXT-${session.courseId}-${nextIdx + 1}-${crypto.randomUUID().slice(0, 6)}`,
+          courseId: session.courseId,
+          companyId: session.companyId || null,
+          moduleId: targetMod?.id || session.moduleId || "all",
+          moduleTitle: targetMod?.title || courseObj.title,
+          ...gemGen.questions[0],
+          difficulty: slotDifficulty,
+          timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+        };
+      }
+    }
+
+    if (session.engine !== "multi_provider" && !generated && !hasStaticBank && (hasRealGroqCredentials(env) || typeof fetchFn === "function")) {
       const targetMod = (courseObj.modules || []).find((m) => m.id !== "all" && (!session.moduleId || session.moduleId === "all" || m.id === session.moduleId)) || null;
       const aiGen = await generateQuestionWithGroq({
         course: courseObj,
@@ -2365,6 +2525,7 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
 export async function mergeGuestInterviewSession({
   sessionId,
   guestId,
+  guestTokenHash = null,
   userId,
   user,
   clientAnswers = [],
@@ -2375,19 +2536,41 @@ export async function mergeGuestInterviewSession({
   const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
-  const belongsToGuest =
-    session.isGuest ||
-    session.ownerType === "guest" ||
-    !session.ownerAuthUserId ||
-    String(session.guestSessionId || session.candidateId) === String(guestId);
-  const alreadyOwnedBySameUser = String(session.ownerAuthUserId || session.candidateId) === String(userId);
-  if ((!belongsToGuest && !alreadyOwnedBySameUser) || (session.ownerAuthUserId && session.ownerAuthUserId !== userId)) {
+  const alreadyOwnedBySameUser =
+    session.ownerType === "authenticated" &&
+    session.ownerAuthUserId &&
+    String(session.ownerAuthUserId) === String(userId);
+
+  if (session.ownerAuthUserId && String(session.ownerAuthUserId) !== String(userId)) {
     return { forbidden: true };
+  }
+
+  if (!alreadyOwnedBySameUser) {
+    // Require cryptographically valid, non-expired guest token proof bound to this session
+    if (!session.ownerGuestTokenHash || !guestTokenHash) {
+      return { forbidden: true };
+    }
+    if (session.guestTokenExpiresAt && Date.now() > Number(session.guestTokenExpiresAt)) {
+      return { forbidden: true, expired: true };
+    }
+    if (!timingSafeEqual(guestTokenHash, session.ownerGuestTokenHash)) {
+      return { forbidden: true };
+    }
+    if (
+      session.guestSessionId &&
+      guestId &&
+      String(session.guestSessionId) !== String(guestId)
+    ) {
+      return { forbidden: true };
+    }
   }
 
   session.candidateId = userId;
   session.ownerType = "authenticated";
   session.ownerAuthUserId = userId;
+  session.ownerGuestTokenHash = null;
+  session.guestTokenExpiresAt = null;
+  session.guestTokenUsedAt = Date.now();
   session.candidateName = user?.name || session.candidateName || "Candidate";
   session.candidateEmail = user?.email || session.candidateEmail || "";
   session.isGuest = false;
@@ -2400,9 +2583,46 @@ export async function mergeGuestInterviewSession({
   const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
   const now = Date.now();
   session.answers = session.answers || [];
+  // Never trust client-supplied scores or unverified arbitrary answers on merge; only allow Q1 transcript backfill if server answers are empty
   if (Array.isArray(clientAnswers) && clientAnswers.length > 0 && session.answers.length === 0) {
-    session.answers.push(...clientAnswers.slice(0, 1));
-    session.currentQuestionIndex = Math.max(1, session.currentQuestionIndex || 0);
+    const firstQ = session.questions?.[0];
+    const ca = clientAnswers[0];
+    const transcriptStr = typeof ca?.transcript === "string"
+      ? ca.transcript
+      : typeof ca?.candidateTranscript === "string"
+      ? ca.candidateTranscript
+      : "";
+    if (firstQ && transcriptStr.trim().length > 0 && (!ca?.questionId || String(ca.questionId) === String(firstQ.id))) {
+      const serverEval = await evaluateAnswer({
+        question: firstQ,
+        transcript: transcriptStr.trim().slice(0, 8000),
+        inputMode: ca?.inputMode === "typed" ? "typed" : "voice",
+        interviewContext: {
+          sessionId: session.id,
+          courseId: session.courseId,
+          role: session.role,
+          difficulty: firstQ.difficulty,
+        },
+        engine: session.engine || "groq_legacy",
+        env,
+      });
+      session.answers.push({
+        questionId: firstQ.id,
+        questionText: firstQ.questionText,
+        questionType: firstQ.questionType || "conceptual",
+        candidateTranscript: transcriptStr.trim().slice(0, 8000),
+        inputMode: ca?.inputMode === "typed" ? "typed" : "voice",
+        submittedAt: now,
+        evaluation: serverEval,
+        rating_0_4: serverEval.rating_0_4,
+        score_100: serverEval.score_100,
+        rating_label: serverEval.rating_label,
+        answer_status: serverEval.answer_status || "evaluated",
+        feedback: serverEval.evaluation_reasoning || "",
+        evaluatedBy: serverEval.evaluatedBy || "server-merge-eval",
+      });
+      session.currentQuestionIndex = Math.max(1, session.currentQuestionIndex || 0);
+    }
   }
 
   const nextIdx = session.currentQuestionIndex || 0;

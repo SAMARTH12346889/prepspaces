@@ -17,8 +17,29 @@
  * - Candidate Reassurance Notification BEFORE attempting any API fallback
  */
 
-export const MAX_ACTIVE_INTERVIEWS = 4;
-export const MAX_QUEUE_CAPACITY = 5;
+import {
+  MultiProviderRegistry,
+  buildMultiProviderEnvMeta,
+} from "./multiProviderRegistry.js";
+
+export const ENGINE_TYPES = {
+  GROQ_LEGACY: "groq_legacy",
+  MULTI_PROVIDER: "multi_provider",
+};
+
+export const MAX_ACTIVE_INTERVIEWS = 4; // Pool A (Groq legacy) ceiling
+export const MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS = 6; // Pool B (Gemini + Cloudflare) ceiling
+export const MAX_TOTAL_ACTIVE_INTERVIEWS = MAX_ACTIVE_INTERVIEWS + MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS; // 10
+export const MAX_QUEUE_CAPACITY = 100; // Configurable default (removed hardcoded 5-waiting-candidate cap)
+
+export const MULTI_PROVIDER_SLOT_IDS = [
+  "mp_slot_1",
+  "mp_slot_2",
+  "mp_slot_3",
+  "mp_slot_4",
+  "mp_slot_5",
+  "mp_slot_6",
+];
 
 export const CANDIDATE_COOLDOWN_NOTIFICATION =
   "AI service is temporarily busy. We are checking service availability and backup options. Your interview progress is safely saved and will be preserved.";
@@ -135,6 +156,8 @@ function createEmptyCooldowns() {
     tokenDayUntil: 0,
     audioHourUntil: 0,
     audioDayUntil: 0,
+    ttsMinuteUntil: 0,
+    ttsDayUntil: 0,
   };
 }
 
@@ -169,6 +192,10 @@ export class CentralizedRateLimitAndQueueManager {
       ...(options.leaseConfig || {}),
     };
 
+    this.maxQueueCapacity = Math.max(5, Number(options.maxQueueCapacity || MAX_QUEUE_CAPACITY) || MAX_QUEUE_CAPACITY);
+    this.maxQueuedPerCandidate = Math.max(1, Number(options.maxQueuedPerCandidate || 3) || 3);
+
+    // Pool A: Four Groq Legacy Slots (unchanged behavior)
     this.activeSlots = new Map([
       ["slot_1", null],
       ["slot_2", null],
@@ -176,8 +203,12 @@ export class CentralizedRateLimitAndQueueManager {
       ["slot_4", null],
     ]);
 
-    this.waitingQueue = []; // FIFO array of { sessionId, candidateId, user, courseId, moduleId, enqueuedAt, lastActivityAt }
-    this.admittedCandidates = new Map(); // sessionId -> { slotId, keyIndex, admittedAt }
+    // Pool B: Six Multi-Provider Slots (Gemini + Cloudflare + optional OpenRouter fallback)
+    this.multiProviderSlots = new Map(MULTI_PROVIDER_SLOT_IDS.map((id) => [id, null]));
+    this.multiProviderRegistry = new MultiProviderRegistry({ nowFn: this.nowFn });
+
+    this.waitingQueue = []; // Global FIFO array of { ticketId, sessionId, candidateId, user, courseId, moduleId, enqueuedAt, lastActivityAt, status, assignedEngine, assignedSlot, sessionLease, requiredEngine }
+    this.admittedCandidates = new Map(); // sessionId -> { slotId, keyIndex, engine, ticketId, sessionLease, admittedAt }
 
     // Per-key tracking (indices 1..5)
     this.keyStates = new Map();
@@ -200,6 +231,7 @@ export class CentralizedRateLimitAndQueueManager {
     this.reportLocks = new Map(); // interviewId -> { interviewId, lockOwner, acquiredAt, expiresAt }
     this.reportJobs = new Map(); // interviewId -> { interviewId, status, retryCount, nextRetryAt, lastError, updatedAt }
     this.studioUsageByInterview = new Map(); // interviewId -> number[] timestamps
+    this.atomicRateBuckets = new Map(); // bucketKey -> { count, expiresAt }
 
     this.metrics = {
       totalInterviewRequests: 0,
@@ -226,6 +258,54 @@ export class CentralizedRateLimitAndQueueManager {
     // Async mutex lock for atomic single-isolate execution
     this.isLocked = false;
     this.lockQueue = [];
+  }
+
+  /**
+   * Atomic sliding-window bucket incrementer (executed inside single-threaded DO isolate or mutex)
+   */
+  async checkAtomicBucket({ namespace, key, maxRequests, windowSeconds, increment = true }) {
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      const windowMs = Math.max(1000, Number(windowSeconds || 60) * 1000);
+      const bucket = Math.floor(now / windowMs);
+      const fullKey = `${namespace}:${key}:${bucket}`;
+
+      // Opportunistically prune expired buckets
+      if (this.atomicRateBuckets.size > 1500) {
+        for (const [k, v] of this.atomicRateBuckets.entries()) {
+          if (!v || v.expiresAt <= now) this.atomicRateBuckets.delete(k);
+        }
+      }
+
+      const existing = this.atomicRateBuckets.get(fullKey);
+      const current = existing && existing.expiresAt > now ? existing.count : 0;
+      if (current >= maxRequests) {
+        const resetMs = (bucket + 1) * windowMs - now;
+        return {
+          allowed: false,
+          count: current,
+          remaining: 0,
+          retryAfterSeconds: Math.max(1, Math.ceil(resetMs / 1000)),
+        };
+      }
+
+      const nextCount = increment ? current + 1 : current;
+      if (increment) {
+        this.atomicRateBuckets.set(fullKey, {
+          count: nextCount,
+          expiresAt: (bucket + 1) * windowMs + 5000,
+        });
+      }
+      return {
+        allowed: true,
+        count: nextCount,
+        remaining: Math.max(0, maxRequests - nextCount),
+        retryAfterSeconds: 0,
+      };
+    } finally {
+      this.releaseLock();
+    }
   }
 
   now() {
@@ -256,7 +336,10 @@ export class CentralizedRateLimitAndQueueManager {
    */
   exportState() {
     return {
+      maxQueueCapacity: this.maxQueueCapacity,
       activeSlots: Array.from(this.activeSlots.entries()),
+      multiProviderSlots: Array.from(this.multiProviderSlots.entries()),
+      multiProviderState: this.multiProviderRegistry.exportState(),
       waitingQueue: this.waitingQueue,
       admittedCandidates: Array.from(this.admittedCandidates.entries()),
       keyStates: Array.from(this.keyStates.entries()),
@@ -268,6 +351,7 @@ export class CentralizedRateLimitAndQueueManager {
       reportLocks: Array.from(this.reportLocks.entries()),
       reportJobs: Array.from(this.reportJobs.entries()),
       studioUsageByInterview: Array.from(this.studioUsageByInterview.entries()),
+      atomicRateBuckets: Array.from(this.atomicRateBuckets.entries()).filter(([, v]) => v && v.expiresAt > this.now()).slice(-2000),
       metrics: { ...this.metrics },
     };
   }
@@ -277,8 +361,20 @@ export class CentralizedRateLimitAndQueueManager {
    */
   importState(snapshot) {
     if (!snapshot || typeof snapshot !== "object") return;
+    if (snapshot.maxQueueCapacity) {
+      this.maxQueueCapacity = Math.max(5, Number(snapshot.maxQueueCapacity) || MAX_QUEUE_CAPACITY);
+    }
     if (Array.isArray(snapshot.activeSlots)) {
       this.activeSlots = new Map(snapshot.activeSlots);
+    }
+    if (Array.isArray(snapshot.multiProviderSlots)) {
+      this.multiProviderSlots = new Map(snapshot.multiProviderSlots);
+      for (const id of MULTI_PROVIDER_SLOT_IDS) {
+        if (!this.multiProviderSlots.has(id)) this.multiProviderSlots.set(id, null);
+      }
+    }
+    if (snapshot.multiProviderState) {
+      this.multiProviderRegistry.importState(snapshot.multiProviderState);
     }
     if (Array.isArray(snapshot.waitingQueue)) {
       this.waitingQueue = snapshot.waitingQueue;
@@ -307,6 +403,12 @@ export class CentralizedRateLimitAndQueueManager {
     if (Array.isArray(snapshot.reportLocks)) {
       this.reportLocks = new Map(snapshot.reportLocks);
     }
+    if (Array.isArray(snapshot.atomicRateBuckets)) {
+      const now = this.now();
+      this.atomicRateBuckets = new Map(
+        snapshot.atomicRateBuckets.filter(([, v]) => v && v.expiresAt > now)
+      );
+    }
     if (Array.isArray(snapshot.reportJobs)) {
       this.reportJobs = new Map(snapshot.reportJobs);
     }
@@ -323,6 +425,13 @@ export class CentralizedRateLimitAndQueueManager {
    */
   syncEnvironmentMetadata(env) {
     if (!env) return;
+    if (env.MAX_QUEUE_CAPACITY !== undefined && env.MAX_QUEUE_CAPACITY !== null && String(env.MAX_QUEUE_CAPACITY).trim() !== "") {
+      const parsedCap = Number(env.MAX_QUEUE_CAPACITY);
+      if (Number.isFinite(parsedCap) && parsedCap >= 5) {
+        this.maxQueueCapacity = Math.floor(parsedCap);
+      }
+    }
+    this.multiProviderRegistry.syncFromEnv(env);
     for (let i = 1; i <= 5; i++) {
       const state = this.keyStates.get(i);
       if (!state) continue;
@@ -410,11 +519,22 @@ export class CentralizedRateLimitAndQueueManager {
     if (cds.tokenDayUntil <= now) cds.tokenDayUntil = 0;
     if (cds.audioHourUntil <= now) cds.audioHourUntil = 0;
     if (cds.audioDayUntil <= now) cds.audioDayUntil = 0;
+    if ((cds.ttsMinuteUntil || 0) <= now) cds.ttsMinuteUntil = 0;
+    if ((cds.ttsDayUntil || 0) <= now) cds.ttsDayUntil = 0;
   }
 
   _collectActiveCooldownReasons(cds, now, serviceType = "all") {
     if (!cds) return [];
     const reasons = [];
+    if (serviceType === "tts") {
+      if ((cds.ttsMinuteUntil || 0) > now) {
+        reasons.push(`TTS RPM (${Math.ceil((cds.ttsMinuteUntil - now) / 1000)}s)`);
+      }
+      if ((cds.ttsDayUntil || 0) > now) {
+        reasons.push(`TTS RPD (${Math.ceil((cds.ttsDayUntil - now) / 1000)}s)`);
+      }
+      return reasons;
+    }
     if (cds.minuteUntil > now) {
       reasons.push(`minute RPM (${Math.ceil((cds.minuteUntil - now) / 1000)}s)`);
     }
@@ -488,6 +608,9 @@ export class CentralizedRateLimitAndQueueManager {
 
   _maxActiveUntil(cds, serviceType = "all") {
     if (!cds) return 0;
+    if (serviceType === "tts") {
+      return Math.max(0, cds.ttsMinuteUntil || 0, cds.ttsDayUntil || 0);
+    }
     const vals = [cds.minuteUntil, cds.hourUntil, cds.dayUntil];
     if (serviceType === "all" || serviceType === "llm") {
       vals.push(cds.tokenMinuteUntil, cds.tokenDayUntil);
@@ -601,6 +724,8 @@ export class CentralizedRateLimitAndQueueManager {
       else if (limitType === "tokenDay") cds.tokenDayUntil = Math.max(cds.tokenDayUntil, until);
       else if (limitType === "audioHour" || limitType === "audio") cds.audioHourUntil = Math.max(cds.audioHourUntil, until);
       else if (limitType === "audioDay") cds.audioDayUntil = Math.max(cds.audioDayUntil, until);
+      else if (limitType === "ttsMinute") cds.ttsMinuteUntil = Math.max(cds.ttsMinuteUntil || 0, until);
+      else if (limitType === "ttsDay") cds.ttsDayUntil = Math.max(cds.ttsDayUntil || 0, until);
     };
 
     this.metrics.rateLimitHits++;
@@ -644,8 +769,10 @@ export class CentralizedRateLimitAndQueueManager {
       // Strictly per-key limit
       this.metrics.perKeyRateLimitHits++;
       applyToCooldowns(state.cooldowns);
-      state.status = "COOLDOWN";
-      state.lastStatusReason = `Per-key ${limitType} cooldown: ${reason}`;
+      if (!limitType.startsWith("tts")) {
+        state.status = "COOLDOWN";
+        state.lastStatusReason = `Per-key ${limitType} cooldown: ${reason}`;
+      }
     }
   }
 
@@ -767,7 +894,12 @@ export class CentralizedRateLimitAndQueueManager {
 
       // Classify exact limit dimension
       let limitType = "minute";
-      if (serviceType === "whisper" || lowerErr.includes("audio") || lowerErr.includes("ash") || lowerErr.includes("asd")) {
+      if (serviceType === "tts") {
+        limitType =
+          lowerErr.includes("requests per day") || lowerErr.includes("rpd") || lowerErr.includes("daily")
+            ? "ttsDay"
+            : "ttsMinute";
+      } else if (serviceType === "whisper" || lowerErr.includes("audio") || lowerErr.includes("ash") || lowerErr.includes("asd")) {
         limitType = lowerErr.includes("per day") || lowerErr.includes("daily") || lowerErr.includes("asd")
           ? "audioDay"
           : "audioHour";
@@ -805,6 +937,159 @@ export class CentralizedRateLimitAndQueueManager {
     this.evaluateKeyStatus(keyIndex);
   }
 
+  _countActiveGroqSlots() {
+    let count = 0;
+    for (const val of this.activeSlots.values()) {
+      if (val) count++;
+    }
+    return count;
+  }
+
+  _countActiveMultiProviderSlots() {
+    let count = 0;
+    for (const val of this.multiProviderSlots.values()) {
+      if (val) count++;
+    }
+    return count;
+  }
+
+  _buildSessionLease(now, maxLeaseMs = null) {
+    const durationMs = maxLeaseMs && Number(maxLeaseMs) > 0
+      ? Number(maxLeaseMs)
+      : this.leaseConfig.maxActiveSlotDurationMs;
+    return {
+      admittedAt: now,
+      maxLeaseMs: durationMs,
+      expiresAt: now + durationMs,
+    };
+  }
+
+  _popOldestEligibleTicket(targetEngine) {
+    const idx = this.waitingQueue.findIndex(
+      (q) => !q.requiredEngine || q.requiredEngine === targetEngine
+    );
+    if (idx === -1) return null;
+    const [ticket] = this.waitingQueue.splice(idx, 1);
+    return ticket;
+  }
+
+  _admitTicketToGroqSlot(slotId, keyIndex, ticket, now) {
+    const sessionLease = this._buildSessionLease(now, ticket.maxLeaseMs);
+    const slotPayload = {
+      slotId,
+      engine: ENGINE_TYPES.GROQ_LEGACY,
+      sessionId: ticket.sessionId,
+      candidateId: ticket.candidateId,
+      assignedKeyIndex: keyIndex,
+      ticketId: ticket.ticketId || null,
+      user: ticket.user,
+      courseId: ticket.courseId,
+      moduleId: ticket.moduleId,
+      startedAt: now,
+      lastActivityAt: now,
+      maxLeaseMs: sessionLease.maxLeaseMs,
+      sessionLease,
+    };
+    this.activeSlots.set(slotId, slotPayload);
+    this.admittedCandidates.set(ticket.sessionId, {
+      slotId,
+      engine: ENGINE_TYPES.GROQ_LEGACY,
+      keyIndex,
+      ticketId: ticket.ticketId || null,
+      sessionLease,
+      admittedAt: now,
+    });
+    return {
+      sessionId: ticket.sessionId,
+      ticketId: ticket.ticketId || null,
+      engine: ENGINE_TYPES.GROQ_LEGACY,
+      slotId,
+      assignedKeyIndex: keyIndex,
+      sessionLease,
+    };
+  }
+
+  _admitTicketToMultiProviderSlot(slotId, ticket, now) {
+    const sessionLease = this._buildSessionLease(now, ticket.maxLeaseMs);
+    const slotPayload = {
+      slotId,
+      engine: ENGINE_TYPES.MULTI_PROVIDER,
+      sessionId: ticket.sessionId,
+      candidateId: ticket.candidateId,
+      assignedKeyIndex: null,
+      ticketId: ticket.ticketId || null,
+      user: ticket.user,
+      courseId: ticket.courseId,
+      moduleId: ticket.moduleId,
+      startedAt: now,
+      lastActivityAt: now,
+      maxLeaseMs: sessionLease.maxLeaseMs,
+      sessionLease,
+    };
+    this.multiProviderSlots.set(slotId, slotPayload);
+    this.admittedCandidates.set(ticket.sessionId, {
+      slotId,
+      engine: ENGINE_TYPES.MULTI_PROVIDER,
+      keyIndex: null,
+      ticketId: ticket.ticketId || null,
+      sessionLease,
+      admittedAt: now,
+    });
+    return {
+      sessionId: ticket.sessionId,
+      ticketId: ticket.ticketId || null,
+      engine: ENGINE_TYPES.MULTI_PROVIDER,
+      slotId,
+      assignedKeyIndex: null,
+      sessionLease,
+    };
+  }
+
+  _promoteWaitingQueueToFreeSlots(now) {
+    const promoted = [];
+    if (this.waitingQueue.length === 0) return promoted;
+
+    // 1. Check Pool A (Groq) first
+    const groqCap = this.computeDynamicActiveCapacity({
+      workersAiAvailable: this.multiProviderRegistry.config.cfBindingConfigured,
+    });
+    let currentGroq = this._countActiveGroqSlots();
+    if (currentGroq < groqCap.safeActiveCap) {
+      for (let i = 1; i <= MAX_ACTIVE_INTERVIEWS && currentGroq < groqCap.safeActiveCap; i++) {
+        const slotId = `slot_${i}`;
+        if (this.activeSlots.get(slotId)) continue;
+        const keyState = this.keyStates.get(i);
+        const kStatus = keyState ? this.evaluateKeyStatus(i, "llm") : "AVAILABLE";
+        if (keyState?.configured && (kStatus === "DISABLED" || kStatus === "ERROR")) continue;
+        const ticket = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
+        if (!ticket) break;
+        promoted.push(this._admitTicketToGroqSlot(slotId, i, ticket, now));
+        this.evaluateKeyStatus(i);
+        currentGroq++;
+      }
+    }
+
+    // 2. Check Pool B (Multi-Provider) if queue still has tickets
+    if (this.waitingQueue.length > 0 && this.multiProviderRegistry.isMultiProviderConfigured()) {
+      let currentMp = this._countActiveMultiProviderSlots();
+      for (const mpSlotId of MULTI_PROVIDER_SLOT_IDS) {
+        if (this.waitingQueue.length === 0) break;
+        if (this.multiProviderSlots.get(mpSlotId)) continue;
+        const mpEval = this.multiProviderRegistry.evaluateAdmissionCapacity({
+          activeMultiProviderCount: currentMp,
+          maxMultiProviderSlots: MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS,
+        });
+        if (!mpEval.canAdmit) break;
+        const ticket = this._popOldestEligibleTicket(ENGINE_TYPES.MULTI_PROVIDER);
+        if (!ticket) break;
+        promoted.push(this._admitTicketToMultiProviderSlot(mpSlotId, ticket, now));
+        currentMp++;
+      }
+    }
+
+    return promoted;
+  }
+
   /**
    * Reaps abandoned/disconnected active interview slots and stale queue entries
    * WITHOUT removing legitimately active candidates whose heartbeats/activity are current.
@@ -827,7 +1112,7 @@ export class CentralizedRateLimitAndQueueManager {
     }
     this.waitingQueue = keptQueue;
 
-    // 2. Check active slots for disconnected heartbeat timeout or hard max session lease
+    // 2. Check Pool A (Groq) active slots for disconnected heartbeat timeout or hard max session lease
     for (const [slotId, sessionData] of this.activeSlots.entries()) {
       if (!sessionData) continue;
 
@@ -844,40 +1129,57 @@ export class CentralizedRateLimitAndQueueManager {
         this.metrics.reapedAbandonedSlots++;
         reapedSlots.push({
           slotId,
+          engine: ENGINE_TYPES.GROQ_LEGACY,
           sessionId: sessionData.sessionId,
           reason: isHeartbeatExpired ? "HEARTBEAT_TIMEOUT" : "MAX_LEASE_EXPIRED",
         });
 
-        // Promote next active queued candidate into freed slot
-        if (this.waitingQueue.length > 0) {
-          const nextCandidate = this.waitingQueue.shift();
-          const newPayload = {
-            slotId,
-            sessionId: nextCandidate.sessionId,
-            candidateId: nextCandidate.candidateId,
-            assignedKeyIndex: freedKeyIndex,
-            user: nextCandidate.user,
-            courseId: nextCandidate.courseId,
-            moduleId: nextCandidate.moduleId,
-            startedAt: now,
-            lastActivityAt: now,
-          };
-          this.activeSlots.set(slotId, newPayload);
-          this.admittedCandidates.set(nextCandidate.sessionId, {
-            slotId,
-            keyIndex: freedKeyIndex,
-            admittedAt: now,
-          });
-          autoAdmitted.push({
-            sessionId: nextCandidate.sessionId,
-            slotId,
-            assignedKeyIndex: freedKeyIndex,
-          });
+        const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
+        if (nextCandidate) {
+          autoAdmitted.push(this._admitTicketToGroqSlot(slotId, freedKeyIndex, nextCandidate, now));
         }
 
         this.evaluateKeyStatus(freedKeyIndex);
       }
     }
+
+    // 3. Check Pool B (Multi-Provider) active slots for heartbeat timeout or hard max lease
+    for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+      if (!sessionData) continue;
+
+      const lastSeen = sessionData.lastActivityAt || sessionData.startedAt || now;
+      const idleDuration = now - lastSeen;
+      const totalDuration = now - (sessionData.startedAt || now);
+
+      const isHeartbeatExpired = idleDuration > activeHeartbeatTimeoutMs;
+      const isHardCapExpired = totalDuration > (sessionData.maxLeaseMs || maxActiveSlotDurationMs);
+
+      if (isHeartbeatExpired || isHardCapExpired) {
+        this.multiProviderSlots.set(mpSlotId, null);
+        this.metrics.reapedAbandonedSlots++;
+        reapedSlots.push({
+          slotId: mpSlotId,
+          engine: ENGINE_TYPES.MULTI_PROVIDER,
+          sessionId: sessionData.sessionId,
+          reason: isHeartbeatExpired ? "HEARTBEAT_TIMEOUT" : "MAX_LEASE_EXPIRED",
+        });
+
+        const mpEval = this.multiProviderRegistry.evaluateAdmissionCapacity({
+          activeMultiProviderCount: this._countActiveMultiProviderSlots(),
+          maxMultiProviderSlots: MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS,
+        });
+        if (mpEval.canAdmit) {
+          const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.MULTI_PROVIDER);
+          if (nextCandidate) {
+            autoAdmitted.push(this._admitTicketToMultiProviderSlot(mpSlotId, nextCandidate, now));
+          }
+        }
+      }
+    }
+
+    // 4. Promote waiting tickets to any remaining eligible free slots
+    const extraPromoted = this._promoteWaitingQueueToFreeSlots(now);
+    autoAdmitted.push(...extraPromoted);
 
     return { reapedSlots, autoAdmitted };
   }
@@ -896,6 +1198,7 @@ export class CentralizedRateLimitAndQueueManager {
           return {
             found: true,
             location: "ACTIVE_SLOT",
+            engine: ENGINE_TYPES.GROQ_LEGACY,
             slotId,
             assignedKeyIndex: sessionData.assignedKeyIndex,
             serviceStatus: this.getExecutionKeyForSlot({
@@ -906,13 +1209,28 @@ export class CentralizedRateLimitAndQueueManager {
         }
       }
 
+      for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+        if (sessionData && sessionData.sessionId === sessionId) {
+          sessionData.lastActivityAt = now;
+          return {
+            found: true,
+            location: "ACTIVE_SLOT",
+            engine: ENGINE_TYPES.MULTI_PROVIDER,
+            slotId: mpSlotId,
+            assignedKeyIndex: null,
+          };
+        }
+      }
+
       const qIdx = this.waitingQueue.findIndex((q) => q.sessionId === sessionId);
       if (qIdx !== -1) {
         this.waitingQueue[qIdx].lastActivityAt = now;
         return {
           found: true,
           location: "WAITING_QUEUE",
+          ticketId: this.waitingQueue[qIdx].ticketId || null,
           queuePosition: qIdx + 1,
+          candidatesAhead: qIdx,
         };
       }
 
@@ -934,8 +1252,25 @@ export class CentralizedRateLimitAndQueueManager {
           sessionData.lastActivityAt = now;
           if (maxLeaseMs && Number(maxLeaseMs) > 0) {
             sessionData.maxLeaseMs = Math.max(Number(sessionData.maxLeaseMs || 0), Number(maxLeaseMs));
+            if (sessionData.sessionLease) {
+              sessionData.sessionLease.maxLeaseMs = sessionData.maxLeaseMs;
+              sessionData.sessionLease.expiresAt = sessionData.startedAt + sessionData.maxLeaseMs;
+            }
           }
-          return { updated: true, slotId, maxLeaseMs: sessionData.maxLeaseMs };
+          return { updated: true, slotId, engine: ENGINE_TYPES.GROQ_LEGACY, maxLeaseMs: sessionData.maxLeaseMs };
+        }
+      }
+      for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+        if (sessionData && sessionData.sessionId === sessionId) {
+          sessionData.lastActivityAt = now;
+          if (maxLeaseMs && Number(maxLeaseMs) > 0) {
+            sessionData.maxLeaseMs = Math.max(Number(sessionData.maxLeaseMs || 0), Number(maxLeaseMs));
+            if (sessionData.sessionLease) {
+              sessionData.sessionLease.maxLeaseMs = sessionData.maxLeaseMs;
+              sessionData.sessionLease.expiresAt = sessionData.startedAt + sessionData.maxLeaseMs;
+            }
+          }
+          return { updated: true, slotId: mpSlotId, engine: ENGINE_TYPES.MULTI_PROVIDER, maxLeaseMs: sessionData.maxLeaseMs };
         }
       }
       return { updated: false };
@@ -1090,10 +1425,11 @@ export class CentralizedRateLimitAndQueueManager {
   }
 
   /**
-   * Atomic FIFO Interview Slot Request:
+   * Atomic Hybrid Interview Slot Request:
    * - Reaps stale abandoned sessions first
-   * - Dynamically computes safe active cap (bounded by 4 dedicated key slots)
-   * - Maximum 5 queued candidates in FIFO queue
+   * - Pool A (4 slots): `groq_legacy` checked FIRST (unchanged behavior)
+   * - Pool B (6 slots): `multi_provider` (Gemini + Cloudflare) checked when Pool A is occupied and quota/health permit
+   * - Global FIFO Waiting Queue: configurable capacity (default 100; removed hardcoded 5-candidate cap)
    */
   async requestInterviewSlot({
     sessionId,
@@ -1103,6 +1439,7 @@ export class CentralizedRateLimitAndQueueManager {
     moduleId = "all",
     maxLeaseMs = null,
     workersAiAvailable = false,
+    requiredEngine = null,
   }) {
     await this.acquireLock();
     try {
@@ -1110,25 +1447,56 @@ export class CentralizedRateLimitAndQueueManager {
       this.metrics.totalInterviewRequests++;
       const now = this.now();
       const capacityEval = this.computeDynamicActiveCapacity({ workersAiAvailable });
-      const effectiveActiveLimit = capacityEval.safeActiveCap;
+      const effectiveGroqActiveLimit = capacityEval.safeActiveCap;
 
-      // 1. Existing active slot holder (idempotent)
+      // 1. Existing active Pool A (Groq) slot holder (idempotent, immutable engine)
       for (const [slotId, sessionData] of this.activeSlots.entries()) {
         if (sessionData && sessionData.sessionId === sessionId) {
           sessionData.lastActivityAt = now;
           if (maxLeaseMs && Number(maxLeaseMs) > 0) {
             sessionData.maxLeaseMs = Math.max(Number(sessionData.maxLeaseMs || 0), Number(maxLeaseMs));
+            if (sessionData.sessionLease) {
+              sessionData.sessionLease.maxLeaseMs = sessionData.maxLeaseMs;
+              sessionData.sessionLease.expiresAt = sessionData.startedAt + sessionData.maxLeaseMs;
+            }
           }
           const keyIndex = sessionData.assignedKeyIndex;
           this.evaluateKeyStatus(keyIndex);
           return {
             status: "ADMITTED",
+            engine: ENGINE_TYPES.GROQ_LEGACY,
             slotId,
             assignedKeyIndex: keyIndex,
             role: KEY_ROLES[keyIndex - 1].role,
             isBackup: false,
+            sessionLease: sessionData.sessionLease || this._buildSessionLease(sessionData.startedAt, sessionData.maxLeaseMs),
             dynamicCapacity: capacityEval,
-            message: "Active interview slot retained.",
+            message: "Active Groq interview slot retained.",
+          };
+        }
+      }
+
+      // 1b. Existing active Pool B (Multi-Provider) slot holder (idempotent, immutable engine)
+      for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+        if (sessionData && sessionData.sessionId === sessionId) {
+          sessionData.lastActivityAt = now;
+          if (maxLeaseMs && Number(maxLeaseMs) > 0) {
+            sessionData.maxLeaseMs = Math.max(Number(sessionData.maxLeaseMs || 0), Number(maxLeaseMs));
+            if (sessionData.sessionLease) {
+              sessionData.sessionLease.maxLeaseMs = sessionData.maxLeaseMs;
+              sessionData.sessionLease.expiresAt = sessionData.startedAt + sessionData.maxLeaseMs;
+            }
+          }
+          return {
+            status: "ADMITTED",
+            engine: ENGINE_TYPES.MULTI_PROVIDER,
+            slotId: mpSlotId,
+            assignedKeyIndex: null,
+            role: mpSlotId.toUpperCase(),
+            isBackup: false,
+            sessionLease: sessionData.sessionLease || this._buildSessionLease(sessionData.startedAt, sessionData.maxLeaseMs),
+            dynamicCapacity: capacityEval,
+            message: "Active multi-provider interview slot retained.",
           };
         }
       }
@@ -1137,31 +1505,36 @@ export class CentralizedRateLimitAndQueueManager {
       if (this.admittedCandidates.has(sessionId)) {
         const adm = this.admittedCandidates.get(sessionId);
         this.admittedCandidates.delete(sessionId);
-        const slotData = this.activeSlots.get(adm.slotId);
+        const admEngine = adm.engine || ENGINE_TYPES.GROQ_LEGACY;
+        const slotMap = admEngine === ENGINE_TYPES.MULTI_PROVIDER ? this.multiProviderSlots : this.activeSlots;
+        const slotData = slotMap.get(adm.slotId);
         if (slotData && slotData.sessionId === sessionId) {
           slotData.lastActivityAt = now;
           if (maxLeaseMs && Number(maxLeaseMs) > 0) {
             slotData.maxLeaseMs = Math.max(Number(slotData.maxLeaseMs || 0), Number(maxLeaseMs));
+            if (slotData.sessionLease) {
+              slotData.sessionLease.maxLeaseMs = slotData.maxLeaseMs;
+              slotData.sessionLease.expiresAt = slotData.startedAt + slotData.maxLeaseMs;
+            }
           }
         }
         return {
           status: "ADMITTED",
+          engine: admEngine,
           slotId: adm.slotId,
-          assignedKeyIndex: adm.keyIndex,
-          role: KEY_ROLES[adm.keyIndex - 1].role,
+          assignedKeyIndex: adm.keyIndex ?? null,
+          ticketId: adm.ticketId || null,
+          sessionLease: adm.sessionLease || null,
+          role: admEngine === ENGINE_TYPES.MULTI_PROVIDER ? adm.slotId.toUpperCase() : KEY_ROLES[adm.keyIndex - 1].role,
           isBackup: false,
           dynamicCapacity: capacityEval,
           message: "Admitted from waiting queue.",
         };
       }
 
-      // 3. Allocate free Active Slot only within dynamic quota cap
-      let currentActiveCount = 0;
-      for (let i = 1; i <= MAX_ACTIVE_INTERVIEWS; i++) {
-        if (this.activeSlots.get(`slot_${i}`)) currentActiveCount++;
-      }
-
-      if (currentActiveCount < effectiveActiveLimit) {
+      // 3. Pool A (Groq Legacy Slots 1..4) checked FIRST
+      const currentGroqActiveCount = this._countActiveGroqSlots();
+      if (requiredEngine !== ENGINE_TYPES.MULTI_PROVIDER && currentGroqActiveCount < effectiveGroqActiveLimit) {
         for (let i = 1; i <= MAX_ACTIVE_INTERVIEWS; i++) {
           const slotId = `slot_${i}`;
           if (!this.activeSlots.get(slotId)) {
@@ -1171,8 +1544,10 @@ export class CentralizedRateLimitAndQueueManager {
               continue;
             }
             const assignedKeyIndex = i;
+            const sessionLease = this._buildSessionLease(now, maxLeaseMs);
             const slotPayload = {
               slotId,
+              engine: ENGINE_TYPES.GROQ_LEGACY,
               sessionId,
               candidateId,
               assignedKeyIndex,
@@ -1181,7 +1556,8 @@ export class CentralizedRateLimitAndQueueManager {
               moduleId,
               startedAt: now,
               lastActivityAt: now,
-              maxLeaseMs: maxLeaseMs ? Number(maxLeaseMs) : this.leaseConfig.maxActiveSlotDurationMs,
+              maxLeaseMs: sessionLease.maxLeaseMs,
+              sessionLease,
             };
 
             this.activeSlots.set(slotId, slotPayload);
@@ -1190,8 +1566,10 @@ export class CentralizedRateLimitAndQueueManager {
 
             return {
               status: "ADMITTED",
+              engine: ENGINE_TYPES.GROQ_LEGACY,
               slotId,
               assignedKeyIndex,
+              sessionLease,
               role: KEY_ROLES[assignedKeyIndex - 1].role,
               isBackup: false,
               dynamicCapacity: capacityEval,
@@ -1201,51 +1579,140 @@ export class CentralizedRateLimitAndQueueManager {
         }
       }
 
-      // 4. Already in waiting queue (idempotent by sessionId)
+      // 4. Pool B (Multi-Provider Slots mp_slot_1..6) when Pool A is occupied/unavailable
+      const currentMpActiveCount = this._countActiveMultiProviderSlots();
+      const mpCapacityEval = this.multiProviderRegistry.evaluateAdmissionCapacity({
+        activeMultiProviderCount: currentMpActiveCount,
+        maxMultiProviderSlots: MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS,
+        workersAiAvailable,
+      });
+
+      if (requiredEngine !== ENGINE_TYPES.GROQ_LEGACY && mpCapacityEval.canAdmit) {
+        for (const mpSlotId of MULTI_PROVIDER_SLOT_IDS) {
+          if (!this.multiProviderSlots.get(mpSlotId)) {
+            const sessionLease = this._buildSessionLease(now, maxLeaseMs);
+            const slotPayload = {
+              slotId: mpSlotId,
+              engine: ENGINE_TYPES.MULTI_PROVIDER,
+              sessionId,
+              candidateId,
+              assignedKeyIndex: null,
+              user,
+              courseId,
+              moduleId,
+              startedAt: now,
+              lastActivityAt: now,
+              maxLeaseMs: sessionLease.maxLeaseMs,
+              sessionLease,
+            };
+
+            this.multiProviderSlots.set(mpSlotId, slotPayload);
+            this.metrics.admittedInterviews++;
+
+            return {
+              status: "ADMITTED",
+              engine: ENGINE_TYPES.MULTI_PROVIDER,
+              slotId: mpSlotId,
+              assignedKeyIndex: null,
+              sessionLease,
+              role: mpSlotId.toUpperCase(),
+              isBackup: false,
+              dynamicCapacity: capacityEval,
+              multiProviderCapacity: mpCapacityEval,
+              message: `Allocated multi-provider interview slot ${mpSlotId} (Gemini + Cloudflare).`,
+            };
+          }
+        }
+      } else if (
+        requiredEngine !== ENGINE_TYPES.GROQ_LEGACY &&
+        this.multiProviderRegistry.isMultiProviderConfigured() &&
+        !mpCapacityEval.canAdmit &&
+        currentMpActiveCount < MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS
+      ) {
+        this.multiProviderRegistry.metrics.admissionChecksDeniedQuota++;
+      }
+
+      // 5. Already in waiting queue (idempotent by sessionId)
       const existingQueueIdx = this.waitingQueue.findIndex((q) => q.sessionId === sessionId);
       if (existingQueueIdx !== -1) {
-        this.waitingQueue[existingQueueIdx].lastActivityAt = now;
+        const existingTicket = this.waitingQueue[existingQueueIdx];
+        existingTicket.lastActivityAt = now;
         const position = existingQueueIdx + 1;
         return {
           status: "QUEUED",
+          waitingStatus: "WAITING",
+          ticketId: existingTicket.ticketId || null,
           queuePosition: position,
+          candidatesAhead: position - 1,
           queueTotal: this.waitingQueue.length,
           estimatedWaitSeconds: position * 45,
           dynamicCapacity: capacityEval,
+          multiProviderCapacity: mpCapacityEval,
           message: `You are in the interview waiting queue (Position #${position}). You will be admitted automatically when a slot opens.`,
         };
       }
 
-      // 5. Enqueue into FIFO queue if below MAX_QUEUE_CAPACITY (5)
-      if (this.waitingQueue.length < MAX_QUEUE_CAPACITY) {
+      // Anti-abuse protection: prevent single candidateId from flooding the FIFO queue
+      if (candidateId) {
+        const sameCandWaiting = this.waitingQueue.filter((q) => q.candidateId === candidateId).length;
+        if (sameCandWaiting >= this.maxQueuedPerCandidate) {
+          this.metrics.rejectedQueueFull++;
+          return {
+            status: "QUEUE_FULL",
+            reason: "CANDIDATE_QUEUE_ABUSE_LIMIT",
+            activeCount: currentGroqActiveCount + currentMpActiveCount,
+            queueCount: this.waitingQueue.length,
+            message: "You already have multiple sessions waiting in the queue. Please complete or cancel an existing waiting session first.",
+          };
+        }
+      }
+
+      // 6. Enqueue into Global FIFO Waiting Queue up to configurable maxQueueCapacity
+      if (this.waitingQueue.length < this.maxQueueCapacity) {
+        const ticketId =
+          typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+            ? `qt_${crypto.randomUUID()}`
+            : `qt_${now}_${Math.random().toString(36).slice(2, 10)}`;
+
         this.waitingQueue.push({
+          ticketId,
           sessionId,
           candidateId,
           user,
           courseId,
           moduleId,
           maxLeaseMs: maxLeaseMs ? Number(maxLeaseMs) : null,
+          requiredEngine: requiredEngine || null,
           enqueuedAt: now,
           lastActivityAt: now,
+          status: "WAITING",
+          assignedEngine: null,
+          assignedSlot: null,
+          sessionLease: null,
         });
         this.metrics.queuedInterviews++;
         const position = this.waitingQueue.length;
+        const totalActive = currentGroqActiveCount + currentMpActiveCount;
         return {
           status: "QUEUED",
+          waitingStatus: "WAITING",
+          ticketId,
           queuePosition: position,
+          candidatesAhead: position - 1,
           queueTotal: this.waitingQueue.length,
           estimatedWaitSeconds: position * 45,
           dynamicCapacity: capacityEval,
-          message: `Active interview capacity (${effectiveActiveLimit} concurrent) is full. You have been added to the waiting queue (Position #${position}).`,
+          multiProviderCapacity: mpCapacityEval,
+          message: `All active interview slots (${totalActive}) are currently occupied. You have been added to the waiting queue (Position #${position}).`,
         };
       }
 
-      // 6. System Capacity Full
+      // 7. Configurable Queue Capacity Reached
       this.metrics.rejectedQueueFull++;
       return {
         status: "QUEUE_FULL",
-        activeCount: currentActiveCount,
-        dynamicActiveCap: effectiveActiveLimit,
+        activeCount: currentGroqActiveCount + currentMpActiveCount,
+        dynamicActiveCap: effectiveGroqActiveLimit + mpCapacityEval.safeSlotCap,
         queueCount: this.waitingQueue.length,
         dynamicCapacity: capacityEval,
         message: "All interview slots and the waiting queue are currently full. Please try again in a few minutes.",
@@ -1256,7 +1723,7 @@ export class CentralizedRateLimitAndQueueManager {
   }
 
   /**
-   * Release active slot & automatically admit next FIFO candidate
+   * Release active slot (Pool A or Pool B) & automatically admit oldest eligible FIFO candidate
    */
   async releaseInterviewSlot({ sessionId }) {
     await this.acquireLock();
@@ -1264,15 +1731,29 @@ export class CentralizedRateLimitAndQueueManager {
       this.reapStaleSessions();
       const now = this.now();
       let freedSlotId = null;
+      let freedEngine = null;
       let freedKeyIndex = null;
 
       for (const [slotId, sessionData] of this.activeSlots.entries()) {
         if (sessionData && sessionData.sessionId === sessionId) {
           freedSlotId = slotId;
+          freedEngine = ENGINE_TYPES.GROQ_LEGACY;
           freedKeyIndex = sessionData.assignedKeyIndex;
           this.activeSlots.set(slotId, null);
           this.metrics.completedInterviews++;
           break;
+        }
+      }
+
+      if (!freedSlotId) {
+        for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+          if (sessionData && sessionData.sessionId === sessionId) {
+            freedSlotId = mpSlotId;
+            freedEngine = ENGINE_TYPES.MULTI_PROVIDER;
+            this.multiProviderSlots.set(mpSlotId, null);
+            this.metrics.completedInterviews++;
+            break;
+          }
         }
       }
 
@@ -1286,39 +1767,29 @@ export class CentralizedRateLimitAndQueueManager {
       }
 
       let nextAdmitted = null;
-      if (this.waitingQueue.length > 0) {
-        const nextCandidate = this.waitingQueue.shift();
-        const slotPayload = {
-          slotId: freedSlotId,
-          sessionId: nextCandidate.sessionId,
-          candidateId: nextCandidate.candidateId,
-          assignedKeyIndex: freedKeyIndex,
-          user: nextCandidate.user,
-          courseId: nextCandidate.courseId,
-          moduleId: nextCandidate.moduleId,
-          startedAt: now,
-          lastActivityAt: now,
-        };
-
-        this.activeSlots.set(freedSlotId, slotPayload);
-        this.admittedCandidates.set(nextCandidate.sessionId, {
-          slotId: freedSlotId,
-          keyIndex: freedKeyIndex,
-          admittedAt: now,
+      if (freedEngine === ENGINE_TYPES.GROQ_LEGACY) {
+        const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
+        if (nextCandidate) {
+          nextAdmitted = this._admitTicketToGroqSlot(freedSlotId, freedKeyIndex, nextCandidate, now);
+        }
+        this.evaluateKeyStatus(freedKeyIndex);
+      } else if (freedEngine === ENGINE_TYPES.MULTI_PROVIDER) {
+        const mpEval = this.multiProviderRegistry.evaluateAdmissionCapacity({
+          activeMultiProviderCount: this._countActiveMultiProviderSlots(),
+          maxMultiProviderSlots: MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS,
         });
-
-        nextAdmitted = {
-          sessionId: nextCandidate.sessionId,
-          slotId: freedSlotId,
-          assignedKeyIndex: freedKeyIndex,
-        };
+        if (mpEval.canAdmit) {
+          const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.MULTI_PROVIDER);
+          if (nextCandidate) {
+            nextAdmitted = this._admitTicketToMultiProviderSlot(freedSlotId, nextCandidate, now);
+          }
+        }
       }
-
-      this.evaluateKeyStatus(freedKeyIndex);
 
       return {
         released: true,
         freedSlotId,
+        freedEngine,
         freedKeyIndex,
         nextAdmitted,
       };
@@ -1335,14 +1806,19 @@ export class CentralizedRateLimitAndQueueManager {
 
       if (this.admittedCandidates.has(sessionId)) {
         const adm = this.admittedCandidates.get(sessionId);
-        const slotData = this.activeSlots.get(adm.slotId);
+        const admEngine = adm.engine || ENGINE_TYPES.GROQ_LEGACY;
+        const slotMap = admEngine === ENGINE_TYPES.MULTI_PROVIDER ? this.multiProviderSlots : this.activeSlots;
+        const slotData = slotMap.get(adm.slotId);
         if (slotData && slotData.sessionId === sessionId) {
           slotData.lastActivityAt = now;
         }
         return {
           status: "ADMITTED",
+          engine: admEngine,
           slotId: adm.slotId,
-          assignedKeyIndex: adm.keyIndex,
+          assignedKeyIndex: adm.keyIndex ?? null,
+          ticketId: adm.ticketId || null,
+          sessionLease: adm.sessionLease || null,
           message: "You have been admitted to an interview slot!",
         };
       }
@@ -1352,8 +1828,26 @@ export class CentralizedRateLimitAndQueueManager {
           sessionData.lastActivityAt = now;
           return {
             status: "ADMITTED",
+            engine: ENGINE_TYPES.GROQ_LEGACY,
             slotId,
             assignedKeyIndex: sessionData.assignedKeyIndex,
+            ticketId: sessionData.ticketId || null,
+            sessionLease: sessionData.sessionLease || null,
+            message: "Active interview slot confirmed.",
+          };
+        }
+      }
+
+      for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+        if (sessionData && sessionData.sessionId === sessionId) {
+          sessionData.lastActivityAt = now;
+          return {
+            status: "ADMITTED",
+            engine: ENGINE_TYPES.MULTI_PROVIDER,
+            slotId: mpSlotId,
+            assignedKeyIndex: null,
+            ticketId: sessionData.ticketId || null,
+            sessionLease: sessionData.sessionLease || null,
             message: "Active interview slot confirmed.",
           };
         }
@@ -1365,7 +1859,10 @@ export class CentralizedRateLimitAndQueueManager {
         const position = qIdx + 1;
         return {
           status: "QUEUED",
+          waitingStatus: "WAITING",
+          ticketId: this.waitingQueue[qIdx].ticketId || null,
           queuePosition: position,
+          candidatesAhead: position - 1,
           queueTotal: this.waitingQueue.length,
           estimatedWaitSeconds: position * 45,
           message: `Position #${position} in waiting queue. Please remain on this screen.`,
@@ -1391,7 +1888,18 @@ export class CentralizedRateLimitAndQueueManager {
         sessionData.lastActivityAt = this.now();
         return {
           slotId,
+          engine: ENGINE_TYPES.GROQ_LEGACY,
           assignedKeyIndex: sessionData.assignedKeyIndex,
+        };
+      }
+    }
+    for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+      if (sessionData && sessionData.sessionId === sessionId) {
+        sessionData.lastActivityAt = this.now();
+        return {
+          slotId: mpSlotId,
+          engine: ENGINE_TYPES.MULTI_PROVIDER,
+          assignedKeyIndex: null,
         };
       }
     }
@@ -1541,7 +2049,7 @@ export class CentralizedRateLimitAndQueueManager {
     };
   }
 
-  calculateOrganizationUsage(organizationId = "default_groq_org") {
+  calculateOrganizationUsage(organizationId = "default_groq_org", serviceType = null) {
     const now = this.now();
     this._pruneExpiredReservationsAndLocks(now);
     const minuteAgo = now - 60000;
@@ -1563,6 +2071,7 @@ export class CentralizedRateLimitAndQueueManager {
       if ((state.organizationId || "default_groq_org") !== organizationId) continue;
       this.pruneUsageLogs(kIdx);
       for (const log of state.usageLogs) {
+        if (serviceType && log.service !== serviceType) continue;
         if (log.timestamp > dayAgo) {
           rpd++;
           tpd += log.tokens || 0;
@@ -1580,7 +2089,7 @@ export class CentralizedRateLimitAndQueueManager {
     }
 
     for (const res of this.pendingReservations.values()) {
-      if (res.organizationId === organizationId) {
+      if (res.organizationId === organizationId && (!serviceType || res.serviceType === serviceType)) {
         reservedRpm++;
         reservedTpm += res.estimatedTokens || 0;
         reservedAudioSec += res.estimatedAudioSeconds || 0;
@@ -1712,11 +2221,11 @@ export class CentralizedRateLimitAndQueueManager {
         const orgScope = this.getScopeCooldownStatus(kIdx, serviceType);
         if (orgScope.blocked) continue;
 
-        const orgUsage = this.calculateOrganizationUsage(orgId);
+        const orgUsage = this.calculateOrganizationUsage(orgId, serviceType);
         const effLimits = this.getEffectiveModelLimits(orgId, model, serviceType);
         const safetyRatio = DEFAULT_PROVIDER_LIMITS.safetyThresholdRatio * headroomFactor;
 
-        if (serviceType === "llm") {
+        if (serviceType === "llm" || serviceType === "tts") {
           const maxRpm = Math.max(1, Math.floor(effLimits.rpm * safetyRatio));
           const maxTpm = Math.max(500, Math.floor(effLimits.tpm * safetyRatio));
           const maxRpd = Math.max(1, Math.floor(effLimits.rpd * safetyRatio));
@@ -1731,20 +2240,22 @@ export class CentralizedRateLimitAndQueueManager {
             continue;
           }
 
-          // Respect provider-reported remaining headers and reserve headroom for live interviews
-          const liveReqReserve = isBackgroundPriority ? 2 : 0;
-          const liveTokReserve = isBackgroundPriority ? 2000 : 0;
-          if (
-            state.providerLimits.remainingRequests !== null &&
-            state.providerLimits.remainingRequests <= liveReqReserve
-          ) {
-            continue;
-          }
-          if (
-            state.providerLimits.remainingTokens !== null &&
-            state.providerLimits.remainingTokens < estimatedTokens + liveTokReserve
-          ) {
-            continue;
+          if (serviceType === "llm") {
+            // Respect provider-reported remaining headers and reserve headroom for live interviews
+            const liveReqReserve = isBackgroundPriority ? 2 : 0;
+            const liveTokReserve = isBackgroundPriority ? 2000 : 0;
+            if (
+              state.providerLimits.remainingRequests !== null &&
+              state.providerLimits.remainingRequests <= liveReqReserve
+            ) {
+              continue;
+            }
+            if (
+              state.providerLimits.remainingTokens !== null &&
+              state.providerLimits.remainingTokens < estimatedTokens + liveTokReserve
+            ) {
+              continue;
+            }
           }
         } else if (serviceType === "whisper") {
           const maxRpm = Math.max(1, Math.floor(effLimits.rpm * safetyRatio));
@@ -1965,6 +2476,60 @@ export class CentralizedRateLimitAndQueueManager {
     }
   }
 
+  async reserveMultiProviderGemini(payload = {}) {
+    await this.acquireLock();
+    try {
+      return this.multiProviderRegistry.reserveGeminiCall(payload);
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async reconcileMultiProviderGemini(payload = {}) {
+    await this.acquireLock();
+    try {
+      return this.multiProviderRegistry.reconcileGeminiCall(payload);
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async reserveMultiProviderOpenRouter(payload = {}) {
+    await this.acquireLock();
+    try {
+      return this.multiProviderRegistry.reserveOpenRouterCall(payload);
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async recordOpenRouterOutcome(payload = {}) {
+    await this.acquireLock();
+    try {
+      return this.multiProviderRegistry.recordOpenRouterOutcome(payload);
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async reserveMultiProviderCloudflare(payload = {}) {
+    await this.acquireLock();
+    try {
+      return this.multiProviderRegistry.reserveCloudflareCall(payload);
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async reconcileMultiProviderCloudflare(payload = {}) {
+    await this.acquireLock();
+    try {
+      return this.multiProviderRegistry.reconcileCloudflareCall(payload);
+    } finally {
+      this.releaseLock();
+    }
+  }
+
   getSystemMetrics() {
     this.reapStaleSessions();
     const now = this.now();
@@ -1974,6 +2539,7 @@ export class CentralizedRateLimitAndQueueManager {
       if (sessionData) {
         activeInterviews.push({
           slotId,
+          engine: ENGINE_TYPES.GROQ_LEGACY,
           assignedKeyIndex: sessionData.assignedKeyIndex,
           maskedKey: `Key #${sessionData.assignedKeyIndex} (Slot ${sessionData.assignedKeyIndex})`,
           sessionId: sessionData.sessionId,
@@ -1986,8 +2552,28 @@ export class CentralizedRateLimitAndQueueManager {
       }
     }
 
+    const activeMultiProviderInterviews = [];
+    for (const [mpSlotId, sessionData] of this.multiProviderSlots.entries()) {
+      if (sessionData) {
+        activeMultiProviderInterviews.push({
+          slotId: mpSlotId,
+          engine: ENGINE_TYPES.MULTI_PROVIDER,
+          assignedKeyIndex: null,
+          sessionId: sessionData.sessionId,
+          candidateId: sessionData.candidateId,
+          startedAt: sessionData.startedAt,
+          lastActivityAt: sessionData.lastActivityAt,
+          idleSeconds: Math.floor((now - (sessionData.lastActivityAt || sessionData.startedAt)) / 1000),
+          durationSeconds: Math.floor((now - sessionData.startedAt) / 1000),
+        });
+      }
+    }
+
     const queueEntries = this.waitingQueue.map((q, idx) => ({
+      ticketId: q.ticketId || null,
       position: idx + 1,
+      candidatesAhead: idx,
+      status: q.status || "WAITING",
       sessionId: q.sessionId,
       candidateId: q.candidateId,
       waitDurationSeconds: Math.floor((now - q.enqueuedAt) / 1000),
@@ -2058,20 +2644,36 @@ export class CentralizedRateLimitAndQueueManager {
     }
 
     const dynamicCapacity = this.computeDynamicActiveCapacity();
+    const mpCapacity = this.multiProviderRegistry.evaluateAdmissionCapacity({
+      activeMultiProviderCount: activeMultiProviderInterviews.length,
+      maxMultiProviderSlots: MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS,
+    });
+    const combinedActive = activeInterviews.length + activeMultiProviderInterviews.length;
+
     return {
       timestamp: now,
       systemCapacity: {
-        maxActive: MAX_ACTIVE_INTERVIEWS,
-        dynamicMaxActive: dynamicCapacity.safeActiveCap,
-        currentActive: activeInterviews.length,
-        maxQueue: MAX_QUEUE_CAPACITY,
+        maxActive: MAX_TOTAL_ACTIVE_INTERVIEWS,
+        maxGroqActive: MAX_ACTIVE_INTERVIEWS,
+        maxMultiProviderActive: MAX_MULTI_PROVIDER_ACTIVE_INTERVIEWS,
+        dynamicMaxActive: dynamicCapacity.safeActiveCap + mpCapacity.safeSlotCap,
+        dynamicGroqMaxActive: dynamicCapacity.safeActiveCap,
+        dynamicMultiProviderMaxActive: mpCapacity.safeSlotCap,
+        currentActive: combinedActive,
+        currentGroqActive: activeInterviews.length,
+        currentMultiProviderActive: activeMultiProviderInterviews.length,
+        maxQueue: this.maxQueueCapacity,
         currentQueue: queueEntries.length,
-        totalConcurrentCapacity: MAX_ACTIVE_INTERVIEWS + MAX_QUEUE_CAPACITY,
+        totalConcurrentCapacity: MAX_TOTAL_ACTIVE_INTERVIEWS + this.maxQueueCapacity,
         dynamicConcurrency: dynamicCapacity,
+        multiProviderCapacity: mpCapacity,
       },
-      activeInterviews,
+      activeInterviews: [...activeInterviews, ...activeMultiProviderInterviews],
+      activeGroqInterviews: activeInterviews,
+      activeMultiProviderInterviews,
       waitingQueue: queueEntries,
       keyStates: keyMetrics,
+      multiProviderRegistry: this.multiProviderRegistry.getSnapshotMetrics(),
       organizationLimits: organizationScopes,
       projectLimits: projectScopes,
       applicationHourlyUsage: this.calculateApplicationHourlyUsage(),
@@ -2098,7 +2700,7 @@ export function getCoordinatorClient(env = null) {
     const stub = env.INTERVIEW_COORDINATOR.get(doId);
 
     const callDO = async (action, payload = {}) => {
-      // Pass secret-presence flags + non-secret org metadata (NEVER passing raw key strings over DO RPC unnecessarily unless needed, actually DO only needs config booleans + orgIds!)
+      // Pass secret-presence flags + non-secret org/project metadata (NEVER passing raw key strings over DO RPC)
       const envMeta = {};
       for (let i = 1; i <= 5; i++) {
         envMeta[`GROQ_KEY_${i}_CONFIGURED`] = Boolean(env[`GROQ_API_KEY_${i}`] && String(env[`GROQ_API_KEY_${i}`]).trim());
@@ -2107,6 +2709,8 @@ export function getCoordinatorClient(env = null) {
       }
       if (env.GROQ_ORG_ID) envMeta.GROQ_ORG_ID = env.GROQ_ORG_ID;
       if (env.GROQ_PROJECT_ID) envMeta.GROQ_PROJECT_ID = env.GROQ_PROJECT_ID;
+      if (env.MAX_QUEUE_CAPACITY !== undefined) envMeta.MAX_QUEUE_CAPACITY = env.MAX_QUEUE_CAPACITY;
+      envMeta.multiProvider = buildMultiProviderEnvMeta(env);
 
       const res = await stub.fetch("https://coordinator.internal/rpc", {
         method: "POST",
@@ -2129,11 +2733,18 @@ export function getCoordinatorClient(env = null) {
       markKeyError: (keyIndex, status, reason) => callDO("markKeyError", { keyIndex, status, reason }),
       reserveQuota: (payload) => callDO("reserveQuota", payload),
       reconcileQuota: (payload) => callDO("reconcileQuota", payload),
+      reserveMultiProviderGemini: (payload) => callDO("reserveMultiProviderGemini", payload),
+      reconcileMultiProviderGemini: (payload) => callDO("reconcileMultiProviderGemini", payload),
+      reserveMultiProviderOpenRouter: (payload) => callDO("reserveMultiProviderOpenRouter", payload),
+      recordOpenRouterOutcome: (payload) => callDO("recordOpenRouterOutcome", payload),
+      reserveMultiProviderCloudflare: (payload) => callDO("reserveMultiProviderCloudflare", payload),
+      reconcileMultiProviderCloudflare: (payload) => callDO("reconcileMultiProviderCloudflare", payload),
       acquireReportGenerationLock: (payload) => callDO("acquireReportGenerationLock", payload),
       releaseReportGenerationLock: (payload) => callDO("releaseReportGenerationLock", payload),
       recordReportJobStatus: (payload) => callDO("recordReportJobStatus", payload),
       getReportJobStatus: (interviewId) => callDO("getReportJobStatus", { interviewId }),
       checkAndRecordStudioRateLimit: (payload) => callDO("checkAndRecordStudioRateLimit", payload),
+      checkAtomicBucket: (payload) => callDO("checkAtomicBucket", payload),
       getSystemMetrics: () => callDO("getSystemMetrics", {}),
       reapStaleSessions: () => callDO("reapStaleSessions", {}),
     };
@@ -2163,11 +2774,18 @@ export function getCoordinatorClient(env = null) {
     },
     reserveQuota: (payload) => rateLimitManager.reserveQuota(payload),
     reconcileQuota: (payload) => rateLimitManager.reconcileQuota(payload),
+    reserveMultiProviderGemini: (payload) => rateLimitManager.reserveMultiProviderGemini(payload),
+    reconcileMultiProviderGemini: (payload) => rateLimitManager.reconcileMultiProviderGemini(payload),
+    reserveMultiProviderOpenRouter: (payload) => rateLimitManager.reserveMultiProviderOpenRouter(payload),
+    recordOpenRouterOutcome: (payload) => rateLimitManager.recordOpenRouterOutcome(payload),
+    reserveMultiProviderCloudflare: (payload) => rateLimitManager.reserveMultiProviderCloudflare(payload),
+    reconcileMultiProviderCloudflare: (payload) => rateLimitManager.reconcileMultiProviderCloudflare(payload),
     acquireReportGenerationLock: (payload) => rateLimitManager.acquireReportGenerationLock(payload),
     releaseReportGenerationLock: (payload) => rateLimitManager.releaseReportGenerationLock(payload),
     recordReportJobStatus: (payload) => rateLimitManager.recordReportJobStatus(payload),
     getReportJobStatus: (interviewId) => Promise.resolve(rateLimitManager.getReportJobStatus(interviewId)),
     checkAndRecordStudioRateLimit: (payload) => rateLimitManager.checkAndRecordStudioRateLimit(payload),
+    checkAtomicBucket: (payload) => rateLimitManager.checkAtomicBucket(payload),
     getSystemMetrics: () => Promise.resolve(rateLimitManager.getSystemMetrics()),
     reapStaleSessions: () => Promise.resolve(rateLimitManager.reapStaleSessions()),
   };

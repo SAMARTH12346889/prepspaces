@@ -28,6 +28,7 @@ import {
   saveSession as saveAuthSession,
   migrateGuestToUser,
   getInterviewSessionRecord,
+  saveInterviewSessionRecord,
   getInterviewReportRecord,
   saveInterviewReportRecord,
   upsertUserReportsIndex,
@@ -406,14 +407,12 @@ assert(
   `POST /report/retry respects active cooldown window (HTTP ${deferredRetryRes.status} deferred)`
 );
 
-// Simulate cooldown window elapsed & provider AI recovered on in-session snapshot
-const elapsedSnapshot = {
-  ...partialResult.report,
-  status_detail: {
-    ...partialResult.report.status_detail,
-    next_retry_at: new Date(Date.now() - 5000).toISOString(),
-  },
-};
+// Simulate server-side cooldown window elapsed & provider AI recovered on session retry metadata
+const retrySessRec = await getInterviewSessionRecord(sess429.id, env429NoAi);
+if (retrySessRec?.reportRetryMeta?.status_detail) {
+  retrySessRec.reportRetryMeta.status_detail.next_retry_at = new Date(Date.now() - 5000).toISOString();
+  await saveInterviewSessionRecord(retrySessRec, env429NoAi);
+}
 
 const recoveredEnv = {
   ...env429NoAi,
@@ -435,7 +434,7 @@ const recoveredRetryRes = await app.request(
   {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${aliceRetryToken}` },
-    body: JSON.stringify({ reportSnapshot: elapsedSnapshot }),
+    body: JSON.stringify({}),
   },
   recoveredEnv
 );
@@ -1210,10 +1209,12 @@ const gActiveRes = await app.request(
   },
   migEnv
 );
-const gActiveId = (await gActiveRes.json()).session.id;
+const gActiveJson = await gActiveRes.json();
+const gActiveId = gActiveJson.session.id;
+const gActiveToken = gActiveJson.guestToken;
 const gActiveStart = await app.request(
   `/api/interviews/${gActiveId}/start`,
-  { method: "POST", headers: { "x-guest-session-id": guestA } },
+  { method: "POST", headers: { "x-guest-session-id": guestA, "x-guest-session-token": gActiveToken } },
   migEnv
 );
 assert(gActiveStart.status === 200, "Guest A started interview session without pre-login wall");
@@ -1223,9 +1224,9 @@ await app.request(
   `/api/interviews/${gActiveId}/answers`,
   {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA },
+    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA, "x-guest-session-token": gActiveToken },
     body: JSON.stringify({
-      questionId: (await (await app.request(`/api/interviews/${gActiveId}`, { headers: { "x-guest-session-id": guestA } }, migEnv)).json()).currentQuestion.id,
+      questionId: (await (await app.request(`/api/interviews/${gActiveId}`, { headers: { "x-guest-session-id": guestA, "x-guest-session-token": gActiveToken } }, migEnv)).json()).currentQuestion.id,
       transcript: "Artificial intelligence covers broad intelligent behavior while machine learning learns patterns statistically from data and generative AI produces novel outputs.",
       skipFollowUp: true,
     }),
@@ -1245,12 +1246,13 @@ const gCompRes = await app.request(
 );
 const gCompJson = await gCompRes.json();
 const gCompId = gCompJson.session.id;
+const gCompToken = gCompJson.guestToken;
 await advanceMockQuestionElapsed(gCompId, migEnv, 31000);
 await app.request(
   `/api/interviews/${gCompId}/answers`,
   {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA },
+    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA, "x-guest-session-token": gCompToken },
     body: JSON.stringify({
       questionId: gCompJson.currentQuestion.id,
       transcript: "Deep learning uses multi-layer neural representations whereas traditional ML relies more on manual feature engineering.",
@@ -1263,7 +1265,7 @@ await app.request(
   `/api/interviews/${gCompId}/end`,
   {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA },
+    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA, "x-guest-session-token": gCompToken },
     body: JSON.stringify({ reason: "USER_ENDED" }),
   },
   migEnv
@@ -1272,7 +1274,7 @@ await app.request(
   `/api/interviews/${gCompId}/studio/rewrite`,
   {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA },
+    headers: { "Content-Type": "application/json", "x-guest-session-id": guestA, "x-guest-session-token": gCompToken },
     body: JSON.stringify({ questionId: gCompJson.currentQuestion.id }),
   },
   migEnv
@@ -1291,8 +1293,11 @@ const gBRes = await app.request(
 const gBId = (await gBRes.json()).session.id;
 
 // First migration run (includes unowned-by-A session id gBId to verify ownership rejection!)
+const { hashIdentifier } = await import("../backend/src/services/storageService.js");
+const guestTokenHashes = await Promise.all([hashIdentifier(gActiveToken), hashIdentifier(gCompToken)]);
 const mig1 = await migrateGuestToUser([guestA], "usr_alice_mig", migEnv, {
   sessionIds: [gActiveId, gCompId, gBId],
+  guestTokenHashes,
 });
 assert(
   mig1.success === true && mig1.migratedSessions >= 2 && mig1.migratedReports === 0 && mig1.migratedStudioRecords === 0,

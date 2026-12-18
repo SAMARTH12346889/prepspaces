@@ -31,12 +31,14 @@ import {
 import { buildCatalogImprovementPlan } from "./courseCatalogMapper.js";
 import {
   getInterviewSessionRecord,
+  saveInterviewSessionRecord,
   getInterviewReportRecord,
   getUserReportsIndex,
   getStudioRecord,
   saveStudioRecord,
   getCachedStudioOperation,
   saveCachedStudioOperation,
+  timingSafeEqual,
 } from "./storageService.js";
 import { getCoordinatorClient } from "./rateLimitAndKeyManager.js";
 
@@ -97,34 +99,52 @@ export function verifyCandidateOwnership(record, requester) {
     return { allowed: true };
   }
 
-  // Guest-owned session with explicit x-guest-session-id binding
-  if (ownerType === "guest" && ownerGuestId) {
-    if (requester?.explicitGuestHeader !== ownerGuestId) {
+  // Guest-owned session MUST be bound to a valid, non-expired cryptographic guest token hash
+  if (ownerType === "guest" || record.ownerGuestTokenHash || ownerGuestId) {
+    if (!record.ownerGuestTokenHash) {
+      return {
+        allowed: false,
+        status: 403,
+        message: "Forbidden: invalid guest session credential binding.",
+      };
+    }
+    if (record.guestTokenExpiresAt && Date.now() > Number(record.guestTokenExpiresAt)) {
+      return {
+        allowed: false,
+        status: 401,
+        message: "Guest session credential expired. Please start a new session or sign in.",
+      };
+    }
+    if (!requester?.guestTokenHash) {
+      return {
+        allowed: false,
+        status: 401,
+        message: "Guest session credential is required.",
+      };
+    }
+    if (!timingSafeEqual(requester.guestTokenHash, record.ownerGuestTokenHash)) {
+      return {
+        allowed: false,
+        status: 403,
+        message: "Forbidden: guest session credential mismatch.",
+      };
+    }
+    if (ownerGuestId && requester?.explicitGuestHeader && requester.explicitGuestHeader !== ownerGuestId) {
       return {
         allowed: false,
         status: 403,
         message: "Forbidden: guest session mismatch for this interview report.",
       };
     }
+    return { allowed: true };
   }
 
-  // Also reject if authenticated user explicitly mismatches a candidateId belonging to another authenticated user
-  if (
-    requester &&
-    !requester.isGuest &&
-    requester.userId &&
-    record.candidateId &&
-    String(record.candidateId).startsWith("usr_") &&
-    record.candidateId !== requester.userId
-  ) {
-    return {
-      allowed: false,
-      status: 403,
-      message: "Forbidden: you do not own this interview report.",
-    };
-  }
-
-  return { allowed: true };
+  // Fail closed: deny access to legacy or unbound records with missing ownership
+  return {
+    allowed: false,
+    status: 403,
+    message: "Forbidden: interview session ownership could not be verified.",
+  };
 }
 
 /**
@@ -479,6 +499,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
         sessionId: session.id,
         slotId: session.slotId || null,
         assignedKeyIndex: session.assignedKeyIndex || null,
+        engine: session.engine || "groq_legacy",
         fetchFn,
         category,
         role: session.role,
@@ -533,6 +554,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
               sessionId: session.id,
               slotId: session.slotId || null,
               assignedKeyIndex: session.assignedKeyIndex || null,
+              engine: session.engine || "groq_legacy",
               fetchFn,
               category,
               role: session.role,
@@ -680,6 +702,7 @@ export async function finalizeAndGenerateReport({
         report_version: REPORT_VERSION,
         rubric_version: RUBRIC_VERSION,
         prompt_version: PROMPT_VERSION,
+        engine: session.engine || "groq_legacy",
         interview_category: category,
         rubric_snapshot: rubricConfig,
         course_id: session.courseId,
@@ -747,6 +770,7 @@ export async function finalizeAndGenerateReport({
         aggregateScores,
         conceptAnalysis,
         improvementPlan,
+        engine: session.engine || "groq_legacy",
         env,
         fetchFn,
       });
@@ -757,7 +781,12 @@ export async function finalizeAndGenerateReport({
         rationale: synth.module_rationales?.[mod.moduleId] || mod.rationale,
       }));
 
-      const isPartial = synthResult.status === "partial_fallback";
+      const hasProvisionalAnswers =
+        (Array.isArray(session.answers) && session.answers.some((a) => a?.provisional === true)) ||
+        normalizedEvaluations.some(
+          (q) => q?.model_used === "provisional-deterministic-rubric" || q?.evaluatedBy === "rubric-provisional"
+        );
+      const isPartial = synthResult.status === "partial_fallback" || hasProvisionalAnswers;
       const finalStatus = isPartial ? "ready_partial" : "ready";
       const nextRetryAt = isPartial
         ? new Date(Date.now() + ((synthResult.errorInfo?.retryAfterSeconds || 60) * 1000)).toISOString()
@@ -937,7 +966,6 @@ export async function listCandidateReports({ requester = null, env = null }) {
 async function resolveReportForOperation({
   interviewId,
   requester = null,
-  reportSnapshot = null,
   requireSnapshot = false,
   env = null,
   fetchFn = null,
@@ -960,16 +988,12 @@ async function resolveReportForOperation({
     return { errorRes: { status: ownCheck.status, error: "Forbidden", message: ownCheck.message } };
   }
 
-  if (
-    reportSnapshot &&
-    typeof reportSnapshot === "object" &&
-    (!reportSnapshot.interview_id || reportSnapshot.interview_id === interviewId)
-  ) {
-    return { report: reportSnapshot, isPersistedHistorical: false };
+  // Never trust arbitrary client-supplied reportSnapshot payloads (F-12); reconstruct from authoritative KV session data.
+  if (session.report && typeof session.report === "object") {
+    return { report: session.report, isPersistedHistorical: false };
   }
-
-  if (requireSnapshot) {
-    return { errorRes: { status: 404, error: "Not Found", message: "Report not found." } };
+  if (requireSnapshot && (!Array.isArray(session.answers) || session.answers.length === 0)) {
+    return { errorRes: { status: 404, error: "Not Found", message: "Authoritative interview report data not found." } };
   }
 
   const { category, normalizedEvaluations } = await collectAndNormalizeEvaluations({
@@ -977,15 +1001,31 @@ async function resolveReportForOperation({
     env,
     fetchFn,
   });
+  const rubricConfig = getRubricConfig(category);
+  const aggregateScores = computeInterviewAggregateScores(normalizedEvaluations, rubricConfig);
+  const conceptAnalysis = buildConceptAnalysis(normalizedEvaluations);
+  const improvementPlan = buildCatalogImprovementPlan({
+    courseId: session.courseId,
+    moduleId: session.moduleId,
+    answerEvaluations: normalizedEvaluations,
+    conceptAnalysis,
+  });
   return {
     report: {
       interview_id: interviewId,
       rubric_version: RUBRIC_VERSION,
+      engine: session.engine || "groq_legacy",
       interview_category: category,
       course_id: session.courseId,
       course_title: session.courseTitle || "AI Engineering & Generative AI",
       module_name: session.role || session.courseTitle || "Mock Interview",
       answer_evaluations: normalizedEvaluations,
+      ...aggregateScores,
+      concept_analysis: conceptAnalysis,
+      improvement_plan: improvementPlan,
+      report_status: session.reportStatus || (session.status === "COMPLETED" ? "ready" : "processing"),
+      status_detail: session.reportRetryMeta?.status_detail || null,
+      retry_count: session.reportRetryMeta?.retry_count || 0,
     },
     isPersistedHistorical: false,
   };
@@ -1039,6 +1079,7 @@ export async function retryPartialReportSynthesis({
     const synthResult = await generateReportSynthesis({
       session: {
         id: interviewId,
+        engine: report.engine || "groq_legacy",
         courseTitle: report.course_title,
         role: report.module_name,
       },
@@ -1052,6 +1093,7 @@ export async function retryPartialReportSynthesis({
       },
       conceptAnalysis: report.concept_analysis || {},
       improvementPlan: report.improvement_plan || {},
+      engine: report.engine || "groq_legacy",
       env,
       fetchFn,
     });
@@ -1103,6 +1145,19 @@ export async function retryPartialReportSynthesis({
       last_error: synthResult.errorInfo?.message || null,
       updated_at: new Date().toISOString(),
     };
+
+    if (!resolved.isPersistedHistorical) {
+      const sessRec = await getInterviewSessionRecord(interviewId, env);
+      if (sessRec) {
+        sessRec.reportStatus = updatedReport.report_status;
+        sessRec.reportRetryMeta = {
+          retry_count: updatedReport.retry_count,
+          status_detail: updatedReport.status_detail,
+          overall_score: updatedReport.overall_score ?? null,
+        };
+        await saveInterviewSessionRecord(sessRec, env);
+      }
+    }
 
     return { status: 200, report: updatedReport };
   } finally {
@@ -1165,6 +1220,7 @@ export async function requestStudioRewrite({
     originalAnswer: targetEval.student_answer,
     evaluation: targetEval,
     category: targetEval.rubric_category || report.interview_category || "technical",
+    engine: report.engine || "groq_legacy",
     env,
     fetchFn,
   });
@@ -1250,6 +1306,7 @@ export async function submitStudioPracticeAttempt({
       },
       transcript: cleanAnswer,
       inputMode,
+      engine: report.engine || "groq_legacy",
       env,
       fetchFn,
       category: targetEval.rubric_category || report.interview_category || "technical",

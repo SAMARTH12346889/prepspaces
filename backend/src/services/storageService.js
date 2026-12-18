@@ -161,13 +161,14 @@ export async function saveSession(token, sessionData, env, ttlSeconds = 60 * 60 
 
 export async function getSession(token, env) {
   if (!token) return null;
-  const store = await getStore(env);
+  // Always bypass L1 and KV edge cache so logout revocations take effect immediately across all isolates (F-16)
+  const store = await getStore(env, { bypassCache: true });
   return await store.get(`session:${token}`, "json");
 }
 
 export async function deleteSession(token, env) {
   if (!token) return;
-  const store = await getStore(env);
+  const store = await getStore(env, { bypassCache: true });
   await store.delete(`session:${token}`);
 }
 
@@ -312,6 +313,9 @@ export async function migrateGuestToUser(guestIdOrIds, userId, env, options = {}
   const explicitSessionIds = Array.isArray(options?.sessionIds)
     ? options.sessionIds.filter((id) => typeof id === "string" && id.trim().length > 0)
     : [];
+  const guestTokenHashes = Array.isArray(options?.guestTokenHashes)
+    ? options.guestTokenHashes.filter((h) => typeof h === "string" && h.trim().length > 0)
+    : [];
 
   const guestIdSet = new Set(guestIds);
   const store = await getStore(env, { bypassCache: true });
@@ -406,18 +410,29 @@ export async function migrateGuestToUser(guestIdOrIds, userId, env, options = {}
       const sess = await getInterviewSessionRecord(sessId, env);
       if (!sess) continue;
 
-      // Strict ownership guard: skip records belonging to another authenticated user or another guest
+      // Strict ownership guard: skip records belonging to another authenticated user or lacking cryptographic guest proof
       if (sess.ownerType === "authenticated" && sess.ownerAuthUserId && sess.ownerAuthUserId !== userId) {
         continue;
       }
-      const belongsToGuest =
-        guestIdSet.has(sess.guestSessionId) ||
-        guestIdSet.has(sess.candidateId) ||
-        guestIdSet.has(sess.migratedFromGuestId) ||
-        (sess.ownerType === "anonymous" && explicitSessionIds.includes(sessId));
-
-      if (!belongsToGuest && sess.ownerAuthUserId !== userId) {
-        continue;
+      const alreadyOwned = sess.ownerAuthUserId === userId;
+      if (!alreadyOwned) {
+        if (!sess.ownerGuestTokenHash) {
+          continue;
+        }
+        if (sess.guestTokenExpiresAt && Date.now() > Number(sess.guestTokenExpiresAt)) {
+          continue;
+        }
+        const tokenMatched = guestTokenHashes.some((hash) => timingSafeEqual(hash, sess.ownerGuestTokenHash));
+        if (!tokenMatched) {
+          continue;
+        }
+        const idMatches =
+          !sess.guestSessionId ||
+          guestIdSet.has(sess.guestSessionId) ||
+          guestIdSet.has(sess.candidateId);
+        if (!idMatches) {
+          continue;
+        }
       }
 
       const dedupAnswers = [];
@@ -440,6 +455,9 @@ export async function migrateGuestToUser(guestIdOrIds, userId, env, options = {}
         candidateId: userId,
         ownerType: "authenticated",
         ownerAuthUserId: userId,
+        ownerGuestTokenHash: null,
+        guestTokenExpiresAt: null,
+        guestTokenUsedAt: nowIso,
         migratedFromGuestId: sess.migratedFromGuestId || guestId,
         migratedAt: sess.migratedAt || nowIso,
       };
@@ -636,7 +654,7 @@ export async function saveCachedStudioOperation(cacheKey, payload, env, ttlSecon
 }
 
 /**
- * One-way SHA-256 hex digest helper so client IPs are never stored raw in KV or sessions.
+ * One-way SHA-256 hex digest helper so client IPs and guest tokens are never stored raw in KV or sessions.
  */
 export async function hashIdentifier(rawValue = "") {
   const input = String(rawValue || "unknown");
@@ -646,63 +664,176 @@ export async function hashIdentifier(rawValue = "") {
 }
 
 /**
- * Enforces server-side IP and device quotas on guest trial interview sessions.
+ * Generates a high-entropy URL-safe cryptographic token (256 bits) for guest credentials or secrets.
+ */
+export function generateCryptographicToken(prefix = "gst_") {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `${prefix}${b64}`;
+}
+
+/**
+ * Constant-time string comparison via UTF-8 byte length + full padding XOR.
+ */
+export function timingSafeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const enc = new TextEncoder();
+  const aBytes = enc.encode(a);
+  const bBytes = enc.encode(b);
+  const maxLen = Math.max(aBytes.length, bBytes.length);
+  let diff = aBytes.length ^ bBytes.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (aBytes[i] ?? 0) ^ (bBytes[i] ?? 0);
+  }
+  return diff === 0;
+}
+
+// Per-KV-instance synchronous rate-limit map so Promise.all unit tests never suffer KV read-modify-write races
+const localAtomicRateBucketsByKv = new WeakMap();
+const fallbackLocalAtomicBuckets = new Map();
+
+function getLocalBucketMap(env) {
+  const kv = env?.PREPSPACES_DB;
+  if (kv && typeof kv === "object") {
+    let m = localAtomicRateBucketsByKv.get(kv);
+    if (!m) {
+      m = new Map();
+      localAtomicRateBucketsByKv.set(kv, m);
+    }
+    return m;
+  }
+  return fallbackLocalAtomicBuckets;
+}
+
+/**
+ * Atomic sliding-window bucket rate limiter:
+ * - Uses Cloudflare Durable Object (INTERVIEW_COORDINATOR) when deployed in Workers (F-19)
+ * - Uses synchronous single-turn atomic map (+ best-effort KV mirror) in local Node tests
+ */
+export async function checkAndIncrementRateLimit(
+  { namespace, key, maxRequests, windowSeconds, increment = true },
+  env
+) {
+  if (env?.INTERVIEW_COORDINATOR) {
+    try {
+      const { getCoordinatorClient } = await import("./rateLimitAndKeyManager.js");
+      const coordinator = getCoordinatorClient(env);
+      const res = await coordinator.checkAtomicBucket({
+        namespace,
+        key,
+        maxRequests,
+        windowSeconds,
+        increment,
+      });
+      if (res && typeof res.allowed === "boolean") {
+        return res;
+      }
+    } catch (err) {
+      console.warn("[RateLimit] DO atomic fallback to KV notice:", err?.message || err);
+    }
+  }
+
+  const now = Date.now();
+  const windowMs = Math.max(1000, Number(windowSeconds || 60) * 1000);
+  const bucket = Math.floor(now / windowMs);
+  const storageKey = `rl:${namespace}:${key}:${bucket}`;
+  const bucketMap = getLocalBucketMap(env);
+
+  // Synchronous check & increment BEFORE any await so concurrent bursts cannot race
+  const memEntry = bucketMap.get(storageKey);
+  let current = memEntry && memEntry.expiresAt > now ? memEntry.count : null;
+
+  if (current === null) {
+    const store = await getStore(env, { bypassCache: true });
+    // Re-read synchronous map after await in case another concurrent call initialized it during KV get
+    const racedEntry = bucketMap.get(storageKey);
+    if (racedEntry && racedEntry.expiresAt > now) {
+      current = racedEntry.count;
+    } else {
+      const kvVal = Number((await store.get(storageKey, "json"))?.count || 0) || 0;
+      const latestEntry = bucketMap.get(storageKey);
+      current = latestEntry && latestEntry.expiresAt > now ? Math.max(kvVal, latestEntry.count) : kvVal;
+    }
+  }
+
+  if (current >= maxRequests) {
+    const resetMs = (bucket + 1) * windowMs - now;
+    return {
+      allowed: false,
+      count: current,
+      remaining: 0,
+      retryAfterSeconds: Math.max(1, Math.ceil(resetMs / 1000)),
+    };
+  }
+
+  const nextCount = increment ? current + 1 : current;
+  if (increment) {
+    bucketMap.set(storageKey, { count: nextCount, expiresAt: (bucket + 1) * windowMs + 5000 });
+    try {
+      const store = await getStore(env, { bypassCache: true });
+      const opts = store.type === "kv" ? { expirationTtl: Math.max(60, Math.ceil(windowSeconds * 2)) } : {};
+      await store.put(storageKey, { count: nextCount, updatedAt: now }, opts);
+    } catch (_) {}
+  }
+
+  return {
+    allowed: true,
+    count: nextCount,
+    remaining: Math.max(0, maxRequests - nextCount),
+    retryAfterSeconds: 0,
+  };
+}
+
+/**
+ * Enforces atomic server-side IP and device quotas on guest trial interview sessions.
  * Caps: 3 guest sessions/hour per IP, 6/day per IP, and 4/day per device.
  */
 export async function checkAndIncrementGuestInterviewQuota({ ipHash, deviceId }, env) {
-  const store = await getStore(env);
-  const now = Date.now();
-  const hourBucket = Math.floor(now / 3600000);
-  const dayBucket = new Date(now).toISOString().slice(0, 10);
-
-  const ipHourKey = `guest_quota:ip:${ipHash || "anon"}:h:${hourBucket}`;
-  const ipDayKey = `guest_quota:ip:${ipHash || "anon"}:d:${dayBucket}`;
-  const devDayKey = deviceId ? `guest_quota:dev:${deviceId}:d:${dayBucket}` : null;
-
-  const [ipHourRaw, ipDayRaw, devDayRaw] = await Promise.all([
-    store.get(ipHourKey, "json"),
-    store.get(ipDayKey, "json"),
-    devDayKey ? store.get(devDayKey, "json") : Promise.resolve(0),
+  const safeIp = ipHash || "anon";
+  const [ipHourCheck, ipDayCheck, devDayCheck] = await Promise.all([
+    checkAndIncrementRateLimit({ namespace: "guest_ip_h", key: safeIp, maxRequests: 3, windowSeconds: 3600 }, env),
+    checkAndIncrementRateLimit({ namespace: "guest_ip_d", key: safeIp, maxRequests: 6, windowSeconds: 86400 }, env),
+    deviceId
+      ? checkAndIncrementRateLimit({ namespace: "guest_dev_d", key: deviceId, maxRequests: 4, windowSeconds: 86400 }, env)
+      : Promise.resolve({ allowed: true, count: 0 }),
   ]);
 
-  const ipHourCount = Number(ipHourRaw?.count ?? ipHourRaw ?? 0) || 0;
-  const ipDayCount = Number(ipDayRaw?.count ?? ipDayRaw ?? 0) || 0;
-  const devDayCount = Number(devDayRaw?.count ?? devDayRaw ?? 0) || 0;
-
-  if (ipHourCount >= 3) {
+  if (!ipHourCheck.allowed) {
     return {
       allowed: false,
       reason: "ip_hourly_limit",
-      retryAfterSeconds: 3600,
+      retryAfterSeconds: ipHourCheck.retryAfterSeconds || 3600,
       message: "Guest trial limit reached for this network (max 3 per hour). Sign in with Google for unlimited practice.",
     };
   }
-  if (ipDayCount >= 6) {
+  if (!ipDayCheck.allowed) {
     return {
       allowed: false,
       reason: "ip_daily_limit",
-      retryAfterSeconds: 86400,
+      retryAfterSeconds: ipDayCheck.retryAfterSeconds || 86400,
       message: "Daily guest trial limit reached for this network. Sign in with Google to save your progress and continue.",
     };
   }
-  if (devDayKey && devDayCount >= 4) {
+  if (!devDayCheck.allowed) {
     return {
       allowed: false,
       reason: "device_daily_limit",
-      retryAfterSeconds: 86400,
+      retryAfterSeconds: devDayCheck.retryAfterSeconds || 86400,
       message: "Daily guest trial limit reached on this device. Sign in with Google to continue free mock interviews.",
     };
   }
 
-  const putOptsHour = store.type === "kv" ? { expirationTtl: 7200 } : {};
-  const putOptsDay = store.type === "kv" ? { expirationTtl: 90000 } : {};
-  await Promise.all([
-    store.put(ipHourKey, { count: ipHourCount + 1, updatedAt: now }, putOptsHour),
-    store.put(ipDayKey, { count: ipDayCount + 1, updatedAt: now }, putOptsDay),
-    devDayKey ? store.put(devDayKey, { count: devDayCount + 1, updatedAt: now }, putOptsDay) : Promise.resolve(),
-  ]);
-
-  return { allowed: true, ipHourCount: ipHourCount + 1, ipDayCount: ipDayCount + 1, devDayCount: devDayCount + 1 };
+  return {
+    allowed: true,
+    ipHourCount: ipHourCheck.count || 1,
+    ipDayCount: ipDayCheck.count || 1,
+    devDayCount: devDayCheck.count || 1,
+  };
 }
 
 /**

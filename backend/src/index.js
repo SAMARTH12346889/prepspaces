@@ -1,5 +1,10 @@
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { prepspacesCors } from "./middlewares/cors.js";
+import {
+  securityHeadersMiddleware,
+  csrfProtectionMiddleware,
+} from "./middlewares/security.js";
 import { apiRouter } from "./routes/index.js";
 import { healthRouter } from "./routes/health.js";
 
@@ -8,8 +13,31 @@ import { healthRouter } from "./routes/health.js";
  */
 const app = new Hono();
 
-// 1. Global Middleware
+// 1. Global Security, CORS, CSRF, and Request Body Size Guards
 app.use("*", prepspacesCors);
+app.use("*", securityHeadersMiddleware);
+app.use("/api/*", csrfProtectionMiddleware);
+
+const jsonBodyLimit = bodyLimit({
+  maxSize: 64 * 1024, // 64 KB limit for JSON API routes (F-20)
+  onError: (c) =>
+    c.json({ error: "Payload Too Large", message: "Request body exceeds 64 KB limit." }, 413),
+});
+const audioBodyLimit = bodyLimit({
+  maxSize: 11 * 1024 * 1024, // ~10.5 MB limit for audio transcription uploads (F-20)
+  onError: (c) =>
+    c.json({ error: "Payload Too Large", message: "Audio upload exceeds 10 MB limit." }, 413),
+});
+
+app.use("/api/voice/transcribe", audioBodyLimit);
+app.use("/api/transcribe", audioBodyLimit);
+app.use("/api/*", async (c, next) => {
+  const p = c.req.path || "";
+  if (p.startsWith("/api/voice/transcribe") || p.startsWith("/api/transcribe")) {
+    return await next();
+  }
+  return await jsonBodyLimit(c, next);
+});
 
 // 2. Direct Root & Health Endpoints
 app.route("/health", healthRouter);
@@ -18,7 +46,6 @@ app.get("/", (c) => {
   return c.json({
     name: "PrepSpaces Backend API",
     status: "active",
-    environment: c.env.ENVIRONMENT || "development",
     version: "1.0.0",
     docs: "/api",
     health: "/health",
@@ -33,20 +60,21 @@ app.notFound((c) => {
   return c.json(
     {
       error: "Not Found",
-      message: `Endpoint '${c.req.method} ${c.req.path}' was not found.`,
+      message: "The requested API endpoint does not exist.",
       status: 404,
     },
     404
   );
 });
 
-// 5. Global Error Handler
+// 5. Global Error Handler (sanitized for production)
 app.onError((err, c) => {
   console.error("PrepSpaces Worker Unhandled Error:", err);
+  const isProd = c.env?.ENVIRONMENT === "production";
   return c.json(
     {
       error: "Internal Server Error",
-      message: err.message || "An unexpected error occurred.",
+      message: isProd ? "An unexpected error occurred." : (err.message || "An unexpected error occurred."),
       status: 500,
     },
     500

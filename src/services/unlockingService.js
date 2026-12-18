@@ -5,7 +5,7 @@
  */
 
 import { API_BASE_URL } from "../config/auth";
-import { getStoredToken } from "./authService";
+import { getStoredToken, buildAuthHeaders, COOKIE_SESSION_MARKER } from "./authService";
 
 export const UNLOCK_UPDATED_EVENT = "prepspaces_unlock_updated";
 const GUEST_SESSION_KEY = "prepspaces_guest_session_id";
@@ -138,18 +138,16 @@ export async function getCourseAccess(courseId, forceRefresh = false) {
   }
 
   const accessPromise = (async () => {
-    const headers = {
-      Accept: "application/json",
-    };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    } else if (guestId) {
-      headers["x-guest-session-id"] = guestId;
-    }
+    const headers = token
+      ? buildAuthHeaders(token, { Accept: "application/json" })
+      : {
+          Accept: "application/json",
+          ...(guestId ? { "x-guest-session-id": guestId } : {}),
+        };
 
     try {
       const url = `${API_BASE_URL}/api/progress/${encodeURIComponent(courseId)}/access`;
-      const res = await fetch(url, { method: "GET", headers });
+      const res = await fetch(url, { method: "GET", credentials: "include", headers });
 
       if (res.ok) {
         const data = await res.json();
@@ -201,20 +199,19 @@ export async function completeModule(courseId, moduleId, activityData = {}) {
   const token = getStoredToken();
   const guestId = !token ? getOrCreateGuestSessionId() : null;
 
-  const headers = {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  };
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
-  } else if (guestId) {
-    headers["x-guest-session-id"] = guestId;
-  }
+  const headers = token
+    ? buildAuthHeaders(token, { "Content-Type": "application/json", Accept: "application/json" })
+    : {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(guestId ? { "x-guest-session-id": guestId } : {}),
+      };
 
   try {
     const url = `${API_BASE_URL}/api/progress/${encodeURIComponent(courseId)}/complete`;
     const res = await fetch(url, {
       method: "POST",
+      credentials: "include",
       headers,
       body: JSON.stringify({ moduleId, activityData }),
     });
@@ -277,10 +274,10 @@ export async function migrateGuestProgress(token = getStoredToken()) {
     const url = `${API_BASE_URL}/api/progress/migrate-guest`;
     const res = await fetch(url, {
       method: "POST",
-      headers: {
+      credentials: "include",
+      headers: buildAuthHeaders(token || COOKIE_SESSION_MARKER, {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
+      }),
       body: JSON.stringify({
         guestSessionId: primaryGuest,
         guestIds,

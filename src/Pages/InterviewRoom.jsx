@@ -24,13 +24,19 @@ import {
   ChevronUp,
   AlertCircle,
   Volume2,
-  VolumeX,
+  Pause,
+  Play,
   LogOut,
   ShieldCheck,
   User,
   Lock,
   MessageSquarePlus,
 } from "lucide-react";
+import {
+  extractQuestionSpeechText,
+  normalizeSpeechCacheKey,
+  requestQuestionTtsAudio,
+} from "../utils/questionTts";
 import { useSafeBack } from "../utils/navigation";
 import { SHOW_INTERVIEWS } from "../config/features";
 import InterviewComingSoon from "./InterviewComingSoon";
@@ -58,13 +64,16 @@ import {
   toLegacyLevel,
 } from "../config/courseInterviewConfig";
 import { API_BASE_URL } from "../config/auth";
-import { getStoredToken } from "../services/authService";
+import { getStoredToken, buildAuthHeaders as buildTokenAuthHeaders } from "../services/authService";
 import { getOrCreateGuestSessionId } from "../services/unlockingService";
 import {
   getOrCreateGuestDeviceId,
   savePendingGuestInterview,
   getPendingGuestInterview,
   clearPendingGuestInterview,
+  saveGuestSessionToken,
+  getGuestSessionToken,
+  clearGuestSessionToken,
 } from "../services/interviewGuestService";
 import { parseInterviewPrefillParams } from "../utils/interviewParams";
 import { saveAuthReturnTarget } from "../utils/authRedirect";
@@ -553,19 +562,24 @@ function InterviewRoomInner() {
 
   const buildInterviewHeaders = useCallback((includeJson = true) => {
     const currentAuth = authRef.current;
-    const authToken = currentAuth?.token || getStoredToken() || localStorage.getItem("prepspaces_token") || "";
+    const authToken = currentAuth?.token || getStoredToken() || "";
     const guestUid = currentAuth?.user?.id || currentAuth?.user?.email || getOrCreateGuestSessionId();
     const deviceId = getOrCreateGuestDeviceId();
-    const headers = {
+    const activeSid =
+      activeSessionRef.current?.id ||
+      (typeof window !== "undefined" ? localStorage.getItem("prepwise_interview_session_id") : null);
+    const guestToken = activeSid ? getGuestSessionToken(activeSid) : "";
+    const baseHeaders = {
       "x-guest-session-id": String(guestUid),
       "x-device-id": String(deviceId),
     };
+    if (guestToken) {
+      baseHeaders["x-guest-session-token"] = guestToken;
+    }
     if (includeJson) {
-      headers["Content-Type"] = "application/json";
+      baseHeaders["Content-Type"] = "application/json";
     }
-    if (authToken) {
-      headers["Authorization"] = `Bearer ${authToken}`;
-    }
+    const headers = buildTokenAuthHeaders(authToken, baseHeaders);
     return { headers, authToken, guestUid: String(guestUid), deviceId: String(deviceId) };
   }, []);
 
@@ -604,10 +618,8 @@ function InterviewRoomInner() {
   const lastSpeechTimeRef = useRef(null);
   const peakVolumeInUtteranceRef = useRef(0);
   const activeTranscribeCountRef = useRef(0);
-  const currentUtteranceRef = useRef(null);
   const ttsSafetyTimeoutRef = useRef(null);
   const isPlayingQuestionRef = useRef(false);
-  const lastSpokenQuestionIdRef = useRef(null);
   const currentQuestionTokenRef = useRef(1);
   const recognitionTokenRef = useRef(1);
 
@@ -671,22 +683,26 @@ function InterviewRoomInner() {
   const inFlightAnswerSyncsRef = useRef([]);
 
   // Audio Playback & Groq Whisper transcription state
+  const [ttsStatus, setTtsStatus] = useState("idle"); // "idle" | "loading" | "playing" | "paused" | "ended"
+  const ttsStatusRef = useRef("idle");
   const [isPlayingQuestion, setIsPlayingQuestion] = useState(false);
   const [isWhisperTranscribing, setIsWhisperTranscribing] = useState(false);
   const [ttsBlockedNotice, setTtsBlockedNotice] = useState("");
   const ttsPlaybackIdRef = useRef(0);
-  const ttsPendingStartTimeoutRef = useRef(null);
-  const ttsStartWatchdogRef = useRef(null);
-  const ttsKeepAliveRef = useRef(null);
   const ttsUnlockAudioCtxRef = useRef(null);
-  const ttsUnlockedRef = useRef(false);
   const ttsAudioElRef = useRef(null);
   const ttsAudioUnlockedRef = useRef(false);
   const ttsAudioCacheRef = useRef(new Map());
   const ttsPendingFetchesRef = useRef(new Map());
   const ttsAbortControllerRef = useRef(null);
-  const ttsBackendUnavailableRef = useRef(false);
-  const voicesRef = useRef([]);
+
+  const setTtsPlaybackStatus = useCallback((nextStatus) => {
+    ttsStatusRef.current = nextStatus;
+    setTtsStatus(nextStatus);
+    const playing = nextStatus === "playing";
+    isPlayingQuestionRef.current = playing;
+    setIsPlayingQuestion(playing);
+  }, []);
 
   const prefill = React.useMemo(
     () => parseInterviewPrefillParams(location.search || ""),
@@ -714,8 +730,8 @@ function InterviewRoomInner() {
   const [, setListening] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [interimTranscript, setInterimTranscript] = useState("");
-  const [turnState, setTurnState] = useState("AI_SPEAKING");
-  const turnStateRef = useRef("AI_SPEAKING");
+  const [turnState, setTurnState] = useState("USER_LISTENING");
+  const turnStateRef = useRef("USER_LISTENING");
   const echoFadeTimeoutRef = useRef(null);
 
   const updateTurnState = useCallback((newState) => {
@@ -900,7 +916,10 @@ function InterviewRoomInner() {
   const [queueState, setQueueState] = useState({
     isQueued: false,
     position: null,
+    candidatesAhead: null,
     total: null,
+    waitingStatus: null,
+    admittedConfirmation: false,
     estimatedWaitSeconds: null,
     message: null,
   });
@@ -916,6 +935,7 @@ function InterviewRoomInner() {
     const sendHeartbeat = () => {
       fetch(`${API_URL}/api/interviews/${session.id}/heartbeat`, {
         method: "POST",
+        credentials: "include",
         headers: buildAuthHeaders(),
         keepalive: true,
       }).catch(() => {});
@@ -924,9 +944,14 @@ function InterviewRoomInner() {
     const hbTimer = activeTab === "interview" ? setInterval(sendHeartbeat, 15000) : null;
 
     const handleUnload = () => {
-      if (!isEndingRef.current && navigator.sendBeacon) {
+      if (!isEndingRef.current) {
         try {
-          navigator.sendBeacon(`${API_URL}/api/interviews/${session.id}/leave-queue`);
+          fetch(`${API_URL}/api/interviews/${session.id}/leave-queue`, {
+            method: "POST",
+            credentials: "include",
+            headers: buildAuthHeaders(),
+            keepalive: true,
+          }).catch(() => {});
         } catch (_) {}
       }
     };
@@ -1201,7 +1226,9 @@ function InterviewRoomInner() {
       const sendTranscribe = async (allowBackup = false) => {
         const fd = new FormData();
         fd.append("file", audioBlob, "utterance.webm");
-        fd.append("model", "whisper-large-v3-turbo");
+        if (currentSess?.engine !== "multi_provider") {
+          fd.append("model", "whisper-large-v3-turbo");
+        }
         fd.append("language", "en"); // Explicitly pass English
         if (currentSess?.id) fd.append("sessionId", currentSess.id);
         if (currentSess?.slotId) fd.append("slotId", currentSess.slotId);
@@ -1210,7 +1237,9 @@ function InterviewRoomInner() {
 
         return await fetch(`${API_URL}/api/transcribe`, {
           method: "POST",
+          credentials: "include",
           headers: {
+            ...buildInterviewHeaders(false).headers,
             "X-PrepSpaces-TwoPhase-Fallback": "1",
           },
           body: fd,
@@ -1219,6 +1248,13 @@ function InterviewRoomInner() {
 
       let res = await sendTranscribe(false);
       let data = await res.json().catch(() => ({}));
+
+      // Engine B (multi_provider) safe client audio recovery retry if Cloudflare STT fails transiently
+      if (currentSess?.engine === "multi_provider" && res.status === 503 && data?.recoverable) {
+        await new Promise((r) => setTimeout(r, 250));
+        res = await sendTranscribe(false);
+        data = await res.json().catch(() => ({}));
+      }
 
       // Two-Phase Pre-Fallback Notification: show banner BEFORE executing backup Key 5 / Workers AI
       if (res.status === 202 && data.fallbackPending) {
@@ -1239,7 +1275,9 @@ function InterviewRoomInner() {
       if (res.ok && data.transcript) {
         cleanText = (data.transcript || "").trim();
       } else {
-        console.warn("[VAD/Whisper] Backend transcribe status:", res.status);
+        if (import.meta.env.DEV) {
+          console.warn("[VAD/Whisper] Backend transcribe status:", res.status);
+        }
         transcriptionFailureRef.current = true;
       }
 
@@ -1255,7 +1293,9 @@ function InterviewRoomInner() {
           if (token !== currentQuestionTokenRef.current) return;
           const activeQText = currentQuestionRef.current?.questionText || currentQuestionRef.current?.question || "";
           if (isQuestionEcho(cleanText, activeQText)) {
-            console.log("[VAD/Whisper Guard] Discarded question echo:", cleanText);
+            if (import.meta.env.DEV) {
+              console.log("[VAD/Whisper Guard] Discarded question echo:", cleanText);
+            }
             return;
           }
           setTranscript((prev) => {
@@ -1615,31 +1655,23 @@ function InterviewRoomInner() {
     }
   }, [stopVadLoop]);
 
-  // Load available speech synthesis voices across iOS Safari, Android Chrome & Desktop
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
-    const loadVoices = () => {
-      try {
-        const list = window.speechSynthesis.getVoices();
-        if (list && list.length > 0) {
-          voicesRef.current = list;
-        }
-      } catch {}
-    };
-    loadVoices();
-    window.speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
-    return () => {
-      window.speechSynthesis.removeEventListener?.("voiceschanged", loadVoices);
-    };
-  }, []);
-
-  // Revoke cached neural TTS Blob URLs & tear down persistent Audio element on unmount
+  // Revoke cached Groq TTS Blob URLs & tear down persistent Audio element on unmount
   useEffect(() => {
     const cacheMap = ttsAudioCacheRef.current;
     const pendingMap = ttsPendingFetchesRef.current;
     return () => {
+      ttsPlaybackIdRef.current += 1;
+      if (ttsSafetyTimeoutRef.current) {
+        clearTimeout(ttsSafetyTimeoutRef.current);
+        ttsSafetyTimeoutRef.current = null;
+      }
+      if (echoFadeTimeoutRef.current) {
+        clearTimeout(echoFadeTimeoutRef.current);
+        echoFadeTimeoutRef.current = null;
+      }
       try {
         ttsAbortControllerRef.current?.abort();
+        ttsAbortControllerRef.current = null;
       } catch {}
       if (ttsAudioElRef.current) {
         try {
@@ -1677,70 +1709,53 @@ function InterviewRoomInner() {
     return ttsAudioElRef.current;
   }, []);
 
-  const fetchTtsAudioBlobUrl = useCallback(async (text) => {
-    const key = String(text || "").trim();
-    if (!key || typeof window === "undefined" || ttsBackendUnavailableRef.current) return null;
-    if (ttsAudioCacheRef.current.has(key)) {
-      return ttsAudioCacheRef.current.get(key);
-    }
-    if (ttsPendingFetchesRef.current.has(key)) {
-      return ttsPendingFetchesRef.current.get(key);
-    }
+  const fetchTtsAudioBlobUrl = useCallback(
+    async (text, signal = null) => {
+      const key = normalizeSpeechCacheKey(text);
+      if (!key || typeof window === "undefined") {
+        return { blobUrl: null, errorMessage: "No question text available to read aloud." };
+      }
+      if (ttsAudioCacheRef.current.has(key)) {
+        return { blobUrl: ttsAudioCacheRef.current.get(key), errorMessage: null };
+      }
+      if (ttsPendingFetchesRef.current.has(key)) {
+        return ttsPendingFetchesRef.current.get(key);
+      }
 
-    const reqPromise = (async () => {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-      try {
-        const res = await fetch(`${API_URL}/api/voice/tts`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: key, speaker: "asteria" }),
-          signal: controller.signal,
+      const reqPromise = (async () => {
+        const result = await requestQuestionTtsAudio({
+          apiUrl: API_URL,
+          text: key,
+          headers: buildInterviewHeaders(false).headers,
+          session: activeSessionRef.current,
+          signal,
         });
-        if (res.status === 502 || res.status === 503) {
-          ttsBackendUnavailableRef.current = true;
-          return null;
+
+        if (result.ok && result.blob) {
+          const blobUrl = URL.createObjectURL(result.blob);
+          ttsAudioCacheRef.current.set(key, blobUrl);
+          return { blobUrl, errorMessage: null };
         }
-        if (!res.ok) return null;
-        const ctype = res.headers.get("content-type") || "";
-        if (!ctype.includes("audio")) return null;
-        const buf = await res.arrayBuffer();
-        if (!buf || buf.byteLength < 512) return null;
-        const blobUrl = URL.createObjectURL(new Blob([buf], { type: ctype.split(";")[0] || "audio/mpeg" }));
-        ttsAudioCacheRef.current.set(key, blobUrl);
-        return blobUrl;
-      } catch {
-        return null;
-      } finally {
-        clearTimeout(timeoutId);
+        return {
+          blobUrl: null,
+          status: result.status,
+          errorMessage:
+            result.message || "Unable to generate question audio right now. Tap 'Listen to Question' to retry.",
+        };
+      })().finally(() => {
         ttsPendingFetchesRef.current.delete(key);
-      }
-    })();
+      });
 
-    ttsPendingFetchesRef.current.set(key, reqPromise);
-    return reqPromise;
-  }, []);
-
-  // Pre-fetch 1 question ahead so Start/Next transitions play instantaneously without wasting AI quota
-  useEffect(() => {
-    const qs = activeSessionRef.current?.questions;
-    if (!Array.isArray(qs) || qs.length === 0 || ttsBackendUnavailableRef.current) return;
-    if (activeTab === "preflight") {
-      if (qs[0]?.questionText) fetchTtsAudioBlobUrl(qs[0].questionText).catch(() => {});
-    } else if (activeTab === "interview") {
-      const idx = session?.currentQuestionIndex || 0;
-      const nextItem = qs[idx + 1];
-      if (nextItem?.questionText) {
-        fetchTtsAudioBlobUrl(nextItem.questionText).catch(() => {});
-      }
-    }
-  }, [activeTab, session?.id, session?.currentQuestionIndex, fetchTtsAudioBlobUrl]);
+      ttsPendingFetchesRef.current.set(key, reqPromise);
+      return reqPromise;
+    },
+    [buildInterviewHeaders]
+  );
 
   /**
-   * Synchronously unlocks mobile browser HTMLAudioElement + Web Audio + SpeechSynthesis
+   * Synchronously unlocks mobile browser HTMLAudioElement + Web Audio
    * inside a user tap/click handler BEFORE any async await/fetch boundary.
-   * Essential for iOS Safari & Android Chrome autoplay policies.
+   * Essential for iOS Safari & Android Chrome playback policies.
    */
   const unlockSpeechAndAudio = useCallback(
     (primeSilentAudio = true) => {
@@ -1783,38 +1798,12 @@ function InterviewRoomInner() {
           }
         } catch {}
       }
-
-      // 3. Warm SpeechSynthesis voice list cleanly without queuing broken silent rate=10 utterances
-      if (window.speechSynthesis) {
-        try {
-          if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-          }
-          const loaded = window.speechSynthesis.getVoices() || [];
-          if (loaded.length > 0) {
-            voicesRef.current = loaded;
-          }
-          ttsUnlockedRef.current = true;
-        } catch {}
-      }
     },
     [getOrCreateTtsAudioEl]
   );
 
-  // Question Audio Playback (Neural HTMLAudio Primary + Web Speech Fallback)
+  // Question Audio Playback (Groq Orpheus WAV via unlocked HTMLAudioElement)
   const clearAllTtsTimers = useCallback(() => {
-    if (ttsPendingStartTimeoutRef.current) {
-      clearTimeout(ttsPendingStartTimeoutRef.current);
-      ttsPendingStartTimeoutRef.current = null;
-    }
-    if (ttsStartWatchdogRef.current) {
-      clearTimeout(ttsStartWatchdogRef.current);
-      ttsStartWatchdogRef.current = null;
-    }
-    if (ttsKeepAliveRef.current) {
-      clearInterval(ttsKeepAliveRef.current);
-      ttsKeepAliveRef.current = null;
-    }
     if (ttsSafetyTimeoutRef.current) {
       clearTimeout(ttsSafetyTimeoutRef.current);
       ttsSafetyTimeoutRef.current = null;
@@ -1824,6 +1813,40 @@ function InterviewRoomInner() {
       echoFadeTimeoutRef.current = null;
     }
   }, []);
+
+  const restoreMicOrMuteAfterTts = useCallback(
+    (withEchoDelay = false) => {
+      if (textOnlyModeRef.current) {
+        updateTurnState("USER_LISTENING");
+        return;
+      }
+      if (!micEnabledRef.current) {
+        updateTurnState("MUTED");
+        return;
+      }
+      if (activeTab !== "interview" || isInterviewPaused) {
+        updateTurnState("MUTED");
+        return;
+      }
+
+      const activateListening = () => {
+        setInterimTranscript("");
+        if (micEnabledRef.current && activeTab === "interview" && !isInterviewPaused && !isPlayingQuestionRef.current) {
+          updateTurnState("USER_LISTENING");
+          startListening();
+        } else if (!micEnabledRef.current) {
+          updateTurnState("MUTED");
+        }
+      };
+
+      if (withEchoDelay) {
+        echoFadeTimeoutRef.current = setTimeout(activateListening, 550);
+      } else {
+        activateListening();
+      }
+    },
+    [activeTab, isInterviewPaused, startListening, updateTurnState]
+  );
 
   const stopQuestionAudio = useCallback(
     (resumeListeningIfActive = true) => {
@@ -1841,39 +1864,38 @@ function InterviewRoomInner() {
           ttsAudioElRef.current.onerror = null;
           ttsAudioElRef.current.onplaying = null;
           ttsAudioElRef.current.pause();
+          ttsAudioElRef.current.currentTime = 0;
         } catch {}
       }
 
-      if (typeof window !== "undefined" && window.speechSynthesis) {
-        try {
-          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-            window.speechSynthesis.cancel();
-          }
-        } catch {}
-      }
-      currentUtteranceRef.current = null;
+      setTtsPlaybackStatus("idle");
 
-      if (resumeListeningIfActive && micEnabledRef.current && activeTab === "interview" && !isInterviewPaused) {
-        // 550ms room acoustic decay delay before turning on mic
-        echoFadeTimeoutRef.current = setTimeout(() => {
-          setIsPlayingQuestion(false);
-          isPlayingQuestionRef.current = false;
-          setInterimTranscript("");
-          if (micEnabledRef.current && activeTab === "interview" && !isInterviewPaused) {
-            updateTurnState("USER_LISTENING");
-            startListening();
-          } else {
-            updateTurnState("MUTED");
-          }
-        }, 550);
+      if (resumeListeningIfActive) {
+        restoreMicOrMuteAfterTts(true);
       } else {
-        setIsPlayingQuestion(false);
-        isPlayingQuestionRef.current = false;
-        updateTurnState(micEnabledRef.current ? "USER_LISTENING" : "MUTED");
+        updateTurnState(textOnlyModeRef.current || micEnabledRef.current ? "USER_LISTENING" : "MUTED");
       }
     },
-    [activeTab, clearAllTtsTimers, isInterviewPaused, startListening, updateTurnState]
+    [clearAllTtsTimers, restoreMicOrMuteAfterTts, setTtsPlaybackStatus, updateTurnState]
   );
+
+  const pauseQuestionAudio = useCallback(() => {
+    if (ttsStatusRef.current !== "playing") return;
+    ttsPlaybackIdRef.current += 1;
+    clearAllTtsTimers();
+
+    if (ttsAudioElRef.current) {
+      try {
+        ttsAudioElRef.current.onended = null;
+        ttsAudioElRef.current.onerror = null;
+        ttsAudioElRef.current.onplaying = null;
+        ttsAudioElRef.current.pause();
+      } catch {}
+    }
+
+    setTtsPlaybackStatus("paused");
+    restoreMicOrMuteAfterTts(false);
+  }, [clearAllTtsTimers, restoreMicOrMuteAfterTts, setTtsPlaybackStatus]);
 
   const toggleMic = useCallback(() => {
     setMicEnabled((prev) => {
@@ -1906,344 +1928,196 @@ function InterviewRoomInner() {
     });
   }, [startListening, stopListening, trackTextModeSelected, updateTurnState]);
 
-  const playQuestionAudio = useCallback(
-    async (textToPlay = null) => {
-      const isManualTap = textToPlay === null || typeof textToPlay !== "string";
-      const rawText =
-        typeof textToPlay === "string"
-          ? textToPlay
-          : currentQuestionRef.current?.questionText || currentQuestion?.questionText;
-      const text = String(rawText || "").trim();
-      if (!text) return;
+  const playQuestionAudio = useCallback(async () => {
+    const currentStatus = ttsStatusRef.current;
 
-      // Toggle off cleanly if user tapped the Stop Audio button while speaking
-      if (isPlayingQuestionRef.current && isManualTap) {
-        stopQuestionAudio(true);
-        return;
-      }
+    // 1. Prevent duplicate network requests while loading
+    if (currentStatus === "loading") {
+      return;
+    }
 
-      const cachedAudioUrl = ttsAudioCacheRef.current.get(text) || null;
-      if (isManualTap) {
-        // If cached audio exists, avoid playing SILENT_WAV immediately before real audio (prevents AbortError)
-        unlockSpeechAndAudio(!cachedAudioUrl);
+    // 2. Pause active playback cleanly (preserving currentTime for resume)
+    if (currentStatus === "playing") {
+      pauseQuestionAudio();
+      return;
+    }
+
+    const text = extractQuestionSpeechText(currentQuestionRef.current || currentQuestion);
+    if (!text) return;
+
+    const audioEl = getOrCreateTtsAudioEl();
+    if (!audioEl) {
+      setTtsBlockedNotice("Audio playback is not supported in this browser.");
+      return;
+    }
+
+    const cacheKey = normalizeSpeechCacheKey(text);
+    const cachedAudioUrl = ttsAudioCacheRef.current.get(cacheKey) || null;
+
+    const attachPlaybackHandlers = (playbackId, isResuming = false) => {
+      let endedOrHandled = false;
+
+      audioEl.onplaying = () => {
+        if (playbackId !== ttsPlaybackIdRef.current) return;
+        ttsAudioUnlockedRef.current = true;
         setTtsBlockedNotice("");
-      }
+        setTtsPlaybackStatus("playing");
+        updateTurnState("AI_SPEAKING");
+        if (streamRef.current) {
+          streamRef.current.getAudioTracks().forEach((track) => {
+            track.enabled = false;
+          });
+        }
+        stopListening(false);
+        setInterimTranscript("");
+      };
 
-      // 1. Invalidate any prior playback & cancel pending audio/speech
-      const wasSpeechActive = Boolean(
-        typeof window !== "undefined" &&
-          (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
-      );
+      audioEl.onended = () => {
+        if (endedOrHandled || playbackId !== ttsPlaybackIdRef.current) return;
+        endedOrHandled = true;
+        clearAllTtsTimers();
+        setTtsPlaybackStatus("ended");
+        restoreMicOrMuteAfterTts(true);
+      };
+
+      audioEl.onerror = () => {
+        if (endedOrHandled || playbackId !== ttsPlaybackIdRef.current) return;
+        endedOrHandled = true;
+        clearAllTtsTimers();
+        setTtsPlaybackStatus("idle");
+        setTtsBlockedNotice("Unable to play question audio on this device. Tap 'Listen to Question' to retry.");
+        restoreMicOrMuteAfterTts(false);
+      };
+
+      const wordCount = text.split(/\s+/).filter(Boolean).length;
+      const safetyLimitMs = Math.max(10000, Math.min(45000, wordCount * 500 + 8000));
+      ttsSafetyTimeoutRef.current = setTimeout(() => {
+        if (!endedOrHandled && playbackId === ttsPlaybackIdRef.current) {
+          endedOrHandled = true;
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          } catch {}
+          setTtsPlaybackStatus("ended");
+          restoreMicOrMuteAfterTts(true);
+        }
+      }, safetyLimitMs);
+
+      if (isResuming) {
+        updateTurnState("AI_SPEAKING");
+        if (streamRef.current) {
+          streamRef.current.getAudioTracks().forEach((track) => {
+            track.enabled = false;
+          });
+        }
+        stopListening(false);
+        setInterimTranscript("");
+      }
+    };
+
+    // 3. Resume paused audio from where it left off
+    if (currentStatus === "paused" && audioEl.src && audioEl.src !== SILENT_WAV_DATA_URI) {
+      unlockSpeechAndAudio(false);
+      setTtsBlockedNotice("");
       ttsPlaybackIdRef.current += 1;
       const playbackId = ttsPlaybackIdRef.current;
       clearAllTtsTimers();
+      attachPlaybackHandlers(playbackId, true);
+
       try {
-        ttsAbortControllerRef.current?.abort();
-      } catch {}
-      ttsAbortControllerRef.current = new AbortController();
-      const abortSignal = ttsAbortControllerRef.current.signal;
-
-      if (ttsAudioElRef.current) {
-        try {
-          ttsAudioElRef.current.onended = null;
-          ttsAudioElRef.current.onerror = null;
-          ttsAudioElRef.current.onplaying = null;
-          ttsAudioElRef.current.pause();
-        } catch {}
-      }
-      currentUtteranceRef.current = null;
-      if (wasSpeechActive && typeof window !== "undefined" && window.speechSynthesis) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-      }
-
-      // 2. Strict Turn-Taking: Mute/pause mic and set interview state to AI_SPEAKING before audio starts
-      updateTurnState("AI_SPEAKING");
-      setIsPlayingQuestion(true);
-      isPlayingQuestionRef.current = true;
-
-      if (streamRef.current) {
-        streamRef.current.getAudioTracks().forEach((track) => {
-          track.enabled = false;
-        });
-      }
-
-      stopListening(false);
-      setInterimTranscript("");
-
-      const finishToListening = (blockedReason = null) => {
+        setTtsPlaybackStatus("playing");
+        await audioEl.play();
+        ttsAudioUnlockedRef.current = true;
+        return;
+      } catch (resumeErr) {
         if (playbackId !== ttsPlaybackIdRef.current) return;
         clearAllTtsTimers();
-        currentUtteranceRef.current = null;
-
-        if (blockedReason) {
-          setTtsBlockedNotice(blockedReason);
-          setIsPlayingQuestion(false);
-          isPlayingQuestionRef.current = false;
-          setInterimTranscript("");
-          if (micEnabledRef.current && activeTab === "interview" && !isInterviewPaused) {
-            updateTurnState("USER_LISTENING");
-            startListening();
-          } else {
-            updateTurnState("MUTED");
-          }
-          return;
-        }
-
-        // Wait until both HTMLAudio and SpeechSynthesis have stopped, then wait 550ms for room echo decay
-        const pollAudioDone = () => {
-          if (playbackId !== ttsPlaybackIdRef.current) return;
-          const htmlPlaying = Boolean(ttsAudioElRef.current && !ttsAudioElRef.current.paused && !ttsAudioElRef.current.ended);
-          const synthPlaying = Boolean(typeof window !== "undefined" && window.speechSynthesis?.speaking);
-          if (htmlPlaying || synthPlaying) {
-            echoFadeTimeoutRef.current = setTimeout(pollAudioDone, 80);
-            return;
-          }
-
-          echoFadeTimeoutRef.current = setTimeout(() => {
-            if (playbackId !== ttsPlaybackIdRef.current) return;
-            setIsPlayingQuestion(false);
-            isPlayingQuestionRef.current = false;
-            setInterimTranscript("");
-            if (micEnabledRef.current && activeTab === "interview" && !isInterviewPaused) {
-              updateTurnState("USER_LISTENING");
-              startListening();
-            } else {
-              updateTurnState("MUTED");
-            }
-          }, 550);
-        };
-
-        pollAudioDone();
-      };
-
-      const startWebSpeechFallback = () => {
-        if (playbackId !== ttsPlaybackIdRef.current) return;
-        if (typeof window === "undefined" || !window.speechSynthesis) {
-          finishToListening("Voice playback is unavailable on this browser. Please read the question text above.");
-          return;
-        }
-
-        const runSpeech = () => {
-          if (playbackId !== ttsPlaybackIdRef.current) return;
-
-          const utterance = new SpeechSynthesisUtterance(text);
-          currentUtteranceRef.current = utterance;
-          utterance.rate = 1.0;
-          utterance.pitch = 1.0;
-          utterance.volume = 1.0;
-          utterance.lang = "en-US";
-
-          // On desktop pick a high-clarity voice; on mobile keep default/local OS voice so remote voices don't go silent
-          try {
-            const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
-            const availableVoices =
-              voicesRef.current.length > 0 ? voicesRef.current : window.speechSynthesis.getVoices() || [];
-            if (availableVoices.length > 0) {
-              voicesRef.current = availableVoices;
-              const preferred = isMobileUa
-                ? availableVoices.find((v) => v.default && v.lang.startsWith("en")) ||
-                  availableVoices.find((v) => v.localService && v.lang.startsWith("en"))
-                : availableVoices.find(
-                    (v) =>
-                      (v.name.includes("Natural") ||
-                        v.name.includes("Google") ||
-                        v.name.includes("Samantha") ||
-                        v.name.includes("Daniel") ||
-                        v.name.includes("Karen")) &&
-                      v.lang.startsWith("en")
-                  ) ||
-                  availableVoices.find((v) => v.localService && v.lang.startsWith("en")) ||
-                  availableVoices.find((v) => v.lang.startsWith("en"));
-              if (preferred) {
-                utterance.voice = preferred;
-              }
-            }
-          } catch {}
-
-          let didStart = false;
-          let cleaned = false;
-
-          const cleanupSpeech = (blockedReason = null) => {
-            if (cleaned || playbackId !== ttsPlaybackIdRef.current) return;
-            cleaned = true;
-            finishToListening(blockedReason);
-          };
-
-          utterance.onstart = () => {
-            if (playbackId !== ttsPlaybackIdRef.current) return;
-            didStart = true;
-            ttsUnlockedRef.current = true;
-            setTtsBlockedNotice("");
-            if (ttsStartWatchdogRef.current) {
-              clearTimeout(ttsStartWatchdogRef.current);
-              ttsStartWatchdogRef.current = null;
-            }
-            setIsPlayingQuestion(true);
-            isPlayingQuestionRef.current = true;
-            updateTurnState("AI_SPEAKING");
-            if (streamRef.current) {
-              streamRef.current.getAudioTracks().forEach((track) => {
-                track.enabled = false;
-              });
-            }
-            stopListening(false);
-            setInterimTranscript("");
-          };
-
-          utterance.onend = () => cleanupSpeech(null);
-
-          utterance.onerror = (e) => {
-            const errCode = e?.error || "";
-            if (errCode === "canceled" || errCode === "interrupted") {
-              cleanupSpeech(null);
-              return;
-            }
-            console.warn("[TTS] WebSpeech error:", errCode, e);
-            if (errCode === "not-allowed" || errCode === "audio-busy" || errCode === "synthesis-failed") {
-              cleanupSpeech("Tap 'Listen to Question' above to hear the question aloud.");
-            } else {
-              cleanupSpeech(null);
-            }
-          };
-
-          ttsStartWatchdogRef.current = setTimeout(() => {
-            if (playbackId !== ttsPlaybackIdRef.current || didStart) return;
-            const stillActive = Boolean(
-              typeof window !== "undefined" &&
-                (window.speechSynthesis?.speaking || window.speechSynthesis?.pending)
-            );
-            if (!stillActive) {
-              console.warn("[TTS Watchdog] Speech did not start - releasing mic lock");
-              cleanupSpeech("Tap 'Listen to Question' above to hear the question aloud.");
-            }
-          }, 1400);
-
-          ttsKeepAliveRef.current = setInterval(() => {
-            if (playbackId !== ttsPlaybackIdRef.current) return;
-            try {
-              if (window.speechSynthesis?.paused && !isInterviewPaused && !document.hidden) {
-                window.speechSynthesis.resume();
-              }
-            } catch {}
-          }, 3500);
-
-          const wordCount = text.split(/\s+/).filter(Boolean).length;
-          const safetyLimitMs = Math.max(5000, Math.min(26000, wordCount * 350 + 4000));
-          ttsSafetyTimeoutRef.current = setTimeout(() => {
-            console.warn("[TTS Watchdog] Safety limit reached - releasing audio lock");
-            cleanupSpeech(null);
-          }, safetyLimitMs);
-
-          try {
-            if (window.speechSynthesis.paused) {
-              window.speechSynthesis.resume();
-            }
-            window.speechSynthesis.speak(utterance);
-          } catch (err) {
-            console.warn("[TTS] speak() exception:", err);
-            cleanupSpeech("Tap 'Listen to Question' above to hear the question aloud.");
-          }
-        };
-
-        if (wasSpeechActive) {
-          ttsPendingStartTimeoutRef.current = setTimeout(runSpeech, 80);
-        } else {
-          runSpeech();
-        }
-      };
-
-      // 3. Primary Path: Play neural MP3 via unlocked HTMLAudioElement (skip fetch cleanly if backend TTS unavailable)
-      const audioEl = getOrCreateTtsAudioEl();
-      if (audioEl && (cachedAudioUrl || !ttsBackendUnavailableRef.current)) {
-        const audioUrl =
-          cachedAudioUrl ||
-          (await Promise.race([
-            fetchTtsAudioBlobUrl(text),
-            new Promise((resolve) => {
-              const t = setTimeout(() => resolve(null), 4800);
-              abortSignal?.addEventListener("abort", () => {
-                clearTimeout(t);
-                resolve(null);
-              }, { once: true });
-            }),
-          ]));
-        if (playbackId !== ttsPlaybackIdRef.current) return;
-
-        if (audioUrl) {
-          try {
-            let endedOrHandled = false;
-            audioEl.volume = 1.0;
-            audioEl.playbackRate = 1.0;
-            audioEl.src = audioUrl;
-
-            audioEl.onplaying = () => {
-              if (playbackId !== ttsPlaybackIdRef.current) return;
-              ttsAudioUnlockedRef.current = true;
-              setTtsBlockedNotice("");
-              setIsPlayingQuestion(true);
-              isPlayingQuestionRef.current = true;
-              updateTurnState("AI_SPEAKING");
-              stopListening(false);
-            };
-
-            audioEl.onended = () => {
-              if (endedOrHandled || playbackId !== ttsPlaybackIdRef.current) return;
-              endedOrHandled = true;
-              finishToListening(null);
-            };
-
-            audioEl.onerror = () => {
-              if (endedOrHandled || playbackId !== ttsPlaybackIdRef.current) return;
-              endedOrHandled = true;
-              console.warn("[TTS] HTMLAudio playback failed, falling back to Web Speech");
-              startWebSpeechFallback();
-            };
-
-            const wordCount = text.split(/\s+/).filter(Boolean).length;
-            const safetyLimitMs = Math.max(6000, Math.min(30000, wordCount * 420 + 5000));
-            ttsSafetyTimeoutRef.current = setTimeout(() => {
-              if (!endedOrHandled && playbackId === ttsPlaybackIdRef.current) {
-                endedOrHandled = true;
-                try {
-                  audioEl.pause();
-                } catch {}
-                finishToListening(null);
-              }
-            }, safetyLimitMs);
-
-            await audioEl.play();
-            ttsAudioUnlockedRef.current = true;
-            return;
-          } catch (playErr) {
-            console.warn("[TTS] HTMLAudio play() blocked/failed:", playErr?.name || playErr?.message);
-            if (playErr?.name === "NotAllowedError") {
-              // If user has not interacted yet, Web Speech will also likely need tap; try fallback cleanly
-              startWebSpeechFallback();
-              return;
-            }
-          }
-        }
+        setTtsPlaybackStatus("paused");
+        setTtsBlockedNotice("Tap 'Resume Audio' to continue playing the question.");
+        restoreMicOrMuteAfterTts(false);
+        return;
       }
+    }
 
-      // 4. Fallback Path: Web Speech API
-      startWebSpeechFallback();
-    },
-    [
-      currentQuestion?.questionText,
-      clearAllTtsTimers,
-      fetchTtsAudioBlobUrl,
-      getOrCreateTtsAudioEl,
-      stopQuestionAudio,
-      startListening,
-      stopListening,
-      unlockSpeechAndAudio,
-      activeTab,
-      isInterviewPaused,
-      updateTurnState,
-    ]
-  );
+    // 4. Generate (or retrieve cached) Groq TTS WAV audio and play from start
+    unlockSpeechAndAudio(!cachedAudioUrl);
+    setTtsBlockedNotice("");
+
+    ttsPlaybackIdRef.current += 1;
+    const playbackId = ttsPlaybackIdRef.current;
+    clearAllTtsTimers();
+
+    try {
+      ttsAbortControllerRef.current?.abort();
+    } catch {}
+    const abortController = new AbortController();
+    ttsAbortControllerRef.current = abortController;
+
+    let audioUrl = cachedAudioUrl;
+    if (!audioUrl) {
+      setTtsPlaybackStatus("loading");
+      const result = await fetchTtsAudioBlobUrl(text, abortController.signal);
+      if (playbackId !== ttsPlaybackIdRef.current) return;
+
+      if (!result?.blobUrl) {
+        setTtsPlaybackStatus("idle");
+        setTtsBlockedNotice(
+          result?.errorMessage || "Unable to generate question audio right now. Tap 'Listen to Question' to retry."
+        );
+        return;
+      }
+      audioUrl = result.blobUrl;
+    }
+
+    if (playbackId !== ttsPlaybackIdRef.current) return;
+
+    // Pause mic & STT before playing to avoid speaker-to-mic acoustic feedback
+    updateTurnState("AI_SPEAKING");
+    if (streamRef.current) {
+      streamRef.current.getAudioTracks().forEach((track) => {
+        track.enabled = false;
+      });
+    }
+    stopListening(false);
+    setInterimTranscript("");
+
+    try {
+      audioEl.pause();
+    } catch {}
+
+    audioEl.volume = 1.0;
+    audioEl.playbackRate = 1.0;
+    audioEl.src = audioUrl;
+    try {
+      audioEl.currentTime = 0;
+    } catch {}
+
+    attachPlaybackHandlers(playbackId, false);
+
+    try {
+      setTtsPlaybackStatus("playing");
+      await audioEl.play();
+      ttsAudioUnlockedRef.current = true;
+    } catch (playErr) {
+      if (playbackId !== ttsPlaybackIdRef.current) return;
+      clearAllTtsTimers();
+      setTtsPlaybackStatus("idle");
+      console.warn("[TTS] HTMLAudio play() blocked/failed:", playErr?.name || playErr?.message);
+      setTtsBlockedNotice("Tap 'Listen to Question' to play the question audio.");
+      restoreMicOrMuteAfterTts(false);
+    }
+  }, [
+    currentQuestion,
+    clearAllTtsTimers,
+    fetchTtsAudioBlobUrl,
+    getOrCreateTtsAudioEl,
+    pauseQuestionAudio,
+    restoreMicOrMuteAfterTts,
+    setTtsPlaybackStatus,
+    stopListening,
+    unlockSpeechAndAudio,
+    updateTurnState,
+  ]);
 
   playQuestionAudioRef.current = playQuestionAudio;
   stopQuestionAudioRef.current = stopQuestionAudio;
@@ -2253,9 +2127,9 @@ function InterviewRoomInner() {
     const handleVisibility = () => {
       if (activeTab !== "interview") return;
       if (document.hidden) {
-        if (isPlayingQuestionRef.current || turnStateRef.current === "AI_SPEAKING") {
+        if (ttsStatusRef.current === "playing" || ttsStatusRef.current === "loading") {
           stopQuestionAudioRef.current?.(false);
-          setTtsBlockedNotice("Question audio paused while tab was inactive. Tap 'Listen to Question' to replay.");
+          setTtsBlockedNotice("Question audio stopped while tab was inactive. Tap 'Listen to Question' to play again.");
         }
       } else if (
         !isPlayingQuestionRef.current &&
@@ -2271,38 +2145,11 @@ function InterviewRoomInner() {
     return () => document.removeEventListener("visibilitychange", handleVisibility);
   }, [activeTab, isInterviewPaused, startListening, updateTurnState]);
 
-  // Auto-Play Question Audio ("Listen to Question") on Question Load (Silent in Text-Only Mode)
+  // Stop previous question audio when moving to another question, pausing, or leaving interview (no autoplay)
   useEffect(() => {
-    if (activeTab !== "interview" || !currentQuestion?.id || isInterviewPaused) {
-      stopQuestionAudioRef.current?.(false);
-      return;
-    }
-
-    if (textOnlyMode) {
-      stopQuestionAudioRef.current?.(false);
-      updateTurnState("USER_LISTENING");
-      return;
-    }
-
-    if (lastSpokenQuestionIdRef.current === currentQuestion.id) {
-      return;
-    }
-    lastSpokenQuestionIdRef.current = currentQuestion.id;
+    stopQuestionAudioRef.current?.(false);
     setTtsBlockedNotice("");
-
-    // Hard-mute mic and STT immediately so zero speaker noise can be captured
-    stopListening(false);
-    updateTurnState("AI_SPEAKING");
-
-    // 60ms delay ensures state has settled while preserving user-gesture window
-    const timer = setTimeout(() => {
-      playQuestionAudioRef.current?.(currentQuestion.questionText);
-    }, 60);
-
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [currentQuestion?.id, currentQuestion?.questionText, activeTab, isInterviewPaused, textOnlyMode, stopListening, updateTurnState]);
+  }, [currentQuestion?.id, currentQuestion?.questionText, activeTab, isInterviewPaused]);
 
   // Guarantee Live Spoken Response is completely reset whenever current question changes
   useEffect(() => {
@@ -2362,7 +2209,9 @@ function InterviewRoomInner() {
       // Echo blocker: discard any interim transcript that echoes the question
       if (interim) {
         if (isQuestionEcho(interim, activeQText)) {
-          console.log("[STT Guard] Blocked question echo in interim transcript:", interim);
+          if (import.meta.env.DEV) {
+            console.log("[STT Guard] Blocked question echo in interim transcript:", interim);
+          }
           setInterimTranscript("");
           return;
         }
@@ -2376,7 +2225,9 @@ function InterviewRoomInner() {
         if (cleaned) {
           // Echo blocker: discard any final transcript that echoes the question
           if (isQuestionEcho(cleaned, activeQText)) {
-            console.log("[STT Guard] Blocked question echo in final transcript:", cleaned);
+            if (import.meta.env.DEV) {
+              console.log("[STT Guard] Blocked question echo in final transcript:", cleaned);
+            }
             return;
           }
 
@@ -2490,7 +2341,7 @@ function InterviewRoomInner() {
       let fetchedPastList = [];
 
       try {
-        const listRes = await fetch(`${API_URL}/api/interviews/reports`, { headers });
+        const listRes = await fetch(`${API_URL}/api/interviews/reports`, { credentials: "include", headers });
         if (listRes.ok) {
           const listData = await listRes.json().catch(() => ({}));
           if (Array.isArray(listData.reports)) {
@@ -2517,6 +2368,7 @@ function InterviewRoomInner() {
       if (lookupId && !String(lookupId).startsWith("local_")) {
         try {
           const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(lookupId)}/report`, {
+            credentials: "include",
             headers,
           });
           if (res.ok) {
@@ -2576,7 +2428,7 @@ function InterviewRoomInner() {
   ) => {
     const hasExplicitOverride =
       courseOverride !== null || moduleOverride !== null || levelOverride !== null || extraMeta !== null;
-    const curAuthToken = authRef.current?.token || getStoredToken() || localStorage.getItem("prepspaces_token") || "";
+    const curAuthToken = authRef.current?.token || getStoredToken() || "";
     const autoSig = `${location.pathname}${location.search}|auth:${Boolean(curAuthToken)}`;
 
     if (!hasExplicitOverride && initLockRef.current.key === autoSig) {
@@ -2607,7 +2459,7 @@ function InterviewRoomInner() {
           finalReportRef.current?.interview_id &&
           (!liveUrlId || finalReportRef.current.interview_id === liveUrlId)
         ) {
-          fetch(`${API_URL}/api/interviews/reports`, { headers: buildAuthHeaders() })
+          fetch(`${API_URL}/api/interviews/reports`, { credentials: "include", headers: buildAuthHeaders() })
             .then((r) => (r.ok ? r.json() : null))
             .then((d) => {
               if (Array.isArray(d?.reports)) setPastReports(d.reports);
@@ -2660,12 +2512,18 @@ function InterviewRoomInner() {
           if (!String(pendingGuest.sessionId).startsWith("local_")) {
             let mergedSession = pendingGuest.merged ? pendingGuest.session : null;
             if (!mergedSession) {
+              const mergeGuestToken = pendingGuest.guestToken || getGuestSessionToken(pendingGuest.sessionId);
               const mergeRes = await fetch(`${API_URL}/api/interviews/merge-guest`, {
                 method: "POST",
-                headers,
+                credentials: "include",
+                headers: {
+                  ...headers,
+                  ...(mergeGuestToken ? { "x-guest-session-token": mergeGuestToken } : {}),
+                },
                 body: JSON.stringify({
                   sessionId: pendingGuest.sessionId,
                   guestId: pendingGuest.guestId || guestUid,
+                  guestToken: mergeGuestToken || undefined,
                   clientAnswers: pendingGuest.answers || [],
                   targetMaxQuestions:
                     pendingGuest.targetMaxQuestions ||
@@ -2726,6 +2584,7 @@ function InterviewRoomInner() {
         try {
           const res = await fetch(`${API_URL}/api/interviews/${cachedId}`, {
             method: "GET",
+            credentials: "include",
             headers,
           });
           if (res.ok) {
@@ -2779,6 +2638,7 @@ function InterviewRoomInner() {
         try {
           const res = await fetch(`${API_URL}/api/interviews`, {
             method: "POST",
+            credentials: "include",
             headers,
             body: JSON.stringify({
               role: resolvedRoleString,
@@ -2816,6 +2676,9 @@ function InterviewRoomInner() {
           if (res.ok) {
             const data = await res.json();
             if (data.session) {
+              if (data.guestToken && data.session?.id) {
+                saveGuestSessionToken(data.session.id, data.guestToken);
+              }
               activeSession = normalizeClientSessionWithBlueprint(data.session, activeExperience);
             }
           }
@@ -2936,8 +2799,13 @@ function InterviewRoomInner() {
           q?.questionExpiresAt || activeSession.questionExpiresAt
         );
         setActiveTab("interview");
-        updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
-        stopListening(false);
+        if (!textOnlyModeRef.current && micEnabledRef.current) {
+          updateTurnState("USER_LISTENING");
+          startListening();
+        } else {
+          updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "MUTED");
+          stopListening(false);
+        }
       } else if (activeSession.status === "COMPLETED" && activeSession.report) {
         setFinalReport(activeSession.report);
         setActiveTab("report");
@@ -3167,7 +3035,6 @@ function InterviewRoomInner() {
 
         // 1. Clean Media & State Teardown Before Redirect
         stopQuestionAudio(false);
-        lastSpokenQuestionIdRef.current = null;
         stopListening(true);
         await exitFullscreen();
 
@@ -3263,6 +3130,7 @@ function InterviewRoomInner() {
           if (preGeneratedReport && currentSessionId && !currentSessionId.startsWith("local_")) {
             fetch(`${API_URL}/api/interviews/${currentSessionId}/leave-queue`, {
               method: "POST",
+              credentials: "include",
               headers: buildInterviewHeaders(true).headers,
             }).catch(() => {});
             const reportKey = preGeneratedReport.interview_id || currentSessionId;
@@ -3282,6 +3150,7 @@ function InterviewRoomInner() {
             try {
               const res = await fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
                 method: "POST",
+                credentials: "include",
                 headers: buildInterviewHeaders(true).headers,
                 body: JSON.stringify({ reason, answers: accumulatedAnswers }),
               });
@@ -3332,6 +3201,7 @@ function InterviewRoomInner() {
         if (currentSessionId && !currentSessionId.startsWith("local_")) {
           fetch(`${API_URL}/api/interviews/${currentSessionId}/end`, {
             method: "POST",
+            credentials: "include",
             headers: buildInterviewHeaders(true).headers,
             body: JSON.stringify({ reason: "USER_ENDED" }),
           }).catch((e) => console.warn("End interview notification error:", e));
@@ -3604,13 +3474,12 @@ function InterviewRoomInner() {
         stopQuestionAudio(false);
       } else {
         setTextOnlyMode(false);
-        // Activate microphone intent cleanly while keeping audio tracks muted during AI Q1 speech
         setMicEnabled(true);
         micEnabledRef.current = true;
-        desiredListeningRef.current = false;
+        desiredListeningRef.current = true;
         if (streamRef.current) {
           streamRef.current.getAudioTracks().forEach((track) => {
-            track.enabled = false;
+            track.enabled = true;
           });
         }
       }
@@ -3638,10 +3507,14 @@ function InterviewRoomInner() {
         });
       }
 
-      updateTurnState(useTextMode ? "USER_LISTENING" : "AI_SPEAKING");
-      stopListening(false);
+      updateTurnState("USER_LISTENING");
+      if (useTextMode) {
+        stopListening(false);
+      } else {
+        startListening();
+      }
     },
-    [session, enterFullscreen, updateTurnState, stopListening, stopQuestionAudio]
+    [session, enterFullscreen, updateTurnState, startListening, stopListening, stopQuestionAudio]
   );
 
   const handleLeaveQueue = useCallback(async () => {
@@ -3655,6 +3528,7 @@ function InterviewRoomInner() {
       try {
         await fetch(`${API_URL}/api/interviews/${session.id}/leave-queue`, {
           method: "POST",
+          credentials: "include",
           headers: buildInterviewHeaders(false).headers,
         });
       } catch (_) {}
@@ -3693,6 +3567,7 @@ function InterviewRoomInner() {
     try {
       const res = await fetch(`${API_URL}/api/interviews/${session.id}/start`, {
         method: "POST",
+        credentials: "include",
         headers: buildInterviewHeaders(false).headers,
       });
 
@@ -3711,7 +3586,10 @@ function InterviewRoomInner() {
         setQueueState({
           isQueued: true,
           position: data.queuePosition,
+          candidatesAhead: data.candidatesAhead ?? Math.max(0, (data.queuePosition || 1) - 1),
           total: data.queueTotal,
+          waitingStatus: data.waitingStatus || "WAITING",
+          admittedConfirmation: false,
           estimatedWaitSeconds: data.estimatedWaitSeconds || data.queuePosition * 45,
           message: data.message,
         });
@@ -3721,6 +3599,7 @@ function InterviewRoomInner() {
         queuePollTimerRef.current = setInterval(async () => {
           try {
             const pollRes = await fetch(`${API_URL}/api/interviews/${session.id}/queue-status`, {
+              credentials: "include",
               headers: buildAuthHeaders(),
             });
             if (!pollRes.ok) return;
@@ -3731,19 +3610,42 @@ function InterviewRoomInner() {
                 clearInterval(queuePollTimerRef.current);
                 queuePollTimerRef.current = null;
               }
-              setQueueState({ isQueued: false, position: null, total: null, estimatedWaitSeconds: null, message: null });
-              proceedToActiveInterview(
-                pollData.session,
-                pollData.currentQuestion,
-                pollData.slotId,
-                pollData.assignedKeyIndex,
-                { mode }
-              );
+              setQueueState((prev) => ({
+                ...prev,
+                waitingStatus: "ADMITTED",
+                admittedConfirmation: true,
+                candidatesAhead: 0,
+                message: "Slot confirmed! Starting your interview now...",
+              }));
+              const admittedSession = pollData.session
+                ? { ...pollData.session, engine: pollData.engine || pollData.session.engine || "groq_legacy" }
+                : pollData.session;
+              setTimeout(() => {
+                setQueueState({
+                  isQueued: false,
+                  position: null,
+                  candidatesAhead: null,
+                  total: null,
+                  waitingStatus: null,
+                  admittedConfirmation: false,
+                  estimatedWaitSeconds: null,
+                  message: null,
+                });
+                proceedToActiveInterview(
+                  admittedSession,
+                  pollData.currentQuestion,
+                  pollData.slotId,
+                  pollData.assignedKeyIndex,
+                  { mode }
+                );
+              }, 300);
             } else if (pollData.status === "QUEUED") {
               setQueueState((prev) => ({
                 ...prev,
                 position: pollData.queuePosition,
+                candidatesAhead: pollData.candidatesAhead ?? Math.max(0, (pollData.queuePosition || 1) - 1),
                 total: pollData.queueTotal,
+                waitingStatus: pollData.waitingStatus || "WAITING",
                 estimatedWaitSeconds: pollData.estimatedWaitSeconds || pollData.queuePosition * 45,
               }));
             }
@@ -3756,7 +3658,10 @@ function InterviewRoomInner() {
       }
 
       if (res.ok && (data.status === "ADMITTED" || data.session)) {
-        proceedToActiveInterview(data.session, data.currentQuestion, data.slotId, data.assignedKeyIndex, { mode });
+        const admittedSession = data.session
+          ? { ...data.session, engine: data.engine || data.session.engine || "groq_legacy" }
+          : data.session;
+        proceedToActiveInterview(admittedSession, data.currentQuestion, data.slotId, data.assignedKeyIndex, { mode });
         return;
       }
 
@@ -3792,6 +3697,7 @@ function InterviewRoomInner() {
       try {
         const res = await fetch(`${API_URL}/api/interviews/${session.id}/extend`, {
           method: "POST",
+          credentials: "include",
           headers: buildInterviewHeaders(true).headers,
           body: JSON.stringify({ extraQuestions: remainingExt, addQuestions: remainingExt }),
         });
@@ -3839,13 +3745,15 @@ function InterviewRoomInner() {
       answers: answersRef.current,
     });
     setCurrentQuestion(nextQ);
-    lastSpokenQuestionIdRef.current = null;
     setActiveTab("interview");
     if (!textOnlyModeRef.current) {
       enterFullscreen().catch(() => {});
-      updateTurnState("AI_SPEAKING");
-    } else {
+    }
+    if (!textOnlyModeRef.current && micEnabledRef.current) {
       updateTurnState("USER_LISTENING");
+      startListening();
+    } else {
+      updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "MUTED");
     }
   };
 
@@ -3879,9 +3787,14 @@ function InterviewRoomInner() {
     );
     setCurrentQuestion(nextQ);
     setActiveTab("interview");
-    updateTurnState("AI_SPEAKING");
-    stopListening(false);
-  }, [session, enterFullscreen, updateTurnState, stopListening, unlockSpeechAndAudio, initQuestionDeadline]);
+    if (!textOnlyModeRef.current && micEnabledRef.current) {
+      updateTurnState("USER_LISTENING");
+      startListening();
+    } else {
+      updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "MUTED");
+      stopListening(false);
+    }
+  }, [session, enterFullscreen, updateTurnState, startListening, stopListening, unlockSpeechAndAudio, initQuestionDeadline]);
 
   const handleSubmitAnswer = async ({ timedOutAuto = false } = {}) => {
     if (!session || !currentQuestion || isEndingRef.current || isSubmittingAnswer) return;
@@ -4017,6 +3930,8 @@ function InterviewRoomInner() {
       isRecognizingRef.current = false;
     }
 
+    stopQuestionAudio(false);
+
     // Clear input fields immediately
     setTranscript("");
     setInterimTranscript("");
@@ -4092,6 +4007,7 @@ function InterviewRoomInner() {
 
         const res1 = await fetch(`${API_URL}/api/interviews/${session.id}/answers`, {
           method: "POST",
+          credentials: "include",
           headers: reqHeaders,
           body: JSON.stringify(baseBody),
         });
@@ -4116,6 +4032,7 @@ function InterviewRoomInner() {
 
           const res2 = await fetch(`${API_URL}/api/interviews/${session.id}/answers`, {
             method: "POST",
+            credentials: "include",
             headers: buildInterviewHeaders(true).headers,
             body: JSON.stringify({ ...baseBody, allowBackupFallback: true }),
           });
@@ -4242,6 +4159,7 @@ function InterviewRoomInner() {
       savePendingGuestInterview({
         sessionId: session.id,
         guestId: session.candidateId || getOrCreateGuestSessionId(),
+        guestToken: getGuestSessionToken(session.id),
         session: {
           ...session,
           currentQuestionIndex: 1,
@@ -4305,14 +4223,12 @@ function InterviewRoomInner() {
         updateTurnState("USER_LISTENING");
         return;
       }
-      updateTurnState("AI_SPEAKING");
-      isPlayingQuestionRef.current = true;
-      if (streamRef.current) {
-        streamRef.current.getAudioTracks().forEach((track) => {
-          track.enabled = false;
-        });
+      if (micEnabledRef.current) {
+        updateTurnState("USER_LISTENING");
+        startListening();
+      } else {
+        updateTurnState("MUTED");
       }
-      stopListening(false);
       return;
     }
 
@@ -4417,20 +4333,11 @@ function InterviewRoomInner() {
       return;
     }
 
-    // Pause listening and set turn state to AI_SPEAKING while the next question loads and speaks
-    updateTurnState("AI_SPEAKING");
-    isPlayingQuestionRef.current = true;
-    if (streamRef.current) {
-      streamRef.current.getAudioTracks().forEach((track) => {
-        track.enabled = false;
-      });
-    }
-    stopListening(false);
-
-    const nextText = String(nextQ.questionText || nextQ.question || "").trim();
-    if (nextText && (ttsAudioCacheRef.current.has(nextText) || ttsBackendUnavailableRef.current)) {
-      lastSpokenQuestionIdRef.current = nextQ.id;
-      playQuestionAudioRef.current?.(nextText);
+    if (micEnabledRef.current) {
+      updateTurnState("USER_LISTENING");
+      startListening();
+    } else {
+      updateTurnState("MUTED");
     }
   };
   handleSubmitAnswerRef.current = handleSubmitAnswer;
@@ -4449,7 +4356,6 @@ function InterviewRoomInner() {
     currentQuestionTokenRef.current += 1;
     recognitionTokenRef.current = currentQuestionTokenRef.current;
     stopQuestionAudio(false);
-    lastSpokenQuestionIdRef.current = null;
     stopListening(true);
     exitFullscreen();
     if (session?.id) {
@@ -4492,8 +4398,9 @@ function InterviewRoomInner() {
     try {
       const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/report/retry`, {
         method: "POST",
+        credentials: "include",
         headers: buildAuthHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ reportSnapshot: finalReport }),
+        body: JSON.stringify({}),
       });
       const data = await res.json().catch(() => ({}));
       if (data.report) {
@@ -4519,8 +4426,9 @@ function InterviewRoomInner() {
     }
     const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/studio/rewrite`, {
       method: "POST",
+      credentials: "include",
       headers: buildAuthHeaders({ "Content-Type": "application/json" }),
-      body: JSON.stringify({ questionId, reportSnapshot: finalReport }),
+      body: JSON.stringify({ questionId }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.rewrite) {
@@ -4547,12 +4455,12 @@ function InterviewRoomInner() {
     }
     const res = await fetch(`${API_URL}/api/interviews/${encodeURIComponent(id)}/studio/retry`, {
       method: "POST",
+      credentials: "include",
       headers: buildAuthHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({
         questionId,
         transcript: transcriptText,
         inputMode,
-        reportSnapshot: finalReport,
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -4598,17 +4506,20 @@ function InterviewRoomInner() {
 
         if (currentSess?.id && !String(currentSess.id).startsWith("local_") && authToken) {
           try {
+            const inlineGuestToken = getGuestSessionToken(currentSess.id) || pending?.guestToken || "";
             const res = await fetch(`${API_URL}/api/interviews/merge-guest`, {
               method: "POST",
+              credentials: "include",
               headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${authToken}`,
+                ...buildTokenAuthHeaders(authToken, { "Content-Type": "application/json" }),
                 "x-guest-session-id": String(currentSess.candidateId || getOrCreateGuestSessionId()),
                 "x-device-id": String(getOrCreateGuestDeviceId()),
+                ...(inlineGuestToken ? { "x-guest-session-token": inlineGuestToken } : {}),
               },
               body: JSON.stringify({
                 sessionId: currentSess.id,
                 guestId: currentSess.candidateId || getOrCreateGuestSessionId(),
+                guestToken: inlineGuestToken || undefined,
                 clientAnswers: answersRef.current?.length ? answersRef.current : (pending?.answers || []),
                 targetMaxQuestions: currentSess.maxQuestions || DEFAULT_SESSION_QUESTIONS,
               }),
@@ -4664,9 +4575,13 @@ function InterviewRoomInner() {
           initQuestionDeadline(resumedSession.id, nextIdx, nextQ?.id || nextIdx, resumedSession.questionExpiresAt);
           setSession(resumedSession);
           setCurrentQuestion(nextQ);
-          lastSpokenQuestionIdRef.current = null;
           setActiveTab("interview");
-          updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
+          if (!textOnlyModeRef.current && micEnabledRef.current) {
+            updateTurnState("USER_LISTENING");
+            startListening();
+          } else {
+            updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "MUTED");
+          }
         }
       },
       onError: (err) => {
@@ -5176,8 +5091,13 @@ function InterviewRoomInner() {
                     }
                     initQuestionDeadline(sess.id, qIdx, nextQ?.id || qIdx, nextQ?.questionExpiresAt || sess.questionExpiresAt);
                     setActiveTab("interview");
-                    updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "AI_SPEAKING");
-                    stopListening(false);
+                    if (!textOnlyModeRef.current && micEnabledRef.current) {
+                      updateTurnState("USER_LISTENING");
+                      startListening();
+                    } else {
+                      updateTurnState(textOnlyModeRef.current ? "USER_LISTENING" : "MUTED");
+                      stopListening(false);
+                    }
                   }}
                   className="min-h-[40px] rounded-xl bg-[#f97316] hover:bg-[#ea580c] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
                 >
@@ -5676,24 +5596,36 @@ function InterviewRoomInner() {
                     <div className="flex items-center justify-between mb-2">
                       <span className="flex items-center gap-1.5 text-xs font-bold text-orange-800">
                         <Loader2 size={15} className="animate-spin text-orange-600" />
-                        Waiting for Next Available Slot
+                        {queueState.admittedConfirmation
+                          ? "Slot Confirmed — Starting Interview"
+                          : "Waiting for Next Available Slot"}
                       </span>
                       <span className="rounded-md bg-orange-200/80 px-2 py-0.5 text-[11px] font-mono font-bold text-orange-950">
-                        Position #{queueState.position} of {queueState.total}
+                        {queueState.admittedConfirmation
+                          ? "ADMITTED"
+                          : `Position #${queueState.position} of ${queueState.total}`}
                       </span>
                     </div>
                     <p className="text-xs text-stone-600 leading-relaxed">
-                      All 4 active interview slots are currently occupied. You will be admitted automatically the instant an active session finishes.
+                      {queueState.admittedConfirmation
+                        ? "You have been admitted! Preparing your interview room now."
+                        : `All active interview slots are currently occupied (${queueState.candidatesAhead ?? Math.max(0, (queueState.position || 1) - 1)} candidate(s) ahead of you). You will be admitted automatically the instant an active session finishes.`}
                     </p>
                     <div className="mt-3.5 flex items-center justify-between text-xs text-stone-500 font-mono">
-                      <span>Est. wait: ~{queueState.estimatedWaitSeconds || 45}s</span>
-                      <button
-                        type="button"
-                        onClick={handleLeaveQueue}
-                        className="text-xs font-semibold text-stone-600 hover:text-stone-900 underline underline-offset-2 cursor-pointer transition"
-                      >
-                        Leave Queue
-                      </button>
+                      <span>
+                        {queueState.admittedConfirmation
+                          ? "Status: Admitted"
+                          : `Ahead: ${queueState.candidatesAhead ?? Math.max(0, (queueState.position || 1) - 1)} · Est. wait: ~${queueState.estimatedWaitSeconds || 45}s`}
+                      </span>
+                      {!queueState.admittedConfirmation && (
+                        <button
+                          type="button"
+                          onClick={handleLeaveQueue}
+                          className="text-xs font-semibold text-stone-600 hover:text-stone-900 underline underline-offset-2 cursor-pointer transition"
+                        >
+                          Leave Queue
+                        </button>
+                      )}
                     </div>
                   </div>
                 ) : (
@@ -6133,14 +6065,42 @@ function InterviewRoomInner() {
 
                     <button
                       type="button"
+                      data-testid="listen-question-btn"
                       onClick={playQuestionAudio}
+                      aria-busy={ttsStatus === "loading"}
+                      aria-disabled={ttsStatus === "loading"}
                       className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-orange-200 bg-white px-3 py-1.5 sm:py-1 text-[11px] font-semibold text-stone-700 hover:border-orange-400 hover:text-[#f97316] transition shadow-2xs cursor-pointer whitespace-nowrap"
-                      title="Play question audio with text-to-speech"
+                      title={
+                        ttsStatus === "loading"
+                          ? "Generating question audio..."
+                          : ttsStatus === "playing"
+                          ? "Pause question audio"
+                          : ttsStatus === "paused"
+                          ? "Resume question audio"
+                          : ttsStatus === "ended"
+                          ? "Replay question audio"
+                          : "Play question audio with text-to-speech"
+                      }
                     >
-                      {isPlayingQuestion ? (
+                      {ttsStatus === "loading" ? (
                         <>
-                          <VolumeX size={13} className="text-[#f97316] animate-pulse" />
-                          <span className="text-[#f97316] font-bold">Stop Audio</span>
+                          <Loader2 size={13} className="text-[#f97316] animate-spin" />
+                          <span className="text-[#f97316] font-bold">Loading Audio...</span>
+                        </>
+                      ) : ttsStatus === "playing" ? (
+                        <>
+                          <Pause size={13} className="text-[#f97316]" />
+                          <span className="text-[#f97316] font-bold">Pause Audio</span>
+                        </>
+                      ) : ttsStatus === "paused" ? (
+                        <>
+                          <Play size={13} className="text-[#f97316]" />
+                          <span className="text-[#f97316] font-bold">Resume Audio</span>
+                        </>
+                      ) : ttsStatus === "ended" ? (
+                        <>
+                          <RotateCcw size={13} className="text-stone-500" />
+                          <span>Replay Question</span>
                         </>
                       ) : (
                         <>
@@ -6151,7 +6111,7 @@ function InterviewRoomInner() {
                     </button>
                   </div>
 
-                  {ttsBlockedNotice && !textOnlyMode && (
+                  {ttsBlockedNotice && (
                     <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-900 flex items-center justify-between gap-2">
                       <span className="leading-snug">{ttsBlockedNotice}</span>
                       <button
@@ -6159,7 +6119,7 @@ function InterviewRoomInner() {
                         onClick={() => playQuestionAudio()}
                         className="shrink-0 rounded-lg bg-[#f97316] px-2.5 py-1 text-[10px] font-bold text-white hover:bg-[#ea580c] transition cursor-pointer whitespace-nowrap"
                       >
-                        Play Audio
+                        Retry Audio
                       </button>
                     </div>
                   )}

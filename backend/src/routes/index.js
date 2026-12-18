@@ -17,7 +17,6 @@ apiRouter.get("/", (c) => {
   return c.json({
     message: "PrepSpaces Backend API v1",
     status: "online",
-    environment: c.env.ENVIRONMENT || "development",
     endpoints: {
       health: "/api/health",
       courses: "/api/courses",
@@ -25,6 +24,7 @@ apiRouter.get("/", (c) => {
       progress: "/api/progress",
       interviews: "/api/interviews",
       voice: "/api/voice",
+      tts: "/api/voice/tts",
       transcribe: "/api/transcribe",
       feedback: "/api/feedback",
     },

@@ -1,9 +1,39 @@
 import { API_BASE_URL } from "../config/auth";
-import { getStoredToken } from "./authService";
+import { getStoredToken, buildAuthHeaders } from "./authService";
 
 const DEVICE_ID_KEY = "prepspaces_device_id";
 const PENDING_GUEST_INTERVIEW_KEY = "prepspaces_guest_interview_pending";
+const GUEST_TOKEN_PREFIX = "prepspaces_guest_token_";
 const USER_REPORTS_CACHE_KEY = "prepspaces_user_interview_reports_v1";
+
+// Ephemeral memory-only guest token cache (persisted across reloads securely via HttpOnly prepspaces_guest cookie, never stored in Web Storage)
+const memoryGuestTokens = new Map();
+
+export function saveGuestSessionToken(sessionId, token) {
+  if (!sessionId || !token) return;
+  memoryGuestTokens.set(String(sessionId), String(token));
+  // Clean up any legacy Web Storage entry
+  try {
+    window.localStorage.removeItem(`${GUEST_TOKEN_PREFIX}${sessionId}`);
+    window.sessionStorage.removeItem(`${GUEST_TOKEN_PREFIX}${sessionId}`);
+  } catch {}
+}
+
+export function getGuestSessionToken(sessionId) {
+  if (!sessionId) return "";
+  return memoryGuestTokens.get(String(sessionId)) || "";
+}
+
+export function clearGuestSessionToken(sessionId) {
+  if (!sessionId) return;
+  memoryGuestTokens.delete(String(sessionId));
+  try {
+    window.localStorage.removeItem(`${GUEST_TOKEN_PREFIX}${sessionId}`);
+    window.sessionStorage.removeItem(`${GUEST_TOKEN_PREFIX}${sessionId}`);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export function getOrCreateGuestDeviceId() {
   if (typeof window === "undefined") return "dev_default";
@@ -48,6 +78,8 @@ export function getPendingGuestInterview() {
 export function clearPendingGuestInterview() {
   if (typeof window === "undefined") return;
   try {
+    const existing = getPendingGuestInterview();
+    if (existing?.sessionId) clearGuestSessionToken(existing.sessionId);
     window.localStorage.removeItem(PENDING_GUEST_INTERVIEW_KEY);
   } catch {
     // Ignore storage errors
@@ -63,17 +95,21 @@ export async function mergePendingGuestInterview(token = getStoredToken()) {
     return pending;
   }
 
+  const guestToken = pending.guestToken || getGuestSessionToken(pending.sessionId);
+
   try {
     const res = await fetch(`${API_BASE_URL}/api/interviews/merge-guest`, {
       method: "POST",
-      headers: {
+      credentials: "include",
+      headers: buildAuthHeaders(token, {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
         "x-guest-session-id": pending.guestId || "",
-      },
+        ...(guestToken ? { "x-guest-session-token": guestToken } : {}),
+      }),
       body: JSON.stringify({
         sessionId: pending.sessionId,
         guestId: pending.guestId,
+        ...(guestToken ? { guestToken } : {}),
         clientAnswers: pending.answers || [],
         targetMaxQuestions: pending.targetMaxQuestions || 3,
       }),
@@ -114,10 +150,10 @@ export async function fetchUserInterviewReports(token = getStoredToken()) {
   try {
     const res = await fetch(`${API_BASE_URL}/api/interviews/my/reports`, {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
+      credentials: "include",
+      headers: buildAuthHeaders(token, {
         Accept: "application/json",
-      },
+      }),
     });
     if (res.ok) {
       const data = await res.json();

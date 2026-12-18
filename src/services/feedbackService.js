@@ -1,5 +1,5 @@
 import { API_BASE_URL } from "../config/auth";
-import { getStoredToken } from "./authService";
+import { getStoredToken, buildAuthHeaders } from "./authService";
 import { getOrCreateGuestDeviceId } from "./interviewGuestService";
 
 export const FEEDBACK_CATEGORIES = [
@@ -63,19 +63,17 @@ export async function submitFeedbackToApi(payload) {
   const token = getStoredToken();
   const deviceId = getOrCreateGuestDeviceId();
 
-  const headers = {
+  const headers = buildAuthHeaders(token, {
     "Content-Type": "application/json",
     Accept: "application/json",
     "x-device-id": deviceId,
-  };
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
-  }
+  });
 
   let res;
   try {
     res = await fetch(`${API_BASE_URL}/api/feedback`, {
       method: "POST",
+      credentials: "include",
       headers,
       body: JSON.stringify({
         category: payload.category,

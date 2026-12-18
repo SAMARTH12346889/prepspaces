@@ -32,9 +32,11 @@ async function runTestSuite() {
   // 1. Initial State Verification
   console.log("Test 1: Initial System State & Key Configuration");
   const initialMetrics = rateLimitManager.getSystemMetrics();
-  assert(initialMetrics.systemCapacity.maxActive === 4, "System configured with 4 max active slots");
-  assert(initialMetrics.systemCapacity.maxQueue === 5, "System configured with 5 max queue capacity");
-  assert(initialMetrics.systemCapacity.totalConcurrentCapacity === 9, "Total concurrent capacity is 9");
+  assert(initialMetrics.systemCapacity.maxGroqActive === 4, "System configured with 4 max Groq active slots");
+  assert(initialMetrics.systemCapacity.maxMultiProviderActive === 6, "System configured with 6 max multi-provider active slots");
+  assert(initialMetrics.systemCapacity.maxActive === 10, "System configured with 10 combined max active slots");
+  assert(initialMetrics.systemCapacity.maxQueue === MAX_QUEUE_CAPACITY && MAX_QUEUE_CAPACITY > 5, "System configured with configurable queue capacity beyond 5");
+  assert(initialMetrics.systemCapacity.totalConcurrentCapacity === 10 + MAX_QUEUE_CAPACITY, "Total concurrent capacity matches 10 + maxQueue");
   assert(KEY_ROLES.length === 5, "Exactly 5 API key roles configured");
   assert(KEY_ROLES[4].isBackup === true, "Key 5 is strictly configured as reserved backup");
   for (let i = 0; i < 4; i++) {
@@ -83,8 +85,8 @@ async function runTestSuite() {
     queuedCandidates.push({ sessionId, position: q });
   }
 
-  // 4. System Capacity Exceeded Rejection (10th Candidate)
-  console.log("\nTest 4: System Capacity Limit (10th Candidate receives QUEUE_FULL)");
+  // 4. Queue Continues Beyond Position 5 (10th Candidate Queued at Position 6)
+  console.log("\nTest 4: FIFO Queue Continues Beyond Position 5 (10th Candidate -> Position #6)");
   const overflowSessionId = "overflow_session_10";
   const overflowResult = await rateLimitManager.requestInterviewSlot({
     sessionId: overflowSessionId,
@@ -93,10 +95,9 @@ async function runTestSuite() {
     courseId: "ai-engineering",
     moduleId: "all",
   });
-  assert(overflowResult.status === "QUEUE_FULL", "10th candidate received QUEUE_FULL status");
-  assert(overflowResult.activeCount === 4, "Active count is 4");
-  assert(overflowResult.queueCount === 5, "Queue count is 5");
-  assert(overflowResult.message.includes("full"), "Polite waiting notice provided");
+  assert(overflowResult.status === "QUEUED", "10th candidate enters FIFO queue cleanly beyond position 5");
+  assert(overflowResult.queuePosition === 6, "10th candidate receives queuePosition === 6");
+  assert(overflowResult.queueTotal === 6, "Queue total updated to 6");
 
   // 5. Querying Queue Status
   console.log("\nTest 5: Polling Queue Status Endpoint Logic");

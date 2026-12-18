@@ -8,6 +8,8 @@ import {
   registerWithEmail as apiRegisterWithEmail,
   logoutUser,
   clearStoredSession,
+  buildAuthHeaders,
+  COOKIE_SESSION_MARKER,
 } from "../services/authService";
 import { syncLocalProgressToServer } from "../services/progressService";
 import { migrateGuestProgress } from "../services/unlockingService";
@@ -90,16 +92,16 @@ export function AuthProvider({ children }) {
         throw new Error("No credential received from Google.");
       }
       const data = await apiLoginWithGoogle(response.credential, options);
-      setToken(data.token);
+      setToken(COOKIE_SESSION_MARKER);
       setUser(data.user);
       trackEvent(data.isNewUser ? "sign_up" : "login", {
         method: "google",
         is_guest: false,
       });
       await Promise.all([
-        syncLocalProgressToServer(data.token),
-        migrateGuestProgress(data.token),
-        mergePendingGuestInterview(data.token),
+        syncLocalProgressToServer(COOKIE_SESSION_MARKER),
+        migrateGuestProgress(COOKIE_SESSION_MARKER),
+        mergePendingGuestInterview(COOKIE_SESSION_MARKER),
       ]);
       return data;
     },
@@ -110,16 +112,16 @@ export function AuthProvider({ children }) {
   const loginWithGoogle = useCallback(
     async (credential, options = {}) => {
       const data = await apiLoginWithGoogle(credential, options);
-      setToken(data.token);
+      setToken(COOKIE_SESSION_MARKER);
       setUser(data.user);
       trackEvent(data.isNewUser ? "sign_up" : "login", {
         method: "google",
         is_guest: false,
       });
       await Promise.all([
-        syncLocalProgressToServer(data.token),
-        migrateGuestProgress(data.token),
-        mergePendingGuestInterview(data.token),
+        syncLocalProgressToServer(COOKIE_SESSION_MARKER),
+        migrateGuestProgress(COOKIE_SESSION_MARKER),
+        mergePendingGuestInterview(COOKIE_SESSION_MARKER),
       ]);
       return data;
     },
@@ -129,16 +131,16 @@ export function AuthProvider({ children }) {
   // Login with Email
   const loginWithEmail = useCallback(async (email, password) => {
     const data = await apiLoginWithEmail(email, password);
-    setToken(data.token);
+    setToken(COOKIE_SESSION_MARKER);
     setUser(data.user);
     trackEvent("login", {
       method: "email",
       is_guest: false,
     });
     await Promise.all([
-      syncLocalProgressToServer(data.token),
-      migrateGuestProgress(data.token),
-      mergePendingGuestInterview(data.token),
+      syncLocalProgressToServer(COOKIE_SESSION_MARKER),
+      migrateGuestProgress(COOKIE_SESSION_MARKER),
+      mergePendingGuestInterview(COOKIE_SESSION_MARKER),
     ]);
     return data;
   }, []);
@@ -146,16 +148,16 @@ export function AuthProvider({ children }) {
   // Register with Email
   const registerWithEmail = useCallback(async (name, email, password, options = {}) => {
     const data = await apiRegisterWithEmail(name, email, password, options);
-    setToken(data.token);
+    setToken(COOKIE_SESSION_MARKER);
     setUser(data.user);
     trackEvent("sign_up", {
       method: "email",
       is_guest: false,
     });
     await Promise.all([
-      syncLocalProgressToServer(data.token),
-      migrateGuestProgress(data.token),
-      mergePendingGuestInterview(data.token),
+      syncLocalProgressToServer(COOKIE_SESSION_MARKER),
+      migrateGuestProgress(COOKIE_SESSION_MARKER),
+      mergePendingGuestInterview(COOKIE_SESSION_MARKER),
     ]);
     return data;
   }, []);
@@ -200,10 +202,10 @@ export function AuthProvider({ children }) {
       try {
         fetch(`${API_BASE_URL}/api/auth/logout`, {
           method: "POST",
-          headers: {
-            Authorization: `Bearer ${activeToken}`,
+          credentials: "include",
+          headers: buildAuthHeaders(activeToken, {
             "Content-Type": "application/json",
-          },
+          }),
           keepalive: true,
         }).catch(() => {});
       } catch (err) {

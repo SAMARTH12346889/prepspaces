@@ -33,13 +33,11 @@ feedbackRouter.post("/", async (c) => {
       );
     }
 
-    const authHeader = c.req.header("Authorization") || "";
-    const authToken = authHeader.replace(/^Bearer\s+/i, "").trim() || null;
+    const { extractAuthToken } = await import("../middlewares/security.js");
+    const { token: authToken } = extractAuthToken(c);
 
-    const clientIp =
-      c.req.header("cf-connecting-ip") ||
-      (c.req.header("x-forwarded-for") || "").split(",")[0].trim() ||
-      "unknown";
+    // Trust only Cloudflare edge-supplied cf-connecting-ip (never client-spoofed x-forwarded-for)
+    const clientIp = c.req.header("cf-connecting-ip") || "unknown";
     const deviceId = c.req.header("x-device-id") || "";
 
     const result = await submitFeedback(

@@ -703,7 +703,7 @@ async function runTests() {
         "/api/interviews",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-PrepSpaces-Guest-Id": "guest_4lvl_1" },
+          headers: { "Content-Type": "application/json", "x-guest-session-id": "guest_4lvl_1" },
           body: JSON.stringify({
             courseId: "ai-engineering",
             experienceLevel: "beginner",
@@ -712,10 +712,18 @@ async function runTests() {
         },
         env
       );
-      const gs = (await gCreate.json()).session;
+      const gCreateJson = await gCreate.json();
+      const gs = gCreateJson.session;
+      const gTok = gCreateJson.guestToken;
       await app.request(
         `/api/interviews/${gs.id}/start`,
-        { method: "POST", headers: { "X-PrepSpaces-Guest-Id": "guest_4lvl_1" } },
+        {
+          method: "POST",
+          headers: {
+            "x-guest-session-id": "guest_4lvl_1",
+            "x-guest-session-token": gTok,
+          },
+        },
         env
       );
       const activeCount1 = Array.from(coord.mgr.activeSlots.values()).filter(Boolean).length;
@@ -726,7 +734,11 @@ async function runTests() {
         `/api/interviews/${gs.id}/answers`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-PrepSpaces-Guest-Id": "guest_4lvl_1" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-guest-session-id": "guest_4lvl_1",
+            "x-guest-session-token": gTok,
+          },
           body: JSON.stringify({
             questionId: gs.questions[0].id,
             transcript: "Self-attention weights query-key similarities with softmax scaling so transformers contextualize tokens simultaneously.",
@@ -755,6 +767,7 @@ async function runTests() {
             "Content-Type": "application/json",
             Authorization: `Bearer ${mergeTok}`,
             "X-Guest-Session-Id": "guest_4lvl_1",
+            "x-guest-session-token": gTok,
           },
           body: JSON.stringify({ sessionId: gs.id, guestId: "guest_4lvl_1", targetMaxQuestions: 3 }),
         },
@@ -849,15 +862,15 @@ async function runTests() {
     const qPromoted = await concMgr.getQueueStatus("conc_s_5");
     assert(qPromoted.status === "ADMITTED", "Releasing active slot automatically promotes queued candidate #5");
 
-    // Queue saturation check: fill 4 active + 5 waiting -> next hits QUEUE_FULL
+    // Queue continuation beyond 5: fill 4 Groq active + >5 waiting -> continues cleanly in FIFO order
     const satAdmissions = [];
     for (let c = 6; c <= 11; c++) {
-      satAdmissions.push(await concMgr.requestInterviewSlot({ sessionId: `conc_s_${c}`, maxLeaseMs: 660000 }));
+      satAdmissions.push(await concMgr.requestInterviewSlot({ sessionId: `conc_s_${c}`, candidateId: `conc_u_${c}`, maxLeaseMs: 660000 }));
     }
     const lastSat = satAdmissions[satAdmissions.length - 1];
     assert(
-      lastSat.status === "QUEUE_FULL",
-      `10th concurrent candidate cleanly receives QUEUE_FULL when 4 active + 5 queued are saturated`
+      lastSat.status === "QUEUED" && lastSat.queuePosition === 6,
+      `10th concurrent candidate cleanly enters FIFO queue at position #6 beyond legacy 5-cap (pos=${lastSat.queuePosition})`
     );
 
     // Dual Groq + Workers AI failure gracefully falls back to deterministic local rubric without losing answers
@@ -902,7 +915,7 @@ async function runTests() {
     for (const idx of [1, 2, 3, 4, 5]) {
       wMgr.keyStates.get(idx).configured = idx === 1;
     }
-    wMgr.keyStates.get(1).usageLogs.push({ timestamp: Date.now(), audioSeconds: 7200, model: "whisper-large-v3-turbo" });
+    wMgr.keyStates.get(1).usageLogs.push({ timestamp: Date.now(), service: "whisper", audioSeconds: 7200, model: "whisper-large-v3-turbo" });
     const wReserve = await wMgr.reserveQuota({
       priority: "live_evaluation",
       serviceType: "whisper",

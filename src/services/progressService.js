@@ -1,5 +1,5 @@
 import { API_BASE_URL } from "../config/auth";
-import { getStoredToken } from "./authService";
+import { getStoredToken, buildAuthHeaders } from "./authService";
 import { getCoursesCatalog } from "./courseContentService";
 import { trackEvent } from "./analyticsService";
 import generatedManifest from "../data/generatedManifest.js";
@@ -255,9 +255,8 @@ export async function getStudentDashboardProgress(token = getStoredToken(), forc
         try {
           const res = await fetch(`${API_BASE_URL}/api/progress`, {
             method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
+            credentials: "include",
+            headers: buildAuthHeaders(token),
           });
 
           if (res.ok) {
@@ -454,10 +453,10 @@ export async function recordModuleProgress(
     try {
       fetch(`${API_BASE_URL}/api/progress/${courseId}`, {
         method: "POST",
-        headers: {
+        credentials: "include",
+        headers: buildAuthHeaders(token, {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        }),
         body: JSON.stringify({
           moduleId,
           moduleName,
@@ -482,10 +481,10 @@ export async function syncLocalProgressToServer(token) {
   try {
     const res = await fetch(`${API_BASE_URL}/api/progress/sync`, {
       method: "POST",
-      headers: {
+      credentials: "include",
+      headers: buildAuthHeaders(token, {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
+      }),
       body: JSON.stringify({ localProgress: local }),
     });
 

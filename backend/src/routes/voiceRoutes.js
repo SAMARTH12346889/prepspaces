@@ -1,10 +1,107 @@
 import { Hono } from "hono";
 import { fetchGroqWithFallback } from "../services/groqClient.js";
 import { getCoordinatorClient } from "../services/rateLimitAndKeyManager.js";
+import { generateQuestionSpeech, TtsServiceError } from "../services/ttsService.js";
+import {
+  transcribeWithCloudflare,
+  synthesizeWithCloudflare,
+  CloudflareVoiceError,
+} from "../services/cloudflareVoiceService.js";
+import {
+  getSession as getAuthSession,
+  hashIdentifier,
+  checkAndIncrementRateLimit,
+} from "../services/storageService.js";
+import { extractAuthToken, extractGuestCredentials } from "../middlewares/security.js";
+import { getSession as getInterviewSession } from "../services/interviewService.js";
+import { verifyCandidateOwnership } from "../services/reportService.js";
 
 export const voiceRouter = new Hono();
 
 const GROQ_WHISPER_MODEL = "whisper-large-v3-turbo";
+const MAX_TRANSCRIBE_AUDIO_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_TRANSCRIBE_DURATION_SEC = 180; // 3 minutes max per request
+const ALLOWED_AUDIO_MIME_PREFIXES = [
+  "audio/webm",
+  "audio/ogg",
+  "audio/wav",
+  "audio/x-wav",
+  "audio/wave",
+  "audio/mp4",
+  "audio/mpeg",
+  "audio/mp3",
+  "audio/flac",
+  "audio/aac",
+  "audio/m4a",
+];
+
+function isAllowedAudioMime(rawMime = "") {
+  const base = String(rawMime || "").split(";")[0].trim().toLowerCase();
+  return ALLOWED_AUDIO_MIME_PREFIXES.includes(base);
+}
+
+async function resolveVoiceRequester(c, targetSessionId = null) {
+  const { token } = extractAuthToken(c);
+
+  if (token) {
+    const authSession = await getAuthSession(token, c.env);
+    if (authSession?.userId) {
+      return {
+        userId: authSession.userId,
+        user: { name: authSession.name, email: authSession.email },
+        isGuest: false,
+        explicitGuestHeader: null,
+        guestTokenHash: null,
+      };
+    }
+  }
+
+  const { explicitGuestHeader, guestToken } = extractGuestCredentials(c, targetSessionId);
+  const guestTokenHash = guestToken ? await hashIdentifier(guestToken) : null;
+
+  return {
+    userId: explicitGuestHeader || null,
+    user: null,
+    isGuest: true,
+    explicitGuestHeader,
+    guestTokenHash,
+  };
+}
+
+async function authorizeVoiceAccess(c, sessionId) {
+  const requester = await resolveVoiceRequester(c, sessionId);
+  if (sessionId) {
+    const session = await getInterviewSession(sessionId, c.env);
+    if (!session) {
+      return {
+        errorResponse: c.json({ error: "Not Found", message: "Interview session not found." }, 404),
+      };
+    }
+    const ownCheck = verifyCandidateOwnership(session, requester);
+    if (!ownCheck.allowed) {
+      return {
+        errorResponse: c.json(
+          { error: ownCheck.status === 401 ? "Unauthorized" : "Forbidden", message: ownCheck.message },
+          ownCheck.status
+        ),
+      };
+    }
+    return { requester, session };
+  }
+
+  if (requester.isGuest || !requester.userId) {
+    return {
+      errorResponse: c.json(
+        {
+          error: "Unauthorized",
+          message: "Authentication or a valid owned interview session credential is required.",
+        },
+        401
+      ),
+    };
+  }
+  return { requester, session: null };
+}
 
 // Common Whisper silence/noise hallucinations to filter out
 const WHISPER_HALLUCINATIONS = [
@@ -37,11 +134,18 @@ function isWhisperHallucination(text) {
  */
 export const handleTranscribe = async (c) => {
   try {
+    const contentLen = Number(c.req.header("content-length") || 0);
+    if (contentLen > MAX_TRANSCRIBE_AUDIO_BYTES + 1024 * 1024) {
+      return c.json(
+        { error: "Payload Too Large", message: "Audio request exceeds 10 MB maximum limit." },
+        413
+      );
+    }
+
     let audioBytes = null;
     let mimeType = "audio/webm";
     let sessionId = c.req.header("x-session-id") || null;
-    let slotId = c.req.header("x-slot-id") || null;
-    let assignedKeyIndex = c.req.header("x-assigned-key-index") ? Number(c.req.header("x-assigned-key-index")) : null;
+    let requestedModel = null;
     let allowBackupFallback = c.req.header("x-allow-backup-fallback") === "1";
     let audioDurationSec = Number(c.req.header("x-audio-duration-sec") || 0);
     const twoPhaseFallback = c.req.header("x-prepspaces-twophase-fallback") === "1";
@@ -56,17 +160,34 @@ export const handleTranscribe = async (c) => {
         mimeType = file.type || "audio/webm";
       }
       if (formData.get("sessionId")) sessionId = String(formData.get("sessionId"));
-      if (formData.get("slotId")) slotId = String(formData.get("slotId"));
-      if (formData.get("assignedKeyIndex")) assignedKeyIndex = Number(formData.get("assignedKeyIndex"));
+      if (formData.get("model")) requestedModel = String(formData.get("model"));
       if (formData.get("allowBackupFallback") === "1" || formData.get("allowBackupFallback") === "true") {
         allowBackupFallback = true;
       }
       if (formData.get("audioDurationSec")) audioDurationSec = Number(formData.get("audioDurationSec"));
     } else {
-      const body = await c.req.json().catch(() => ({}));
+      const rawJson = await c.req.text();
+      if (rawJson.length > MAX_TRANSCRIBE_AUDIO_BYTES * 1.4) {
+        return c.json(
+          { error: "Payload Too Large", message: "Audio payload exceeds maximum size limit." },
+          413
+        );
+      }
+      let body = {};
+      try {
+        body = rawJson ? JSON.parse(rawJson) : {};
+      } catch {
+        return c.json({ error: "Bad Request", message: "Invalid JSON payload." }, 400);
+      }
       const base64Input = body.audio || body.audioBase64;
-      if (base64Input) {
-        const base64Data = base64Input.replace(/^data:audio\/\w+;base64,/, "");
+      if (base64Input && typeof base64Input === "string") {
+        const base64Data = base64Input.replace(/^data:audio\/[a-z0-9.+-]+;base64,/i, "");
+        if (base64Data.length > MAX_TRANSCRIBE_AUDIO_BYTES * 1.4) {
+          return c.json(
+            { error: "Payload Too Large", message: "Audio payload exceeds 10 MB maximum limit." },
+            413
+          );
+        }
         const binaryString = atob(base64Data);
         const len = binaryString.length;
         const bytes = new Uint8Array(len);
@@ -76,11 +197,23 @@ export const handleTranscribe = async (c) => {
         audioBytes = bytes.buffer;
         mimeType = body.mimeType || "audio/webm";
       }
-      if (body.sessionId) sessionId = body.sessionId;
-      if (body.slotId) slotId = body.slotId;
-      if (body.assignedKeyIndex) assignedKeyIndex = Number(body.assignedKeyIndex);
+      if (body.sessionId) sessionId = String(body.sessionId);
+      if (body.model) requestedModel = String(body.model);
       if (body.allowBackupFallback) allowBackupFallback = true;
       if (body.audioDurationSec) audioDurationSec = Number(body.audioDurationSec);
+    }
+
+    // Authorize caller & session ownership BEFORE accepting audio or firing heartbeats/AI calls
+    const authResult = await authorizeVoiceAccess(c, sessionId);
+    if (authResult.errorResponse) return authResult.errorResponse;
+    const { requester, session } = authResult;
+    const isMultiProviderSession = session?.engine === "multi_provider";
+
+    if (!isMultiProviderSession && requestedModel && requestedModel.trim() !== GROQ_WHISPER_MODEL) {
+      return c.json(
+        { error: "Bad Request", message: `Unsupported transcription model '${requestedModel.trim()}'.` },
+        400
+      );
     }
 
     if (!audioBytes || audioBytes.byteLength < 250) {
@@ -90,14 +223,117 @@ export const handleTranscribe = async (c) => {
       );
     }
 
-    // Estimate audio duration (~8 KB/sec WebM/Opus fallback estimate if client didn't provide)
-    const estimatedAudioSec = audioDurationSec > 0 ? audioDurationSec : Math.max(2, Math.round(audioBytes.byteLength / 8000));
+    if (audioBytes.byteLength > MAX_TRANSCRIBE_AUDIO_BYTES) {
+      return c.json(
+        { error: "Payload Too Large", message: "Audio payload exceeds 10 MB limit." },
+        413
+      );
+    }
 
-    if (sessionId) {
+    if (!isAllowedAudioMime(mimeType)) {
+      return c.json(
+        { error: "Bad Request", message: "Unsupported audio content type." },
+        400
+      );
+    }
+
+    // Estimate & cap audio duration (~8 KB/sec fallback if client didn't provide)
+    const estimatedAudioSec =
+      audioDurationSec > 0 ? audioDurationSec : Math.max(2, Math.round(audioBytes.byteLength / 8000));
+    if (estimatedAudioSec > MAX_TRANSCRIBE_DURATION_SEC) {
+      return c.json(
+        { error: "Bad Request", message: `Audio duration exceeds ${MAX_TRANSCRIBE_DURATION_SEC}s limit.` },
+        400
+      );
+    }
+
+    // Per-client and per-session rate & quota accounting
+    const rawIp = c.req.header("cf-connecting-ip") || "unknown";
+    const ipHash = await hashIdentifier(rawIp);
+    const rateKey = requester.isGuest ? `guest:${session?.id || ipHash}` : `usr:${requester.userId}`;
+    const minRate = await checkAndIncrementRateLimit(
+      { namespace: "stt_min", key: rateKey, maxRequests: requester.isGuest ? 12 : 25, windowSeconds: 60 },
+      c.env
+    );
+    if (!minRate.allowed) {
+      return c.json(
+        {
+          error: "Too Many Requests",
+          message: "Transcription rate limit exceeded. Please pause briefly.",
+          retryAfterSeconds: minRate.retryAfterSeconds,
+        },
+        429,
+        { "Retry-After": String(minRate.retryAfterSeconds) }
+      );
+    }
+
+    if (requester.isGuest && session?.id) {
+      const sessCap = await checkAndIncrementRateLimit(
+        { namespace: "stt_guest_sess", key: session.id, maxRequests: 15, windowSeconds: 7200 },
+        c.env
+      );
+      if (!sessCap.allowed) {
+        return c.json(
+          {
+            error: "Too Many Requests",
+            message: "Guest transcription quota reached for this session. Sign in to continue.",
+            retryAfterSeconds: sessCap.retryAfterSeconds,
+          },
+          429,
+          { "Retry-After": String(sessCap.retryAfterSeconds) }
+        );
+      }
+    }
+
+    // Derive slotId and assignedKeyIndex strictly from verified session record (never trust client overrides)
+    const slotId = session?.slotId || null;
+    const assignedKeyIndex = session?.assignedKeyIndex ?? null;
+
+    if (session?.id && session.status !== "COMPLETED") {
       try {
         const coordinator = getCoordinatorClient(c.env);
-        await coordinator.heartbeat({ sessionId });
+        await coordinator.heartbeat({ sessionId: session.id });
       } catch (_) {}
+    }
+
+    // Engine B (multi_provider): route STT exclusively to Cloudflare Workers AI (@cf/openai/whisper), never Groq
+    if (isMultiProviderSession) {
+      try {
+        const cfResult = await transcribeWithCloudflare({
+          audioBytes,
+          audioDurationSec: estimatedAudioSec,
+          env: c.env,
+        });
+        return c.json({
+          success: true,
+          transcript: cfResult.transcript,
+          rawTranscript: cfResult.rawTranscript,
+          provider: cfResult.provider,
+          model: cfResult.model,
+          engine: "multi_provider",
+          notificationMessage: null,
+        });
+      } catch (cfErr) {
+        if (cfErr instanceof CloudflareVoiceError) {
+          const headers = cfErr.retryAfterSeconds ? { "Retry-After": String(cfErr.retryAfterSeconds) } : {};
+          return c.json(
+            {
+              success: false,
+              error: cfErr.code,
+              code: cfErr.code,
+              recoverable: true,
+              transcript: "",
+              provider: "cloudflare-workers-ai",
+              engine: "multi_provider",
+              message: cfErr.message,
+              ...(cfErr.retryAfterSeconds ? { retryAfterSeconds: cfErr.retryAfterSeconds } : {}),
+            },
+            cfErr.status,
+            headers
+          );
+        }
+        throw cfErr;
+      }
     }
 
     let notificationMessage = null;
@@ -120,7 +356,7 @@ export const handleTranscribe = async (c) => {
         c.env,
         "WhisperTranscription",
         {
-          sessionId,
+          sessionId: session?.id || null,
           slotId,
           assignedKeyIndex,
           audioDurationSec: estimatedAudioSec,
@@ -166,10 +402,10 @@ export const handleTranscribe = async (c) => {
     }
 
     // 2. Secondary Fallback: Cloudflare Workers AI (@cf/openai/whisper)
-    if (c.env?.AI) {
+    if (c.env?.AI && audioBytes.byteLength <= 5 * 1024 * 1024) {
       try {
         const input = {
-          audio: [...new Uint8Array(audioBytes)],
+          audio: Array.from(new Uint8Array(audioBytes)),
         };
         const aiRes = await c.env.AI.run("@cf/openai/whisper", input);
         if (aiRes?.text) {
@@ -194,179 +430,179 @@ export const handleTranscribe = async (c) => {
     });
   } catch (error) {
     console.error("[VoiceRoutes] Transcribe exception:", error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", message: c.env?.ENVIRONMENT === "production" ? "An unexpected error occurred." : error.message }, 500);
   }
 };
 
-function decodeBase64ToBytes(base64Str) {
-  const clean = base64Str.replace(/^data:audio\/[\w+-]+;base64,/, "");
-  const bin = atob(clean);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) {
-    bytes[i] = bin.charCodeAt(i);
-  }
-  return bytes;
-}
-
-async function hashTtsKey(text, speaker) {
-  const input = `${speaker}::${text}`;
-  const data = new TextEncoder().encode(input);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return `tts:v1:${hex.slice(0, 32)}`;
-}
-
-async function normalizeAudioBuffer(aiRes) {
-  if (!aiRes) return null;
-  if (typeof Response !== "undefined" && aiRes instanceof Response) {
-    return await aiRes.arrayBuffer();
-  }
-  if (typeof ReadableStream !== "undefined" && aiRes instanceof ReadableStream) {
-    return await new Response(aiRes).arrayBuffer();
-  }
-  if (aiRes instanceof ArrayBuffer) {
-    return aiRes;
-  }
-  if (ArrayBuffer.isView(aiRes)) {
-    return aiRes.buffer.slice(aiRes.byteOffset, aiRes.byteOffset + aiRes.byteLength);
-  }
-  if (typeof aiRes?.audio === "string") {
-    return decodeBase64ToBytes(aiRes.audio).buffer;
-  }
-  return null;
-}
-
 /**
- * Neural Text-to-Speech Endpoint (KV Cached + Cloudflare Workers AI Deepgram Aura + Groq Orpheus Fallback)
- * Solves iOS Safari / Android Chrome / In-App WebView Web Speech API muting & autoplay blocks
- * by delivering reliable audio/mpeg (or wav) streams compatible with unlocked HTMLAudioElement playback.
+ * Groq Orpheus Text-to-Speech Endpoint (KV Cached + Sentence-Aware Chunking)
+ * Endpoint: POST /api/voice/tts (and GET /api/voice/tts)
+ * Provider: Groq (canopylabs/orpheus-v1-english, default voice: austin, format: wav)
  */
 export const handleTextToSpeech = async (c) => {
   try {
-    let rawText = "";
-    let speaker = "asteria";
+    let rawText = null;
+    let voice = null;
+    let model = null;
+    let sessionId = c.req.header("x-session-id") || null;
 
     if (c.req.method === "GET") {
-      rawText = c.req.query("text") || "";
-      if (c.req.query("speaker")) speaker = c.req.query("speaker");
+      rawText = c.req.query("text") ?? "";
+      voice = c.req.query("voice") || null;
+      model = c.req.query("model") || null;
+      if (c.req.query("sessionId")) sessionId = c.req.query("sessionId");
     } else {
-      const body = await c.req.json().catch(() => ({}));
-      rawText = body.text || "";
-      if (body.speaker) speaker = body.speaker;
-    }
-
-    const text = String(rawText).trim().slice(0, 1200);
-    if (!text) {
-      return c.json({ error: "Bad Request", message: "Missing text for speech synthesis." }, 400);
-    }
-
-    const kv = c.env?.PREPSPACES_DB || null;
-    const cacheKey = await hashTtsKey(text, speaker);
-
-    // 1. Check KV cache first (zero Workers AI neurons burned for repeated curriculum questions)
-    if (kv && typeof kv.get === "function") {
+      const contentLen = Number(c.req.header("content-length") || 0);
+      if (contentLen > 16384) {
+        return c.json({ error: "Payload Too Large", code: "PAYLOAD_TOO_LARGE", message: "Request exceeds 16 KB limit." }, 413);
+      }
+      let body;
       try {
-        const cachedBuf = await kv.get(cacheKey, "arrayBuffer");
-        if (cachedBuf && cachedBuf.byteLength >= 512) {
-          return new Response(cachedBuf, {
-            status: 200,
-            headers: {
-              "Content-Type": "audio/mpeg",
-              "Cache-Control": "public, max-age=604800",
-              "Accept-Ranges": "bytes",
-              "X-TTS-Cache": "HIT",
-            },
-          });
-        }
-      } catch (_) {}
-    }
-
-    // 2. Generate with Cloudflare Workers AI (Deepgram Aura-2 -> Aura-1)
-    let lastErr = null;
-    if (c.env?.AI) {
-      const attempts = [
-        { model: "@cf/deepgram/aura-2-en", payload: { text, encoding: "mp3", speaker } },
-        { model: "@cf/deepgram/aura-1", payload: { text, encoding: "mp3" } },
-      ];
-
-      for (const attempt of attempts) {
-        try {
-          const aiRes = await c.env.AI.run(attempt.model, attempt.payload);
-          const audioBuf = await normalizeAudioBuffer(aiRes);
-          if (audioBuf && audioBuf.byteLength >= 512) {
-            if (kv && typeof kv.put === "function") {
-              try {
-                await kv.put(cacheKey, audioBuf, { expirationTtl: 60 * 60 * 24 * 30 });
-              } catch (_) {}
-            }
-            return new Response(audioBuf, {
-              status: 200,
-              headers: {
-                "Content-Type": "audio/mpeg",
-                "Cache-Control": "public, max-age=604800",
-                "Accept-Ranges": "bytes",
-                "X-TTS-Cache": "MISS",
-              },
-            });
-          }
-        } catch (err) {
-          lastErr = err;
-          console.warn(`[VoiceRoutes] Workers AI TTS notice (${attempt.model}):`, err?.message || err);
-        }
+        body = await c.req.json();
+      } catch {
+        return c.json(
+          { error: "Bad Request", code: "INVALID_JSON", message: "Request body must be valid JSON." },
+          400
+        );
       }
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return c.json(
+          { error: "Bad Request", code: "INVALID_BODY", message: "Request body must be a JSON object." },
+          400
+        );
+      }
+      rawText = body.text;
+      voice = body.voice ?? null;
+      model = body.model ?? null;
+      if (body.sessionId) sessionId = String(body.sessionId);
     }
 
-    // 3. Fallback: Groq Orpheus TTS (if enabled on configured keys)
-    try {
-      const groqRes = await fetchGroqWithFallback(
-        "https://api.groq.com/openai/v1/audio/speech",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model: "canopylabs/orpheus-v1-english",
-            input: text,
-            voice: "tara",
-            response_format: "wav",
-          }),
-        },
-        c.env,
-        "GroqTTS",
-        {
-          model: "canopylabs/orpheus-v1-english",
-          estimatedTokens: Math.ceil(text.length / 4) + 100,
-          operationType: "tts",
-        }
+    // Require verified authenticated user or valid owned interview session (F-03)
+    const authResult = await authorizeVoiceAccess(c, sessionId);
+    if (authResult.errorResponse) return authResult.errorResponse;
+    const { requester, session } = authResult;
+
+    const rawIp = c.req.header("cf-connecting-ip") || "unknown";
+    const ipHash = await hashIdentifier(rawIp);
+
+    if (requester.isGuest && session?.id) {
+      const guestTtsCap = await checkAndIncrementRateLimit(
+        { namespace: "tts_guest_sess", key: session.id, maxRequests: 6, windowSeconds: 7200 },
+        c.env
       );
-      if (groqRes && groqRes.ok) {
-        const audioBuf = await groqRes.arrayBuffer();
-        if (audioBuf && audioBuf.byteLength >= 512) {
-          return new Response(audioBuf, {
-            status: 200,
-            headers: {
-              "Content-Type": "audio/wav",
-              "Cache-Control": "public, max-age=604800",
-              "Accept-Ranges": "bytes",
-              "X-TTS-Cache": "GROQ",
-            },
-          });
-        }
+      if (!guestTtsCap.allowed) {
+        return c.json(
+          {
+            error: "Too Many Requests",
+            code: "TTS_SESSION_LIMIT",
+            message: "Guest voice playback limit reached for this session. Sign in to continue.",
+            retryAfterSeconds: guestTtsCap.retryAfterSeconds,
+          },
+          429,
+          { "Retry-After": String(guestTtsCap.retryAfterSeconds) }
+        );
       }
-    } catch (err) {
-      lastErr = lastErr || err;
     }
 
-    return c.json(
-      {
-        error: "TTS Unavailable",
-        fallback: "browser_speech_synthesis",
-        message: lastErr?.message || "Server TTS temporarily unavailable; using browser speech synthesis.",
+    const clientIdentifier = requester.isGuest
+      ? `guest:${ipHash}:${session?.id || "anon"}`
+      : `usr:${requester.userId}`;
+
+    // Engine B (multi_provider): route TTS exclusively to Cloudflare Workers AI (@cf/deepgram/aura-1), never Groq
+    if (session?.engine === "multi_provider") {
+      let isFollowUp = false;
+      if (c.req.method === "GET") {
+        isFollowUp = c.req.query("isFollowUp") === "1" || c.req.query("isFollowUp") === "true";
+      } else {
+        // Already validated JSON above; default false unless follow-up specified in query
+        isFollowUp = c.req.query("isFollowUp") === "1";
+      }
+      const cfTts = await synthesizeWithCloudflare({
+        text: rawText,
+        voice,
+        model,
+        isFollowUp,
+        env: c.env,
+      });
+      return new Response(cfTts.audioBuffer, {
+        status: 200,
+        headers: {
+          "Content-Type": cfTts.contentType,
+          "Content-Length": String(cfTts.audioBuffer.byteLength),
+          "Cache-Control": "private, no-store",
+          "Accept-Ranges": "bytes",
+          "X-TTS-Cache": cfTts.cacheStatus,
+          "X-TTS-Provider": "cloudflare-workers-ai",
+          "X-TTS-Model": cfTts.model,
+          "X-TTS-Voice": cfTts.voice,
+          "X-TTS-Type": cfTts.audioType,
+          "X-Engine": "multi_provider",
+        },
+      });
+    }
+
+    const result = await generateQuestionSpeech({
+      text: rawText,
+      voice,
+      model,
+      clientIdentifier,
+      sessionContext: {
+        sessionId: session?.id || null,
+        slotId: session?.slotId || null,
+        assignedKeyIndex: session?.assignedKeyIndex ?? null,
       },
-      503
-    );
+      env: c.env,
+    });
+
+    return new Response(result.audioBuffer, {
+      status: 200,
+      headers: {
+        "Content-Type": result.contentType,
+        "Content-Length": String(result.audioBuffer.byteLength),
+        "Cache-Control": "private, no-store",
+        "Accept-Ranges": "bytes",
+        "X-TTS-Cache": result.cacheStatus,
+        "X-TTS-Provider": "groq",
+        "X-TTS-Model": result.model,
+        "X-TTS-Voice": result.voice,
+      },
+    });
   } catch (error) {
+    if (error instanceof CloudflareVoiceError) {
+      const headers = {};
+      if (error.retryAfterSeconds) {
+        headers["Retry-After"] = String(error.retryAfterSeconds);
+      }
+      return c.json(
+        {
+          error: error.status === 429 ? "Too Many Requests" : "TTS Error",
+          code: error.code,
+          recoverable: true,
+          message: error.message,
+          ...(error.retryAfterSeconds ? { retryAfterSeconds: error.retryAfterSeconds } : {}),
+        },
+        error.status,
+        headers
+      );
+    }
+    if (error instanceof TtsServiceError) {
+      const headers = {};
+      if (error.status === 429 && error.retryAfterSeconds) {
+        headers["Retry-After"] = String(error.retryAfterSeconds);
+      }
+      return c.json(
+        {
+          error: error.status === 400 ? "Bad Request" : error.status === 429 ? "Too Many Requests" : "TTS Error",
+          code: error.code,
+          message: error.message,
+          ...(error.retryAfterSeconds ? { retryAfterSeconds: error.retryAfterSeconds } : {}),
+        },
+        error.status,
+        headers
+      );
+    }
     console.error("[VoiceRoutes] TTS exception:", error);
-    return c.json({ error: "Internal Server Error", message: error.message }, 500);
+    return c.json({ error: "Internal Server Error", code: "TTS_INTERNAL_ERROR", message: "Unable to synthesize speech." }, 500);
   }
 };
 

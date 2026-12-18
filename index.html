@@ -2,25 +2,8 @@
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        region: ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK']
-      });
-    </script>
+    <script src="/gtag-init.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N10P6557MZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-N10P6557MZ');
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>AI Mock Interview Practice for Engineers | PrepSpaces</title>
@@ -138,25 +121,6 @@
   <body class="font-sans antialiased bg-[#f6f4ee] text-[#1c1917]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script>
-      window.addEventListener('vite:preloadError', function(e) {
-        e.preventDefault();
-        var k = 'chunk_reload_' + Math.floor(Date.now() / 60000);
-        if (!sessionStorage.getItem(k)) {
-          sessionStorage.setItem(k, '1');
-          window.location.reload();
-        }
-      });
-      window.addEventListener('error', function(e) {
-        var m = (e && e.message) ? e.message.toLowerCase() : '';
-        if (m.includes('failed to fetch dynamically imported module') || m.includes('loading chunk')) {
-          var k = 'chunk_reload_' + Math.floor(Date.now() / 60000);
-          if (!sessionStorage.getItem(k)) {
-            sessionStorage.setItem(k, '1');
-            window.location.reload();
-          }
-        }
-      });
-    </script>
+    <script defer src="/chunk-recovery.js"></script>
   </body>
 </html>
