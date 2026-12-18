@@ -567,6 +567,19 @@ export class MultiProviderRegistry {
     return hasGemini && hasCloudflare;
   }
 
+  _refreshGeminiProjectHealth(proj, now) {
+    if (
+      proj &&
+      proj.cooldownUntil <= now &&
+      proj.dailyExhaustedUntil <= now &&
+      (proj.health === "DEGRADED" || proj.health === "COOLDOWN" || proj.health === "EXHAUSTED")
+    ) {
+      proj.health = "HEALTHY";
+      proj.consecutiveFailures = 0;
+    }
+    return proj;
+  }
+
   /**
    * Evaluates whether Pool B (`multi_provider`) can safely admit an additional candidate
    * without exceeding Gemini project RPM/TPM/RPD or Cloudflare daily Neuron quota.
@@ -636,7 +649,7 @@ export class MultiProviderRegistry {
       if (seenProjects.has(cred.projectId)) continue;
       seenProjects.add(cred.projectId);
 
-      const proj = this._ensureGeminiProject(cred.projectId);
+      const proj = this._refreshGeminiProjectHealth(this._ensureGeminiProject(cred.projectId), now);
       if (proj.cooldownUntil > now || proj.dailyExhaustedUntil > now) {
         continue;
       }
@@ -741,7 +754,7 @@ export class MultiProviderRegistry {
       if (checkedProjects.has(cred.projectId)) continue;
       checkedProjects.add(cred.projectId);
 
-      const proj = this._ensureGeminiProject(cred.projectId);
+      const proj = this._refreshGeminiProjectHealth(this._ensureGeminiProject(cred.projectId), now);
       if (proj.dailyExhaustedUntil > now) {
         cooldownRemainingSec = Math.max(cooldownRemainingSec, Math.ceil((proj.dailyExhaustedUntil - now) / 1000));
         continue;
@@ -857,7 +870,8 @@ export class MultiProviderRegistry {
     if (status === 503 || status >= 500) {
       if (status === 503) this.metrics.gemini503s++;
       else this.metrics.geminiErrors++;
-      const durSec = retryAfterSeconds ? Math.max(10, Number(retryAfterSeconds)) : 30;
+      const default503Sec = proj.consecutiveFailures >= 3 ? 30 : proj.consecutiveFailures === 2 ? 20 : 10;
+      const durSec = retryAfterSeconds ? Math.max(5, Number(retryAfterSeconds)) : status === 503 ? default503Sec : 20;
       proj.cooldownUntil = Math.max(proj.cooldownUntil, now + durSec * 1000);
       proj.health = "DEGRADED";
       return { ok: false, errorType: status === 503 ? "SERVICE_UNAVAILABLE" : "SERVER_ERROR", retryAfterSeconds: durSec };
@@ -1128,7 +1142,7 @@ export class MultiProviderRegistry {
 
     const geminiProjects = [];
     for (const [projId] of this.geminiProjects.entries()) {
-      const proj = this._ensureGeminiProject(projId);
+      const proj = this._refreshGeminiProjectHealth(this._ensureGeminiProject(projId), now);
       const usage = this._getGeminiProjectUsage(projId);
       geminiProjects.push({
         projectId: projId,

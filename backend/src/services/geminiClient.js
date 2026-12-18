@@ -192,8 +192,10 @@ export async function callMultiProviderTextLlm({
           const errText = await res.text().catch(() => "");
           const retryAfter = parseRetryAfterHeader(res.headers);
 
-          // Bounded transient retry for 500/502/503/504 within the project before failing over
-          if (res.status >= 500 && res.status <= 599 && attempt < maxTransientRetries) {
+          // On 503 with untried GCP projects left, fail over immediately instead of hitting the same hot project twice.
+          // Only perform a bounded local transient retry on 500/502/504 or on the final remaining GCP project.
+          const hasUntriedProjects = projAttempt < maxProjectAttempts - 1;
+          if (res.status >= 500 && res.status <= 599 && attempt < maxTransientRetries && !(res.status === 503 && hasUntriedProjects)) {
             await jitteredBackoff(attempt);
             continue;
           }

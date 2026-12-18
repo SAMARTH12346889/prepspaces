@@ -1152,6 +1152,90 @@ async function runTests() {
           allDownSnap?.models?.openRouterEnabled === false &&
           allDownSnap?.zeroCostMode === true
       );
+
+      // F9: Automatic 6-slot Pool B recovery + FIFO queue admission when Gemini 503 cooldown expires
+      let recClock = 1_700_000_000_000;
+      const recManager = new CentralizedRateLimitAndQueueManager({
+        nowFn: () => recClock,
+        leaseConfig: { activeHeartbeatTimeoutMs: 60000, maxActiveSlotDurationMs: 660000, queueHeartbeatTimeoutMs: 25000 },
+      });
+      recManager.syncEnvironmentMetadata({
+        GROQ_API_KEY_1: "g1",
+        GROQ_API_KEY_2: "g2",
+        GROQ_API_KEY_3: "g3",
+        GROQ_API_KEY_4: "g4",
+        GROQ_API_KEY_5: "g5",
+        GROQ_ORG_ID: "org_rec_groq",
+        GEMINI_API_KEY_1: "rec_p1",
+        GEMINI_PROJECT_ID_1: "proj_rec_1",
+        GEMINI_API_KEY_2: "rec_p2",
+        GEMINI_PROJECT_ID_2: "proj_rec_2",
+        GEMINI_API_KEY_3: "rec_p3",
+        GEMINI_PROJECT_ID_3: "proj_rec_3",
+        CLOUDFLARE_ACCOUNT_ID: "cf_rec_acct",
+        AI: { run: async () => ({}) },
+        GEMINI_PRIMARY_MODEL: "gemini-3.5-flash-lite",
+        CF_DAILY_NEURON_LIMIT: "10000",
+      });
+      // Fill 4 Groq slots
+      for (let g = 1; g <= 4; g++) {
+        await recManager.requestInterviewSlot({
+          sessionId: `rec_groq_${g}`,
+          candidateId: `cand_rec_g_${g}`,
+          workersAiAvailable: true,
+        });
+      }
+      // Put all 3 Gemini projects into 503 cooldown
+      for (const p of ["proj_rec_1", "proj_rec_2", "proj_rec_3"]) {
+        recManager.multiProviderRegistry.reconcileGeminiCall({
+          projectId: p,
+          status: 503,
+          errorText: "Transient 503",
+        });
+      }
+      const duringCooldownEval = recManager.multiProviderRegistry.evaluateAdmissionCapacity({
+        activeMultiProviderCount: 0,
+        maxMultiProviderSlots: 6,
+        workersAiAvailable: true,
+      });
+      // Queue 6 distinct candidates while all 3 projects are in 503 cooldown -> held in FIFO queue
+      const heldTickets = [];
+      for (let m = 1; m <= 6; m++) {
+        const res = await recManager.requestInterviewSlot({
+          sessionId: `rec_mp_${m}`,
+          candidateId: `cand_rec_m_${m}`,
+          workersAiAvailable: true,
+        });
+        heldTickets.push(res);
+      }
+      // Advance clock past progressive 503 cooldown (10s -> use +12s) while keeping queued heartbeats fresh at +6s
+      recClock += 6000;
+      for (let m = 1; m <= 6; m++) {
+        await recManager.heartbeat({ sessionId: `rec_mp_${m}` });
+      }
+      recClock += 6000; // +12s total (> 10s 1st-failure 503 cooldown)
+      const afterRecoveryEval = recManager.multiProviderRegistry.evaluateAdmissionCapacity({
+        activeMultiProviderCount: 0,
+        maxMultiProviderSlots: 6,
+        workersAiAvailable: true,
+      });
+      const recReapRes = recManager.reapStaleSessions();
+      const postMetrics = recManager.getSystemMetrics();
+      const allProjHealthy = (postMetrics.multiProviderRegistry?.geminiProjects || []).every(
+        (p) => p.health === "HEALTHY"
+      );
+      assert(
+        "All 6 Pool B slots automatically recover & admit waiting FIFO candidates once Gemini 503 cooldown expires",
+        duringCooldownEval.safeSlotCap === 0 &&
+          heldTickets.every((t) => t.status === "QUEUED") &&
+          afterRecoveryEval.safeSlotCap === 6 &&
+          recReapRes.autoAdmitted.length === 6 &&
+          recReapRes.autoAdmitted.every((a) => a.engine === ENGINE_TYPES.MULTI_PROVIDER) &&
+          recManager._countActiveGroqSlots() === 4 &&
+          recManager._countActiveMultiProviderSlots() === 6 &&
+          recManager.waitingQueue.length === 0 &&
+          allProjHealthy
+      );
     }
 
     console.log("\n=================================================================");
