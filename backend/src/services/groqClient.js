@@ -142,7 +142,7 @@ export async function fetchGroqWithFallback(
     : callLabel.toLowerCase().includes("tts")
     ? "tts"
     : "llm";
-  const model = options.model || (serviceType === "whisper" ? "whisper-large-v3-turbo" : "llama-3.3-70b-versatile");
+  const model = options.model || (serviceType === "whisper" ? "whisper-large-v3-turbo" : "openai/gpt-oss-20b");
   const estimatedTokens = Number(options.estimatedTokens || options.tokens || 600);
   const priority = options.priority || (callLabel.toLowerCase().includes("report") ? "report_synthesis" : callLabel.toLowerCase().includes("studio") ? "studio_improvement" : "live_evaluation");
   const operationType = options.operationType || callLabel;

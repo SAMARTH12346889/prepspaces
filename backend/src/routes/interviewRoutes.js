@@ -174,6 +174,82 @@ interviewRouter.get("/system-status", requireAdminAuth, handleSystemStatus);
 interviewRouter.get("/admin/metrics", requireAdminAuth, handleSystemStatus);
 
 /**
+ * Admin-only Gemini Route & Egress Location Diagnostic (never exposes secrets)
+ * GET /api/interviews/admin/gemini-route-diagnostic
+ */
+interviewRouter.get("/admin/gemini-route-diagnostic", requireAdminAuth, async (c) => {
+  try {
+    const { resolveGeminiCredentialConfigs, getNewArchitectureConfig } = await import(
+      "../services/multiProviderRegistry.js"
+    );
+    const cfg = getNewArchitectureConfig(c.env);
+    const creds = resolveGeminiCredentialConfigs(c.env);
+    const model = cfg.gemini.model || "gemini-3.5-flash-lite";
+    const traceText = await fetch("https://cloudflare.com/cdn-cgi/trace")
+      .then((r) => (r.ok ? r.text() : ""))
+      .catch(() => "");
+    const outboundColo = traceText.match(/colo=([^\r\n]+)/)?.[1] || null;
+    const outboundLoc = traceText.match(/loc=([^\r\n]+)/)?.[1] || null;
+
+    const results = [];
+    for (const cred of creds) {
+      const t0 = Date.now();
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": cred.key,
+            },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: 'Return JSON: {"ok":true}' }] }],
+              generationConfig: { responseMimeType: "application/json", maxOutputTokens: 32, temperature: 0 },
+            }),
+          }
+        );
+        const body = res.ok ? null : await res.text().catch(() => "");
+        results.push({
+          slotName: cred.slotName,
+          projectId: cred.projectId,
+          model,
+          status: res.status,
+          ok: res.ok,
+          latencyMs: Date.now() - t0,
+          geoBlocked: res.status === 400 && /location is not supported|failed_precondition/i.test(body || ""),
+          errorSnippet: res.ok ? null : String(body).slice(0, 180),
+        });
+      } catch (err) {
+        results.push({
+          slotName: cred.slotName,
+          projectId: cred.projectId,
+          model,
+          status: 0,
+          ok: false,
+          latencyMs: Date.now() - t0,
+          geoBlocked: false,
+          errorSnippet: err?.message || "network_error",
+        });
+      }
+    }
+
+    return c.json({
+      success: true,
+      environment: c.env?.ENVIRONMENT || "unknown",
+      workerCfColo: c.req.raw?.cf?.colo || null,
+      workerCfCountry: c.req.raw?.cf?.country || null,
+      outboundTraceColo: outboundColo,
+      outboundTraceLoc: outboundLoc,
+      results,
+    });
+  } catch (error) {
+    console.error("[InterviewRoutes] Gemini route diagnostic error:", error);
+    return c.json({ error: "Internal Server Error", message: "Route diagnostic failed." }, 500);
+  }
+});
+
+/**
  * List persisted reports owned by the authenticated user or explicit guest session
  * GET /api/interviews/reports
  */

@@ -292,12 +292,16 @@ export class MultiProviderRegistry {
     // Active reservations (reservationId -> { id, provider, scopeId, serviceType, estimatedTokens, estimatedNeurons, createdAt, expiresAt })
     this.reservations = new Map();
 
+    // Route-level location block timestamp (when Cloudflare Worker egress IP/colo receives FAILED_PRECONDITION)
+    this.geminiRouteGeoBlockedUntil = 0;
+
     this.metrics = {
       geminiRequests: 0,
       geminiSuccesses: 0,
       gemini429s: 0,
       gemini503s: 0,
       geminiErrors: 0,
+      geminiLocationBlockedErrors: 0,
       openRouterFallbacks: 0,
       openRouterSuccesses: 0,
       openRouterFailures: 0,
@@ -324,7 +328,8 @@ export class MultiProviderRegistry {
         dailyTokens: 0,
         cooldownUntil: 0,
         dailyExhaustedUntil: 0,
-        health: "HEALTHY", // HEALTHY, DEGRADED, COOLDOWN, EXHAUSTED, ERROR
+        locationBlockedUntil: 0,
+        health: "HEALTHY", // HEALTHY, DEGRADED, COOLDOWN, EXHAUSTED, GEO_BLOCKED, ERROR
         consecutiveFailures: 0,
         lastError: null,
         lastUpdatedAt: this.now(),
@@ -572,7 +577,8 @@ export class MultiProviderRegistry {
       proj &&
       proj.cooldownUntil <= now &&
       proj.dailyExhaustedUntil <= now &&
-      (proj.health === "DEGRADED" || proj.health === "COOLDOWN" || proj.health === "EXHAUSTED")
+      (proj.locationBlockedUntil || 0) <= now &&
+      (proj.health === "DEGRADED" || proj.health === "COOLDOWN" || proj.health === "EXHAUSTED" || proj.health === "GEO_BLOCKED")
     ) {
       proj.health = "HEALTHY";
       proj.consecutiveFailures = 0;
@@ -641,8 +647,23 @@ export class MultiProviderRegistry {
     }
 
     // 2. Check Gemini capacity grouped by unique Project ID (never multiplied by keys in same project!)
+    // Pause new Pool B admissions immediately when the current Worker egress route is location-blocked
+    if ((this.geminiRouteGeoBlockedUntil || 0) > now) {
+      return {
+        canAdmit: false,
+        safeSlotCap: 0,
+        activeMultiProviderCount,
+        reason: "gemini_location_route_blocked",
+        geminiAvailableProjects: 0,
+        geminiRouteGeoBlocked: true,
+        cloudflareRemainingNeurons: cfRemainingNeurons,
+        openRouterFallbackEligible: false,
+      };
+    }
+
     const seenProjects = new Set();
     let healthyProjects = 0;
+    let geoBlockedProjects = 0;
     let totalSafeGeminiSlots = 0;
 
     for (const cred of usableGeminiCreds) {
@@ -650,6 +671,10 @@ export class MultiProviderRegistry {
       seenProjects.add(cred.projectId);
 
       const proj = this._refreshGeminiProjectHealth(this._ensureGeminiProject(cred.projectId), now);
+      if ((proj.locationBlockedUntil || 0) > now) {
+        geoBlockedProjects++;
+        continue;
+      }
       if (proj.cooldownUntil > now || proj.dailyExhaustedUntil > now) {
         continue;
       }
@@ -699,11 +724,14 @@ export class MultiProviderRegistry {
       reason: canAdmit
         ? "ok"
         : healthyProjects === 0
-        ? openRouterFallbackEligible
+        ? geoBlockedProjects > 0
+          ? "gemini_location_route_blocked"
+          : openRouterFallbackEligible
           ? "gemini_quota_exhausted_hold_new_admissions"
           : "gemini_unavailable"
         : "quota_cap_reached",
       geminiAvailableProjects: healthyProjects,
+      geminiRouteGeoBlocked: geoBlockedProjects > 0 && healthyProjects === 0,
       cloudflareRemainingNeurons: cfRemainingNeurons,
       openRouterFallbackEligible,
     };
@@ -715,6 +743,16 @@ export class MultiProviderRegistry {
   reserveGeminiCall({ estimatedTokens = 1200, preferredProjectId = null, excludeProjectIds = [] } = {}) {
     const now = this.now();
     this._pruneReservations(now);
+
+    if ((this.geminiRouteGeoBlockedUntil || 0) > now) {
+      return {
+        allowed: false,
+        reason: "gemini_location_route_blocked",
+        errorType: "LOCATION_UNSUPPORTED",
+        retryAfterSeconds: Math.max(5, Math.ceil((this.geminiRouteGeoBlockedUntil - now) / 1000)),
+        fallbackEligible: false,
+      };
+    }
 
     const excluded = new Set(Array.isArray(excludeProjectIds) ? excludeProjectIds : []);
     const usable = Array.from(this.geminiCredentials.values()).filter(
@@ -749,12 +787,17 @@ export class MultiProviderRegistry {
 
     const checkedProjects = new Set();
     let cooldownRemainingSec = 0;
+    let geoBlockedRemainingSec = 0;
 
     for (const cred of ordered) {
       if (checkedProjects.has(cred.projectId)) continue;
       checkedProjects.add(cred.projectId);
 
       const proj = this._refreshGeminiProjectHealth(this._ensureGeminiProject(cred.projectId), now);
+      if ((proj.locationBlockedUntil || 0) > now) {
+        geoBlockedRemainingSec = Math.max(geoBlockedRemainingSec, Math.ceil((proj.locationBlockedUntil - now) / 1000));
+        continue;
+      }
       if (proj.dailyExhaustedUntil > now) {
         cooldownRemainingSec = Math.max(cooldownRemainingSec, Math.ceil((proj.dailyExhaustedUntil - now) / 1000));
         continue;
@@ -791,6 +834,16 @@ export class MultiProviderRegistry {
         slotName: cred.slotName,
         projectId: cred.projectId,
         model: this.config.geminiModel,
+      };
+    }
+
+    if (geoBlockedRemainingSec > 0 && cooldownRemainingSec === 0) {
+      return {
+        allowed: false,
+        reason: "gemini_location_route_blocked",
+        errorType: "LOCATION_UNSUPPORTED",
+        retryAfterSeconds: geoBlockedRemainingSec,
+        fallbackEligible: false,
       };
     }
 
@@ -833,15 +886,40 @@ export class MultiProviderRegistry {
       proj.dailyRequests++;
       proj.dailyTokens += Number(actualTokens) || 0;
       proj.consecutiveFailures = 0;
+      proj.locationBlockedUntil = 0;
       proj.health = "HEALTHY";
       proj.lastError = null;
       proj.lastUpdatedAt = now;
+      if (this.geminiRouteGeoBlockedUntil > 0 && this.geminiRouteGeoBlockedUntil <= now) {
+        this.geminiRouteGeoBlockedUntil = 0;
+      }
       return { ok: true };
     }
 
     proj.consecutiveFailures++;
     proj.lastUpdatedAt = now;
     proj.lastError = `HTTP ${status}: ${String(errorText || "").slice(0, 160)}`;
+
+    // 400 FAILED_PRECONDITION ("User location is not supported for the API use") is an edge egress
+    // geo-restriction, NOT quota exhaustion (429). Hold the failing route without retrying it blindly.
+    const isGeoBlocked =
+      status === 400 &&
+      (lowerErr.includes("location is not supported") ||
+        (lowerErr.includes("failed_precondition") && lowerErr.includes("location")));
+    if (isGeoBlocked) {
+      this.metrics.geminiLocationBlockedErrors = (this.metrics.geminiLocationBlockedErrors || 0) + 1;
+      this.metrics.geminiErrors++;
+      const durSec = proj.consecutiveFailures >= 2 ? 120 : 45;
+      proj.locationBlockedUntil = Math.max(proj.locationBlockedUntil || 0, now + durSec * 1000);
+      proj.health = "GEO_BLOCKED";
+      const geoBlockedProjCount = Array.from(this.geminiProjects.values()).filter(
+        (p) => (p.locationBlockedUntil || 0) > now
+      ).length;
+      if (geoBlockedProjCount >= 2 || this.geminiProjects.size <= 1 || proj.consecutiveFailures >= 2) {
+        this.geminiRouteGeoBlockedUntil = Math.max(this.geminiRouteGeoBlockedUntil || 0, now + durSec * 1000);
+      }
+      return { ok: false, errorType: "LOCATION_UNSUPPORTED", retryAfterSeconds: durSec };
+    }
 
     if (status === 401 || status === 403) {
       this.metrics.geminiErrors++;
@@ -1146,7 +1224,14 @@ export class MultiProviderRegistry {
       const usage = this._getGeminiProjectUsage(projId);
       geminiProjects.push({
         projectId: projId,
-        health: proj.dailyExhaustedUntil > now ? "EXHAUSTED" : proj.cooldownUntil > now ? "COOLDOWN" : proj.health,
+        health:
+          (proj.locationBlockedUntil || 0) > now
+            ? "GEO_BLOCKED"
+            : proj.dailyExhaustedUntil > now
+            ? "EXHAUSTED"
+            : proj.cooldownUntil > now
+            ? "COOLDOWN"
+            : proj.health,
         rpmUsed: usage.rpm,
         rpmLimit: this.config.geminiRpmLimit,
         tpmUsed: usage.tpm,
@@ -1154,7 +1239,10 @@ export class MultiProviderRegistry {
         rpdUsed: usage.rpd,
         rpdLimit: this.config.geminiRpdLimit,
         tpdUsed: usage.tpd,
-        cooldownRemainingSec: Math.max(0, Math.ceil((Math.max(proj.cooldownUntil, proj.dailyExhaustedUntil) - now) / 1000)),
+        cooldownRemainingSec: Math.max(
+          0,
+          Math.ceil((Math.max(proj.cooldownUntil, proj.dailyExhaustedUntil, proj.locationBlockedUntil || 0) - now) / 1000)
+        ),
         lastError: proj.lastError,
       });
     }
@@ -1224,6 +1312,8 @@ export class MultiProviderRegistry {
       },
       openRouterFallback: openRouterAccounts,
       activeReservations: this.reservations.size,
+      geminiRouteGeoBlocked: (this.geminiRouteGeoBlockedUntil || 0) > now,
+      geminiRouteGeoBlockedRemainingSec: Math.max(0, Math.ceil(((this.geminiRouteGeoBlockedUntil || 0) - now) / 1000)),
       totals: { ...this.metrics },
     };
   }
@@ -1231,6 +1321,7 @@ export class MultiProviderRegistry {
   exportState() {
     return {
       config: { ...this.config },
+      geminiRouteGeoBlockedUntil: this.geminiRouteGeoBlockedUntil || 0,
       geminiCredentials: Array.from(this.geminiCredentials.entries()),
       geminiProjects: Array.from(this.geminiProjects.entries()),
       cloudflareAccounts: Array.from(this.cloudflareAccounts.entries()),
@@ -1243,6 +1334,9 @@ export class MultiProviderRegistry {
   importState(snapshot) {
     if (!snapshot || typeof snapshot !== "object") return;
     if (snapshot.config) this.config = { ...this.config, ...snapshot.config };
+    if (snapshot.geminiRouteGeoBlockedUntil !== undefined) {
+      this.geminiRouteGeoBlockedUntil = Number(snapshot.geminiRouteGeoBlockedUntil) || 0;
+    }
     if (Array.isArray(snapshot.geminiCredentials)) this.geminiCredentials = new Map(snapshot.geminiCredentials);
     if (Array.isArray(snapshot.geminiProjects)) this.geminiProjects = new Map(snapshot.geminiProjects);
     if (Array.isArray(snapshot.cloudflareAccounts)) this.cloudflareAccounts = new Map(snapshot.cloudflareAccounts);

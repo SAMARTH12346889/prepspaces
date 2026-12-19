@@ -78,6 +78,20 @@ export const REQUEST_PRIORITIES = {
 };
 
 export const MODEL_PROVIDER_LIMITS = {
+  "openai/gpt-oss-20b": {
+    rpm: 10,
+    rph: 100,
+    rpd: 100,
+    tpm: 8000,
+    tpd: 200000,
+  },
+  "openai/gpt-oss-120b": {
+    rpm: 10,
+    rph: 100,
+    rpd: 100,
+    tpm: 8000,
+    tpd: 200000,
+  },
   "llama-3.3-70b-versatile": {
     rpm: 30,
     rph: 1000,
@@ -101,10 +115,10 @@ export const MODEL_PROVIDER_LIMITS = {
   },
   "canopylabs/orpheus-v1-english": {
     rpm: 10,
-    rph: 300,
-    rpd: 500,
-    tpm: 6000,
-    tpd: 50000,
+    rph: 100,
+    rpd: 100,
+    tpm: 1200,
+    tpd: 3600,
   },
 };
 
@@ -486,19 +500,25 @@ export class CentralizedRateLimitAndQueueManager {
 
     for (const log of state.usageLogs) {
       if (log.timestamp > dayAgo) {
-        rpd++;
-        tpd += log.tokens || 0;
         audioDay += log.audioSeconds || 0;
+        const isBillable = log.success !== false;
+        const isLlm = !log.service || log.service === "llm";
+        if (isBillable && isLlm) {
+          rpd++;
+          tpd += log.tokens || 0;
+        }
 
         if (log.timestamp > hourAgo) {
-          rph++;
+          if (isBillable && isLlm) rph++;
           audioHour += log.audioSeconds || 0;
 
           if (log.timestamp > minuteAgo) {
-            rpm++;
-            tpm += log.tokens || 0;
+            if (isBillable) {
+              rpm++;
+              tpm += log.tokens || 0;
+            }
             if (log.service === "whisper") whisperRpm++;
-            else llmRpm++;
+            else if (isBillable) llmRpm++;
           }
         }
       }
@@ -796,7 +816,7 @@ export class CentralizedRateLimitAndQueueManager {
     headers = null,
     errorBodyText = "",
     serviceType = "llm",
-    model = "llama-3.3-70b-versatile",
+    model = "openai/gpt-oss-20b",
     tokens = 0,
     audioSeconds = 0,
   }) {
@@ -843,6 +863,7 @@ export class CentralizedRateLimitAndQueueManager {
     if (limTok !== null) state.providerLimits.limitTokens = Number(limTok);
     if (resetReq !== null) state.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
     if (resetTok !== null) state.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
+    if (remReq !== null || remTok !== null) state.providerLimits.updatedAt = now;
 
     // Mirror provider-reported org limits to sibling keys sharing a confirmed Groq organization ID
     if (headerOrg || scopeHeader === "organization") {
@@ -860,7 +881,7 @@ export class CentralizedRateLimitAndQueueManager {
 
     // Track observed model-specific limits per organization
     if (limReq !== null || limTok !== null) {
-      const modelKey = `${state.organizationId || "default_groq_org"}:${model || "llama-3.3-70b-versatile"}`;
+      const modelKey = `${state.organizationId || "default_groq_org"}:${model || "openai/gpt-oss-20b"}`;
       const prevModelLim = this.modelLimits.get(modelKey) || {};
       const parsedReq = limReq !== null ? Number(limReq) : null;
       const parsedTok = limTok !== null ? Number(limTok) : null;
@@ -1284,7 +1305,7 @@ export class CentralizedRateLimitAndQueueManager {
    * Never multiplies shared organization quota by key count.
    */
   computeDynamicActiveCapacity({
-    model = "llama-3.3-70b-versatile",
+    model = "openai/gpt-oss-20b",
     workersAiAvailable = false,
   } = {}) {
     const now = this.now();
@@ -1352,7 +1373,7 @@ export class CentralizedRateLimitAndQueueManager {
     let anyDailyBlocked = false;
 
     for (const bucket of orgBuckets.values()) {
-      const orgUsage = this.calculateOrganizationUsage(bucket.orgId);
+      const orgUsage = this.calculateOrganizationUsage(bucket.orgId, "llm");
       const effLimits = this.getEffectiveModelLimits(bucket.orgId, model, "llm");
 
       if (bucket.healthyKeyCount === 0 || bucket.blocked) {
@@ -2033,7 +2054,7 @@ export class CentralizedRateLimitAndQueueManager {
     this.applicationUsageLogs = this.applicationUsageLogs.filter((l) => l.timestamp > hourAgo);
   }
 
-  getEffectiveModelLimits(organizationId = "default_groq_org", model = "llama-3.3-70b-versatile", serviceType = "llm") {
+  getEffectiveModelLimits(organizationId = "default_groq_org", model = "openai/gpt-oss-20b", serviceType = "llm") {
     const base =
       MODEL_PROVIDER_LIMITS[model] ||
       (serviceType === "whisper" ? DEFAULT_PROVIDER_LIMITS.whisper : DEFAULT_PROVIDER_LIMITS.llm);
@@ -2072,6 +2093,7 @@ export class CentralizedRateLimitAndQueueManager {
       this.pruneUsageLogs(kIdx);
       for (const log of state.usageLogs) {
         if (serviceType && log.service !== serviceType) continue;
+        if (log.success === false) continue;
         if (log.timestamp > dayAgo) {
           rpd++;
           tpd += log.tokens || 0;
@@ -2149,7 +2171,7 @@ export class CentralizedRateLimitAndQueueManager {
     slotId = null,
     assignedKeyIndex = null,
     serviceType = "llm",
-    model = "llama-3.3-70b-versatile",
+    model = "openai/gpt-oss-20b",
     estimatedTokens = 600,
     priority = "live_evaluation",
     operationType = "evaluation",
@@ -2241,19 +2263,26 @@ export class CentralizedRateLimitAndQueueManager {
           }
 
           if (serviceType === "llm") {
-            // Respect provider-reported remaining headers and reserve headroom for live interviews
+            // Respect provider-reported remaining headers (ignoring headers past their reset window)
+            const hdrUpdatedAt = state.providerLimits.updatedAt;
+            const reqResetMs = state.providerLimits.resetRequestsMs || 86400000;
+            const tokResetMs = state.providerLimits.resetTokensMs || 60000;
+            const freshRemReq =
+              state.providerLimits.remainingRequests !== null &&
+              (!hdrUpdatedAt || now <= hdrUpdatedAt + reqResetMs)
+                ? state.providerLimits.remainingRequests
+                : null;
+            const freshRemTok =
+              state.providerLimits.remainingTokens !== null &&
+              (!hdrUpdatedAt || now <= hdrUpdatedAt + tokResetMs)
+                ? state.providerLimits.remainingTokens
+                : null;
             const liveReqReserve = isBackgroundPriority ? 2 : 0;
             const liveTokReserve = isBackgroundPriority ? 2000 : 0;
-            if (
-              state.providerLimits.remainingRequests !== null &&
-              state.providerLimits.remainingRequests <= liveReqReserve
-            ) {
+            if (freshRemReq !== null && freshRemReq <= liveReqReserve) {
               continue;
             }
-            if (
-              state.providerLimits.remainingTokens !== null &&
-              state.providerLimits.remainingTokens < estimatedTokens + liveTokReserve
-            ) {
+            if (freshRemTok !== null && freshRemTok < estimatedTokens + liveTokReserve) {
               continue;
             }
           }
@@ -2326,7 +2355,7 @@ export class CentralizedRateLimitAndQueueManager {
     headers = null,
     errorBodyText = "",
     serviceType = "llm",
-    model = "llama-3.3-70b-versatile",
+    model = "openai/gpt-oss-20b",
     actualTokens = null,
     audioSeconds = 0,
     priority = "live_evaluation",

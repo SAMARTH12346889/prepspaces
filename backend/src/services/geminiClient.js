@@ -85,6 +85,7 @@ export async function callMultiProviderTextLlm({
   const geminiCreds = resolveGeminiCredentialConfigs(env);
 
   let geminiFailureReason = null;
+  let geminiFailureErrorType = null;
   let geminiRetryAfter = 30;
   let authOrConfigError = false;
 
@@ -103,6 +104,7 @@ export async function callMultiProviderTextLlm({
       if (!reservation.allowed) {
         if (!geminiFailureReason) {
           geminiFailureReason = reservation.reason || "gemini_quota_or_cooldown";
+          geminiFailureErrorType = reservation.errorType || null;
           geminiRetryAfter = reservation.retryAfterSeconds || 30;
         }
         break;
@@ -211,8 +213,25 @@ export async function callMultiProviderTextLlm({
             model,
           });
 
-          geminiFailureReason = `gemini_http_${res.status}`;
-          geminiRetryAfter = retryAfter || 30;
+          const isLocationUnsupported =
+            res.status === 400 &&
+            /location is not supported|failed_precondition/i.test(errText) &&
+            /location/i.test(errText);
+
+          geminiFailureReason = isLocationUnsupported ? "gemini_location_unsupported" : `gemini_http_${res.status}`;
+          geminiRetryAfter = isLocationUnsupported ? 45 : retryAfter || 30;
+
+          if (isLocationUnsupported) {
+            geminiFailureErrorType = "LOCATION_UNSUPPORTED";
+            console.warn(
+              `[EngineB:Gemini] Edge location blocked (HTTP 400 FAILED_PRECONDITION) on ${cred.slotName} (project=${cred.projectId}). Not retrying failing route.`
+            );
+            // Allow at most 1 failover to a distinct project in case only this project was restricted;
+            // if a second project also fails location, multiProviderRegistry sets geminiRouteGeoBlockedUntil
+            // and the next reserveGeminiCall() halts further route retries and pauses Pool B admissions.
+            moveToNextProject = hasUntriedProjects;
+            break;
+          }
 
           // Never hide authentication or configuration errors (401/403/400/404)
           if (res.status === 401 || res.status === 403) {
@@ -266,7 +285,7 @@ export async function callMultiProviderTextLlm({
   return {
     ok: false,
     provider: "none",
-    errorType: authOrConfigError ? "AUTH_OR_CONFIG_ERROR" : "PROVIDER_UNAVAILABLE",
+    errorType: authOrConfigError ? "AUTH_OR_CONFIG_ERROR" : geminiFailureErrorType || "PROVIDER_UNAVAILABLE",
     reason: geminiFailureReason || "all_gemini_projects_unavailable",
     retryAfterSeconds: geminiRetryAfter,
     operationType,

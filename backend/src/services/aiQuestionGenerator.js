@@ -15,7 +15,8 @@
 
 import { fetchGroqWithFallback, getGroqApiKeys } from "./groqClient.js";
 
-const GROQ_QUESTION_MODEL = "llama-3.3-70b-versatile";
+const GROQ_QUESTION_MODEL = "openai/gpt-oss-20b";
+const GROQ_REASONING_EFFORT = "low";
 const DEFAULT_GROQ_TIMEOUT_MS = 8500;
 
 const SEMANTIC_STOPWORDS = new Set([
@@ -540,6 +541,7 @@ Return STRICT JSON ONLY:
           signal: controller?.signal,
           body: JSON.stringify({
             model: GROQ_QUESTION_MODEL,
+            reasoning_effort: GROQ_REASONING_EFFORT,
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: JSON.stringify(userPayload) },

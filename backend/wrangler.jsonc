@@ -88,6 +88,9 @@
     },
     "staging": {
       "name": "prepspaces-backend-staging",
+      "placement": {
+        "mode": "smart"
+      },
       "ai": {
         "binding": "AI"
       },
@@ -111,6 +114,11 @@
         "GOOGLE_CLIENT_ID": "929583128715-vha62ek3tmooka7n67dhff3r77na4e0l.apps.googleusercontent.com",
         "GROQ_TTS_MODEL": "canopylabs/orpheus-v1-english",
         "GROQ_TTS_VOICE": "austin",
+        "GROQ_ORG_ID_1": "groq_org_1",
+        "GROQ_ORG_ID_2": "groq_org_2",
+        "GROQ_ORG_ID_3": "groq_org_3",
+        "GROQ_ORG_ID_4": "groq_org_4",
+        "GROQ_ORG_ID_5": "groq_org_5",
         "GEMINI_PRIMARY_MODEL": "gemini-3.5-flash-lite",
         "CF_STT_MODEL": "@cf/openai/whisper",
         "CF_TTS_MODEL": "@cf/deepgram/aura-1",

@@ -524,7 +524,7 @@ async function runTests() {
           h.env
         );
         const ansJson = await ansRes.json();
-        assert(`Candidate ${i + 1} answer evaluated via Groq`, ansRes.status === 200 && ansJson.evaluation.evaluatedBy === "groq-llama-3.3-70b-versatile");
+        assert(`Candidate ${i + 1} answer evaluated via Groq`, ansRes.status === 200 && ansJson.evaluation.evaluatedBy === "groq-openai/gpt-oss-20b");
       }
 
       assert(`TEST A: Zero Gemini calls occurred (actual=${h.calls.gemini})`, h.calls.gemini === 0);
@@ -624,7 +624,7 @@ async function runTests() {
         },
         h.env
       )).json();
-      assert("Existing Groq session 1 continues on Groq untouched", g1Ans.evaluation.evaluatedBy === "groq-llama-3.3-70b-versatile");
+      assert("Existing Groq session 1 continues on Groq untouched", g1Ans.evaluation.evaluatedBy === "groq-openai/gpt-oss-20b");
       assert("Zero Groq calls were made by Candidate 5", h.calls.groqLlm === 1 && h.calls.groqStt === 0 && h.calls.groqTts === 0);
     }
 
@@ -1235,6 +1235,93 @@ async function runTests() {
           recManager._countActiveMultiProviderSlots() === 6 &&
           recManager.waitingQueue.length === 0 &&
           allProjHealthy
+      );
+
+      // F10: 400 FAILED_PRECONDITION ("User location is not supported for the API use")
+      // - NOT treated as 429 quota exhaustion
+      // - Stops retrying same failing route
+      // - Pauses Pool B admissions while preserving answers safely & recovers when route clears
+      let geoClock = 1_800_000_000_000;
+      const geoMgr = new CentralizedRateLimitAndQueueManager({ nowFn: () => geoClock });
+      geoMgr.syncEnvironmentMetadata({
+        GROQ_API_KEY_1: "g1",
+        GROQ_API_KEY_2: "g2",
+        GROQ_API_KEY_3: "g3",
+        GROQ_API_KEY_4: "g4",
+        GROQ_ORG_ID: "org_geo_groq",
+        GEMINI_API_KEY_1: "geo_k1",
+        GEMINI_PROJECT_ID_1: "geo_p1",
+        GEMINI_API_KEY_2: "geo_k2",
+        GEMINI_PROJECT_ID_2: "geo_p2",
+        GEMINI_API_KEY_3: "geo_k3",
+        GEMINI_PROJECT_ID_3: "geo_p3",
+        CLOUDFLARE_ACCOUNT_ID: "cf_geo_acct",
+        AI: { run: async () => ({}) },
+      });
+      // Reconcile two projects hitting 400 FAILED_PRECONDITION location unsupported -> route block engages
+      const gOut1 = geoMgr.multiProviderRegistry.reconcileGeminiCall({
+        projectId: "geo_p1",
+        status: 400,
+        errorText: '{"error":{"code":400,"message":"User location is not supported for the API use.","status":"FAILED_PRECONDITION"}}',
+      });
+      const gOut2 = geoMgr.multiProviderRegistry.reconcileGeminiCall({
+        projectId: "geo_p2",
+        status: 400,
+        errorText: '{"error":{"code":400,"message":"User location is not supported for the API use.","status":"FAILED_PRECONDITION"}}',
+      });
+      const geoEvalPaused = geoMgr.multiProviderRegistry.evaluateAdmissionCapacity({
+        activeMultiProviderCount: 0,
+        maxMultiProviderSlots: 6,
+        workersAiAvailable: true,
+      });
+      const geoReserveBlocked = geoMgr.multiProviderRegistry.reserveGeminiCall({ estimatedTokens: 1000 });
+      const geoSnapPaused = geoMgr.multiProviderRegistry.getSnapshotMetrics();
+
+      // Test callMultiProviderTextLlm against 400 location error -> does NOT retry the same project/route blindly
+      let geoFetchCalls = 0;
+      const geoH = createHybridTestHarness(threeProjEnv);
+      const geoLlmRes = await callMultiProviderTextLlm({
+        systemPrompt: "Return JSON",
+        userPrompt: "Test",
+        env: geoH.env,
+        fetchFn: async () => {
+          geoFetchCalls++;
+          return new Response(
+            JSON.stringify({
+              error: {
+                code: 400,
+                message: "User location is not supported for the API use.",
+                status: "FAILED_PRECONDITION",
+              },
+            }),
+            { status: 400 }
+          );
+        },
+      });
+
+      // Advance clock beyond geo route hold (50s > 45s) -> Pool B admissions recover to 6 slots
+      geoClock += 50_000;
+      const geoEvalRecovered = geoMgr.multiProviderRegistry.evaluateAdmissionCapacity({
+        activeMultiProviderCount: 0,
+        maxMultiProviderSlots: 6,
+        workersAiAvailable: true,
+      });
+
+      assert(
+        "Gemini 400 FAILED_PRECONDITION is distinct from quota exhaustion, halts failing route retries, pauses Pool B admissions, and recovers when route clears",
+        gOut1.errorType === "LOCATION_UNSUPPORTED" &&
+          gOut2.errorType === "LOCATION_UNSUPPORTED" &&
+          geoSnapPaused.totals.gemini429s === 0 &&
+          geoSnapPaused.totals.geminiLocationBlockedErrors === 2 &&
+          geoEvalPaused.canAdmit === false &&
+          geoEvalPaused.reason === "gemini_location_route_blocked" &&
+          geoReserveBlocked.allowed === false &&
+          geoReserveBlocked.reason === "gemini_location_route_blocked" &&
+          geoLlmRes.ok === false &&
+          geoLlmRes.errorType === "LOCATION_UNSUPPORTED" &&
+          geoFetchCalls <= 2 &&
+          geoEvalRecovered.canAdmit === true &&
+          geoEvalRecovered.safeSlotCap === 6
       );
     }
 

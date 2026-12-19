@@ -262,7 +262,7 @@ async function runIntegrationAndConcurrencyTests() {
     env: envTest,
     fetchFn: q1EvalFetch,
   });
-  assert(q1Result.evaluation.evaluatedBy === "groq-llama-3.3-70b-versatile", "Q1 evaluated via primary Key 1");
+  assert(q1Result.evaluation.evaluatedBy === "groq-openai/gpt-oss-20b", "Q1 evaluated via primary Key 1");
 
   // Q2: Key 1 returns 429, AND Key 5 fails with 503 (backup failure!)
   let callOrder = [];
