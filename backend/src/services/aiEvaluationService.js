@@ -35,7 +35,10 @@ import {
   generateContextualFollowUp,
 } from "./scoringRubrics.js";
 import { getRubricForConfig } from "../config/interviewTaxonomy.js";
-import { validateAndNormalizeAdaptivePayload } from "./adaptiveInterviewEngine.js";
+import {
+  validateAndNormalizeAdaptivePayload,
+  sanitizeProposedQuestionText,
+} from "./adaptiveInterviewEngine.js";
 
 const GROQ_EVAL_MODEL = "openai/gpt-oss-20b";
 const GROQ_REASONING_EFFORT = "low";
@@ -981,7 +984,7 @@ export function normalizeLlmEvaluation({
   // Allow adaptive next question for strong (deeper), partially_correct (targeted follow-up),
   // AND weak/incorrect (foundation probe), as long as it is not an echo or explicitly declined.
   let rawFollowUp = adaptive.adaptive_decision?.next_question?.text ||
-    (typeof parsed.follow_up_question === "string" ? parsed.follow_up_question.trim() : "");
+    (typeof parsed.follow_up_question === "string" ? sanitizeProposedQuestionText(parsed.follow_up_question) : "");
   if (explicitNoFollowUp) {
     rawFollowUp = "";
   }

@@ -413,6 +413,40 @@ export function updateBlueprintAfterEvaluation(blueprint, question = {}, evaluat
   };
 }
 
+function hasAffirmativeCoreEvidence(evaluation = {}, { hasMisconceptions = false, score100 = null, rating04 = null } = {}) {
+  if (hasMisconceptions) return false;
+  if (rating04 !== null && rating04 < 1) return false;
+  if (score100 !== null && score100 < 18) return false;
+  if (
+    evaluation?.evaluatedBy === "clarification-detector" ||
+    evaluation?.evaluatedBy === "offtopic-filter" ||
+    evaluation?.evaluatedBy === "skipped-filter" ||
+    evaluation?.evaluatedBy === "rubric-fallback" ||
+    evaluation?.evaluatedBy === "timer-expired-filter" ||
+    evaluation?.evaluatedBy === "question-echo-guard"
+  ) {
+    return false;
+  }
+
+  const reasoning = cleanString(evaluation?.reasoning || evaluation?.feedback || "", 400);
+  const strengths = cleanStringArray(evaluation?.strengths || [], 5, 180, { dropPlaceholders: true })
+    .filter((s) => !/\b(unfamiliarity|uncertainty|honest(?:ly)?\s+acknowledg|don'?t\s+know|not\s+sure)\b/i.test(s));
+  if (!reasoning && strengths.length === 0) return false;
+
+  const negativeSignals =
+    /\b(incorrect|wrong|false|inaccurate|misconception|contradict|confus(?:ed|es|ing)|fails?\s+to\s+understand|no\s+understanding|lack(?:s|ing)?\s+(?:basic|core|fundamental)\s+understanding|off[- ]topic|not\s+sure|don'?t\s+know|unfamiliarity|uncertainty)\b/i;
+  if (negativeSignals.test(reasoning)) return false;
+
+  const affirmativeSignals =
+    /\b(acknowledges?|understands?|correctly\s+(?:identifies?|notes?|explains?|states?|mentions?)|accurately\s+(?:identifies?|notes?|explains?|states?)|identifies?\s+the\s+(?:basic|core|main|primary)|mentions?\s+that|avoids?\s+full\s+(?:table\s+)?scans?)\b/i;
+  const omissionOnlySignals =
+    /\b(omits?|lacks?\s+(?:all\s+)?(?:detailed|technical|required|specific|depth)|missing|does\s+not\s+(?:explain|mention|cover|detail|discuss)|without\s+(?:explaining|detailing|mentioning|covering)|brief|limited|incomplete|high[- ]level|no\s+detail)\b/i;
+
+  const hasCoreCredit = strengths.length > 0 || affirmativeSignals.test(reasoning);
+  const shortfallIsOmission = !reasoning || omissionOnlySignals.test(reasoning);
+  return hasCoreCredit && shortfallIsOmission;
+}
+
 /**
  * Classifies answer quality from explicit LLM value (validated) or normalized evaluation signals.
  * Ensures meaning/correctness governs the band rather than mere answer length or keywords.
@@ -443,6 +477,9 @@ export function normalizeAnswerQuality(rawQuality, evaluation = {}) {
     }
     if (normalizedRaw === "partially_correct") {
       if ((score100 !== null && score100 < 25) || (rating04 !== null && rating04 === 0)) {
+        if (hasAffirmativeCoreEvidence(evaluation, { hasMisconceptions, score100, rating04 })) {
+          return "partially_correct";
+        }
         return score100 !== null && score100 <= 12 ? "incorrect" : "weak";
       }
       if (score100 !== null && score100 >= 80 && !hasMisconceptions) {
@@ -457,6 +494,12 @@ export function normalizeAnswerQuality(rawQuality, evaluation = {}) {
         return score100 >= 80 ? "strong" : "partially_correct";
       }
       if (normalizedRaw === "weak" && score100 !== null && score100 >= 45 && !hasMisconceptions) {
+        return "partially_correct";
+      }
+      if (
+        normalizedRaw === "weak" &&
+        hasAffirmativeCoreEvidence(evaluation, { hasMisconceptions, score100, rating04 })
+      ) {
         return "partially_correct";
       }
       if (normalizedRaw === "weak" && rating04 === 0 && score100 !== null && score100 <= 12) {
@@ -527,13 +570,36 @@ function normalizeConfidence(rawConfidence, fallback = 0.72) {
   return Number(Math.max(0, Math.min(1, num)).toFixed(2));
 }
 
-function sanitizeProposedQuestionText(rawText) {
+export function sanitizeProposedQuestionText(rawText) {
   if (typeof rawText !== "string") return "";
   let cleaned = rawText
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/[`*_#]/g, "")
+    // Remove literal trailing escaped quotes or backslashes (e.g. ?\" or ?\\)
+    .replace(/(?:\\+["'”’])+$/g, "")
+    .replace(/\\+$/g, "")
     .replace(/\s+/g, " ")
     .trim();
+  // Unwrap enclosing matching quotes around the entire question
+  while (
+    cleaned.length >= 2 &&
+    ((cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+      (cleaned.startsWith("'") && cleaned.endsWith("'")) ||
+      (cleaned.startsWith("“") && cleaned.endsWith("”")))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  // Remove stray trailing quotes/backslashes immediately following valid terminal punctuation
+  cleaned = cleaned
+    .replace(/([?!.])\s*(?:\\+["'”’]|["'”’\\])+$/g, "$1")
+    .replace(/\\+$/g, "")
+    .trim();
+  // If an odd/unmatched double quote still remains at the very end, strip only that trailing quote
+  const doubleQuoteCount = (cleaned.match(/"/g) || []).length;
+  if (doubleQuoteCount % 2 === 1 && cleaned.endsWith('"')) {
+    cleaned = cleaned.slice(0, -1).trim();
+  }
+  cleaned = cleaned.replace(/\s+/g, " ").trim();
   if (cleaned.length < 12 || cleaned.length > 500) return "";
   return cleaned;
 }
@@ -725,19 +791,25 @@ export function validateAndNormalizeAdaptivePayload({
     score_100: clampedScore,
     rating_0_4: rating04,
     strengths,
+    reasoning: rawEvalObj.reasoning || parsed?.reasoning || parsed?.feedback || "",
     knowledge_gaps: knowledgeGaps,
     missing_concepts: missingConcepts,
     misconceptions,
     evaluatedBy,
   });
 
-  // Determine validated adaptive action
+  // Determine validated adaptive action (re-align if answerQuality was corrected by consistency guards)
   const rawAction = typeof rawDecisionObj.action === "string"
     ? rawDecisionObj.action.trim().toLowerCase().replace(/[\s-]+/g, "_")
     : "";
+  const normalizedRawQuality = typeof rawQuality === "string" ? rawQuality.trim().toLowerCase().replace(/[\s-]+/g, "_") : "";
+  const qualityRealigned = normalizedRawQuality && normalizedRawQuality !== answerQuality;
   let action = ALLOWED_ADAPTIVE_ACTIONS.has(rawAction)
     ? rawAction
     : defaultActionForQuality(answerQuality);
+  if (qualityRealigned && action !== "next_competency" && action !== "complete_session") {
+    action = defaultActionForQuality(answerQuality);
+  }
 
   // Guard consistency if LLM explicitly said no follow-up or answer is unanswered/echo
   if (explicitNoFollowUp || answerQuality === "unanswered" || isQuestionEcho) {
@@ -761,7 +833,7 @@ export function validateAndNormalizeAdaptivePayload({
   const rawNextType = typeof rawNextQObj?.type === "string"
     ? rawNextQObj.type.trim().toLowerCase().replace(/[\s-]+/g, "_")
     : "";
-  const nextQuestionType = ALLOWED_NEXT_QUESTION_TYPES.has(rawNextType)
+  const nextQuestionType = !qualityRealigned && ALLOWED_NEXT_QUESTION_TYPES.has(rawNextType)
     ? rawNextType
     : defaultQuestionTypeForAction(action);
 

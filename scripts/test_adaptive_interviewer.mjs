@@ -21,6 +21,8 @@ import {
   buildInterviewBlueprint,
   validateAndNormalizeAdaptivePayload,
   validateAdaptiveQuestionText,
+  sanitizeProposedQuestionText,
+  normalizeAnswerQuality,
   decideAdaptiveNextStep,
 } from "../backend/src/services/adaptiveInterviewEngine.js";
 import {
@@ -31,7 +33,7 @@ import {
   endSession,
   sanitizeSessionForClient,
 } from "../backend/src/services/interviewService.js";
-import { normalizeLlmEvaluation, evaluateWithLocalRubric } from "../backend/src/services/aiEvaluationService.js";
+import { normalizeLlmEvaluation, evaluateWithLocalRubric, evaluateAnswer } from "../backend/src/services/aiEvaluationService.js";
 import { resolveInterviewCategory } from "../backend/src/services/scoringRubrics.js";
 import { saveInterviewSessionRecord, getInterviewSessionRecord, saveSession as saveAuthSession } from "../backend/src/services/storageService.js";
 import { advanceMockQuestionElapsed } from "./_test_helpers.mjs";
@@ -961,6 +963,125 @@ async function runTests() {
       "Explicit caller-supplied interviewCategory is preserved without override",
       p14ExplicitSess.interviewCategory === "behavioral" &&
         p14ExplicitSess.interviewCategoryExplicit === true
+    );
+
+    // Final Quality Gate: Question sanitization removes malformed trailing escaped/stray quotes
+    const dirty1 = sanitizeProposedQuestionText('What is a B-tree index and how does it enable efficient lookups?\\"');
+    const dirty2 = sanitizeProposedQuestionText('What happens to write performance on INSERT?\\\\"');
+    const dirty3 = sanitizeProposedQuestionText('What is a B-tree index and how does it enable efficient lookups?"');
+    const wrapped = sanitizeProposedQuestionText('"How does indexing affect write latency?"');
+    const balanced = sanitizeProposedQuestionText('How does "selectivity" affect a user\'s query plan?');
+    const normLegacy = normalizeLlmEvaluation({
+      parsed: {
+        evidence: ["Mentions B-tree lookup"],
+        strengths: ["Core concept accurate"],
+        missing_concepts: ["Write overhead"],
+        reasoning: "Solid start but missing write overhead.",
+        dimension_scores: { technical_accuracy: 2, problem_solving: 2, completeness_depth: 1, practical_application: 1, communication_clarity: 3 },
+        answer_quality: "partially_correct",
+        follow_up_question: 'What happens to database writes when you add indexes?\\"',
+        adaptive_decision: {
+          candidate_band: "partially_correct",
+          action: "targeted_follow_up",
+          target_competency: "Database Indexing",
+          follow_up_allowed: true,
+          next_question: { type: "follow_up", text: 'What happens to database writes when you add indexes?\\"' },
+        },
+      },
+      question: fqQ1,
+      transcript: "Indexes speed up reads by avoiding full table scans.",
+      inputMode: "typed",
+      category: "technical",
+    });
+    assert(
+      "sanitizeProposedQuestionText removes malformed trailing escapes/quotes while preserving punctuation and balanced internal quotes",
+      dirty1 === "What is a B-tree index and how does it enable efficient lookups?" &&
+        dirty2 === "What happens to write performance on INSERT?" &&
+        dirty3 === "What is a B-tree index and how does it enable efficient lookups?" &&
+        wrapped === "How does indexing affect write latency?" &&
+        balanced === 'How does "selectivity" affect a user\'s query plan?' &&
+        normLegacy.follow_up_question === "What happens to database writes when you add indexes?" &&
+        normLegacy.adaptive_decision.next_question.text === "What happens to database writes when you add indexes?",
+      `d1=${dirty1} | d2=${dirty2} | d3=${dirty3} | w=${wrapped} | b=${balanced}`
+    );
+
+    // Final Quality Gate: Evidence-based classification consistency for factually accurate foundational answers
+    const basicNorm = validateAndNormalizeAdaptivePayload({
+      parsed: {
+        evidence: ["Indexing makes database queries faster because the database can find records quickly without scanning the entire table."],
+        strengths: [],
+        missing_concepts: ["B-tree structure", "Write overhead"],
+        knowledge_gaps: [],
+        misconceptions: [],
+        reasoning: "The answer acknowledges that indexing avoids full table scans but omits all required details about index structures and write overhead.",
+        answer_quality: "weak",
+        confidence: 0.85,
+        adaptive_decision: {
+          candidate_band: "weak",
+          action: "foundation_probe",
+          target_competency: "Database Indexing",
+          follow_up_allowed: true,
+          next_question: { type: "foundation_probe", text: "What happens to write performance when you add multiple indexes?" },
+        },
+      },
+      question: fqQ1,
+      score100: 21,
+      rating04: 1,
+      answerStatus: "evaluated",
+    });
+    const weakMisconNorm = normalizeAnswerQuality("weak", {
+      answer_status: "evaluated",
+      score_100: 21,
+      rating_0_4: 1,
+      strengths: ["Mentions B-tree"],
+      misconceptions: ["Indexes have zero downside on INSERT or UPDATE"],
+      reasoning: "The answer acknowledges B-tree lookups but claims zero write overhead.",
+    });
+    const incorrectNorm = normalizeAnswerQuality("incorrect", {
+      answer_status: "evaluated",
+      score_100: 5,
+      rating_0_4: 0,
+      misconceptions: ["Indexing compresses rows"],
+      reasoning: "The answer contains a fundamental misconception about indexing.",
+    });
+    assert(
+      "Evidence-based consistency promotes misconception-free foundational answer to partially_correct while keeping misconceptions weak/incorrect",
+      basicNorm.answer_quality === "partially_correct" &&
+        basicNorm.adaptive_decision.action === "targeted_follow_up" &&
+        basicNorm.adaptive_decision.next_question.type === "follow_up" &&
+        weakMisconNorm === "weak" &&
+        incorrectNorm === "incorrect",
+      `basic=${basicNorm.answer_quality}/${basicNorm.adaptive_decision.action}, weak=${weakMisconNorm}, incorrect=${incorrectNorm}`
+    );
+
+    // Final Quality Gate: Groq HTTP 400 json_validate_failed + failing Workers AI falls back cleanly with 1 Groq call
+    let fallbackGroqCalls = 0;
+    const fbEval = await evaluateAnswer({
+      question: fqQ1,
+      transcript: "I think indexing compresses all the rows inside a table so the CPU reads fewer bytes during a SELECT query.",
+      inputMode: "typed",
+      category: "technical",
+      env: {
+        ENVIRONMENT: "test",
+        GROQ_API_KEY_1: "gsk_test_fake_key_1",
+        PREPSPACES_DB: p14KV,
+        AI: { run: async () => ({ response: "not valid json {{" }) },
+      },
+      fetchFn: async () => {
+        fallbackGroqCalls++;
+        return new Response(JSON.stringify({ error: { message: "json_validate_failed", code: "json_validate_failed" } }), {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        });
+      },
+    });
+    assert(
+      "Groq HTTP 400 json_validate_failed falls back cleanly to rubric-fallback with 1 Groq call and preserves misconception detection",
+      fallbackGroqCalls === 1 &&
+        fbEval.evaluatedBy === "rubric-fallback" &&
+        fbEval.score_100 <= 25 &&
+        fbEval.misconceptions.some((m) => /compress/i.test(m)),
+      `calls=${fallbackGroqCalls}, by=${fbEval.evaluatedBy}, score=${fbEval.score_100}, mis=${JSON.stringify(fbEval.misconceptions)}`
     );
   }
 
