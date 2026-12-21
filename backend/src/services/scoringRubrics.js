@@ -317,6 +317,21 @@ export function resolveInterviewCategory({ category = null, role = "", courseId 
     .join(" ")
     .toLowerCase();
 
+  const questionSignal = [
+    question?.questionCategory,
+    question?.questionType,
+    question?.topic,
+    question?.questionText || question?.question || "",
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  const hasSpecificQuestion = questionSignal.trim().length > 0;
+  const isSystemDesignQuestion =
+    /\b(system design|design a|design an|architect(?:ure|ing)?|scalable|scalability|multi-region|sharding|load balanc|high availability|qps|failover|disaster recovery|distributed system|url shortener|rate limiter|notification system|chat system|news feed)\b/.test(
+      questionSignal
+    );
+
   if (/\b(hr|human resources|culture fit|salary|why this company|career goals)\b/.test(combined)) {
     return "hr";
   }
@@ -324,10 +339,9 @@ export function resolveInterviewCategory({ category = null, role = "", courseId 
     return "behavioral";
   }
   if (
-    courseId === "system-design" ||
-    /\b(system design|architecture|scalable|scalability|multi-region|sharding|load balanc|high availability|qps)\b/.test(
-      combined
-    )
+    question?.interviewRound === "system-design" ||
+    isSystemDesignQuestion ||
+    (courseId === "system-design" && !hasSpecificQuestion)
   ) {
     return "system_design";
   }

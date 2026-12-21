@@ -48,6 +48,13 @@ import {
   generateQuestionWithGroq,
 } from "./aiQuestionGenerator.js";
 import { evaluateAnswer } from "./aiEvaluationService.js";
+import {
+  buildInterviewBlueprint,
+  updateBlueprintAfterEvaluation,
+  decideAdaptiveNextStep,
+  selectNextCompetencyCandidate,
+  buildAdaptiveQuestionFingerprint,
+} from "./adaptiveInterviewEngine.js";
 import { generateInterviewQuestionsWithGemini } from "./geminiClient.js";
 import { resolveGeminiCredentialConfigs, resolveOpenRouterCredentialConfigs } from "./multiProviderRegistry.js";
 import { finalizeAndGenerateReport } from "./reportService.js";
@@ -73,6 +80,8 @@ export function sanitizeSessionForClient(session) {
     ownerGuestTokenHash,
     _issuedGuestToken,
     ipHash,
+    adaptiveBlueprint,
+    adaptiveState,
     ...safeSession
   } = session;
   return safeSession;
@@ -1148,6 +1157,153 @@ function buildAdaptiveResponse({ question, transcript, conversationHistory, inde
 }
 
 /**
+ * Builds synchronized evaluation rubric metadata for a custom `focusQuestion`
+ * so the evaluator NEVER grades a focus question against stale metadata from
+ * the replaced random bank question.
+ */
+function buildFocusQuestionMetadata({
+  focusText,
+  courseObj,
+  modObj,
+  courseId,
+  companyId = null,
+}) {
+  const cleanFocus = String(focusText || "").trim().slice(0, 400);
+  const lower = cleanFocus.toLowerCase();
+  const baseTopic = modObj?.title || courseObj?.title || "Interview Focus Topic";
+
+  // 1. Try matching an actually similar bank question from the course/module pool
+  const candidatePool = [];
+  if (modObj?.id && modObj.id !== "all") {
+    candidatePool.push(...getModuleQuestionPool(courseId, modObj.id, companyId));
+  }
+  const allMods = (courseObj?.modules || []).filter((m) => m && m.id && m.id !== "all" && m.id !== modObj?.id);
+  for (const m of allMods.slice(0, 12)) {
+    candidatePool.push(...getModuleQuestionPool(courseId, m.id, companyId));
+  }
+
+  let bestMatch = null;
+  let bestSim = 0;
+  for (const cand of candidatePool) {
+    const sim = computeQuestionSimilarity(cleanFocus, cand.questionText || cand.question || "");
+    if (sim > bestSim) {
+      bestSim = sim;
+      bestMatch = cand;
+    }
+  }
+  if (bestMatch && bestSim >= 0.55) {
+    const matchedPoints = Array.isArray(bestMatch.expectedPoints) && bestMatch.expectedPoints.length > 0
+      ? [...bestMatch.expectedPoints]
+      : [];
+    const matchedKeywords = Array.isArray(bestMatch.keywords) && bestMatch.keywords.length > 0
+      ? [...bestMatch.keywords]
+      : [...tokenizeSemantic(cleanFocus)].slice(0, 8);
+    const topic = bestMatch.topic || bestMatch.subtopic || baseTopic;
+    return {
+      topic,
+      subtopic: bestMatch.subtopic || topic,
+      subtopicId: bestMatch.subtopicId || null,
+      expectedPoints: matchedPoints,
+      expected_points: matchedPoints,
+      expectedAnswer: bestMatch.expectedAnswer || matchedPoints[0] || "",
+      keywords: matchedKeywords,
+      context:
+        bestMatch.context ||
+        (matchedPoints.length > 0
+          ? `Expected focus areas: ${matchedPoints.join("; ")}.`
+          : `Expected focus areas for: ${cleanFocus}`),
+      followUp: bestMatch.followUp || null,
+      fingerprint: computeQuestionFingerprint(cleanFocus, topic),
+    };
+  }
+
+  // 2. Domain-specific aligned rubric templates for common technical focus prompts
+  const FOCUS_RUBRIC_TEMPLATES = [
+    {
+      match: /\bindex(?:ing|es)?\b/.test(lower) && /\b(database|sql|query|table|b-?tree|postgres|mysql|performance)\b/.test(lower),
+      topic: "Database Indexing",
+      expectedPoints: [
+        "Explain how index structures (e.g., B-tree) enable fast lookups and avoid full table scans",
+        "Explain query execution plan selectivity and lookup efficiency",
+        "Explain write performance overhead on INSERT, UPDATE, and DELETE",
+        "Explain additional disk storage and memory overhead",
+      ],
+      keywords: ["b-tree", "table scan", "selectivity", "query plan", "write", "insert", "update", "delete", "storage", "index"],
+    },
+    {
+      match: /\bcach(?:e|ing)\b/.test(lower) && /\b(invalidat|ttl|redis|hit|miss|stampede|latency|performance)\b/.test(lower),
+      topic: "Caching Strategy",
+      expectedPoints: [
+        "Explain cache hit/miss flow and latency reduction compared to primary storage",
+        "Explain caching patterns (cache-aside, write-through, or write-behind) and trade-offs",
+        "Explain invalidation/TTL consistency challenges and stale read risks",
+        "Explain memory limits, eviction policies, or stampede mitigation",
+      ],
+      keywords: ["cache", "ttl", "invalidation", "eviction", "miss", "hit", "latency", "stale", "write-through", "cache-aside"],
+    },
+    {
+      match: /\b(transaction|acid|isolation|mvcc|deadlock|concurrency)\b/.test(lower),
+      topic: "Transactions & Concurrency",
+      expectedPoints: [
+        "Explain core guarantees or isolation mechanisms protecting data integrity",
+        "Explain trade-offs between strict isolation and throughput/contention",
+        "Explain common anomalies or failure modes (e.g., dirty reads, lost updates, deadlocks)",
+        "Explain practical mitigation or locking strategies",
+      ],
+      keywords: ["acid", "isolation", "mvcc", "lock", "deadlock", "consistency", "rollback", "throughput", "concurrency"],
+    },
+    {
+      match: /\b(sharding|partitioning|replication|replica|horizontal\s+scal)\b/.test(lower),
+      topic: "Replication & Sharding",
+      expectedPoints: [
+        "Explain how data or load is distributed across nodes/shards",
+        "Explain read/write routing and key selection trade-offs (e.g., hotspots)",
+        "Explain consistency or replication lag implications",
+        "Explain failover, rebalancing, and operational complexity",
+      ],
+      keywords: ["shard", "partition", "replica", "lag", "hotspot", "consistency", "rebalance", "failover", "scale"],
+    },
+  ];
+
+  const matchedTemplate = FOCUS_RUBRIC_TEMPLATES.find((tpl) => tpl.match);
+  if (matchedTemplate) {
+    return {
+      topic: matchedTemplate.topic,
+      subtopic: matchedTemplate.topic,
+      subtopicId: null,
+      expectedPoints: matchedTemplate.expectedPoints,
+      expected_points: matchedTemplate.expectedPoints,
+      expectedAnswer: matchedTemplate.expectedPoints[0],
+      keywords: matchedTemplate.keywords,
+      context: `Expected focus areas: ${matchedTemplate.expectedPoints.join("; ")}.`,
+      followUp: null,
+      fingerprint: computeQuestionFingerprint(cleanFocus, matchedTemplate.topic),
+    };
+  }
+
+  // 3. Clean, question-specific generic rubric derived strictly from the focusQuestion itself
+  const focusTokens = [...tokenizeSemantic(cleanFocus)].slice(0, 8);
+  const focusLabel = focusTokens.slice(0, 3).join(" ") || baseTopic;
+  const genericPoints = [
+    `Directly explain the core mechanism of: ${cleanFocus}`,
+    `Describe how ${focusLabel} improves or affects correctness, reliability, or performance`,
+    `Address key trade-offs, overhead, constraints, or edge cases relevant to ${focusLabel}`,
+  ];
+  return {
+    topic: baseTopic,
+    subtopic: focusLabel,
+    subtopicId: null,
+    expectedPoints: genericPoints,
+    expected_points: genericPoints,
+    expectedAnswer: "",
+    keywords: focusTokens,
+    context: `Expected focus areas: ${genericPoints.join("; ")}.`,
+    followUp: null,
+    fingerprint: computeQuestionFingerprint(cleanFocus, focusLabel),
+  };
+}
+
+/**
  * 1. Create a new Interview Session (Dynamically generated Q1 based on selected course module)
  */
 export async function createSession({
@@ -1198,6 +1354,7 @@ export async function createSession({
   const resolvedRole =
     role ||
     (courseObj.companyName ? `${courseObj.companyName} Mock Interview` : `${courseObj.title} Mock Interview`);
+  const hasExplicitInterviewCategory = Boolean(interviewCategory);
   const resolvedCategory = resolveInterviewCategory({
     category: interviewCategory,
     role: resolvedRole,
@@ -1306,12 +1463,29 @@ export async function createSession({
     const firstModObj =
       (courseObj.modules || []).find((m) => m.id === normMod || m.slug === normMod) ||
       getModuleById(resolvedCourseId, normMod, resolvedCompanyId);
+    const cleanFocus = focusQuestion.trim().slice(0, 400);
+    const focusMeta = buildFocusQuestionMetadata({
+      focusText: cleanFocus,
+      courseObj,
+      modObj: firstModObj,
+      courseId: resolvedCourseId,
+      companyId: resolvedCompanyId,
+    });
     questions[0] = {
       ...questions[0],
       id: `dyn_focus_${resolvedCourseId}_${Date.now().toString(36)}`,
-      topic: firstModObj?.title || courseObj.title,
-      question: focusQuestion.trim().slice(0, 400),
-      questionText: focusQuestion.trim().slice(0, 400),
+      topic: focusMeta.topic,
+      subtopic: focusMeta.subtopic,
+      subtopicId: focusMeta.subtopicId,
+      question: cleanFocus,
+      questionText: cleanFocus,
+      expectedPoints: focusMeta.expectedPoints,
+      expected_points: focusMeta.expected_points,
+      expectedAnswer: focusMeta.expectedAnswer,
+      keywords: focusMeta.keywords,
+      context: focusMeta.context,
+      followUp: focusMeta.followUp,
+      fingerprint: focusMeta.fingerprint,
       generationSource: "focus-prompt",
       difficulty:
         resolvedDifficulty !== "adaptive"
@@ -1325,6 +1499,13 @@ export async function createSession({
   }
 
   const firstQuestion = questions[0];
+  const openingCategory = hasExplicitInterviewCategory
+    ? resolvedCategory
+    : resolveInterviewCategory({
+        role: resolvedRole,
+        courseId: resolvedCourseId,
+        question: firstQuestion || null,
+      });
   console.info(
     `[InterviewService] Created session ${sessionId} course=${resolvedCourseId} source=${firstQuestion?.generationSource || "unknown"} count=${questions.length}`
   );
@@ -1338,6 +1519,17 @@ export async function createSession({
     updatedAt: Date.now(),
   };
   await saveInterviewHistoryRecord(historyKey, updatedHistory, env, 60 * 60 * 24 * 30);
+
+  const adaptiveBlueprint = buildInterviewBlueprint({
+    courseObj,
+    moduleId: normMod,
+    role: resolvedRole,
+    experienceLevel: resolvedExperience,
+    difficulty: resolvedDifficulty,
+    interviewRound: resolvedRound,
+    questionBudget: resolvedMaxQuestions,
+    questions,
+  });
 
   const session = {
     id: sessionId,
@@ -1355,7 +1547,8 @@ export async function createSession({
     deviceId: deviceId || null,
     ipHash: ipHash || null,
     role: resolvedRole,
-    interviewCategory: resolvedCategory,
+    interviewCategory: openingCategory,
+    interviewCategoryExplicit: hasExplicitInterviewCategory,
     level: normalizedLevel,
     experienceLevel: resolvedExperience,
     difficulty: resolvedDifficulty,
@@ -1410,6 +1603,13 @@ export async function createSession({
         ]
       : [],
     askedFingerprints: firstQuestion?.fingerprint ? [firstQuestion.fingerprint] : [],
+    adaptiveBlueprint,
+    adaptiveState: {
+      decisions: [],
+      testedGaps: [],
+      followUpParentIds: [],
+      lastDecision: null,
+    },
     answers: [],
     report: null,
     reportId: null,
@@ -1753,7 +1953,39 @@ export async function submitAnswer({
       }
     : currentQ;
 
-  // 1. Evaluate current answer with rich category/company/round/level context
+  const hasStaticBankForSession = hasStaticQuestionBank(session.courseId, session.companyId);
+  const alreadyAskedFollowUpForCurrent =
+    (session.conversationHistory || []).some(
+      (h) => h.isFollowUp && h.parentQuestionId === currentQ.id
+    ) ||
+    (session.adaptiveState?.followUpParentIds || []).includes(currentQ.id);
+  const priorAskedForEval = [
+    ...(Array.isArray(sessionQuestions) ? sessionQuestions.slice(0, currentIdx + 1) : []),
+    ...(Array.isArray(session.askedQuestions) ? session.askedQuestions : []),
+  ];
+  const priorAskedTextsForEval = [
+    ...new Set(
+      priorAskedForEval
+        .map((q) => (typeof q === "string" ? q : q?.questionText || q?.question || ""))
+        .filter(Boolean)
+    ),
+  ];
+  const remainingBudgetBeforeNext = Math.max(0, Number(session.maxQuestions || 0) - (currentIdx + 1));
+  const followUpEligibleForEval =
+    !isFollowUp &&
+    !isSlottedFollowUp &&
+    !currentQ.isFollowUp &&
+    !skipFollowUp &&
+    normalizedAnswerStatus !== ANSWER_STATUS.TIMED_OUT &&
+    !alreadyAskedFollowUpForCurrent &&
+    session.followUpsEnabled !== false &&
+    remainingBudgetBeforeNext > 0 &&
+    !(session.isGuest && !bypassGuestCap && currentIdx + 1 >= (session.guestQuestionLimit || 1)) &&
+    (remainingSeconds === null || remainingSeconds === undefined || Number(remainingSeconds) >= 15) &&
+    existingFollowUpCount < (session.maxFollowUpsPerQuestion ?? 1) &&
+    (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2);
+
+  // 1. Evaluate current answer with rich category/company/round/level + adaptive context (single LLM call)
   const evaluation = await evaluateAnswer({
     question: evalQuestionObj,
     transcript: transcript || "",
@@ -1769,6 +2001,16 @@ export async function submitAnswer({
       difficulty: currentQ?.difficulty || session.difficulty,
       interviewRound: currentQ?.interviewRound || session.interviewRound,
     },
+    adaptiveContext: {
+      followUpEligible: followUpEligibleForEval,
+      followUpAlreadyAskedForParent: alreadyAskedFollowUpForCurrent,
+      remainingQuestionBudget: remainingBudgetBeforeNext,
+      remainingSeconds: remainingSeconds ?? null,
+      configuredDifficulty: session.difficulty || "adaptive",
+      previouslyAsked: priorAskedTextsForEval,
+      testedGaps: session.adaptiveState?.testedGaps || [],
+      competencies: session.adaptiveBlueprint?.competencies || [],
+    },
     env,
     sessionId,
     slotId: slotId || session.slotId || null,
@@ -1778,7 +2020,15 @@ export async function submitAnswer({
     allowBackupFallback,
     onBeforeFallback,
     fetchFn,
-    category: category || session.interviewCategory,
+    category:
+      category ||
+      (session.interviewCategoryExplicit
+        ? session.interviewCategory
+        : resolveInterviewCategory({
+            role: session.role,
+            courseId: session.courseId,
+            question: evalQuestionObj,
+          })),
     role: session.role,
     courseId: session.courseId,
     answerStatus: normalizedAnswerStatus,
@@ -1845,6 +2095,10 @@ export async function submitAnswer({
     rubric_version: evaluation.rubric_version || null,
     prompt_version: evaluation.prompt_version || null,
     follow_up_question: evaluation.follow_up_question || null,
+    answer_quality: evaluation.answer_quality || null,
+    knowledge_gaps: evaluation.knowledge_gaps || evaluation.missing_concepts || [],
+    misconceptions: evaluation.misconceptions || [],
+    evaluation_confidence: evaluation.confidence ?? null,
     evaluatedBy: evaluation.evaluatedBy || "unknown",
     model_used: evaluation.model_used || evaluation.evaluatedBy || "unknown",
     token_usage: evaluation.token_usage || { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
@@ -1872,43 +2126,77 @@ export async function submitAnswer({
   let guestAuthRequired = false;
   let generatedReport = null;
 
-  const hasStaticBankForSession = hasStaticQuestionBank(session.courseId, session.companyId);
-  const alreadyAskedFollowUpForCurrent = (session.conversationHistory || []).some(
-    (h) => h.isFollowUp && h.parentQuestionId === currentQ.id
-  );
+  const priorAsked = priorAskedForEval;
+  const nextSlotTemplate = session.questions[currentIdx + 1] || {};
+  const adaptiveDecision = decideAdaptiveNextStep({
+    originalQuestion: currentQ,
+    transcript: transcript || "",
+    evaluation,
+    role: session.role,
+    courseTitle: session.courseTitle,
+    experienceLevel: session.experienceLevel || session.level,
+    configuredDifficulty: session.difficulty || "adaptive",
+    blueprint: session.adaptiveBlueprint || null,
+    previouslyAsked: priorAsked,
+    currentIndex: currentIdx,
+    maxQuestions: session.maxQuestions,
+    slotDifficulty: nextSlotTemplate.difficulty || currentQ.difficulty || "medium",
+    followUpAlreadyAskedForParent: alreadyAskedFollowUpForCurrent,
+    isFollowUpTurn: isFollowUp || isSlottedFollowUp || Boolean(currentQ.isFollowUp),
+    followUpsAskedCount: session.followUpsAskedCount || 0,
+    maxFollowUpsPerQuestion: session.maxFollowUpsPerQuestion ?? 1,
+    maxTotalFollowUps: session.maxTotalFollowUps ?? 2,
+    followUpsEnabled: session.followUpsEnabled !== false,
+    skipFollowUp: Boolean(skipFollowUp),
+    remainingSeconds,
+    isGuest: Boolean(session.isGuest),
+    guestQuestionLimit: session.guestQuestionLimit || 1,
+    bypassGuestCap: Boolean(bypassGuestCap),
+    timedOut: normalizedAnswerStatus === ANSWER_STATUS.TIMED_OUT,
+    testedGaps: session.adaptiveState?.testedGaps || [],
+    allowDeterministicFallbackQuestion: hasStaticBankForSession || evaluation.evaluatedBy !== "rubric-fallback",
+  });
+
+  // Record internal adaptive decision rationale & update blueprint coverage (never alters UI)
+  answerRecord.adaptive_decision = adaptiveDecision;
+  session.adaptiveState = session.adaptiveState || {
+    decisions: [],
+    testedGaps: [],
+    followUpParentIds: [],
+    lastDecision: null,
+  };
+  session.adaptiveState.decisions = [...(session.adaptiveState.decisions || []), adaptiveDecision];
+  session.adaptiveState.lastDecision = adaptiveDecision;
+  if (session.adaptiveBlueprint) {
+    session.adaptiveBlueprint = updateBlueprintAfterEvaluation(
+      session.adaptiveBlueprint,
+      currentQ,
+      evaluation,
+      adaptiveDecision
+    );
+  }
+
   const canTriggerFollowUp =
-    !isFollowUp &&
-    !isSlottedFollowUp &&
-    !currentQ.isFollowUp &&
-    !skipFollowUp &&
-    normalizedAnswerStatus !== ANSWER_STATUS.TIMED_OUT &&
-    !alreadyAskedFollowUpForCurrent &&
-    session.followUpsEnabled !== false &&
-    (hasStaticBankForSession || evaluation.evaluatedBy !== "rubric-fallback") &&
+    adaptiveDecision.follow_up_allowed === true &&
+    Boolean(adaptiveDecision.next_question?.text) &&
     currentIdx + 1 < session.maxQuestions &&
-    !(session.isGuest && !bypassGuestCap && currentIdx + 1 >= (session.guestQuestionLimit || 1)) &&
-    (remainingSeconds === null || remainingSeconds === undefined || Number(remainingSeconds) >= 15) &&
-    existingFollowUpCount < (session.maxFollowUpsPerQuestion ?? 1) &&
-    (session.followUpsAskedCount || 0) < (session.maxTotalFollowUps ?? 2) &&
-    evaluation.answer_status === ANSWER_STATUS.EVALUATED &&
-    !evaluation.is_question_echo &&
-    typeof evaluation.rating_0_4 === "number" &&
-    evaluation.rating_0_4 >= 1 &&
-    evaluation.rating_0_4 <= 3 &&
-    typeof evaluation.follow_up_question === "string" &&
-    evaluation.follow_up_question.trim().length > 8;
+    (hasStaticBankForSession || evaluation.evaluatedBy !== "rubric-fallback");
 
   if (canTriggerFollowUp) {
-    // Follow-up consumes the next planned slot (nextIdx) and preserves its difficulty tier & 60s window
+    // Adaptive follow-up / deeper probe / foundation probe consumes the next planned slot (nextIdx)
+    // and preserves its 60s window — NEVER adds an extra question slot or extends sprint duration.
     const nextIdx = currentIdx + 1;
     const slotTemplate = session.questions[nextIdx] || {};
+    const adaptiveQuestionText = adaptiveDecision.next_question.text.trim();
     const preservedDifficulty = slotTemplate.difficulty || currentQ.difficulty || "medium";
     const now = Date.now();
     const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
+    const adaptiveFp = buildAdaptiveQuestionFingerprint(adaptiveQuestionText, currentQ.topic || "");
 
     nextQuestion = {
       ...slotTemplate,
       id: `${currentQ.id}::fu_slot_${nextIdx + 1}`,
+      fingerprint: adaptiveFp,
       parentQuestionId: currentQ.id,
       parentQuestionNumber: currentIdx + 1,
       isFollowUp: true,
@@ -1919,16 +2207,18 @@ export async function submitAnswer({
       moduleTitle: currentQ.moduleTitle || session.role,
       topic: currentQ.topic || "Follow-up Clarification",
       difficulty: preservedDifficulty,
-      question: evaluation.follow_up_question.trim(),
-      questionText: evaluation.follow_up_question.trim(),
+      adaptiveDifficulty: adaptiveDecision.targetDifficulty || preservedDifficulty,
+      question: adaptiveQuestionText,
+      questionText: adaptiveQuestionText,
       expectedPoints: currentQ.expectedPoints || [],
       keywords: currentQ.keywords || [],
       generationSource: "adaptive-followup",
+      adaptiveAction: adaptiveDecision.action,
       status: ANSWER_STATUS.PRESENTED,
       timeLimitSec: qLimitSec,
       presentedAt: now,
       questionExpiresAt: now + qLimitSec * 1000,
-      context: `Follow-up to Q${currentIdx + 1}: ${evaluation.missing_concepts?.[0] || currentQ.topic || "depth & trade-offs"}`,
+      context: `Adaptive ${adaptiveDecision.action} after Q${currentIdx + 1}: ${adaptiveDecision.target_gap || evaluation.missing_concepts?.[0] || currentQ.topic || "depth & trade-offs"}`,
     };
     session.questions[nextIdx] = nextQuestion;
     session.currentQuestionIndex = nextIdx;
@@ -1936,12 +2226,38 @@ export async function submitAnswer({
     session.questionStartedAt = now;
     session.questionExpiresAt = nextQuestion.questionExpiresAt;
     session.followUpsAskedCount = (session.followUpsAskedCount || 0) + 1;
+    session.askedQuestions = [
+      ...(session.askedQuestions || []),
+      {
+        id: nextQuestion.id,
+        fingerprint: nextQuestion.fingerprint,
+        questionText: nextQuestion.questionText,
+        moduleId: nextQuestion.moduleId,
+        isFollowUp: true,
+        parentQuestionId: currentQ.id,
+        adaptiveAction: adaptiveDecision.action,
+        generationSource: nextQuestion.generationSource,
+        askedAt: now,
+      },
+    ];
+    session.askedFingerprints = [
+      ...new Set([...(session.askedFingerprints || []), nextQuestion.fingerprint].filter(Boolean)),
+    ];
+    session.adaptiveState.followUpParentIds = [
+      ...new Set([...(session.adaptiveState.followUpParentIds || []), currentQ.id]),
+    ];
+    if (adaptiveDecision.target_gap) {
+      session.adaptiveState.testedGaps = [
+        ...new Set([...(session.adaptiveState.testedGaps || []), adaptiveDecision.target_gap]),
+      ];
+    }
     session.conversationHistory.push({
       turn: nextIdx + 1,
       role: "interviewer",
       isFollowUp: true,
       isSlottedFollowUp: true,
       parentQuestionId: currentQ.id,
+      adaptiveAction: adaptiveDecision.action,
       text: nextQuestion.questionText,
       questionId: nextQuestion.id,
       generationSource: nextQuestion.generationSource,
@@ -1951,11 +2267,6 @@ export async function submitAnswer({
     session.activeFollowUp = null;
     const nextIdx = currentIdx + 1;
     session.currentQuestionIndex = nextIdx;
-
-    const priorAsked = [
-      ...(Array.isArray(sessionQuestions) ? sessionQuestions.slice(0, currentIdx + 1) : []),
-      ...(Array.isArray(session.askedQuestions) ? session.askedQuestions : []),
-    ];
 
     if (session.isGuest && !bypassGuestCap && nextIdx >= (session.guestQuestionLimit || 1)) {
       session.guestStageCompleted = true;
@@ -2051,24 +2362,31 @@ export async function submitAnswer({
       if (aiGenerated) {
         nextQuestion = aiGenerated;
       } else if (existingSlotValid) {
-        // Static-first adaptive selection within same difficulty tier: pick an adaptive missed-topic bank question if candidate struggled
+        // Static-first adaptive selection within same difficulty tier: pick an untested competency or gap-relevant question
         let selectedSlot = existingSlot;
-        if (hasStaticBankForSession && evaluation?.rating_0_4 !== null && evaluation.rating_0_4 <= 1 && Array.isArray(evaluation.missing_concepts) && evaluation.missing_concepts.length > 0) {
-          const adaptiveSwap = selectDiverseQuestions({
+        if (hasStaticBankForSession && evaluation?.answer_quality !== "unanswered") {
+          const adaptivePool = selectDiverseQuestions({
             courseId: session.courseId,
             courseObj: courseObjForSession,
             companyId: session.companyId || null,
             moduleId: session.moduleId,
             subtopicId: session.subtopicId || null,
-            count: 1,
+            count: 3,
             experienceLevel: session.experienceLevel || session.level,
             difficulty: resolvedDifficultyForTurn,
             interviewRound: session.interviewRound || null,
             role: session.role || null,
             excludeQuestions: [...priorAsked, ...session.questions.slice(nextIdx + 1)],
-          })?.[0];
-          if (adaptiveSwap && !isQuestionDuplicateOrSimilar(adaptiveSwap, priorAsked, 0.45)) {
-            selectedSlot = { ...adaptiveSwap, difficulty: resolvedDifficultyForTurn };
+          });
+          const bestPick = selectNextCompetencyCandidate({
+            candidates: [existingSlot, ...(Array.isArray(adaptivePool) ? adaptivePool : [])],
+            blueprint: session.adaptiveBlueprint,
+            previouslyAsked: priorAsked,
+            targetDifficulty: resolvedDifficultyForTurn,
+            similarityThreshold: 0.45,
+          });
+          if (bestPick && bestPick.id !== existingSlot.id && !isQuestionDuplicateOrSimilar(bestPick, priorAsked, 0.45)) {
+            selectedSlot = { ...bestPick, difficulty: resolvedDifficultyForTurn };
           }
         }
         nextQuestion = {
@@ -2490,6 +2808,10 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
   const qLimitSec = Number(session.questionTimeLimitSec || QUESTION_TIME_LIMIT_SECONDS);
   const targetTotalDurSec = nextMax * qLimitSec;
   session.maxQuestions = nextMax;
+  if (session.adaptiveBlueprint && typeof session.adaptiveBlueprint === "object") {
+    session.adaptiveBlueprint.questionBudget = nextMax;
+    session.adaptiveBlueprint.updatedAt = Date.now();
+  }
   session.keepGoingQuestions = 0;
   session.extended = true;
   session.sprintMilestoneReached = false;

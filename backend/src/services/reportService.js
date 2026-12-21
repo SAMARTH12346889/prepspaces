@@ -391,9 +391,10 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
       : parentAnswers;
 
   const category = resolveInterviewCategory({
-    category: session.interviewCategory,
+    category: session.interviewCategoryExplicit ? session.interviewCategory : null,
     role: session.role,
     courseId: session.courseId,
+    question: sessionQuestions[0] || parentAnswers[0] || null,
   });
 
   const normalizedEvaluations = [];
@@ -430,6 +431,14 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
       a.reference_answer &&
       a.evaluatedBy !== "dynamic-rubric";
 
+    const qCategory = session.interviewCategoryExplicit
+      ? category
+      : (a.rubric_category ||
+          resolveInterviewCategory({
+            role: session.role,
+            courseId: session.courseId,
+            question: qObj,
+          }));
     if (hasServerStructuredEval) {
       evalData = a;
     } else if (ansStatus === ANSWER_STATUS.TIMED_OUT && words.length < 3) {
@@ -438,7 +447,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
         transcript: transcriptText,
         inputMode: a.inputMode || "voice",
         env: null,
-        category,
+        category: qCategory,
         role: session.role,
         courseId: session.courseId,
         answerStatus: ANSWER_STATUS.TIMED_OUT,
@@ -461,7 +470,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
               transcript: transcriptText,
               inputMode: a.inputMode || "voice",
               env: null, // deterministic normalize if already had server rating
-              category,
+              category: qCategory,
               role: session.role,
               courseId: session.courseId,
               answerStatus: ansStatus,
@@ -473,7 +482,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
         transcript: transcriptText,
         inputMode: a.inputMode || "voice",
         env,
-        category,
+        category: qCategory,
         role: session.role,
         courseId: session.courseId,
         answerStatus: ansStatus,
@@ -485,7 +494,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
         transcript: "",
         inputMode: a.inputMode || "voice",
         env,
-        category,
+        category: qCategory,
         role: session.role,
         courseId: session.courseId,
       });
@@ -501,7 +510,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
         assignedKeyIndex: session.assignedKeyIndex || null,
         engine: session.engine || "groq_legacy",
         fetchFn,
-        category,
+        category: qCategory,
         role: session.role,
         courseId: session.courseId,
       });
@@ -556,7 +565,7 @@ async function collectAndNormalizeEvaluations({ session, clientAnswers = [], env
               assignedKeyIndex: session.assignedKeyIndex || null,
               engine: session.engine || "groq_legacy",
               fetchFn,
-              category,
+              category: qCategory,
               role: session.role,
               courseId: session.courseId,
               answerStatus: fu.answerStatus || fu.answer_status,
