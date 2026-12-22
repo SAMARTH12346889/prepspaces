@@ -279,7 +279,7 @@ export default function ResumeJdPanel({
                 </span>
               </div>
 
-              {rows.length > 0 && (
+              {rows.length > 0 ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-[11px] text-left border-collapse">
                     <thead>
@@ -308,6 +308,11 @@ export default function ResumeJdPanel({
                     </tbody>
                   </table>
                 </div>
+              ) : (
+                <p className="rounded-lg border border-dashed border-stone-200 bg-stone-50/70 px-2.5 py-2 text-[11px] text-stone-600 leading-snug">
+                  No resume uploaded yet. Upload a PDF, DOCX, or TXT resume and click{" "}
+                  <span className="font-semibold text-stone-800">Update Analysis</span> to generate the requirement-by-requirement comparison table.
+                </p>
               )}
 
               {profile.blueprint?.companyDisclaimer && (
