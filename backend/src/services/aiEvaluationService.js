@@ -3,7 +3,7 @@
  *
  * Architecture:
  * 1. Primary LLM: Groq (llama-3.3-70b-versatile) via centralized quota & cooldown manager.
- * 2. Secondary Provider Fallback: Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct)
+ * 2. Secondary Provider Fallback: Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct-fast)
  *    normalized to the exact same output schema.
  * 3. Deterministic Rubric Baseline: Guarantees zero data loss when both providers are unavailable.
  * 4. Token & Cost Discipline:
@@ -42,7 +42,7 @@ import {
 
 const GROQ_EVAL_MODEL = "openai/gpt-oss-20b";
 const GROQ_REASONING_EFFORT = "low";
-const WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 
 /**
  * Safely extracts and parses a JSON object from LLM text (handles markdown code fences).
