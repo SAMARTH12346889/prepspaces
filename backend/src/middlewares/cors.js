@@ -67,6 +67,8 @@ export const prepspacesCors = cors({
     "X-Guest-Session-Id",
     "x-guest-session-token",
     "X-Guest-Session-Token",
+    "x-personalization-token",
+    "X-Personalization-Token",
     "x-device-id",
     "X-Device-Id",
     "x-prepspaces-client",

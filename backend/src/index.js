@@ -28,12 +28,22 @@ const audioBodyLimit = bodyLimit({
   onError: (c) =>
     c.json({ error: "Payload Too Large", message: "Audio upload exceeds 10 MB limit." }, 413),
 });
+const resumeBodyLimit = bodyLimit({
+  maxSize: 6 * 1024 * 1024, // 6 MB multipart ceiling (5 MB max per PDF/DOCX file)
+  onError: (c) =>
+    c.json({ error: "Payload Too Large", message: "Uploaded document exceeds the 5 MB limit." }, 413),
+});
 
 app.use("/api/voice/transcribe", audioBodyLimit);
 app.use("/api/transcribe", audioBodyLimit);
+app.use("/api/interviews/personalization/analyze", resumeBodyLimit);
 app.use("/api/*", async (c, next) => {
   const p = c.req.path || "";
-  if (p.startsWith("/api/voice/transcribe") || p.startsWith("/api/transcribe")) {
+  if (
+    p.startsWith("/api/voice/transcribe") ||
+    p.startsWith("/api/transcribe") ||
+    p === "/api/interviews/personalization/analyze"
+  ) {
     return await next();
   }
   return await jsonBodyLimit(c, next);

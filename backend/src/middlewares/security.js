@@ -188,7 +188,9 @@ export async function csrfProtectionMiddleware(c, next) {
   }
 
   const cookies = parseCookies(c.req.header("Cookie") || "");
-  const hasSessionCookie = Boolean(cookies[AUTH_COOKIE_NAME] || cookies[GUEST_COOKIE_NAME]);
+  const hasSessionCookie = Boolean(
+    cookies[AUTH_COOKIE_NAME] || cookies[GUEST_COOKIE_NAME] || cookies["prepspaces_pers_tok"]
+  );
   if (!hasSessionCookie) {
     return await next();
   }
@@ -198,7 +200,8 @@ export async function csrfProtectionMiddleware(c, next) {
   const hasExplicitAuthHeader = Boolean(
     (c.req.header("Authorization") || "").trim() ||
       (c.req.header("x-admin-key") || "").trim() ||
-      (c.req.header("x-guest-session-token") || "").trim()
+      (c.req.header("x-guest-session-token") || "").trim() ||
+      (c.req.header("x-personalization-token") || "").trim()
   );
 
   const fetchSite = (c.req.header("Sec-Fetch-Site") || "").toLowerCase();

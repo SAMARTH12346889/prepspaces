@@ -9,7 +9,26 @@ import {
   checkAndIncrementRateLimit,
   checkAndIncrementGuestInterviewQuota,
   getUserInterviewReports,
+  saveResumeProfileRecord,
+  getResumeProfileRecord,
+  deleteResumeProfileRecord,
+  getInterviewSessionRecord,
+  saveInterviewSessionRecord,
 } from "../services/storageService.js";
+import {
+  DocumentParseError,
+  MAX_JD_TEXT_CHARS,
+  MAX_RESUME_TEXT_CHARS,
+  MAX_UPLOAD_BYTES,
+  parseUploadedDocument,
+  sanitizeDocumentText,
+} from "../services/documentParserService.js";
+import {
+  analyzeResumeAndJobDescription,
+  compareResumeToJobDescription,
+  buildPersonalizedInterviewBlueprint,
+  extractJobDescriptionDeterministically,
+} from "../services/resumeJdAnalysisService.js";
 import {
   GUEST_COOKIE_NAME,
   buildCookieHeader,
@@ -597,6 +616,374 @@ interviewRouter.get("/seo/page", (c) => {
   });
 });
 
+const PERS_COOKIE_NAME = "prepspaces_pers_tok";
+
+function getCookieValue(c, name) {
+  const raw = c.req.header("cookie") || "";
+  if (!raw) return null;
+  for (const part of raw.split(";")) {
+    const eq = part.indexOf("=");
+    if (eq <= 0) continue;
+    const k = part.slice(0, eq).trim();
+    if (k === name) return decodeURIComponent(part.slice(eq + 1).trim());
+  }
+  return null;
+}
+
+function sanitizeProfileForClient(profile) {
+  if (!profile || typeof profile !== "object") return null;
+  const { ownerTokenHash, ownerId, ...safe } = profile;
+  return safe;
+}
+
+async function resolvePersonalizationOwner(c, userContext) {
+  if (!userContext.isGuest && userContext.userId) {
+    return {
+      ownerId: userContext.userId,
+      isGuest: false,
+      guestToken: null,
+      authorized: true,
+    };
+  }
+  const explicitGuest = userContext.explicitGuestHeader;
+  const headerToken = String(c.req.header("x-personalization-token") || "").trim();
+  const cookieToken = getCookieValue(c, PERS_COOKIE_NAME);
+  const suppliedToken = headerToken || cookieToken || null;
+  return {
+    ownerId: explicitGuest || null,
+    isGuest: true,
+    guestToken: suppliedToken,
+    authorized: Boolean(explicitGuest),
+  };
+}
+
+async function verifyGuestProfileAccess(stored, ownerInfo) {
+  if (!stored) return false;
+  if (!ownerInfo.isGuest) return stored.ownerId === ownerInfo.ownerId;
+  if (!stored.ownerTokenHash || !ownerInfo.guestToken) return false;
+  const suppliedHash = await hashIdentifier(ownerInfo.guestToken);
+  return timingSafeEqual(stored.ownerTokenHash, suppliedHash);
+}
+
+/**
+ * Phase 2: Analyze Resume (PDF/DOCX/TXT) + Job Description (paste or file upload).
+ * Raw uploaded bytes are parsed strictly in memory and NEVER stored or logged.
+ * POST /api/interviews/personalization/analyze
+ */
+interviewRouter.post("/personalization/analyze", async (c) => {
+  c.header("Cache-Control", "no-store");
+  c.header("Pragma", "no-cache");
+
+  try {
+    const userContext = await resolveInterviewUser(c);
+    const ownerInfo = await resolvePersonalizationOwner(c, userContext);
+    if (!ownerInfo.ownerId) {
+      return c.json(
+        {
+          error: "Unauthorized",
+          message: "Please sign in or provide a valid guest session ID to personalize your interview.",
+        },
+        401
+      );
+    }
+
+    const rawIp = c.req.header("cf-connecting-ip") || "unknown";
+    const ipHash = await hashIdentifier(`${rawIp}`);
+    const rateCheck = await checkAndIncrementRateLimit(
+      { namespace: "pers_analyze", key: `${ownerInfo.ownerId}:${ipHash}`, maxRequests: 15, windowSeconds: 3600 },
+      c.env
+    );
+    if (!rateCheck.allowed) {
+      return c.json(
+        { error: "Too Many Requests", message: "Too many analysis requests. Please wait before trying again." },
+        429
+      );
+    }
+
+    const existing = await getResumeProfileRecord(ownerInfo.ownerId, c.env);
+    if (existing && ownerInfo.isGuest) {
+      const canAccess = await verifyGuestProfileAccess(existing, ownerInfo);
+      if (!canAccess) {
+        return c.json({ error: "Forbidden", message: "Not authorized to modify this profile." }, 403);
+      }
+    }
+
+    const contentType = String(c.req.header("content-type") || "").toLowerCase();
+    let resumeText = "";
+    let resumeFormat = null;
+    let jdText = "";
+    let jdFormat = null;
+    let roleHint = null;
+    let difficultyHint = "adaptive";
+
+    if (contentType.includes("multipart/form-data")) {
+      const formData = await c.req.formData();
+      const resumeFile = formData.get("resume");
+      const jdFile = formData.get("jobDescriptionFile");
+      const jdPaste = formData.get("jobDescriptionText");
+      const resumePaste = formData.get("resumeText");
+      roleHint = typeof formData.get("role") === "string" ? String(formData.get("role")).trim().slice(0, 80) : null;
+      difficultyHint = typeof formData.get("difficulty") === "string" ? String(formData.get("difficulty")).trim().slice(0, 24) : "adaptive";
+
+      if (resumeFile && typeof resumeFile === "object" && typeof resumeFile.arrayBuffer === "function") {
+        if (resumeFile.size > MAX_UPLOAD_BYTES) {
+          return c.json({ error: "Payload Too Large", code: "FILE_TOO_LARGE", message: "Resume file exceeds the 5 MB limit." }, 413);
+        }
+        const bytes = new Uint8Array(await resumeFile.arrayBuffer());
+        const parsedResume = await parseUploadedDocument({
+          bytes,
+          filename: resumeFile.name || "",
+          contentType: resumeFile.type || "",
+          label: "resume",
+          maxChars: MAX_RESUME_TEXT_CHARS,
+        });
+        resumeText = parsedResume.text;
+        resumeFormat = parsedResume.format;
+      } else if (typeof resumePaste === "string" && resumePaste.trim().length > 0) {
+        resumeText = sanitizeDocumentText(resumePaste, MAX_RESUME_TEXT_CHARS);
+        resumeFormat = "paste";
+      }
+
+      if (jdFile && typeof jdFile === "object" && typeof jdFile.arrayBuffer === "function") {
+        if (jdFile.size > MAX_UPLOAD_BYTES) {
+          return c.json({ error: "Payload Too Large", code: "FILE_TOO_LARGE", message: "Job description file exceeds the 5 MB limit." }, 413);
+        }
+        const bytes = new Uint8Array(await jdFile.arrayBuffer());
+        const parsedJd = await parseUploadedDocument({
+          bytes,
+          filename: jdFile.name || "",
+          contentType: jdFile.type || "",
+          label: "job description",
+          maxChars: MAX_JD_TEXT_CHARS,
+        });
+        jdText = parsedJd.text;
+        jdFormat = parsedJd.format;
+      } else if (typeof jdPaste === "string" && jdPaste.trim().length > 0) {
+        jdText = sanitizeDocumentText(jdPaste, MAX_JD_TEXT_CHARS);
+        jdFormat = "paste";
+      }
+    } else {
+      const contentLen = Number(c.req.header("content-length") || 0);
+      if (contentLen > 64 * 1024) {
+        return c.json({ error: "Payload Too Large", message: "JSON request body exceeds 64 KB limit." }, 413);
+      }
+      const rawJsonText = await c.req.text();
+      if (rawJsonText.length > 64 * 1024) {
+        return c.json({ error: "Payload Too Large", message: "JSON request body exceeds 64 KB limit." }, 413);
+      }
+      let body = {};
+      try { body = JSON.parse(rawJsonText); } catch {}
+      if (typeof body.resumeText === "string" && body.resumeText.trim().length > 0) {
+        resumeText = sanitizeDocumentText(body.resumeText, MAX_RESUME_TEXT_CHARS);
+        resumeFormat = "paste";
+      }
+      if (typeof body.jobDescriptionText === "string" && body.jobDescriptionText.trim().length > 0) {
+        jdText = sanitizeDocumentText(body.jobDescriptionText, MAX_JD_TEXT_CHARS);
+        jdFormat = "paste";
+      }
+      roleHint = typeof body.role === "string" ? body.role.trim().slice(0, 80) : null;
+      difficultyHint = typeof body.difficulty === "string" ? body.difficulty.trim().slice(0, 24) : "adaptive";
+    }
+
+    // Allow re-analyzing a new JD against an already-saved resume (without re-uploading the resume)
+    let analysis;
+    if (!resumeText && existing?.resume && jdText) {
+      const jd = extractJobDescriptionDeterministically(jdText);
+      const comparison = compareResumeToJobDescription(existing.resume, jd);
+      const blueprint = buildPersonalizedInterviewBlueprint({
+        resume: existing.resume,
+        jd,
+        comparison,
+        difficulty: difficultyHint,
+        role: roleHint,
+      });
+      analysis = {
+        ...existing,
+        analyzedAt: Date.now(),
+        sourceMeta: {
+          ...(existing.sourceMeta || {}),
+          jdFormat: jdFormat || "paste",
+          rawFilesStored: false,
+        },
+        jobDescription: jd,
+        comparison,
+        blueprint,
+      };
+    } else if (!resumeText && !jdText) {
+      return c.json(
+        {
+          error: "Bad Request",
+          code: "MISSING_INPUT",
+          message: "Please upload a resume (PDF, DOCX, or TXT) or paste a job description.",
+        },
+        400
+      );
+    } else {
+      analysis = await analyzeResumeAndJobDescription({
+        resumeText,
+        jdText,
+        role: roleHint,
+        difficulty: difficultyHint,
+        resumeFormat: resumeFormat || (resumeText ? "paste" : "none"),
+        jdFormat,
+        env: c.env,
+      });
+    }
+
+    let issuedGuestToken = null;
+    let ownerTokenHash = existing?.ownerTokenHash || null;
+    if (ownerInfo.isGuest && !ownerTokenHash) {
+      const rawBytes = new Uint8Array(24);
+      crypto.getRandomValues(rawBytes);
+      issuedGuestToken = `pst_${Array.from(rawBytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
+      ownerTokenHash = await hashIdentifier(issuedGuestToken);
+    }
+
+    const record = {
+      ...analysis,
+      ownerId: ownerInfo.ownerId,
+      ownerTokenHash,
+      updatedAt: Date.now(),
+    };
+    const ttlSeconds = ownerInfo.isGuest ? 60 * 60 * 24 : 60 * 60 * 24 * 7;
+    await saveResumeProfileRecord(ownerInfo.ownerId, record, c.env, ttlSeconds);
+
+    if (issuedGuestToken) {
+      c.header(
+        "Set-Cookie",
+        buildCookieHeader(PERS_COOKIE_NAME, issuedGuestToken, {
+          reqUrl: c.req.url,
+          maxAgeSeconds: ttlSeconds,
+          path: "/api",
+          env: c.env,
+        })
+      );
+    }
+
+    return c.json(
+      {
+        success: true,
+        profile: sanitizeProfileForClient(record),
+        ...(issuedGuestToken ? { personalizationToken: issuedGuestToken } : {}),
+      },
+      200
+    );
+  } catch (error) {
+    if (error instanceof DocumentParseError) {
+      return c.json(
+        {
+          error: error.code,
+          code: error.code,
+          message: error.message,
+        },
+        error.status || 400
+      );
+    }
+    console.error("[InterviewRoutes] Personalization analyze error:", error?.name || "Error");
+    return c.json(
+      {
+        error: "Internal Server Error",
+        message: "Failed to analyze the uploaded document. Please try again.",
+      },
+      500
+    );
+  }
+});
+
+/**
+ * Phase 2: Retrieve caller's private structured Resume + JD profile.
+ * GET /api/interviews/personalization
+ */
+interviewRouter.get("/personalization", async (c) => {
+  c.header("Cache-Control", "no-store");
+  c.header("Pragma", "no-cache");
+
+  const userContext = await resolveInterviewUser(c);
+  const ownerInfo = await resolvePersonalizationOwner(c, userContext);
+  if (!ownerInfo.ownerId) {
+    return c.json({ success: true, exists: false, profile: null }, 200);
+  }
+
+  const stored = await getResumeProfileRecord(ownerInfo.ownerId, c.env);
+  if (!stored) {
+    return c.json({ success: true, exists: false, profile: null }, 200);
+  }
+
+  const allowed = await verifyGuestProfileAccess(stored, ownerInfo);
+  if (!allowed) {
+    return c.json({ error: "Forbidden", message: "Not authorized to access this resume profile." }, 403);
+  }
+
+  return c.json({
+    success: true,
+    exists: true,
+    profile: sanitizeProfileForClient(stored),
+  });
+});
+
+/**
+ * Phase 2: Permanently delete caller's uploaded resume profile and extracted data.
+ * DELETE /api/interviews/personalization
+ */
+interviewRouter.delete("/personalization", async (c) => {
+  c.header("Cache-Control", "no-store");
+  c.header("Pragma", "no-cache");
+
+  const userContext = await resolveInterviewUser(c);
+  const ownerInfo = await resolvePersonalizationOwner(c, userContext);
+  if (!ownerInfo.ownerId) {
+    return c.json({ error: "Unauthorized", message: "Authentication required to delete resume data." }, 401);
+  }
+
+  const stored = await getResumeProfileRecord(ownerInfo.ownerId, c.env);
+  if (stored) {
+    const allowed = await verifyGuestProfileAccess(stored, ownerInfo);
+    if (!allowed) {
+      return c.json({ error: "Forbidden", message: "Not authorized to delete this resume profile." }, 403);
+    }
+  }
+
+  await deleteResumeProfileRecord(ownerInfo.ownerId, c.env);
+
+  // Also clear personalization metadata on any active owned sessions
+  try {
+    const idx = await getUserSessionsIndex(ownerInfo.ownerId, c.env);
+    for (const meta of (Array.isArray(idx) ? idx : []).slice(0, 10)) {
+      const sid = typeof meta === "string" ? meta : meta?.id || meta?.sessionId;
+      if (!sid) continue;
+      const sess = await getInterviewSessionRecord(sid, c.env);
+      if (sess && sess.personalizationMeta && (sess.ownerAuthUserId === ownerInfo.ownerId || sess.guestSessionId === ownerInfo.ownerId)) {
+        sess.personalizationMeta = { deleted: true, deletedAt: Date.now() };
+        if (Array.isArray(sess.questions)) {
+          sess.questions = sess.questions.map((q) => {
+            if (!q?.personalizationContext) return q;
+            const { personalizationContext, ...rest } = q;
+            return rest;
+          });
+        }
+        if (sess.currentQuestion?.personalizationContext) {
+          const { personalizationContext, ...restCur } = sess.currentQuestion;
+          sess.currentQuestion = restCur;
+        }
+        await saveInterviewSessionRecord(sess, c.env);
+      }
+    }
+  } catch {}
+
+  if (ownerInfo.isGuest) {
+    c.header(
+      "Set-Cookie",
+      buildClearCookieHeader(PERS_COOKIE_NAME, { reqUrl: c.req.url, path: "/api", env: c.env })
+    );
+  }
+
+  return c.json({
+    success: true,
+    deleted: true,
+    message: "Your resume and extracted personalization data have been permanently deleted.",
+  });
+});
+
 /**
  * 1. Create a new Interview Session
  * POST /api/interviews
@@ -624,6 +1011,7 @@ interviewRouter.post("/", async (c) => {
       durationSeconds = 180,
       sprintMode = false,
       focusQuestion = null,
+      usePersonalization = false,
       guestMode = null,
     } = body;
     const requestedCategory = categoryId || courseId || "ai-engineering";
@@ -708,6 +1096,18 @@ interviewRouter.post("/", async (c) => {
       }
     }
 
+    // Load owner-verified personalization profile ONLY when caller explicitly opted in
+    let personalizationProfile = null;
+    if (usePersonalization) {
+      const ownerInfo = await resolvePersonalizationOwner(c, userContext);
+      if (ownerInfo.ownerId) {
+        const storedProfile = await getResumeProfileRecord(ownerInfo.ownerId, c.env);
+        if (storedProfile && (await verifyGuestProfileAccess(storedProfile, ownerInfo))) {
+          personalizationProfile = storedProfile;
+        }
+      }
+    }
+
     const createdSessionWithToken = await createSession({
       userId: userContext.userId,
       user: userContext.user,
@@ -737,6 +1137,7 @@ interviewRouter.post("/", async (c) => {
         typeof focusQuestion === "string"
           ? focusQuestion.replace(/[\u0000-\u001F\u007F<>]/g, "").trim().slice(0, 300)
           : null,
+      personalizationProfile,
       env: c.env,
     });
 

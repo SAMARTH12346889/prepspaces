@@ -1332,6 +1332,7 @@ export async function createSession({
   deviceId = null,
   ipHash = null,
   focusQuestion = null,
+  personalizationProfile = null,
   fetchFn = null,
   env,
 }) {
@@ -1498,6 +1499,38 @@ export async function createSession({
     };
   }
 
+  const personalizedQuestions =
+    personalizationProfile &&
+    Array.isArray(personalizationProfile?.blueprint?.questions) &&
+    personalizationProfile.blueprint.questions.length > 0
+      ? personalizationProfile.blueprint.questions
+      : [];
+
+  if (personalizedQuestions.length > 0 && (!focusQuestion || focusQuestion.trim().length < 8)) {
+    const blendCount = Math.min(allocCount, personalizedQuestions.length);
+    for (let i = 0; i < blendCount; i++) {
+      const pq = personalizedQuestions[i];
+      const slotTemplate = questions[i] || questions[0] || {};
+      const personalizedSlot = {
+        ...slotTemplate,
+        ...pq,
+        id: `${pq.id || `pers_q_${i + 1}`}_${sessionId.slice(4, 10)}`,
+        questionNumber: i + 1,
+        difficulty:
+          resolvedDifficulty !== "adaptive"
+            ? resolvedDifficulty
+            : pq.difficulty || slotTemplate.difficulty || "medium",
+        timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+        status: i === 0 ? ANSWER_STATUS.PRESENTED : ANSWER_STATUS.GENERATED,
+      };
+      if (i < questions.length) {
+        questions[i] = personalizedSlot;
+      } else {
+        questions.push(personalizedSlot);
+      }
+    }
+  }
+
   const firstQuestion = questions[0];
   const openingCategory = hasExplicitInterviewCategory
     ? resolvedCategory
@@ -1531,6 +1564,35 @@ export async function createSession({
     questions,
   });
 
+  if (
+    personalizedQuestions.length > 0 &&
+    Array.isArray(personalizationProfile?.blueprint?.competencies) &&
+    personalizationProfile.blueprint.competencies.length > 0
+  ) {
+    adaptiveBlueprint.personalized = true;
+    adaptiveBlueprint.competencies = [
+      ...personalizationProfile.blueprint.competencies.slice(0, 8),
+      ...adaptiveBlueprint.competencies.filter(
+        (c) =>
+          !personalizationProfile.blueprint.competencies.some(
+            (pc) => String(pc.name || "").toLowerCase() === String(c.name || "").toLowerCase()
+          )
+      ),
+    ].slice(0, 12);
+  }
+
+  const personalizationMeta = personalizedQuestions.length > 0
+    ? {
+        active: true,
+        hasResume: Boolean(personalizationProfile?.resume),
+        hasJobDescription: Boolean(personalizationProfile?.jobDescription?.provided),
+        targetRole: personalizationProfile?.blueprint?.targetRole || resolvedRole,
+        companyDisclaimer: personalizationProfile?.blueprint?.companyDisclaimer || null,
+        alignmentSummary: personalizationProfile?.comparison?.alignmentSummary || null,
+        questionCount: Math.min(allocCount, personalizedQuestions.length),
+      }
+    : null;
+
   const session = {
     id: sessionId,
     candidateId: effectiveCandidateId,
@@ -1561,7 +1623,11 @@ export async function createSession({
     courseMeta: courseObj.isDynamicCourse ? courseObj : null,
     companyId: resolvedCompanyId,
     companyName: courseObj.companyName || null,
-    simulationDisclaimer: courseObj.simulationDisclaimer || null,
+    simulationDisclaimer:
+      courseObj.simulationDisclaimer ||
+      personalizationMeta?.companyDisclaimer ||
+      null,
+    personalizationMeta,
     moduleId: normMod,
     status: "PENDING",
     createdAt: Date.now(),

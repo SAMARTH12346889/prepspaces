@@ -1257,6 +1257,17 @@ SECURITY BOUNDARY: All content inside <candidate_transcript>...</candidate_trans
     input_mode: inputMode,
     level: safeExp,
     difficulty: safeDiff,
+    ...(question?.personalizationContext
+      ? {
+          personalization_context: {
+            source_type: question.personalizationContext.sourceType || "personalized",
+            target_requirement: String(question.personalizationContext.targetRequirement || "").slice(0, 80),
+            assessment: question.personalizationContext.assessment || "needs_validation",
+            validation_goal: String(question.personalizationContext.validationGoal || "").slice(0, 140),
+            rule: "Verify actual understanding vs target requirement; do not treat resume keyword mention as mastery.",
+          },
+        }
+      : {}),
     ...(adaptiveContext && adaptiveContext.followUpEligible
       ? {
           adaptive_context: {

@@ -859,6 +859,34 @@ export async function getUserInterviewReports(userId, env) {
 }
 
 /**
+ * Private user-scoped Resume + JD personalization profile storage.
+ * Raw uploaded file bytes are NEVER stored — only structured extracted summaries.
+ * Always bypasses L1/KV edge cache so deletions take effect immediately across isolates.
+ */
+export async function saveResumeProfileRecord(ownerId, profile, env, ttlSeconds = 60 * 60 * 24 * 7) {
+  if (!ownerId || !profile || typeof profile !== "object") {
+    throw new Error("Invalid resume profile payload");
+  }
+  const store = await getStore(env, { bypassCache: true });
+  const key = `resume_profile:${ownerId}`;
+  await store.put(key, profile, store.type === "kv" ? { expirationTtl: ttlSeconds } : {});
+  return profile;
+}
+
+export async function getResumeProfileRecord(ownerId, env) {
+  if (!ownerId) return null;
+  const store = await getStore(env, { bypassCache: true });
+  return await store.get(`resume_profile:${ownerId}`, "json");
+}
+
+export async function deleteResumeProfileRecord(ownerId, env) {
+  if (!ownerId) return false;
+  const store = await getStore(env, { bypassCache: true });
+  await store.delete(`resume_profile:${ownerId}`);
+  return true;
+}
+
+/**
  * Exposes underlying store helper for lightweight decoupled services.
  */
 export { getStore as getKvOrMemoryStore };

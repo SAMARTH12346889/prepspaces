@@ -80,6 +80,7 @@ import { saveAuthReturnTarget } from "../utils/authRedirect";
 import { trackEvent } from "../services/analyticsService";
 import { PENDING_INTERVIEW_FEEDBACK_KEY, useFeedback } from "../context/FeedbackContext";
 import FeedbackInvitationBanner from "../Componets/FeedbackInvitationBanner";
+import ResumeJdPanel from "../Componets/ResumeJdPanel";
 
 const isLocalDevHost =
   typeof window !== "undefined" &&
@@ -576,6 +577,10 @@ function InterviewRoomInner() {
     if (guestToken) {
       baseHeaders["x-guest-session-token"] = guestToken;
     }
+    try {
+      const persTok = typeof window !== "undefined" ? sessionStorage.getItem("prepspaces_pers_token") : "";
+      if (persTok) baseHeaders["x-personalization-token"] = persTok;
+    } catch {}
     if (includeJson) {
       baseHeaders["Content-Type"] = "application/json";
     }
@@ -751,6 +756,7 @@ function InterviewRoomInner() {
   const [selectedRole, setSelectedRole] = useState(() => (prefill.hasPrefill && prefill.roleLabel ? prefill.roleLabel : ""));
   const [selectedRound, setSelectedRound] = useState(() => prefill.interviewRound || "all");
   const [selectedDifficulty, setSelectedDifficulty] = useState(() => prefill.difficulty || "adaptive");
+  const personalizationActiveRef = useRef(false);
   const [selectedExperience, setSelectedExperience] = useState(() => prefill.experienceLevel || normalizeExperienceLevel(prefill.level || "mid"));
   const [selectedLevel, setSelectedLevel] = useState(() => prefill.level || toLegacyLevel(prefill.experienceLevel || "mid"));
 
@@ -2659,6 +2665,10 @@ function InterviewRoomInner() {
               candidateId: String(candidateUid),
               guestMode: authToken ? undefined : "trial",
               focusQuestion: currentPrefill.promptFocusQuestion || undefined,
+              usePersonalization:
+                extraMeta?.usePersonalization !== undefined
+                  ? Boolean(extraMeta.usePersonalization)
+                  : Boolean(personalizationActiveRef.current),
             }),
           });
             if (res.status === 429) {
@@ -5578,6 +5588,21 @@ function InterviewRoomInner() {
                     })}
                   </div>
                 </div>
+
+                {/* Phase 2: Optional collapsed-by-default Resume + JD Personalization */}
+                <ResumeJdPanel
+                  apiUrl={API_URL}
+                  buildInterviewHeaders={buildInterviewHeaders}
+                  role={selectedRole}
+                  difficulty={selectedDifficulty}
+                  onProfileChange={(nextProfile) => {
+                    const active = Boolean(nextProfile);
+                    personalizationActiveRef.current = active;
+                    initializeSession(selectedCourse, selectedModule, selectedLevel, {
+                      usePersonalization: active,
+                    });
+                  }}
+                />
               </div>
 
               {queueError && (
