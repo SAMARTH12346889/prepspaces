@@ -43,11 +43,21 @@ import {
   submitAnswer,
   endSession,
   recordViolation,
+  recordIntegrityEvent,
+  recordIntegrityConsent,
+  validateAndClaimClientInstance,
+  releaseClientInstance,
+  buildIntegritySummary,
   extendSessionQuestions,
   mergeGuestInterviewSession,
   selectDiverseQuestions,
   sanitizeSessionForClient,
 } from "../services/interviewService.js";
+import {
+  INTEGRITY_CONSENT_VERSION,
+  normalizeIntegrityEventType,
+  normalizeClientInstanceId,
+} from "../services/integrityService.js";
 import { markFirstInterviewStartedForReengagement } from "../services/reengagementService.js";
 import {
   getPersistedInterviewReport,
@@ -1233,6 +1243,65 @@ interviewRouter.post("/:id/start", async (c) => {
       );
     }
 
+    const startBody = await c.req.json().catch(() => ({}));
+    const rawInstanceId =
+      c.req.header("x-client-instance-id") ||
+      (typeof startBody?.clientInstanceId === "string" ? startBody.clientInstanceId : null);
+    const clientInstanceId = normalizeClientInstanceId(rawInstanceId);
+    const requestedMode =
+      startBody?.mode === "text" || startBody?.mode === "voice" ? startBody.mode : null;
+
+    // Server-side consent enforcement for monitored Voice/Video starts
+    const bodyConsentObj =
+      startBody?.integrityConsent && typeof startBody.integrityConsent === "object"
+        ? startBody.integrityConsent
+        : null;
+    const consentGrantedNow = bodyConsentObj?.granted === true;
+    const consentAlreadyGranted = session.integrityConsent?.granted === true;
+    const explicitConsentRefusal = bodyConsentObj?.granted === false;
+
+    if ((requestedMode === "voice" && !consentGrantedNow && !consentAlreadyGranted) || (requestedMode !== "text" && explicitConsentRefusal)) {
+      return c.json(
+        {
+          success: false,
+          error: "CONSENT_REQUIRED",
+          consentRequired: true,
+          message: "Explicit session integrity monitoring consent is required before starting a Voice/Video interview.",
+        },
+        403
+      );
+    }
+
+    if (clientInstanceId) {
+      const claim = await validateAndClaimClientInstance({
+        sessionId,
+        clientInstanceId,
+        mode: requestedMode,
+        env: c.env,
+      });
+      if (!claim.allowed) {
+        return c.json(
+          {
+            success: false,
+            error: claim.code || "SESSION_CONFLICT",
+            conflict: true,
+            message: claim.message,
+          },
+          claim.status || 409
+        );
+      }
+    }
+
+    if (bodyConsentObj) {
+      await recordIntegrityConsent({
+        sessionId,
+        granted: Boolean(bodyConsentObj.granted),
+        mode: requestedMode,
+        version: bodyConsentObj.version || INTEGRITY_CONSENT_VERSION,
+        env: c.env,
+      }).catch(() => {});
+    }
+
     // Request an interview slot through Distributed Coordinator (Durable Object in Cloudflare)
     const coordinator = getCoordinatorClient(c.env);
     const slotResult = await coordinator.requestInterviewSlot({
@@ -1360,6 +1429,31 @@ interviewRouter.post("/:id/heartbeat", async (c) => {
       return c.json({ error: "Conflict", message: "Completed session cannot send heartbeats." }, 409);
     }
 
+    const hbBody = await c.req.json().catch(() => ({}));
+    const rawInstanceId =
+      c.req.header("x-client-instance-id") ||
+      (typeof hbBody?.clientInstanceId === "string" ? hbBody.clientInstanceId : null);
+    const clientInstanceId = normalizeClientInstanceId(rawInstanceId);
+
+    if (clientInstanceId) {
+      const claim = await validateAndClaimClientInstance({
+        sessionId,
+        clientInstanceId,
+        env: c.env,
+      });
+      if (!claim.allowed) {
+        return c.json(
+          {
+            success: false,
+            error: claim.code || "SESSION_CONFLICT",
+            conflict: true,
+            message: claim.message,
+          },
+          claim.status || 409
+        );
+      }
+    }
+
     const coordinator = getCoordinatorClient(c.env);
     const hb = await coordinator.heartbeat({ sessionId });
     return c.json({
@@ -1381,6 +1475,20 @@ interviewRouter.post("/:id/leave-queue", async (c) => {
   try {
     const { errorResponse } = await loadOwnedSession(c, sessionId);
     if (errorResponse) return errorResponse;
+
+    const leaveBody = await c.req.json().catch(() => ({}));
+    const shouldReleaseInstance =
+      c.req.header("x-release-instance") === "1" || Boolean(leaveBody?.releaseInstance);
+    const rawInstanceId =
+      c.req.header("x-client-instance-id") ||
+      (typeof leaveBody?.clientInstanceId === "string" ? leaveBody.clientInstanceId : null);
+    if (shouldReleaseInstance) {
+      await releaseClientInstance({
+        sessionId,
+        clientInstanceId: rawInstanceId,
+        env: c.env,
+      }).catch(() => {});
+    }
 
     const coordinator = getCoordinatorClient(c.env);
     const result = await coordinator.releaseInterviewSlot({ sessionId });
@@ -1766,6 +1874,9 @@ interviewRouter.post("/:id/end", async (c) => {
       return c.json({ error: "Not Found", message: "Interview session not found" }, 404);
     }
 
+    // Release active client instance lease cleanly in DO (endSession persists final KV record)
+    await releaseClientInstance({ sessionId, skipKvMirror: true, env: c.env }).catch(() => {});
+
     // Release active slot and auto-admit next eligible candidate from waiting queue
     let slotReleaseInfo = null;
     try {
@@ -1975,7 +2086,7 @@ interviewRouter.post("/:id/studio/retry", async (c) => {
 });
 
 /**
- * 6. Record proctoring violation event (fullscreen exit, ESC key, or blur)
+ * 6. Record proctoring / integrity event (tab switch, fullscreen exit, media interruption, etc.)
  * POST /api/interviews/:id/violation
  */
 interviewRouter.post("/:id/violation", async (c) => {
@@ -1988,32 +2099,113 @@ interviewRouter.post("/:id/violation", async (c) => {
       return c.json({ error: "Conflict", message: "Cannot record violations on completed sessions." }, 409);
     }
 
-    const body = await c.req.json().catch(() => ({}));
-    const allowedViolationTypes = new Set([
-      "FULLSCREEN_EXIT",
-      "ESC_KEY",
-      "TAB_SWITCH",
-      "WINDOW_BLUR",
-      "COPY_PASTE",
-      "DEVTOOLS",
-      "unknown",
-    ]);
-    const rawType = typeof body.type === "string" ? body.type.trim().slice(0, 40) : "unknown";
-    const type = allowedViolationTypes.has(rawType) ? rawType : "unknown";
+    const rateCheck = await checkAndIncrementRateLimit(
+      {
+        namespace: "integrity_event",
+        key: sessionId,
+        maxRequests: 60,
+        windowSeconds: 60,
+      },
+      c.env
+    );
+    if (!rateCheck.allowed) {
+      return c.json(
+        {
+          error: "Too Many Requests",
+          message: "Integrity event rate limit exceeded. Please slow down.",
+          retryAfterSeconds: rateCheck.retryAfterSeconds,
+        },
+        429
+      );
+    }
 
-    const result = await recordViolation({
+    const body = await c.req.json().catch(() => ({}));
+    const type = normalizeIntegrityEventType(body.type);
+    const mergedMetadata = {
+      ...(body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata : {}),
+      ...(typeof body.details === "string" ? { details: body.details } : {}),
+    };
+
+    const { session: updatedSession, event, deduplicated } = await recordIntegrityEvent({
       sessionId,
       violationType: type,
+      questionIndex: Number.isFinite(Number(body.questionIndex)) ? Number(body.questionIndex) : null,
+      metadata: Object.keys(mergedMetadata).length > 0 ? mergedMetadata : null,
+      clientEventId: typeof body.clientEventId === "string" ? body.clientEventId : null,
+      source: "client",
       env: c.env,
     });
 
     return c.json({
       success: true,
-      message: "Violation logged",
-      violationsCount: result?.violationsCount || 1,
+      message: deduplicated ? "Duplicate integrity event ignored" : "Violation logged",
+      deduplicated: Boolean(deduplicated),
+      ...(event ? { event } : {}),
+      violationsCount: updatedSession?.violationsCount || session.violationsCount || 0,
     });
   } catch (error) {
     console.error(`[InterviewRoutes] Record violation '${sessionId}' error:`, error);
     return c.json({ error: "Internal Server Error", message: "Failed to record violation." }, 500);
+  }
+});
+
+/**
+ * 6b. Record explicit candidate integrity monitoring consent
+ * POST /api/interviews/:id/integrity/consent
+ */
+interviewRouter.post("/:id/integrity/consent", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const { session, errorResponse } = await loadOwnedSession(c, sessionId);
+    if (errorResponse) return errorResponse;
+
+    if (session.status === "COMPLETED") {
+      return c.json({ error: "Conflict", message: "Cannot update consent on completed sessions." }, 409);
+    }
+
+    const body = await c.req.json().catch(() => ({}));
+    const updated = await recordIntegrityConsent({
+      sessionId,
+      granted: Boolean(body.granted),
+      mode: body.mode === "text" || body.mode === "voice" ? body.mode : null,
+      version: typeof body.version === "string" ? body.version : INTEGRITY_CONSENT_VERSION,
+      env: c.env,
+    });
+
+    return c.json({
+      success: true,
+      consent: updated?.integrityConsent || null,
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Record integrity consent '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to record consent." }, 500);
+  }
+});
+
+/**
+ * 6c. Get initial integrity summary for an owned interview session
+ * GET /api/interviews/:id/integrity
+ */
+interviewRouter.get("/:id/integrity", async (c) => {
+  const sessionId = c.req.param("id");
+  try {
+    const { session, errorResponse } = await loadOwnedSession(c, sessionId);
+    if (errorResponse) return errorResponse;
+
+    const coordinator = getCoordinatorClient(c.env);
+    const doIntegrity = await coordinator.getIntegrityStateAtomic(sessionId).catch(() => null);
+    const violations = Array.isArray(doIntegrity?.violations) && doIntegrity.violations.length >= (session.violations?.length || 0)
+      ? doIntegrity.violations
+      : (session.violations || []);
+    const counters = doIntegrity?.counters || session.integrityCounters || null;
+    const consent = doIntegrity?.consent || session.integrityConsent || null;
+
+    return c.json({
+      success: true,
+      integrity_summary: buildIntegritySummary(violations, consent, counters),
+    });
+  } catch (error) {
+    console.error(`[InterviewRoutes] Get integrity summary '${sessionId}' error:`, error);
+    return c.json({ error: "Internal Server Error", message: "Failed to load integrity summary." }, 500);
   }
 });

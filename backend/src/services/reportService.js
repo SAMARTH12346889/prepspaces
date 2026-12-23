@@ -41,6 +41,7 @@ import {
   timingSafeEqual,
 } from "./storageService.js";
 import { getCoordinatorClient } from "./rateLimitAndKeyManager.js";
+import { buildIntegritySummary } from "./integrityService.js";
 
 // Isolate-level deduplication for concurrent completion calls
 const inFlightReportPromises = new Map();
@@ -747,6 +748,18 @@ export async function finalizeAndGenerateReport({
         // Section 05
         improvement_plan: improvementPlan,
 
+        // Initial Session Integrity Summary (Phase 1 — strongly consistent from DO with KV fallback)
+        integrity_summary: await (async () => {
+          const doInt = await coordinator.getIntegrityStateAtomic(interviewId).catch(() => null);
+          const violations =
+            Array.isArray(doInt?.violations) && doInt.violations.length >= (session.violations?.length || 0)
+              ? doInt.violations
+              : (session.violations || []);
+          const counters = doInt?.counters || session.integrityCounters || null;
+          const consent = doInt?.consent || session.integrityConsent || null;
+          return buildIntegritySummary(violations, consent, counters);
+        })(),
+
         // Persistence & Lifecycle Metadata
         report_status: "processing",
         status_detail: {
@@ -939,7 +952,18 @@ export async function getPersistedInterviewReport({ interviewId, requester = nul
   }
 
   const studio = await getStudioRecord(interviewId, env);
-  return { status: 200, report: normalizeLegacyReportOnRead(report), studio };
+  const normalized = normalizeLegacyReportOnRead(report);
+  if (!normalized?.integrity_summary) {
+    const session = await getInterviewSessionRecord(interviewId, env).catch(() => null);
+    if (session) {
+      normalized.integrity_summary = buildIntegritySummary(
+        session.violations || [],
+        session.integrityConsent || null,
+        session.integrityCounters || null
+      );
+    }
+  }
+  return { status: 200, report: normalized, studio };
 }
 
 /**

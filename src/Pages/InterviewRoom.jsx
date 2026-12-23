@@ -81,6 +81,13 @@ import { trackEvent } from "../services/analyticsService";
 import { PENDING_INTERVIEW_FEEDBACK_KEY, useFeedback } from "../context/FeedbackContext";
 import FeedbackInvitationBanner from "../Componets/FeedbackInvitationBanner";
 import ResumeJdPanel from "../Componets/ResumeJdPanel";
+import {
+  INTEGRITY_CONSENT_VERSION,
+  getOrCreateClientInstanceId,
+  acquireTabClientInstanceId,
+  releaseTabInstanceLock,
+  createIntegrityReporter,
+} from "../services/integrityService";
 
 const isLocalDevHost =
   typeof window !== "undefined" &&
@@ -949,29 +956,111 @@ function InterviewRoomInner() {
   const [serviceCooldownNotice, setServiceCooldownNotice] = useState("");
   const queuePollTimerRef = useRef(null);
 
+  // Full-Screen & ESC Protection Proctoring state
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showExitWarning, setShowExitWarning] = useState(false);
+  const [isInterviewPaused, setIsInterviewPaused] = useState(false);
+  const [exitEvents, setExitEvents] = useState([]);
+  const isExitWarningOpenRef = useRef(false);
+  const pauseStartTimeRef = useRef(null);
+
+  // Phase 1 Basic Interview Security state (additive — consent, conflict, transition guards)
+  const [integrityConsent, setIntegrityConsent] = useState(false);
+  const [integrityConsentError, setIntegrityConsentError] = useState("");
+  const [sessionConflictError, setSessionConflictError] = useState("");
+  const integrityConsentRef = useRef(false);
+  integrityConsentRef.current = integrityConsent;
+  const activeTabRef = useRef(activeTab);
+  activeTabRef.current = activeTab;
+  const integrityReporterRef = useRef(null);
+  const clientInstanceIdRef = useRef(null);
+  const tabHiddenRef = useRef(false);
+  const wasFullscreenActiveRef = useRef(false);
+  const camInterruptedRef = useRef(false);
+  const micInterruptedRef = useRef(false);
+
+  // Keep integrity reporter bound to the active session ID
+  useEffect(() => {
+    const sid = session?.id || null;
+    if (!sid || String(sid).startsWith("local_")) {
+      integrityReporterRef.current = null;
+      return;
+    }
+    if (session?.integrityConsent?.granted) {
+      setIntegrityConsent(true);
+      integrityConsentRef.current = true;
+    }
+    integrityReporterRef.current = createIntegrityReporter({
+      apiUrl: API_URL,
+      sessionId: sid,
+      getHeaders: () => buildInterviewHeaders(false).headers,
+      hasConsent: () => Boolean(integrityConsentRef.current),
+      getMode: () => (textOnlyModeRef.current ? "text" : "voice"),
+    });
+  }, [session?.id, session?.integrityConsent?.granted, buildInterviewHeaders]);
+
   // Active interview heartbeat (15s) & page-unload cleanup so abandoned sessions/queue entries free slots reliably
   useEffect(() => {
     if (!session?.id || session.id.startsWith("local_")) return;
     if (activeTab !== "interview" && !queueState.isQueued) return;
 
-    const sendHeartbeat = () => {
+    let cancelled = false;
+    let hbTimer = null;
+
+    const sendHeartbeat = (explicitInstanceId = null) => {
+      const instId = explicitInstanceId || clientInstanceIdRef.current || getOrCreateClientInstanceId(session.id);
+      const hbHeaders = buildAuthHeaders(
+        instId ? { "x-client-instance-id": instId } : {}
+      );
       fetch(`${API_URL}/api/interviews/${session.id}/heartbeat`, {
         method: "POST",
         credentials: "include",
-        headers: buildAuthHeaders(),
+        headers: hbHeaders,
         keepalive: true,
-      }).catch(() => {});
+      })
+        .then(async (res) => {
+          if (cancelled) return;
+          if (res.status === 409) {
+            const data = await res.json().catch(() => ({}));
+            if (data.conflict || data.error === "SESSION_CONFLICT") {
+              setSessionConflictError(
+                data.message ||
+                  "This interview session is currently active in another browser tab or device. Please close the other window to continue here."
+              );
+            }
+          } else if (res.ok) {
+            setSessionConflictError("");
+          }
+        })
+        .catch(() => {});
     };
 
-    const hbTimer = activeTab === "interview" ? setInterval(sendHeartbeat, 15000) : null;
+    acquireTabClientInstanceId(session.id).then(({ clientInstanceId, wasDuplicateTab }) => {
+      if (cancelled) return;
+      clientInstanceIdRef.current = clientInstanceId;
+      // If sessionStorage was cloned by browser tab duplication, probe backend immediately!
+      if (wasDuplicateTab) {
+        sendHeartbeat(clientInstanceId);
+      }
+    });
+
+    if (activeTab === "interview") {
+      hbTimer = setInterval(() => sendHeartbeat(), 15000);
+    }
 
     const handleUnload = () => {
+      const instId = clientInstanceIdRef.current || getOrCreateClientInstanceId(session.id);
+      releaseTabInstanceLock(session.id);
       if (!isEndingRef.current) {
         try {
+          const unloadHeaders = buildAuthHeaders({
+            "x-release-instance": "1",
+            ...(instId ? { "x-client-instance-id": instId } : {}),
+          });
           fetch(`${API_URL}/api/interviews/${session.id}/leave-queue`, {
             method: "POST",
             credentials: "include",
-            headers: buildAuthHeaders(),
+            headers: unloadHeaders,
             keepalive: true,
           }).catch(() => {});
         } catch (_) {}
@@ -980,18 +1069,11 @@ function InterviewRoomInner() {
     window.addEventListener("pagehide", handleUnload);
 
     return () => {
+      cancelled = true;
       if (hbTimer) clearInterval(hbTimer);
       window.removeEventListener("pagehide", handleUnload);
     };
   }, [session?.id, activeTab, queueState.isQueued]);
-
-  // Full-Screen & ESC Protection Proctoring state
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [showExitWarning, setShowExitWarning] = useState(false);
-  const [isInterviewPaused, setIsInterviewPaused] = useState(false);
-  const [exitEvents, setExitEvents] = useState([]);
-  const isExitWarningOpenRef = useRef(false);
-  const pauseStartTimeRef = useRef(null);
 
   /* =========================================================
      VIDEO CALLBACK REFS (Ensures srcObjects attach immediately)
@@ -1174,13 +1256,34 @@ function InterviewRoomInner() {
           setMicEnabled(false);
           micEnabledRef.current = false;
           setMicError("Microphone disconnected. Reconnect your microphone to continue.");
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !micInterruptedRef.current) {
+            micInterruptedRef.current = true;
+            integrityReporterRef.current?.report("MICROPHONE_INTERRUPTED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "track_ended" },
+            });
+          }
         };
         track.onmute = () => {
           setMicError("Microphone appears muted or disabled by your operating system.");
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !micInterruptedRef.current) {
+            micInterruptedRef.current = true;
+            integrityReporterRef.current?.report("MICROPHONE_INTERRUPTED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "track_muted" },
+            });
+          }
         };
         track.onunmute = () => {
           setMicError("");
           setMicReady(true);
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && micInterruptedRef.current) {
+            micInterruptedRef.current = false;
+            integrityReporterRef.current?.report("MICROPHONE_RESTORED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "track_unmuted" },
+            });
+          }
         };
       });
 
@@ -1191,15 +1294,54 @@ function InterviewRoomInner() {
           setCameraEnabled(false);
           cameraEnabledRef.current = false;
           setCameraError("Camera disconnected. Reconnect your camera to continue.");
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !camInterruptedRef.current) {
+            camInterruptedRef.current = true;
+            integrityReporterRef.current?.report("CAMERA_INTERRUPTED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "track_ended" },
+            });
+          }
         };
         track.onmute = () => {
           setCameraError("Camera video appears paused or disabled by your operating system.");
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !camInterruptedRef.current) {
+            camInterruptedRef.current = true;
+            integrityReporterRef.current?.report("CAMERA_INTERRUPTED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "track_muted" },
+            });
+          }
         };
         track.onunmute = () => {
           setCameraError("");
           setCameraReady(true);
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && camInterruptedRef.current) {
+            camInterruptedRef.current = false;
+            integrityReporterRef.current?.report("CAMERA_RESTORED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "track_unmuted" },
+            });
+          }
         };
       });
+
+      // If recovering from an earlier interruption via retry/reconnect, emit restored events
+      if (activeTabRef.current === "interview" && !textOnlyModeRef.current) {
+        if (camInterruptedRef.current) {
+          camInterruptedRef.current = false;
+          integrityReporterRef.current?.report("CAMERA_RESTORED", {
+            questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+            metadata: { reason: "device_reconnected" },
+          });
+        }
+        if (micInterruptedRef.current) {
+          micInterruptedRef.current = false;
+          integrityReporterRef.current?.report("MICROPHONE_RESTORED", {
+            questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+            metadata: { reason: "device_reconnected" },
+          });
+        }
+      }
 
       cameraEnabledRef.current = true;
       setCameraEnabled(true);
@@ -1256,12 +1398,26 @@ function InterviewRoomInner() {
           setMicEnabled(false);
           micEnabledRef.current = false;
           setMicError("Microphone unplugged or no audio input device found.");
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !micInterruptedRef.current) {
+            micInterruptedRef.current = true;
+            integrityReporterRef.current?.report("MICROPHONE_INTERRUPTED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "device_unplugged" },
+            });
+          }
         }
         if (!hasVideoInput) {
           setCameraReady(false);
           setCameraEnabled(false);
           cameraEnabledRef.current = false;
           setCameraError("Camera unplugged or no video input device found.");
+          if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !camInterruptedRef.current) {
+            camInterruptedRef.current = true;
+            integrityReporterRef.current?.report("CAMERA_INTERRUPTED", {
+              questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+              metadata: { reason: "device_unplugged" },
+            });
+          }
         }
         if (streamRef.current) {
           const audioTracks = streamRef.current.getAudioTracks();
@@ -1269,16 +1425,44 @@ function InterviewRoomInner() {
           if (hasAudioInput && (audioTracks.length === 0 || audioTracks.every((t) => t.readyState === "ended"))) {
             setMicReady(false);
             setMicError("Microphone disconnected. Reconnect it to continue.");
+            if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !micInterruptedRef.current) {
+              micInterruptedRef.current = true;
+              integrityReporterRef.current?.report("MICROPHONE_INTERRUPTED", {
+                questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+                metadata: { reason: "track_ended" },
+              });
+            }
           } else if (hasAudioInput) {
             setMicError("");
             setMicReady(true);
+            if (activeTabRef.current === "interview" && !textOnlyModeRef.current && micInterruptedRef.current) {
+              micInterruptedRef.current = false;
+              integrityReporterRef.current?.report("MICROPHONE_RESTORED", {
+                questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+                metadata: { reason: "device_available" },
+              });
+            }
           }
           if (hasVideoInput && (videoTracks.length === 0 || videoTracks.every((t) => t.readyState === "ended"))) {
             setCameraReady(false);
             setCameraError("Camera disconnected. Reconnect it to continue.");
+            if (activeTabRef.current === "interview" && !textOnlyModeRef.current && !camInterruptedRef.current) {
+              camInterruptedRef.current = true;
+              integrityReporterRef.current?.report("CAMERA_INTERRUPTED", {
+                questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+                metadata: { reason: "track_ended" },
+              });
+            }
           } else if (hasVideoInput) {
             setCameraError("");
             setCameraReady(true);
+            if (activeTabRef.current === "interview" && !textOnlyModeRef.current && camInterruptedRef.current) {
+              camInterruptedRef.current = false;
+              integrityReporterRef.current?.report("CAMERA_RESTORED", {
+                questionIndex: activeSessionRef.current?.currentQuestionIndex || 0,
+                metadata: { reason: "device_available" },
+              });
+            }
           }
         }
       } catch (err) {
@@ -3099,6 +3283,11 @@ function InterviewRoomInner() {
       };
       setExitEvents((prev) => [...prev, newEvent]);
       console.warn(`[Proctoring] Exit event detected (${eventType}):`, newEvent);
+
+      // Persist structured event to backend when explicit candidate consent has been granted
+      integrityReporterRef.current?.report(eventType, {
+        questionIndex: session?.currentQuestionIndex || 0,
+      });
     },
     [activeTab, session, textOnlyMode, stopListening]
   );
@@ -3187,6 +3376,8 @@ function InterviewRoomInner() {
         }
 
         const currentSessionId = session?.id;
+        releaseTabInstanceLock(currentSessionId);
+        clientInstanceIdRef.current = null;
         localStorage.removeItem("prepwise_interview_session_id");
         if (currentSessionId) {
           sessionStorage.removeItem(`prepspaces_interview_start_${currentSessionId}`);
@@ -3365,10 +3556,115 @@ function InterviewRoomInner() {
     handleEndInterview("USER_CONFIRMED_LEAVE_FULLSCREEN");
   };
 
-  // Fullscreen and window visibility / focus event listeners (disabled in silent Text-Only mode)
+  // Graceful browser permission revocation/restoration monitoring during active Voice/Video interviews
   useEffect(() => {
-    if (activeTab !== "interview" || session?.status !== "ACTIVE" || textOnlyMode) {
+    if (activeTab !== "interview" || session?.status !== "ACTIVE" || textOnlyMode) return;
+    if (typeof navigator === "undefined" || !navigator.permissions?.query) return;
+
+    let cancelled = false;
+    const cleanups = [];
+
+    const watchPermission = async (name, isCamera) => {
+      try {
+        const status = await navigator.permissions.query({ name });
+        if (cancelled || !status) return;
+        const onChange = () => {
+          if (cancelled || activeTabRef.current !== "interview" || textOnlyModeRef.current) return;
+          const qIdx = activeSessionRef.current?.currentQuestionIndex || 0;
+          if (status.state === "denied") {
+            if (isCamera) {
+              setCameraReady(false);
+              setCameraEnabled(false);
+              cameraEnabledRef.current = false;
+              setCameraError("Camera permission was revoked. Re-enable camera access to continue.");
+              if (!camInterruptedRef.current) {
+                camInterruptedRef.current = true;
+                integrityReporterRef.current?.report("CAMERA_INTERRUPTED", {
+                  questionIndex: qIdx,
+                  metadata: { reason: "permission_revoked", state: status.state },
+                });
+              }
+            } else {
+              setMicReady(false);
+              setMicEnabled(false);
+              micEnabledRef.current = false;
+              setMicError("Microphone permission was revoked. Re-enable microphone access to continue.");
+              if (!micInterruptedRef.current) {
+                micInterruptedRef.current = true;
+                integrityReporterRef.current?.report("MICROPHONE_INTERRUPTED", {
+                  questionIndex: qIdx,
+                  metadata: { reason: "permission_revoked", state: status.state },
+                });
+              }
+            }
+          } else if (status.state === "granted") {
+            if (isCamera && camInterruptedRef.current) {
+              camInterruptedRef.current = false;
+              integrityReporterRef.current?.report("CAMERA_RESTORED", {
+                questionIndex: qIdx,
+                metadata: { reason: "permission_granted", state: status.state },
+              });
+            } else if (!isCamera && micInterruptedRef.current) {
+              micInterruptedRef.current = false;
+              integrityReporterRef.current?.report("MICROPHONE_RESTORED", {
+                questionIndex: qIdx,
+                metadata: { reason: "permission_granted", state: status.state },
+              });
+            }
+          }
+        };
+        if (typeof status.addEventListener === "function") {
+          status.addEventListener("change", onChange);
+          cleanups.push(() => status.removeEventListener("change", onChange));
+        }
+      } catch {
+        // Unsupported permission name in this browser — ignore gracefully
+      }
+    };
+
+    watchPermission("camera", true);
+    watchPermission("microphone", false);
+
+    return () => {
+      cancelled = true;
+      cleanups.forEach((fn) => fn());
+    };
+  }, [activeTab, session?.status, textOnlyMode]);
+
+  // Fullscreen and window visibility / focus event listeners
+  // Note: In Text-Only mode, fullscreen/exit warnings remain disabled; tab tracking runs ONLY if candidate opted into consent.
+  useEffect(() => {
+    if (activeTab !== "interview" || session?.status !== "ACTIVE") {
       return;
+    }
+
+    const onVisibilityChange = () => {
+      const qIdx = activeSessionRef.current?.currentQuestionIndex || 0;
+      if (document.hidden || document.visibilityState === "hidden") {
+        tabHiddenRef.current = true;
+        if (!textOnlyMode) {
+          triggerExitWarning("tab_switch");
+        } else {
+          // Only logs when candidate explicitly checked consent; never pauses/disrupts Text Mode
+          integrityReporterRef.current?.report("TAB_SWITCH", {
+            questionIndex: qIdx,
+            metadata: { visibilityState: document.visibilityState },
+          });
+        }
+      } else if (tabHiddenRef.current && document.visibilityState === "visible") {
+        tabHiddenRef.current = false;
+        integrityReporterRef.current?.report("TAB_RETURN", {
+          questionIndex: qIdx,
+          metadata: { visibilityState: document.visibilityState },
+        });
+      }
+    };
+
+    if (textOnlyMode) {
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      return () => {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+      };
     }
 
     const onFullscreenChange = () => {
@@ -3379,20 +3675,25 @@ function InterviewRoomInner() {
           document.msFullscreenElement
       );
       setIsFullscreen(isCurrentlyFs);
+      const qIdx = activeSessionRef.current?.currentQuestionIndex || 0;
       if (!isCurrentlyFs) {
+        if (wasFullscreenActiveRef.current) {
+          wasFullscreenActiveRef.current = false;
+        }
         triggerExitWarning("fullscreen_exit");
+      } else {
+        if (!wasFullscreenActiveRef.current) {
+          wasFullscreenActiveRef.current = true;
+          integrityReporterRef.current?.report("FULLSCREEN_ENTER", {
+            questionIndex: qIdx,
+          });
+        }
       }
     };
 
     const onKeyDown = (e) => {
       if (e.key === "Escape" || e.keyCode === 27) {
         triggerExitWarning("esc_key");
-      }
-    };
-
-    const onVisibilityChange = () => {
-      if (document.hidden || document.visibilityState === "hidden") {
-        triggerExitWarning("tab_switch");
       }
     };
 
@@ -3672,12 +3973,23 @@ function InterviewRoomInner() {
 
   const handleStartInterview = async ({ mode = "voice" } = {}) => {
     if (!session || sessionLoading || guestQuotaError || startingInterviewRef.current) return;
-    startingInterviewRef.current = true;
     const isTextMode = mode === "text";
+
+    // Require explicit consent before activating monitoring in Voice/Video mode
+    if (!isTextMode && !integrityConsentRef.current) {
+      setIntegrityConsentError(
+        "Please confirm the session monitoring notice before starting your Voice/Video interview."
+      );
+      return;
+    }
+
+    startingInterviewRef.current = true;
     try {
       setResumableSession(null);
       setPermissionError("");
       setQueueError("");
+      setIntegrityConsentError("");
+      setSessionConflictError("");
       unlockSpeechAndAudio();
 
       if (isTextMode) {
@@ -3721,13 +4033,36 @@ function InterviewRoomInner() {
 
       setSessionLoading(true);
 
+      const { clientInstanceId } = await acquireTabClientInstanceId(session.id);
+      clientInstanceIdRef.current = clientInstanceId;
+      const startHeaders = buildInterviewHeaders(true).headers;
+      if (clientInstanceId) {
+        startHeaders["x-client-instance-id"] = clientInstanceId;
+      }
+
       const res = await fetch(`${API_URL}/api/interviews/${session.id}/start`, {
         method: "POST",
         credentials: "include",
-        headers: buildInterviewHeaders(false).headers,
+        headers: startHeaders,
+        body: JSON.stringify({
+          mode,
+          ...(clientInstanceId ? { clientInstanceId } : {}),
+          integrityConsent: {
+            granted: Boolean(integrityConsentRef.current),
+            version: INTEGRITY_CONSENT_VERSION,
+          },
+        }),
       });
 
       const data = await res.json().catch(() => ({}));
+
+      if (res.status === 409 && (data.conflict || data.error === "SESSION_CONFLICT")) {
+        setSessionConflictError(
+          data.message ||
+            "This interview session is currently active in another browser tab or device. Please close the other window to continue here."
+        );
+        return;
+      }
 
       if (res.status === 429 || data.status === "QUEUE_FULL") {
         setQueueError(
@@ -5796,6 +6131,54 @@ function InterviewRoomInner() {
                 </div>
               )}
 
+              {sessionConflictError && (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-start gap-2.5"
+                >
+                  <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-700" />
+                  <div>
+                    <p className="font-bold">Session Active Elsewhere</p>
+                    <p className="mt-0.5 leading-relaxed">{sessionConflictError}</p>
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-5 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] p-3.5 sm:p-4 space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <ShieldCheck size={16} className="shrink-0 mt-0.5 text-[#ea580c]" />
+                  <div className="space-y-1 text-[11px] sm:text-xs text-stone-600 leading-relaxed">
+                    <p className="font-bold text-[#18181b]">Session Integrity Notice</p>
+                    <p>
+                      Tab changes, fullscreen exits, and camera/microphone interruptions may be recorded in your session summary. Technical interruptions are separated from navigation events, and raw audio or video is not permanently stored.
+                    </p>
+                  </div>
+                </div>
+                <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={integrityConsent}
+                    onChange={(e) => {
+                      const next = e.target.checked;
+                      setIntegrityConsent(next);
+                      integrityConsentRef.current = next;
+                      if (next) setIntegrityConsentError("");
+                    }}
+                    className="mt-0.5 h-4 w-4 rounded border-stone-300 text-[#f97316] focus:ring-[#f97316] accent-[#f97316] cursor-pointer"
+                  />
+                  <span className="text-[11px] sm:text-xs font-medium text-stone-700 leading-snug">
+                    {textOnlyMode
+                      ? "Optional: I consent to recording tab-switch events in my interview summary."
+                      : "I understand and consent to basic session integrity monitoring during this interview."}
+                  </span>
+                </label>
+                {integrityConsentError && !textOnlyMode && (
+                  <p role="alert" className="text-[11px] font-semibold text-amber-800 pl-6">
+                    {integrityConsentError}
+                  </p>
+                )}
+              </div>
+
               <div className="mt-6 pt-5 border-t border-[#e7e3da] space-y-2.5">
                 {queueState.isQueued ? (
                   <div className="rounded-2xl border border-orange-200 bg-orange-50/80 p-4 shadow-sm">
@@ -5998,6 +6381,16 @@ function InterviewRoomInner() {
           </div>
         </div>
       </header>
+
+      {sessionConflictError && (
+        <div
+          role="alert"
+          className="shrink-0 bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 flex items-center justify-center gap-2"
+        >
+          <AlertCircle size={14} className="shrink-0 text-amber-700" />
+          <span>{sessionConflictError}</span>
+        </div>
+      )}
 
       {/* Centralized AI Service Cooldown / Fallback Notification Banner */}
       {serviceCooldownNotice && (

@@ -57,7 +57,20 @@ import {
 } from "./adaptiveInterviewEngine.js";
 import { generateInterviewQuestionsWithGemini } from "./geminiClient.js";
 import { resolveGeminiCredentialConfigs, resolveOpenRouterCredentialConfigs } from "./multiProviderRegistry.js";
+import { getCoordinatorClient } from "./rateLimitAndKeyManager.js";
 import { finalizeAndGenerateReport } from "./reportService.js";
+import {
+  INTEGRITY_CONSENT_VERSION,
+  MAX_STORED_INTEGRITY_EVENTS,
+  DEFAULT_DEDUPE_WINDOW_MS,
+  CLIENT_INSTANCE_STALE_MS,
+  categorizeIntegrityEvent,
+  normalizeIntegrityEventType,
+  sanitizeIntegrityMetadata,
+  normalizeClientInstanceId,
+  normalizeClientEventId,
+  buildIntegritySummary,
+} from "./integrityService.js";
 import { ANSWER_STATUS, isTechnicalFailureStatus, resolveInterviewCategory } from "./scoringRubrics.js";
 import {
   getKvOrMemoryStore as getStore,
@@ -83,9 +96,13 @@ export function sanitizeSessionForClient(session) {
     adaptiveBlueprint,
     adaptiveState,
     personalizedPool,
+    activeClientInstanceId,
     ...safeSession
   } = session;
-  return safeSession;
+  return {
+    ...safeSession,
+    hasActiveClientInstance: Boolean(activeClientInstanceId),
+  };
 }
 
 export { normalizeModuleId };
@@ -1716,6 +1733,16 @@ export async function createSession({
       : [],
     violations: [],
     violationsCount: 0,
+    integrityCounters: {},
+    integrityConsent: {
+      granted: false,
+      timestamp: null,
+      version: INTEGRITY_CONSENT_VERSION,
+      mode: null,
+    },
+    activeClientInstanceId: null,
+    activeClientLastSeenAt: null,
+    activeClientMode: null,
   };
 
   await saveInterviewSessionRecord(session, env);
@@ -3109,24 +3136,256 @@ export async function mergeGuestInterviewSession({
 }
 
 /**
- * 6. Record proctoring violation event
+ * 6. Record candidate integrity consent on an interview session (DO-atomic + best-effort KV mirror)
  */
-export async function recordViolation({ sessionId, violationType = "unknown", env }) {
+export async function recordIntegrityConsent({ sessionId, granted = false, mode = null, version = INTEGRITY_CONSENT_VERSION, env }) {
   const session = await getInterviewSessionRecord(sessionId, env);
   if (!session) return null;
 
-  const violation = {
-    type: violationType,
-    timestamp: Date.now(),
+  const consent = {
+    granted: Boolean(granted),
+    timestamp: granted ? Date.now() : null,
+    version: typeof version === "string" && version.trim() ? version.trim().slice(0, 16) : INTEGRITY_CONSENT_VERSION,
+    mode: mode === "text" || mode === "voice" ? mode : session.integrityConsent?.mode || null,
   };
+  session.integrityConsent = consent;
 
-  session.violations = session.violations || [];
-  session.violations.push(violation);
-  session.violationsCount = (session.violationsCount || 0) + 1;
-
-  await saveInterviewSessionRecord(session, env);
+  const coordinator = getCoordinatorClient(env);
+  await coordinator.recordIntegrityConsentAtomic({ sessionId, consent }).catch(() => {});
+  await saveInterviewSessionRecord(session, env).catch(() => {});
   return session;
 }
+
+/**
+ * 6b. Validate & claim the active browser-tab/device instance for a session (duplicate-session prevention)
+ * - Uses InterviewCoordinatorDO (single-threaded Durable Object) for strictly atomic locking across
+ *   all Cloudflare Worker isolates and simultaneous requests from multiple devices.
+ * - Same clientInstanceId always succeeds (handles page refresh & reconnect cleanly).
+ * - Stale lease (> staleMs) can be reclaimed (handles crashed tabs / closed laptops).
+ * - Missing clientInstanceId is allowed for backward compatibility with legacy callers/tests.
+ */
+export async function validateAndClaimClientInstance({
+  sessionId,
+  clientInstanceId = null,
+  mode = null,
+  staleMs = CLIENT_INSTANCE_STALE_MS,
+  recordConflictEvent = true,
+  env,
+}) {
+  const normalizedId = normalizeClientInstanceId(clientInstanceId);
+  if (!normalizedId) {
+    return { allowed: true, conflict: false, skipped: true };
+  }
+
+  const session = await getInterviewSessionRecord(sessionId, env);
+  if (!session) {
+    return { allowed: false, conflict: false, status: 404, message: "Interview session not found" };
+  }
+
+  const coordinator = getCoordinatorClient(env);
+  const doClaim = await coordinator.claimClientInstance({
+    sessionId,
+    clientInstanceId: normalizedId,
+    mode,
+    staleMs,
+  });
+
+  if (!doClaim || doClaim.allowed !== true) {
+    // Active conflict detected on a different tab or device within the active lease window
+    if (recordConflictEvent) {
+      await recordIntegrityEvent({
+        sessionId,
+        violationType: "SESSION_CONFLICT",
+        questionIndex: session.currentQuestionIndex || 0,
+        metadata: {
+          reason: "duplicate_active_instance",
+          mode: mode || session.activeClientMode || undefined,
+        },
+        source: "server",
+        dedupeWindowMs: 10000,
+        env,
+      }).catch(() => {});
+    }
+
+    return {
+      allowed: false,
+      conflict: true,
+      status: 409,
+      code: "SESSION_CONFLICT",
+      message:
+        doClaim?.message ||
+        "This interview session is currently active in another browser tab or device. Please close the other window to continue here.",
+    };
+  }
+
+  // Mirror lease metadata into KV best-effort (never fail if KV hits 1-write/sec limit; DO is authoritative!)
+  const now = Number(doClaim.lastSeenAt) || Date.now();
+  const shouldSaveKv =
+    session.activeClientInstanceId !== normalizedId ||
+    now - (Number(session.activeClientLastSeenAt) || 0) > 15000 ||
+    (mode && session.activeClientMode !== mode);
+  if (shouldSaveKv) {
+    session.activeClientInstanceId = normalizedId;
+    session.activeClientLastSeenAt = now;
+    if (mode === "text" || mode === "voice") {
+      session.activeClientMode = mode;
+    }
+    await saveInterviewSessionRecord(session, env).catch(() => {});
+  }
+
+  return { allowed: true, conflict: false, reclaimed: Boolean(doClaim.reclaimed), atomic: Boolean(coordinator.isDistributed), session };
+}
+
+/**
+ * 6c. Releases the active client instance lease cleanly (e.g., on pagehide/tab close or session end)
+ */
+export async function releaseClientInstance({ sessionId, clientInstanceId = null, skipKvMirror = false, env }) {
+  const normalizedId = normalizeClientInstanceId(clientInstanceId);
+  const force = !normalizedId;
+
+  const coordinator = getCoordinatorClient(env);
+  const doRel = await coordinator.releaseClientInstance({
+    sessionId,
+    clientInstanceId: normalizedId,
+    force,
+  });
+
+  if (skipKvMirror) {
+    return doRel;
+  }
+
+  const session = await getInterviewSessionRecord(sessionId, env);
+  if (!session) return null;
+  if (doRel?.conflict) {
+    return session;
+  }
+  if (!force && session.activeClientInstanceId && session.activeClientInstanceId !== normalizedId) {
+    // Do not let a conflicting tab release the legitimate active tab's lease
+    return session;
+  }
+
+  session.activeClientInstanceId = null;
+  session.activeClientLastSeenAt = null;
+  await saveInterviewSessionRecord(session, env).catch(() => {});
+  return session;
+}
+
+/**
+ * 6d. Record a structured integrity event with server timestamp, sanitization, and deduplication
+ * Uses InterviewCoordinatorDO as the strongly consistent, burst-safe store (immune to KV's 1-write/sec-per-key limit)
+ * with best-effort KV mirroring on the session record.
+ */
+export async function recordIntegrityEvent({
+  sessionId,
+  violationType = "unknown",
+  questionIndex = null,
+  metadata = null,
+  clientEventId = null,
+  source = "client",
+  dedupeWindowMs = DEFAULT_DEDUPE_WINDOW_MS,
+  env,
+}) {
+  const session = await getInterviewSessionRecord(sessionId, env);
+  if (!session) return { session: null, event: null, deduplicated: false };
+
+  const type = normalizeIntegrityEventType(violationType);
+  const now = Date.now();
+  const safeMeta = sanitizeIntegrityMetadata(metadata);
+  const safeClientEventId = normalizeClientEventId(clientEventId);
+
+  const event = {
+    id: `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`,
+    sessionId,
+    candidateId: session.candidateId || session.ownerAuthUserId || session.guestSessionId || null,
+    type,
+    category: categorizeIntegrityEvent(type),
+    source: source === "server" ? "server" : "client",
+    timestamp: now,
+    isoTimestamp: new Date(now).toISOString(),
+    questionIndex: Number.isFinite(Number(questionIndex)) ? Number(questionIndex) : (session.currentQuestionIndex || 0),
+    ...(safeClientEventId ? { clientEventId: safeClientEventId } : {}),
+    ...(safeMeta ? { metadata: safeMeta } : {}),
+  };
+
+  const coordinator = getCoordinatorClient(env);
+  const atomicRes = await coordinator.recordIntegrityEventAtomic({
+    sessionId,
+    event,
+    clientEventId: safeClientEventId,
+    dedupeWindowMs,
+    maxEvents: MAX_STORED_INTEGRITY_EVENTS,
+  });
+
+  if (atomicRes?.ok) {
+    session.violations = atomicRes.violations || [];
+    session.integrityCounters = atomicRes.counters || {};
+    session.violationsCount = Number(atomicRes.violationsCount) || 0;
+    if (atomicRes.consent) session.integrityConsent = atomicRes.consent;
+    if (!atomicRes.deduplicated) {
+      // Best-effort KV mirror (never throw on KV per-key 1/sec rate limit — DO holds canonical log!)
+      await saveInterviewSessionRecord(session, env).catch(() => {});
+    }
+    return { session, event: atomicRes.event, deduplicated: Boolean(atomicRes.deduplicated) };
+  }
+
+  // Fallback path if DO unexpectedly unavailable
+  session.violations = Array.isArray(session.violations) ? session.violations : [];
+  session.integrityCounters =
+    session.integrityCounters && typeof session.integrityCounters === "object"
+      ? session.integrityCounters
+      : {};
+
+  const isDuplicate = session.violations.some((existing) => {
+    if (safeClientEventId && existing?.clientEventId === safeClientEventId) return true;
+    if (
+      dedupeWindowMs > 0 &&
+      existing?.type === type &&
+      now - (Number(existing?.timestamp) || 0) < dedupeWindowMs
+    ) {
+      return true;
+    }
+    return false;
+  });
+
+  if (isDuplicate) {
+    return { session, event: null, deduplicated: true };
+  }
+
+  session.violations.push(event);
+  if (session.violations.length > MAX_STORED_INTEGRITY_EVENTS) {
+    session.violations = session.violations.slice(-MAX_STORED_INTEGRITY_EVENTS);
+  }
+  session.integrityCounters[type] = (Number(session.integrityCounters[type]) || 0) + 1;
+  session.violationsCount = (Number(session.violationsCount) || 0) + 1;
+  await saveInterviewSessionRecord(session, env).catch(() => {});
+  return { session, event, deduplicated: false };
+}
+
+/**
+ * 6e. Backward-compatible wrapper for recording a proctoring violation event
+ */
+export async function recordViolation({
+  sessionId,
+  violationType = "unknown",
+  questionIndex = null,
+  metadata = null,
+  clientEventId = null,
+  source = "client",
+  env,
+}) {
+  const { session } = await recordIntegrityEvent({
+    sessionId,
+    violationType,
+    questionIndex,
+    metadata,
+    clientEventId,
+    source,
+    env,
+  });
+  return session;
+}
+
+export { buildIntegritySummary };
 
 /**
  * Dynamic questions allocation backward compatibility export

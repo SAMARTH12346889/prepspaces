@@ -9,6 +9,7 @@ import {
   RefreshCw,
   HelpCircle,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 import { SectionHeader } from "./ReportSharedUI";
 import {
@@ -337,6 +338,104 @@ export default function SectionOverallPerformance({
           )}
         </div>
       </div>
+
+      {/* Initial Session Integrity Summary (Phase 1 — additive, neutral & non-accusatory) */}
+      {report.integrity_summary && (
+        <div className="rounded-2xl bg-[#faf8f4] border border-[#e7e3da] p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 className="text-sm font-bold text-zinc-900 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#f97316]" aria-hidden="true" />
+              <span>Session Integrity Summary</span>
+            </h3>
+            <span
+              className={`inline-flex items-center self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-semibold border ${
+                report.integrity_summary.overall_status === "no_events"
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                  : report.integrity_summary.overall_status === "technical_interruptions_only"
+                  ? "bg-white border-[#e7e3da] text-zinc-700"
+                  : "bg-amber-50 border-amber-200 text-amber-800"
+              }`}
+            >
+              {report.integrity_summary.status_label || "Monitoring Complete"}
+            </span>
+          </div>
+
+          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div className="rounded-xl bg-white border border-[#e7e3da] px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-zinc-500">Total Events</dt>
+              <dd className="text-sm font-bold text-zinc-900 tabular-nums mt-0.5">
+                {report.integrity_summary.total_events ?? 0}
+              </dd>
+            </div>
+            <div className="rounded-xl bg-white border border-[#e7e3da] px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-zinc-500">Tab Switches</dt>
+              <dd className="text-sm font-bold text-zinc-900 tabular-nums mt-0.5">
+                {report.integrity_summary.tab_switches ?? 0}
+              </dd>
+            </div>
+            <div className="rounded-xl bg-white border border-[#e7e3da] px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-zinc-500">Fullscreen Exits</dt>
+              <dd className="text-sm font-bold text-zinc-900 tabular-nums mt-0.5">
+                {report.integrity_summary.fullscreen_exits ?? 0}
+              </dd>
+            </div>
+            <div className="rounded-xl bg-white border border-[#e7e3da] px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-zinc-500">Session Conflicts</dt>
+              <dd className="text-sm font-bold text-zinc-900 tabular-nums mt-0.5">
+                {report.integrity_summary.session_conflicts ?? 0}
+              </dd>
+            </div>
+            <div className="rounded-xl bg-white border border-[#e7e3da] px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-zinc-500">Camera Drops</dt>
+              <dd className="text-sm font-bold text-zinc-700 tabular-nums mt-0.5">
+                {report.integrity_summary.camera_interruptions ?? 0}
+              </dd>
+            </div>
+            <div className="rounded-xl bg-white border border-[#e7e3da] px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-zinc-500">Mic Drops</dt>
+              <dd className="text-sm font-bold text-zinc-700 tabular-nums mt-0.5">
+                {report.integrity_summary.microphone_interruptions ?? 0}
+              </dd>
+            </div>
+          </dl>
+
+          {Array.isArray(report.integrity_summary.events) && report.integrity_summary.events.length > 0 && (
+            <details className="rounded-xl bg-white border border-[#e7e3da] px-3.5 py-2.5">
+              <summary className="text-xs font-semibold text-zinc-700 cursor-pointer select-none">
+                View recorded event timeline ({report.integrity_summary.events.length})
+              </summary>
+              <ul className="mt-2.5 divide-y divide-[#e7e3da] text-xs">
+                {report.integrity_summary.events.map((evt, idx) => (
+                  <li key={evt.id || idx} className="py-1.5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase border ${
+                          evt.category === "technical"
+                            ? "bg-stone-50 border-stone-200 text-stone-600"
+                            : "bg-orange-50 border-orange-200 text-[#ea580c]"
+                        }`}
+                      >
+                        {evt.category === "technical" ? "Technical" : evt.category === "session_conflict" ? "Conflict" : "Navigation"}
+                      </span>
+                      <span className="font-mono font-semibold text-zinc-800 truncate">
+                        {String(evt.type || "").replace(/_/g, " ")}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-zinc-500 tabular-nums shrink-0">
+                      {evt.isoTimestamp ? new Date(evt.isoTimestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          <p className="text-[11px] text-zinc-500 leading-relaxed">
+            {report.integrity_summary.disclaimer ||
+              "Tab switches, fullscreen exits, and camera/microphone interruptions are recorded for transparency only. Technical interruptions are separated from navigation events and do not imply misconduct."}
+          </p>
+        </div>
+      )}
     </section>
   );
 }

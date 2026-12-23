@@ -182,6 +182,22 @@ export class InterviewCoordinatorDO {
         case "checkAtomicBucket":
           result = await this.manager.checkAtomicBucket(payload);
           break;
+        case "claimClientInstance":
+          result = await this.manager.claimClientInstance(payload);
+          break;
+        case "releaseClientInstance":
+          result = await this.manager.releaseClientInstance(payload);
+          break;
+        case "recordIntegrityEventAtomic":
+          result = await this.manager.recordIntegrityEventAtomic(payload);
+          break;
+        case "recordIntegrityConsentAtomic":
+          result = await this.manager.recordIntegrityConsentAtomic(payload);
+          break;
+        case "getIntegrityStateAtomic":
+          result = this.manager.getIntegrityStateAtomic(payload.sessionId);
+          shouldPersist = false;
+          break;
         case "reapStaleSessions":
           result = this.manager.reapStaleSessions();
           break;

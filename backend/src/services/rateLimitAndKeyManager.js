@@ -246,6 +246,8 @@ export class CentralizedRateLimitAndQueueManager {
     this.reportJobs = new Map(); // interviewId -> { interviewId, status, retryCount, nextRetryAt, lastError, updatedAt }
     this.studioUsageByInterview = new Map(); // interviewId -> number[] timestamps
     this.atomicRateBuckets = new Map(); // bucketKey -> { count, expiresAt }
+    this.activeClientInstances = new Map(); // sessionId -> { clientInstanceId, lastSeenAt, mode }
+    this.integrityRecords = new Map(); // sessionId -> { violations: [], counters: {}, violationsCount: 0, consent: null, updatedAt }
 
     this.metrics = {
       totalInterviewRequests: 0,
@@ -272,6 +274,173 @@ export class CentralizedRateLimitAndQueueManager {
     // Async mutex lock for atomic single-isolate execution
     this.isLocked = false;
     this.lockQueue = [];
+  }
+
+  /**
+   * Atomic single-active-client lease per interview session (prevents concurrent tabs/devices
+   * from racing past KV eventual consistency). Executed inside single-threaded DO isolate or mutex.
+   */
+  async claimClientInstance({ sessionId, clientInstanceId, mode = null, staleMs = 45000 }) {
+    if (!sessionId || !clientInstanceId) {
+      return { allowed: true, conflict: false, skipped: true };
+    }
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      const safeStaleMs = Math.max(5000, Number(staleMs) || 45000);
+
+      // Prune stale leases opportunistically so DO memory stays bounded
+      if (this.activeClientInstances.size > 500) {
+        for (const [sid, entry] of this.activeClientInstances.entries()) {
+          if (!entry || now - (Number(entry.lastSeenAt) || 0) > safeStaleMs * 2) {
+            this.activeClientInstances.delete(sid);
+          }
+        }
+      }
+
+      const existing = this.activeClientInstances.get(sessionId);
+      const isStale = !existing || !existing.lastSeenAt || now - Number(existing.lastSeenAt) > safeStaleMs;
+
+      if (!existing || existing.clientInstanceId === clientInstanceId || isStale) {
+        const reclaimed = Boolean(existing && existing.clientInstanceId !== clientInstanceId && isStale);
+        const nextMode = mode === "text" || mode === "voice" ? mode : existing?.mode || null;
+        this.activeClientInstances.set(sessionId, {
+          clientInstanceId,
+          lastSeenAt: now,
+          mode: nextMode,
+        });
+        return {
+          allowed: true,
+          conflict: false,
+          reclaimed,
+          lastSeenAt: now,
+          mode: nextMode,
+        };
+      }
+
+      return {
+        allowed: false,
+        conflict: true,
+        status: 409,
+        code: "SESSION_CONFLICT",
+        activeMode: existing.mode || null,
+        message: "This interview session is currently active in another browser tab or device. Please close the other window to continue here.",
+      };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  /**
+   * Atomically releases the active client lease for a session.
+   * Only releases when clientInstanceId matches (or forceRelease when session ends).
+   */
+  async releaseClientInstance({ sessionId, clientInstanceId = null, force = false }) {
+    if (!sessionId) return { released: false };
+    await this.acquireLock();
+    try {
+      const existing = this.activeClientInstances.get(sessionId);
+      if (!existing) return { released: false };
+      if (!force && clientInstanceId && existing.clientInstanceId !== clientInstanceId) {
+        return { released: false, conflict: true };
+      }
+      this.activeClientInstances.delete(sessionId);
+      return { released: true };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  /**
+   * Strongly consistent, burst-safe integrity event recording inside DO
+   * (eliminates Cloudflare KV's 1-write/sec-per-key limit when media drops or tabs switch rapidly).
+   */
+  async recordIntegrityEventAtomic({ sessionId, event, clientEventId = null, dedupeWindowMs = 3000, maxEvents = 100 }) {
+    if (!sessionId || !event) return { ok: false };
+    await this.acquireLock();
+    try {
+      const now = Number(event.timestamp) || this.now();
+      let rec = this.integrityRecords.get(sessionId);
+      if (!rec) {
+        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, updatedAt: now };
+        this.integrityRecords.set(sessionId, rec);
+      }
+
+      const isDuplicate = rec.violations.some((existing) => {
+        if (clientEventId && existing?.clientEventId === clientEventId) return true;
+        if (
+          dedupeWindowMs > 0 &&
+          existing?.type === event.type &&
+          now - (Number(existing?.timestamp) || 0) < dedupeWindowMs
+        ) {
+          return true;
+        }
+        return false;
+      });
+
+      if (isDuplicate) {
+        return {
+          ok: true,
+          deduplicated: true,
+          event: null,
+          violationsCount: rec.violationsCount,
+          violations: rec.violations,
+          counters: rec.counters,
+          consent: rec.consent,
+        };
+      }
+
+      rec.violations.push(event);
+      if (rec.violations.length > maxEvents) {
+        rec.violations = rec.violations.slice(-maxEvents);
+      }
+      rec.counters[event.type] = (Number(rec.counters[event.type]) || 0) + 1;
+      rec.violationsCount = (Number(rec.violationsCount) || 0) + 1;
+      rec.updatedAt = now;
+
+      return {
+        ok: true,
+        deduplicated: false,
+        event,
+        violationsCount: rec.violationsCount,
+        violations: rec.violations,
+        counters: rec.counters,
+        consent: rec.consent,
+      };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  async recordIntegrityConsentAtomic({ sessionId, consent }) {
+    if (!sessionId) return { ok: false };
+    await this.acquireLock();
+    try {
+      const now = this.now();
+      let rec = this.integrityRecords.get(sessionId);
+      if (!rec) {
+        rec = { violations: [], counters: {}, violationsCount: 0, consent: null, updatedAt: now };
+        this.integrityRecords.set(sessionId, rec);
+      }
+      rec.consent = consent;
+      rec.updatedAt = now;
+      return { ok: true, consent: rec.consent };
+    } finally {
+      this.releaseLock();
+    }
+  }
+
+  getIntegrityStateAtomic(sessionId) {
+    if (!sessionId) return null;
+    const rec = this.integrityRecords.get(sessionId);
+    if (!rec) return null;
+    return {
+      violations: rec.violations,
+      counters: rec.counters,
+      violationsCount: rec.violationsCount,
+      consent: rec.consent,
+      updatedAt: rec.updatedAt,
+    };
   }
 
   /**
@@ -366,6 +535,10 @@ export class CentralizedRateLimitAndQueueManager {
       reportJobs: Array.from(this.reportJobs.entries()),
       studioUsageByInterview: Array.from(this.studioUsageByInterview.entries()),
       atomicRateBuckets: Array.from(this.atomicRateBuckets.entries()).filter(([, v]) => v && v.expiresAt > this.now()).slice(-2000),
+      activeClientInstances: Array.from(this.activeClientInstances.entries())
+        .filter(([, v]) => v && this.now() - (Number(v.lastSeenAt) || 0) <= 120000)
+        .slice(-1000),
+      integrityRecords: Array.from(this.integrityRecords.entries()).slice(-500),
       metrics: { ...this.metrics },
     };
   }
@@ -422,6 +595,15 @@ export class CentralizedRateLimitAndQueueManager {
       this.atomicRateBuckets = new Map(
         snapshot.atomicRateBuckets.filter(([, v]) => v && v.expiresAt > now)
       );
+    }
+    if (Array.isArray(snapshot.activeClientInstances)) {
+      const now = this.now();
+      this.activeClientInstances = new Map(
+        snapshot.activeClientInstances.filter(([, v]) => v && now - (Number(v.lastSeenAt) || 0) <= 120000)
+      );
+    }
+    if (Array.isArray(snapshot.integrityRecords)) {
+      this.integrityRecords = new Map(snapshot.integrityRecords.filter(([k, v]) => k && v));
     }
     if (Array.isArray(snapshot.reportJobs)) {
       this.reportJobs = new Map(snapshot.reportJobs);
@@ -2774,6 +2956,11 @@ export function getCoordinatorClient(env = null) {
       getReportJobStatus: (interviewId) => callDO("getReportJobStatus", { interviewId }),
       checkAndRecordStudioRateLimit: (payload) => callDO("checkAndRecordStudioRateLimit", payload),
       checkAtomicBucket: (payload) => callDO("checkAtomicBucket", payload),
+      claimClientInstance: (payload) => callDO("claimClientInstance", payload),
+      releaseClientInstance: (payload) => callDO("releaseClientInstance", payload),
+      recordIntegrityEventAtomic: (payload) => callDO("recordIntegrityEventAtomic", payload),
+      recordIntegrityConsentAtomic: (payload) => callDO("recordIntegrityConsentAtomic", payload),
+      getIntegrityStateAtomic: (sessionId) => callDO("getIntegrityStateAtomic", { sessionId }),
       getSystemMetrics: () => callDO("getSystemMetrics", {}),
       reapStaleSessions: () => callDO("reapStaleSessions", {}),
     };
@@ -2815,6 +3002,11 @@ export function getCoordinatorClient(env = null) {
     getReportJobStatus: (interviewId) => Promise.resolve(rateLimitManager.getReportJobStatus(interviewId)),
     checkAndRecordStudioRateLimit: (payload) => rateLimitManager.checkAndRecordStudioRateLimit(payload),
     checkAtomicBucket: (payload) => rateLimitManager.checkAtomicBucket(payload),
+    claimClientInstance: (payload) => rateLimitManager.claimClientInstance(payload),
+    releaseClientInstance: (payload) => rateLimitManager.releaseClientInstance(payload),
+    recordIntegrityEventAtomic: (payload) => rateLimitManager.recordIntegrityEventAtomic(payload),
+    recordIntegrityConsentAtomic: (payload) => rateLimitManager.recordIntegrityConsentAtomic(payload),
+    getIntegrityStateAtomic: (sessionId) => Promise.resolve(rateLimitManager.getIntegrityStateAtomic(sessionId)),
     getSystemMetrics: () => Promise.resolve(rateLimitManager.getSystemMetrics()),
     reapStaleSessions: () => Promise.resolve(rateLimitManager.reapStaleSessions()),
   };
