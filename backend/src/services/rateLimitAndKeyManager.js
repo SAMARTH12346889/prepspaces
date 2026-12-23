@@ -1040,6 +1040,10 @@ export class CentralizedRateLimitAndQueueManager {
     const scopeHeader = (getH("x-ratelimit-scope") || "").toLowerCase();
 
     if (serviceType === "llm") {
+      if (remReq !== null || remTok !== null) {
+        state.providerLimits.source = "llm";
+        state.providerLimits.updatedAt = now;
+      }
       if (remReq !== null) {
         state.providerLimits.remainingRequests = Number(remReq);
         state.providerLimits.requestsUpdatedAt = now;
@@ -1052,7 +1056,6 @@ export class CentralizedRateLimitAndQueueManager {
       if (limTok !== null) state.providerLimits.limitTokens = Number(limTok);
       if (resetReq !== null) state.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
       if (resetTok !== null) state.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
-      if (remReq !== null || remTok !== null) state.providerLimits.updatedAt = now;
 
       // Mirror provider-reported org limits to sibling keys sharing a confirmed Groq organization ID
       if (headerOrg || scopeHeader === "organization") {
@@ -1060,6 +1063,10 @@ export class CentralizedRateLimitAndQueueManager {
         for (const [sibIdx, sibState] of this.keyStates.entries()) {
           if (sibIdx === keyIndex || !sibState) continue;
           if ((sibState.organizationId || "default_groq_org") === targetOrg) {
+            if (remReq !== null || remTok !== null) {
+              sibState.providerLimits.source = "llm";
+              sibState.providerLimits.updatedAt = now;
+            }
             if (remReq !== null) {
               sibState.providerLimits.remainingRequests = Number(remReq);
               sibState.providerLimits.requestsUpdatedAt = now;
@@ -1072,7 +1079,6 @@ export class CentralizedRateLimitAndQueueManager {
             if (limTok !== null) sibState.providerLimits.limitTokens = Number(limTok);
             if (resetReq !== null) sibState.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
             if (resetTok !== null) sibState.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
-            if (remReq !== null || remTok !== null) sibState.providerLimits.updatedAt = now;
           }
         }
       }
@@ -1514,6 +1520,20 @@ export class CentralizedRateLimitAndQueueManager {
   _getFreshProviderLimits(state, now = this.now()) {
     const pl = state?.providerLimits;
     if (!pl) return { remainingRequests: null, remainingTokens: null };
+
+    // Legacy untagged records written by pre-fix builds may contain TTS/Whisper headers
+    // that poisoned LLM slot capacity (up to 24h lockouts). Clear them once; synthetic unit
+    // tests without `updatedAt` are preserved unchanged.
+    if (pl.updatedAt && pl.source !== "llm") {
+      pl.remainingRequests = null;
+      pl.remainingTokens = null;
+      pl.requestsUpdatedAt = null;
+      pl.tokensUpdatedAt = null;
+      pl.resetRequestsMs = null;
+      pl.resetTokensMs = null;
+      pl.updatedAt = null;
+      return { remainingRequests: null, remainingTokens: null };
+    }
 
     const reqUpdatedAt = pl.requestsUpdatedAt ?? pl.updatedAt ?? null;
     const tokUpdatedAt = pl.tokensUpdatedAt ?? pl.updatedAt ?? null;
@@ -1962,7 +1982,9 @@ export class CentralizedRateLimitAndQueueManager {
           estimatedWaitSeconds: position * 45,
           dynamicCapacity: capacityEval,
           multiProviderCapacity: mpCapacityEval,
-          message: `All active interview slots (${totalActive}) are currently occupied. You have been added to the waiting queue (Position #${position}).`,
+          message: totalActive > 0
+            ? `All active interview slots (${totalActive}) are currently occupied. You have been added to the waiting queue (Position #${position}).`
+            : `All interview slots are temporarily paused while AI capacity resets (Position #${position}). You will be admitted automatically as soon as capacity opens.`,
         };
       }
 
