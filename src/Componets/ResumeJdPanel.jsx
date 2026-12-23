@@ -122,7 +122,7 @@ export default function ResumeJdPanel({
         setProfile(data.profile);
         setResumeFile(null);
         setJdFile(null);
-        setNotice("Personalized blueprint ready. Raw files were parsed in memory and not stored.");
+        setNotice("");
         if (typeof onProfileChange === "function") onProfileChange(data.profile);
       }
     } catch {
@@ -152,7 +152,7 @@ export default function ResumeJdPanel({
       setResumeFile(null);
       setJdFile(null);
       setJdText("");
-      setNotice("Resume and extracted data permanently deleted.");
+      setNotice("Resume data deleted.");
       if (typeof onProfileChange === "function") onProfileChange(null);
     } catch {
       setError("Network error while deleting resume data.");
@@ -179,9 +179,7 @@ export default function ResumeJdPanel({
       >
         <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-700 font-mono">
           <FileText size={13} className={profile ? "text-[#ea580c]" : "text-stone-500"} />
-          <span>
-            {profile ? "Personalization Active (Resume + JD)" : "Optional: Resume + Job Description"}
-          </span>
+          <span>Upload Resume or JD</span>
         </span>
         {expanded ? (
           <ChevronUp size={15} className="text-stone-500 shrink-0" />
@@ -193,7 +191,7 @@ export default function ResumeJdPanel({
       {expanded && (
         <div className="px-3 pb-3 pt-1 border-t border-stone-200/80 space-y-2.5 text-xs">
           <p className="text-[11px] text-stone-600 leading-snug">
-            Upload a PDF, DOCX, or TXT resume (max 5 MB) and paste or upload a job description to tailor questions to your experience and gaps. Raw files are parsed in memory and never stored.
+            Upload a PDF, DOCX, or TXT resume (max 5 MB) and paste or upload a job description to tailor questions to your experience.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-2">
