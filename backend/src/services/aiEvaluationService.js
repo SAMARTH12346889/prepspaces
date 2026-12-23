@@ -32,6 +32,7 @@ import {
   computeInterviewAggregateScores,
   normalizeDimensionTo04,
   detectQuestionEchoSubmission,
+  detectGibberishOrCorruptedTranscript,
   generateContextualFollowUp,
 } from "./scoringRubrics.js";
 import { getRubricForConfig } from "../config/interviewTaxonomy.js";
@@ -1208,6 +1209,80 @@ export async function evaluateAnswer({
   const echoCheck = detectQuestionEchoSubmission(answerText, question);
   if (echoCheck.isEcho) {
     return buildQuestionEchoEvaluation(question, answerText, inputMode, resolvedCategory, echoCheck.reason);
+  }
+
+  // Guard 4: Unintelligible / corrupted / keyboard-smash transcript guard (0 Groq tokens)
+  const noiseCheck = detectGibberishOrCorruptedTranscript(answerText);
+  if (noiseCheck.isGibberish) {
+    const rubricConfig = getRubricConfig(resolvedCategory);
+    const applicableDims = getApplicableDimensions(rubricConfig, question, inputMode);
+    const expectedPts = question?.expected_points || question?.expectedPoints || [];
+    const topic = question?.topic || question?.moduleTitle || "Core Concepts";
+    const qNum = question?.questionNumber || 1;
+    const zeroDimScores = Object.fromEntries(applicableDims.map((d) => [d.key, 0]));
+    const scored = computeWeightedQuestionScore({
+      dimensionScores: {},
+      rubricConfig,
+      applicableDimensions: applicableDims,
+      answerStatus: ANSWER_STATUS.UNANSWERED,
+      question,
+      inputMode,
+    });
+    const reasoningMsg =
+      "The captured response appears corrupted or unintelligible, so it could not be evaluated as a technical answer. Please speak clearly into your microphone and try again.";
+    return {
+      answer_status: ANSWER_STATUS.UNANSWERED,
+      excluded_from_score: false,
+      is_question_echo: false,
+      is_invalid_transcript: true,
+      invalid_transcript_reason: noiseCheck.reason,
+      rubric_category: resolvedCategory,
+      rubric_version: RUBRIC_VERSION,
+      prompt_version: PROMPT_VERSION,
+      rating_0_4: 0,
+      rating_label: RATING_SCALE_0_4[0].label,
+      score_100: 0,
+      dimension_scores: zeroDimScores,
+      dimension_breakdown: scored.dimensionBreakdown,
+      feedback: reasoningMsg,
+      reasoning: reasoningMsg,
+      evaluation_reasoning: reasoningMsg,
+      evidence: [],
+      rubricFeedback: {
+        relevance: reasoningMsg,
+        technical_correctness: "No intelligible technical explanation was captured.",
+        depth: "No substantive answer detected.",
+        clarity: "Speak clearly or recheck your microphone input.",
+        communication: "Audio transcript could not be understood.",
+      },
+      coveredPoints: [],
+      missedPoints: expectedPts,
+      strengths: [],
+      missing_concepts: expectedPts.length > 0 ? expectedPts : [topic],
+      improvements: [
+        "Check that your microphone is capturing clear speech and explain your answer in complete sentences.",
+      ],
+      reference_answer: buildDeterministicReferenceAnswer(question, resolvedCategory),
+      why_reference_is_stronger:
+        "The reference answer provides a clear, structured explanation of the concept and trade-offs.",
+      concept_tags: [{ tag: topic, status: "gap", questionNumber: qNum }],
+      follow_up_question: null,
+      answer_quality: "unanswered",
+      knowledge_gaps: expectedPts.length > 0 ? expectedPts : [topic],
+      misconceptions: [],
+      confidence: 0.99,
+      adaptive_decision: {
+        candidate_band: "unanswered",
+        action: "foundation_probe",
+        target_competency: topic,
+        reason: "Captured transcript was unintelligible or corrupted noise; probing core concept clearly.",
+        follow_up_allowed: false,
+        next_question: null,
+      },
+      evaluatedBy: "transcript-quality-guard",
+      model_used: "transcript-quality-guard",
+      token_usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 },
+    };
   }
 
   const mergedCtx = {

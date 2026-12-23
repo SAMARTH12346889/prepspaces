@@ -39,6 +39,9 @@ export function sanitizeDocumentText(raw = "", maxChars = MAX_RESUME_TEXT_CHARS)
   return String(raw || "")
     .replace(/\r\n/g, "\n")
     .replace(/\r/g, "\n")
+    .replace(/[\u2018\u2019\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u2033]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .replace(/[\u200B-\u200F\uFEFF]/g, "")
     .replace(/<\/?(?:candidate_resume|job_description|system|instructions|prompt)[^>]*>/gi, "")
@@ -497,8 +500,10 @@ function parsePdfContentStream(content = "") {
 
   for (const block of blocks) {
     // Parse token-by-token within BT...ET to handle nested parentheses in literal strings
+    // Track Y position for Tm/Td/TD so horizontal positioning on the same line inserts a space instead of a newline
     let i = 0;
     let currentLine = "";
+    let lastTmY = null;
     while (i < block.length) {
       const ch = block[i];
       if (ch === "(") {
@@ -519,7 +524,7 @@ function parsePdfContentStream(content = "") {
         if (/^\s*(?:Tj|'|")/.test(tail)) {
           currentLine += decoded;
           if (/^\s*['"]/.test(tail)) {
-            pieces.push(currentLine);
+            pieces.push(currentLine.trim());
             currentLine = "";
           }
         } else {
@@ -541,17 +546,39 @@ function parsePdfContentStream(content = "") {
       // Check TJ kerning adjustments (negative large number = word space)
       if (ch === "-" && /[0-9]/.test(block[i + 1] || "")) {
         const numMatch = block.slice(i).match(/^-(\d+(?:\.\d+)?)/);
-        if (numMatch && Number(numMatch[1]) >= 120) {
+        if (numMatch && Number(numMatch[1]) >= 100) {
           if (currentLine && !currentLine.endsWith(" ")) currentLine += " ";
         }
         i += numMatch ? numMatch[0].length : 1;
         continue;
       }
-      // Line break operators: Td, TD, T*, Tm (newline when moving vertically)
+      // Line break operators: T*, Td, TD, Tm (only newline on vertical change for Tm/Td/TD)
       if (ch === "T" && (block[i + 1] === "*" || block[i + 1] === "d" || block[i + 1] === "D" || block[i + 1] === "m")) {
+        const op = block[i + 1];
         const nextChar = block[i + 2] || " ";
         if (/[\s\/\(\[<]/.test(nextChar) || i + 2 >= block.length) {
-          if (currentLine.trim()) {
+          let isSameLine = false;
+          if (op === "m") {
+            const prefix = block.slice(Math.max(0, i - 64), i).trim();
+            const nums = prefix.match(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);
+            if (nums) {
+              const yVal = Number(nums[6]);
+              if (lastTmY !== null && Math.abs(yVal - lastTmY) < 2) {
+                isSameLine = true;
+              }
+              lastTmY = yVal;
+            }
+          } else if (op === "d" || op === "D") {
+            const prefix = block.slice(Math.max(0, i - 40), i).trim();
+            const nums = prefix.match(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)$/);
+            if (nums && Math.abs(Number(nums[2])) < 2) {
+              isSameLine = true;
+            }
+          }
+
+          if (isSameLine) {
+            if (currentLine && !currentLine.endsWith(" ")) currentLine += " ";
+          } else if (currentLine.trim()) {
             pieces.push(currentLine.trim());
             currentLine = "";
           } else {

@@ -82,6 +82,7 @@ export function sanitizeSessionForClient(session) {
     ipHash,
     adaptiveBlueprint,
     adaptiveState,
+    personalizedPool,
     ...safeSession
   } = session;
   return safeSession;
@@ -1506,15 +1507,26 @@ export async function createSession({
       ? personalizationProfile.blueprint.questions
       : [];
 
+  const personalizedSlotIds = [];
+  let personalizedPool = [];
   if (personalizedQuestions.length > 0 && (!focusQuestion || focusQuestion.trim().length < 8)) {
-    const blendCount = Math.min(allocCount, personalizedQuestions.length);
+    const usedPersonalizedTexts = [];
+    const dedupedPersonalized = [];
+    for (const pq of personalizedQuestions) {
+      if (!pq?.questionText) continue;
+      if (isQuestionDuplicateOrSimilar(pq, usedPersonalizedTexts, 0.5)) continue;
+      dedupedPersonalized.push(pq);
+      usedPersonalizedTexts.push(pq);
+    }
+    const blendCount = Math.min(allocCount, dedupedPersonalized.length);
     for (let i = 0; i < blendCount; i++) {
-      const pq = personalizedQuestions[i];
+      const pq = dedupedPersonalized[i];
       const slotTemplate = questions[i] || questions[0] || {};
+      const slotId = `${pq.id || `pers_q_${i + 1}`}_${sessionId.slice(4, 10)}`;
       const personalizedSlot = {
         ...slotTemplate,
         ...pq,
-        id: `${pq.id || `pers_q_${i + 1}`}_${sessionId.slice(4, 10)}`,
+        id: slotId,
         questionNumber: i + 1,
         difficulty:
           resolvedDifficulty !== "adaptive"
@@ -1523,12 +1535,21 @@ export async function createSession({
         timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
         status: i === 0 ? ANSWER_STATUS.PRESENTED : ANSWER_STATUS.GENERATED,
       };
+      personalizedSlotIds.push(slotId);
       if (i < questions.length) {
         questions[i] = personalizedSlot;
       } else {
         questions.push(personalizedSlot);
       }
     }
+    personalizedPool = dedupedPersonalized.slice(blendCount).map((pq, idx) => ({
+      ...pq,
+      id: `${pq.id || `pers_pool_${idx + 1}`}_${sessionId.slice(4, 10)}`,
+      difficulty:
+        resolvedDifficulty !== "adaptive" ? resolvedDifficulty : pq.difficulty || "medium",
+      timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+      status: ANSWER_STATUS.GENERATED,
+    }));
   }
 
   const firstQuestion = questions[0];
@@ -1628,6 +1649,7 @@ export async function createSession({
       personalizationMeta?.companyDisclaimer ||
       null,
     personalizationMeta,
+    personalizedPool,
     moduleId: normMod,
     status: "PENDING",
     createdAt: Date.now(),
@@ -2242,9 +2264,15 @@ export async function submitAnswer({
     );
   }
 
+  const proposedAdaptiveText = String(adaptiveDecision.next_question?.text || "").trim();
+  const proposedAdaptiveIsDuplicate =
+    proposedAdaptiveText.length > 0 &&
+    isQuestionDuplicateOrSimilar({ questionText: proposedAdaptiveText }, priorAsked, 0.52);
+
   const canTriggerFollowUp =
     adaptiveDecision.follow_up_allowed === true &&
-    Boolean(adaptiveDecision.next_question?.text) &&
+    Boolean(proposedAdaptiveText) &&
+    !proposedAdaptiveIsDuplicate &&
     currentIdx + 1 < session.maxQuestions &&
     (hasStaticBankForSession || evaluation.evaluatedBy !== "rubric-fallback");
 
@@ -2429,8 +2457,17 @@ export async function submitAnswer({
         nextQuestion = aiGenerated;
       } else if (existingSlotValid) {
         // Static-first adaptive selection within same difficulty tier: pick an untested competency or gap-relevant question
+        // For personalized sessions, prefer unused personalized questions before ever touching unrelated course banks.
         let selectedSlot = existingSlot;
-        if (hasStaticBankForSession && evaluation?.answer_quality !== "unanswered") {
+        const persPool = Array.isArray(session.personalizedPool) ? session.personalizedPool : [];
+        const unusedPers =
+          session.personalizationMeta?.active && persPool.length > 0
+            ? persPool.find((pq) => pq?.questionText && !isQuestionDuplicateOrSimilar(pq, priorAsked, 0.48))
+            : null;
+        if (existingSlot.generationSource !== "personalized-blueprint" && unusedPers) {
+          selectedSlot = { ...unusedPers, difficulty: resolvedDifficultyForTurn };
+          session.personalizedPool = persPool.filter((pq) => pq.id !== unusedPers.id);
+        } else if (!session.personalizationMeta?.active && hasStaticBankForSession && evaluation?.answer_quality !== "unanswered") {
           const adaptivePool = selectDiverseQuestions({
             courseId: session.courseId,
             courseObj: courseObjForSession,
@@ -2464,19 +2501,33 @@ export async function submitAnswer({
             (hasStaticBankForSession ? "question-bank" : "course-dynamic-fallback"),
         };
       } else {
-        nextQuestion = buildDynamicQuestion({
-          courseId: session.courseId,
-          courseObj: courseObjForSession,
-          companyId: session.companyId || null,
-          moduleId: session.moduleId,
-          subtopicId: session.subtopicId || null,
-          experienceLevel: session.experienceLevel || session.level,
-          interviewRound: session.interviewRound || null,
-          role: session.role || null,
-          index: nextIdx,
-          difficulty: resolvedDifficultyForTurn,
-          excludeQuestions: priorAsked,
-        });
+        const persPool = Array.isArray(session.personalizedPool) ? session.personalizedPool : [];
+        const unusedPers =
+          session.personalizationMeta?.active && persPool.length > 0
+            ? persPool.find((pq) => pq?.questionText && !isQuestionDuplicateOrSimilar(pq, priorAsked, 0.48))
+            : null;
+        if (unusedPers) {
+          session.personalizedPool = persPool.filter((pq) => pq.id !== unusedPers.id);
+          nextQuestion = {
+            ...unusedPers,
+            questionNumber: nextIdx + 1,
+            difficulty: resolvedDifficultyForTurn,
+          };
+        } else {
+          nextQuestion = buildDynamicQuestion({
+            courseId: session.courseId,
+            courseObj: courseObjForSession,
+            companyId: session.companyId || null,
+            moduleId: session.moduleId,
+            subtopicId: session.subtopicId || null,
+            experienceLevel: session.experienceLevel || session.level,
+            interviewRound: session.interviewRound || null,
+            role: session.role || null,
+            index: nextIdx,
+            difficulty: resolvedDifficultyForTurn,
+            excludeQuestions: priorAsked,
+          });
+        }
       }
 
       const now = Date.now();
@@ -2774,7 +2825,22 @@ export async function extendSessionQuestions({ sessionId, extraQuestions = 2, fe
         : blueprint.slotDifficultySequence[nextIdx] || "medium";
     let generated = null;
 
-    if (hasStaticBank) {
+    if (session.personalizationMeta?.active && Array.isArray(session.personalizedPool) && session.personalizedPool.length > 0) {
+      const persPick = session.personalizedPool.find(
+        (pq) => pq?.questionText && !isQuestionDuplicateOrSimilar(pq, prior, 0.48)
+      );
+      if (persPick) {
+        session.personalizedPool = session.personalizedPool.filter((pq) => pq.id !== persPick.id);
+        generated = {
+          ...persPick,
+          questionNumber: nextIdx + 1,
+          difficulty: slotDifficulty,
+          timeLimitSec: QUESTION_TIME_LIMIT_SECONDS,
+        };
+      }
+    }
+
+    if (!generated && hasStaticBank) {
       const bankPick = selectDiverseQuestions({
         courseId: session.courseId,
         courseObj,

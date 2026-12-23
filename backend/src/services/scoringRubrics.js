@@ -861,3 +861,79 @@ export function computeInterviewAggregateScores(answerEvaluations = [], rubricCo
     score_status: scoreStatus,
   };
 }
+
+const KNOWN_TECH_ACRONYMS = new Set([
+  "sql", "nosql", "jwt", "css", "scss", "html", "xml", "json", "yaml", "toml", "csv", "tsv",
+  "aws", "gcp", "gke", "aks", "eks", "ecs", "rds", "sqs", "sns", "ses", "iam", "vpc", "cdn",
+  "kms", "waf", "elb", "alb", "nlb", "dns", "tcp", "udp", "tls", "ssl", "ssh", "bgp", "nat",
+  "vpn", "acl", "http", "https", "grpc", "rest", "crud", "k8s", "orm", "sdk", "cli", "api",
+  "llm", "llms", "rag", "rrf", "nlp", "cnn", "rnn", "lstm", "hnsw", "ivf", "gpu", "cpu", "ram",
+  "ssd", "hdd", "jvm", "jre", "jdk", "gc", "bfs", "dfs", "bst", "avl", "lru", "lfu", "fifo",
+  "lifo", "mvc", "mvvm", "spa", "ssr", "ssg", "isr", "pwa", "dom", "ttl", "qps", "rps", "sla",
+  "slo", "sli", "mttr", "mtbf", "rbac", "abac", "sso", "saml", "oidc", "cors", "csrf", "xss",
+  "ssrf", "ddos", "rce", "dlq", "wal", "mvcc", "acid", "cqrs", "tdd", "bdd", "etl", "dbt",
+  "iac", "cicd", "npm", "pip", "ide", "ast", "jit", "aot", "wasm", "oom", "pid", "crc", "sha",
+  "aes", "rsa", "hmac", "sse", "rpc", "ipc", "pdf", "docx", "txt", "png", "jpg", "svg", "webp",
+  "vad", "stt", "tts", "asr", "ocr", "ui", "ux", "pr", "mr", "mvp", "poc", "oop", "fp", "io",
+  "os", "vm", "db", "dbms", "rdbms", "s3", "ec2", "2pc", "3pc", "cap", "ip", "id", "url", "uri",
+]);
+
+/**
+ * Detects obvious keyboard-mashing, random consonant noise, or severely corrupted STT transcripts
+ * (e.g. "GFCH HGJ JHJVG JH JHVHJ KB JV") so we never burn LLM tokens or grade noise as a real answer.
+ */
+export function detectGibberishOrCorruptedTranscript(transcript = "") {
+  const raw = String(transcript || "").trim();
+  if (!raw) return { isGibberish: false, reason: null };
+
+  const tokens = raw
+    .split(/\s+/)
+    .map((t) => t.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9+#./-]+$/g, ""))
+    .filter((t) => t.length > 0);
+  if (tokens.length < 3) return { isGibberish: false, reason: null };
+
+  const alphaTokens = tokens.filter((t) => /[a-zA-Z]/.test(t));
+  if (alphaTokens.length === 0) {
+    return { isGibberish: true, reason: "no_readable_words" };
+  }
+
+  let suspiciousCount = 0;
+  let uniqueTokens = new Set();
+  for (const tok of alphaTokens) {
+    const low = tok.toLowerCase().replace(/[^a-z0-9]/g, "");
+    uniqueTokens.add(low);
+    if (!low) {
+      suspiciousCount++;
+      continue;
+    }
+    if (KNOWN_TECH_ACRONYMS.has(low)) continue;
+    if (/^(?:i|a|to|of|in|on|at|by|is|it|as|be|or|an|we|do|go|no|so|if|my|up|us|me|he|vs)$/i.test(low)) continue;
+    // Long repeated character runs like "aaaaaa" or "hhhhhh"
+    if (/(.)\1{3,}/.test(low)) {
+      suspiciousCount++;
+      continue;
+    }
+    const letters = low.replace(/[^a-z]/g, "");
+    const vowels = (letters.match(/[aeiouy]/g) || []).length;
+    // Purely vowelless alphabetic token >= 2 chars that isn't a known tech acronym (e.g., "GFCH", "HGJ", "JH", "KB", "JV")
+    if (letters.length >= 2 && vowels === 0) {
+      suspiciousCount++;
+      continue;
+    }
+    // 5+ consecutive consonants inside a token (excluding common English/tech clusters via relaxed check)
+    if (letters.length >= 6 && /[bcdfghjklmnpqrstvwxz]{5,}/.test(letters)) {
+      suspiciousCount++;
+      continue;
+    }
+  }
+
+  const ratio = suspiciousCount / alphaTokens.length;
+  // Also catch extreme single-word repetition like "test test test test test"
+  if (alphaTokens.length >= 4 && uniqueTokens.size === 1) {
+    return { isGibberish: true, reason: "repeated_noise_token" };
+  }
+  if (alphaTokens.length >= 3 && ratio >= 0.65) {
+    return { isGibberish: true, reason: "corrupted_or_unintelligible_transcript" };
+  }
+  return { isGibberish: false, reason: null };
+}

@@ -34,52 +34,114 @@ const KNOWN_SKILLS = [
   { name: "Swift", re: /\bswift\b/i, category: "language" },
   { name: "SQL", re: /\bsql\b/i, category: "database" },
   { name: "Spring Boot", re: /\bspring\s*boot\b/i, category: "framework" },
-  { name: "Spring", re: /\bspring\b(?!\s*boot)/i, category: "framework" },
+  { name: "Spring Security", re: /\bspring\s*security\b/i, category: "security" },
+  { name: "Spring Cloud", re: /\bspring\s*cloud\b/i, category: "framework" },
+  { name: "Spring", re: /\bspring\b(?!\s*(?:boot|security|cloud))/i, category: "framework" },
+  { name: "Hibernate / JPA", re: /\bhibernate\b|\bjpa\b/i, category: "database" },
+  { name: "Maven", re: /\bmaven\b/i, category: "tool" },
+  { name: "Gradle", re: /\bgradle\b/i, category: "tool" },
   { name: "Node.js", re: /\bnode(?:\.js|js)?\b/i, category: "runtime" },
   { name: "Express", re: /\bexpress(?:\.js|js)?\b/i, category: "framework" },
+  { name: "NestJS", re: /\bnest(?:\.js|js)\b/i, category: "framework" },
+  { name: "Fastify", re: /\bfastify\b/i, category: "framework" },
   { name: "FastAPI", re: /\bfastapi\b/i, category: "framework" },
   { name: "Django", re: /\bdjango\b/i, category: "framework" },
   { name: "Flask", re: /\bflask\b/i, category: "framework" },
-  { name: "React", re: /\breact(?:\.js|js)?\b/i, category: "framework" },
+  { name: "Ruby on Rails", re: /\bruby on rails\b|\brails\b/i, category: "framework" },
+  { name: "PHP / Laravel", re: /\bphp\b|\blaravel\b/i, category: "language" },
+  { name: "Scala", re: /\bscala\b/i, category: "language" },
+  { name: "React", re: /\breact(?:\.js|js)?\b(?!\s*native)/i, category: "framework" },
+  { name: "React Native", re: /\breact\s*native\b/i, category: "mobile" },
+  { name: "Flutter", re: /\bflutter\b|\bdart\b/i, category: "mobile" },
+  { name: "Redux / Zustand", re: /\bredux\b|\bzustand\b/i, category: "frontend" },
   { name: "Next.js", re: /\bnext(?:\.js|js)\b/i, category: "framework" },
   { name: "Angular", re: /\bangular\b/i, category: "framework" },
   { name: "Vue.js", re: /\bvue(?:\.js|js)?\b/i, category: "framework" },
   { name: "Tailwind CSS", re: /\btailwind(?:\s*css)?\b/i, category: "framework" },
+  { name: "Vite / Webpack", re: /\bvite\b|\bwebpack\b/i, category: "tool" },
   { name: "HTML/CSS", re: /\bhtml5?\b|\bcss3?\b/i, category: "frontend" },
   { name: "GraphQL", re: /\bgraphql\b/i, category: "api" },
-  { name: "REST APIs", re: /\brest(?:ful)?\s*(?:apis?|services?)\b|\bopen\s*api\b/i, category: "api" },
+  { name: "REST APIs", re: /\brest(?:ful)?\s*(?:apis?|services?)\b|\bopen\s*api\b|\bswagger\b/i, category: "api" },
+  { name: "WebSockets / SSE", re: /\bwebsockets?\b|\bsse\b|server-sent events/i, category: "api" },
   { name: "gRPC", re: /\bgrpc\b/i, category: "api" },
   { name: "Microservices", re: /\bmicro[-\s]?services?\b/i, category: "architecture" },
   { name: "System Design", re: /\bsystem\s+design\b|\bdistributed\s+systems?\b|\bhigh\s+availability\b/i, category: "architecture" },
-  { name: "Event-Driven Architecture", re: /\bevent[-\s]?driven\b|\bpub\/sub\b/i, category: "architecture" },
+  { name: "Event-Driven Architecture", re: /\bevent[-\s]?driven\b|\bpub\/sub\b|\bcqrs\b|\bsaga\b/i, category: "architecture" },
   { name: "PostgreSQL", re: /\bpostgres(?:ql)?\b/i, category: "database" },
   { name: "MySQL", re: /\bmysql\b/i, category: "database" },
   { name: "MongoDB", re: /\bmongodb\b|\bmongo\b/i, category: "database" },
+  { name: "Prisma / ORM", re: /\bprisma\b|\bsequelize\b|\bmongoose\b|\btypeorm\b/i, category: "database" },
   { name: "Redis", re: /\bredis\b/i, category: "database" },
   { name: "Elasticsearch", re: /\belasticsearch\b/i, category: "database" },
   { name: "DynamoDB", re: /\bdynamodb\b/i, category: "database" },
   { name: "Kafka", re: /\bkafka\b/i, category: "messaging" },
   { name: "RabbitMQ", re: /\brabbitmq\b/i, category: "messaging" },
-  { name: "AWS", re: /\baws\b|\bamazon web services\b|\bec2\b|\bs3\b|\blambda\b|\beks\b|\brds\b/i, category: "cloud" },
+  { name: "AWS", re: /\baws\b|\bamazon web services\b|\bec2\b|\bs3\b|\blambda\b|\beks\b|\becs\b|\brds\b|\bsqs\b|\bsns\b|\bcloudwatch\b|\biam\b/i, category: "cloud" },
   { name: "GCP", re: /\bgcp\b|\bgoogle cloud\b|\bgke\b|\bbigquery\b/i, category: "cloud" },
   { name: "Azure", re: /\bazure\b/i, category: "cloud" },
   { name: "Cloudflare Workers", re: /\bcloudflare(?:\s+workers)?\b/i, category: "cloud" },
   { name: "Docker", re: /\bdocker\b|\bcontainers?\b/i, category: "devops" },
   { name: "Kubernetes", re: /\bkubernetes\b|\bk8s\b/i, category: "devops" },
-  { name: "Terraform", re: /\bterraform\b|\biac\b/i, category: "devops" },
+  { name: "Helm / ArgoCD", re: /\bhelm\b|\bargocd\b/i, category: "devops" },
+  { name: "Terraform", re: /\bterraform\b|\biac\b|\bansible\b/i, category: "devops" },
   { name: "CI/CD", re: /\bci\/cd\b|\bgithub actions\b|\bjenkins\b|\bgitlab ci\b/i, category: "devops" },
+  { name: "Nginx", re: /\bnginx\b|\bload balanc/i, category: "devops" },
   { name: "Git", re: /\bgit\b/i, category: "tool" },
   { name: "Linux", re: /\blinux\b/i, category: "tool" },
   { name: "Observability", re: /\bprometheus\b|\bgrafana\b|\bopentelemetry\b|\bdatadog\b|\bobservability\b/i, category: "devops" },
-  { name: "Testing", re: /\bjunit\b|\bpytest\b|\bjest\b|\bplaywright\b|\bcypress\b|\bunit test/i, category: "quality" },
+  { name: "Testing", re: /\bjunit\b|\bmockito\b|\bpytest\b|\bjest\b|\bvitest\b|\bplaywright\b|\bcypress\b|\bunit test|\btdd\b/i, category: "quality" },
   { name: "Caching", re: /\bcach(?:e|ing)\b/i, category: "performance" },
   { name: "Database Indexing", re: /\bindex(?:ing|es)?\b|\bquery optimization\b|\bb-?tree\b/i, category: "database" },
-  { name: "Security / Auth", re: /\boauth2?\b|\bjwt\b|\brbac\b|\bauthentication\b|\bauthorization\b|\bsecurity\b/i, category: "security" },
-  { name: "Machine Learning", re: /\bmachine learning\b|\bpytorch\b|\btensorflow\b|\bscikit-learn\b/i, category: "ai" },
-  { name: "LLMs / RAG", re: /\bllms?\b|\brag\b|\blangchain\b|\bembeddings?\b|\bvector\s+(?:db|database|search)\b/i, category: "ai" },
+  { name: "Security / Auth", re: /\boauth2?\b|\boidc\b|\bsaml\b|\bjwt\b|\brbac\b|\bauthentication\b|\bauthorization\b|\bsecurity\b/i, category: "security" },
+  { name: "Machine Learning", re: /\bmachine learning\b|\bpytorch\b|\btensorflow\b|\bscikit-learn\b|\bpandas\b|\bnumpy\b/i, category: "ai" },
+  { name: "LLMs / RAG", re: /\bllms?\b|\brag\b|\blangchain\b|\blanggraph\b|\bembeddings?\b|\bvector\s+(?:db|database|search)\b|\brrf\b/i, category: "ai" },
   { name: "Data Engineering", re: /\bspark\b|\bairflow\b|\betl\b|\bdata pipeline\b|\bsnowflake\b|\bdbt\b/i, category: "data" },
+  { name: "BI / Analytics", re: /\bpower\s*bi\b|\btableau\b|\bexcel\b|\blooker\b/i, category: "data" },
   { name: "Agile / Collaboration", re: /\bagile\b|\bscrum\b|\bcode review\b|\bmentoring\b/i, category: "process" },
 ];
+
+const ABBREVIATION_GLOSSARY = {
+  CQRS: "CQRS (Command Query Responsibility Segregation)",
+  RRF: "RRF (Reciprocal Rank Fusion)",
+  DLQ: "DLQ (Dead Letter Queue)",
+  WAL: "WAL (Write-Ahead Log)",
+  MVCC: "MVCC (Multi-Version Concurrency Control)",
+  OIDC: "OIDC (OpenID Connect)",
+  SAML: "SAML (Security Assertion Markup Language)",
+  IaC: "IaC (Infrastructure as Code)",
+  SLO: "SLO (Service Level Objective)",
+  SLI: "SLI (Service Level Indicator)",
+  MTTR: "MTTR (Mean Time to Recovery)",
+  SSE: "SSE (Server-Sent Events)",
+  gRPC: "gRPC (Google Remote Procedure Call)",
+  CDC: "CDC (Change Data Capture)",
+  HNSW: "HNSW (Hierarchical Navigable Small World)",
+  RBAC: "RBAC (Role-Based Access Control)",
+  ORM: "ORM (Object-Relational Mapping)",
+};
+
+function expandTermOnce(term = "") {
+  const clean = cleanStr(term, 80);
+  if (!clean) return "";
+  return ABBREVIATION_GLOSSARY[clean] || clean;
+}
+
+function tokenJaccardSimilarity(a = "", b = "") {
+  const toSet = (s) =>
+    new Set(
+      normalizeQuestionText(s)
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !/^(?:the|and|for|with|your|from|that|this|into|how|what|why|when|would|could|have|has|was|are|you|role|about|used|using)$/.test(w))
+    );
+  const sa = toSet(a);
+  const sb = toSet(b);
+  if (sa.size === 0 || sb.size === 0) return 0;
+  let overlap = 0;
+  for (const w of sa) {
+    if (sb.has(w)) overlap++;
+  }
+  return overlap / (sa.size + sb.size - overlap);
+}
 
 function cleanStr(val = "", maxLen = 220) {
   return String(val || "")
@@ -380,7 +442,7 @@ export function extractResumeDeterministically(rawText = "") {
  */
 export function extractJobDescriptionDeterministically(rawText = "") {
   const text = sanitizeDocumentText(rawText, MAX_JD_TEXT_CHARS);
-  if (!text || text.length < 20) {
+  if (!text) {
     return {
       provided: false,
       isIncomplete: true,
@@ -394,9 +456,44 @@ export function extractJobDescriptionDeterministically(rawText = "") {
       experienceRequirements: { minYears: null, maxYears: null, summary: null },
       responsibilities: [],
       roleExpectations: [],
-      warnings: text
-        ? ["Job description is too short or unclear to extract detailed requirements."]
-        : ["No job description was provided; interview blueprint uses resume evidence only."],
+      warnings: ["No job description was provided; interview blueprint uses resume evidence only."],
+      extractionMode: "deterministic",
+    };
+  }
+  if (text.length < 20) {
+    const shortSkills = uniqueStrings(extractSkillsFromText(text).map((s) => s.name), 10);
+    if (shortSkills.length === 0) {
+      return {
+        provided: false,
+        isIncomplete: true,
+        jobTitle: null,
+        companyName: null,
+        companySource: null,
+        seniorityLevel: "unknown",
+        requiredSkills: [],
+        preferredSkills: [],
+        technologiesAndTools: [],
+        experienceRequirements: { minYears: null, maxYears: null, summary: null },
+        responsibilities: [],
+        roleExpectations: [],
+        warnings: ["Job description is too short or unclear to extract detailed requirements."],
+        extractionMode: "deterministic",
+      };
+    }
+    return {
+      provided: true,
+      isIncomplete: false,
+      jobTitle: null,
+      companyName: null,
+      companySource: null,
+      seniorityLevel: "unknown",
+      requiredSkills: shortSkills,
+      preferredSkills: [],
+      technologiesAndTools: shortSkills,
+      experienceRequirements: { minYears: null, maxYears: null, summary: null },
+      responsibilities: [],
+      roleExpectations: [],
+      warnings: ["Short job description provided; matched recognized technical requirements."],
       extractionMode: "deterministic",
     };
   }
@@ -870,8 +967,12 @@ export function buildPersonalizedInterviewBlueprint({
   const targets = [];
   const addedKeys = new Set();
   const pushTarget = (t) => {
-    const key = `${t.sourceType}:${(t.targetRequirement || t.topic).toLowerCase()}`;
+    const reqKey = (t.targetRequirement || t.topic).toLowerCase();
+    const key = `${t.sourceType}:${reqKey}`;
     if (addedKeys.has(key)) return;
+    if (targets.some((existing) => tokenJaccardSimilarity(existing.questionText, t.questionText) >= 0.58)) {
+      return;
+    }
     addedKeys.add(key);
     targets.push(t);
   };
@@ -882,26 +983,26 @@ export function buildPersonalizedInterviewBlueprint({
     const roleLabel = topExp.role || "your recent role";
     const where = topExp.company ? ` at ${topExp.company}` : "";
     const detail = topExp.achievements?.[0] || topExp.responsibilities?.[0] || "";
-    const techList = (topExp.technologies || []).slice(0, 3);
+    const techList = (topExp.technologies || []).slice(0, 3).map(expandTermOnce);
     const techClause = techList.length > 0 ? ` using ${techList.join(", ")}` : "";
-    const detailClause = detail ? ` You noted "${cleanStr(detail, 120)}".` : "";
+    const detailClause = detail ? ` You wrote: "${cleanStr(detail, 110)}".` : "";
     pushTarget({
       sourceType: "resume_experience",
       topic: `Experience Validation: ${topExp.company || roleLabel}`,
-      targetRequirement: techList[0] || roleLabel,
+      targetRequirement: (topExp.technologies || [])[0] || roleLabel,
       assessment: "evidence_found",
       groundingEvidence: cleanStr(`${roleLabel}${where}${techClause}`, 160),
       validationGoal: "Verify actual personal contribution, technical decisions, and measurable trade-offs.",
       difficulty: baseDiff,
       questionType: "real-world",
-      questionText: `In your role as ${roleLabel}${where}${techClause}.${detailClause} Walk through the hardest technical decision you personally owned, the alternatives you rejected, and how you validated the outcome.`,
+      questionText: `In your role as ${roleLabel}${where}${techClause},${detailClause} What was the hardest technical decision you personally made, what alternative did you skip, and how did you check that it worked?`,
       expectedPoints: [
         "Clearly distinguish personal ownership from team-wide work",
         "Explain concrete technical mechanisms and architecture choices",
         "Compare rejected alternatives and engineering trade-offs",
         "Describe measurable validation, failure handling, or lessons learned",
       ],
-      keywords: uniqueStrings([...techList, "trade-off", "ownership", "architecture", "metrics"], 8),
+      keywords: uniqueStrings([...(topExp.technologies || []).slice(0, 3), "trade-off", "ownership", "architecture", "metrics"], 8),
     });
   }
 
@@ -911,25 +1012,26 @@ export function buildPersonalizedInterviewBlueprint({
   );
   const topProject = orderedProjects[0];
   if (topProject?.name) {
-    const projTech = (topProject.matchedRequirements?.length ? topProject.matchedRequirements : topProject.technologies || []).slice(0, 3);
-    const techPhrase = projTech.length > 0 ? ` with ${projTech.join(", ")}` : "";
+    const rawProjTech = (topProject.matchedRequirements?.length ? topProject.matchedRequirements : topProject.technologies || []).slice(0, 3);
+    const projTech = rawProjTech.map(expandTermOnce);
+    const techPhrase = projTech.length > 0 ? ` built with ${projTech.join(", ")}` : "";
     pushTarget({
       sourceType: "resume_project",
       topic: `Project Deep-Dive: ${topProject.name}`,
-      targetRequirement: projTech[0] || topProject.name,
+      targetRequirement: rawProjTech[0] || topProject.name,
       assessment: "evidence_found",
       groundingEvidence: cleanStr(`Project ${topProject.name}${techPhrase}`, 160),
       validationGoal: `Validate real implementation knowledge and bottlenecks in ${topProject.name}.`,
       difficulty: baseDiff,
       questionType: "implementation",
-      questionText: `For your project "${topProject.name}"${techPhrase}, how did you design its core data or request flow, and what bottleneck or failure mode would break first under ten times the load?`,
+      questionText: `In your "${topProject.name}" project${techPhrase}, how did requests or data move through the system, and what part would slow down or break first under heavy traffic?`,
       expectedPoints: [
         "Explain the end-to-end architecture and data/request flow",
-        `Justify how ${projTech[0] || "the chosen stack"} fits the project requirements`,
+        `Justify how ${rawProjTech[0] || "the chosen stack"} fits the project requirements`,
         "Identify concrete bottlenecks or failure modes at higher scale",
         "Propose practical mitigation and monitoring approaches",
       ],
-      keywords: uniqueStrings([...projTech, "architecture", "bottleneck", "scale", "failure"], 8),
+      keywords: uniqueStrings([...rawProjTech, "architecture", "bottleneck", "scale", "failure"], 8),
     });
   }
 
@@ -940,8 +1042,9 @@ export function buildPersonalizedInterviewBlueprint({
   const reqEvidenceRows = (comparison?.rows || []).filter(
     (r) => r.type === "required" && r.assessment === "evidence_found"
   );
-  for (const row of [...reqValidateRows, ...reqEvidenceRows].slice(0, 2)) {
+  for (const row of [...reqValidateRows, ...reqEvidenceRows].slice(0, 3)) {
     const isValOnly = row.assessment === "needs_validation";
+    const reqLabel = expandTermOnce(row.requirement);
     pushTarget({
       sourceType: "jd_required",
       topic: `${row.requirement} (Target Role Requirement)`,
@@ -952,8 +1055,8 @@ export function buildPersonalizedInterviewBlueprint({
       difficulty: baseDiff,
       questionType: "conceptual",
       questionText: isValOnly
-        ? `This ${targetRole} role requires ${row.requirement}, and your resume lists it without detailed project context. How would you apply ${row.requirement} to solve a production problem, and what key pitfall would you watch out for?`
-        : `Given your background with ${row.requirement} (${row.candidateEvidence}), explain an important internal trade-off or production failure scenario when using ${row.requirement} for a ${targetRole} workload.`,
+        ? `This ${targetRole} role asks for ${reqLabel}, and your resume lists it without project details. Can you share a practical way you would use ${reqLabel} in production and one common mistake to avoid?`
+        : `You have experience with ${reqLabel} for ${targetRole} work. What is one real production trade-off or failure issue you have seen with ${reqLabel}, and how would you prevent it?`,
       expectedPoints: [
         `Demonstrate accurate practical mechanics of ${row.requirement}`,
         "Connect the concept to a concrete production use case",
@@ -968,8 +1071,9 @@ export function buildPersonalizedInterviewBlueprint({
   const gapRows = (comparison?.rows || []).filter(
     (r) => (r.type === "required" || r.type === "preferred") && r.assessment === "gap"
   );
-  for (const gapRow of gapRows.slice(0, 2)) {
+  for (const gapRow of gapRows.slice(0, 3)) {
     const roleLabel = jd?.jobTitle || targetRole;
+    const gapLabel = expandTermOnce(gapRow.requirement);
     pushTarget({
       sourceType: "jd_gap",
       topic: `${gapRow.requirement} (Skill Gap Assessment)`,
@@ -979,7 +1083,7 @@ export function buildPersonalizedInterviewBlueprint({
       validationGoal: gapRow.validationGoal,
       difficulty: gapRow.type === "required" ? baseDiff : "easy",
       questionType: "problem-solving",
-      questionText: `Your resume does not show direct experience with ${gapRow.requirement}, which is ${gapRow.type === "required" ? "required" : "preferred"} for this ${roleLabel} role. How would you approach adopting ${gapRow.requirement} in this role, and what core problem does it solve compared to tools you have used?`,
+      questionText: `${gapLabel} is ${gapRow.type === "required" ? "required" : "helpful"} for this ${roleLabel} role, though it is not on your resume yet. What core problem does ${gapLabel} solve, and how does it compare to a tool you already know?`,
       expectedPoints: [
         `Accurately explain the core problem ${gapRow.requirement} solves`,
         "Map transferable concepts honestly from prior experience",
@@ -1002,7 +1106,7 @@ export function buildPersonalizedInterviewBlueprint({
       validationGoal: `Assess readiness for target responsibility: ${cleanStr(topResp, 120)}`,
       difficulty: baseDiff,
       questionType: "architecture",
-      questionText: `One core responsibility for this ${targetRole} role is: "${cleanStr(topResp, 140)}". How would you break down the design, reliability risks, and success metrics for that responsibility in your first 90 days?`,
+      questionText: `This ${targetRole} role expects you to: "${cleanStr(topResp, 130)}". How would you plan the main pieces, reduce failure risks, and measure success in the first 90 days?`,
       expectedPoints: [
         "Break down the responsibility into clear technical components or milestones",
         "Identify key reliability, security, or scalability risks",
@@ -1013,11 +1117,12 @@ export function buildPersonalizedInterviewBlueprint({
     });
   }
 
-  // 6. Preferred Skill / Fallback Resume Skill Probe (ensures 3Q-7Q sprint & Keep Going depth)
+  // 6. Preferred Skill / Fallback Resume Skill Probe (ensures 3Q-8Q sprint & Keep Going depth without unrelated course leaks)
   const extraSkills = (comparison?.rows || [])
     .filter((r) => !addedKeys.has(`jd_required:${r.requirement.toLowerCase()}`) && !addedKeys.has(`jd_gap:${r.requirement.toLowerCase()}`))
-    .slice(0, 2);
+    .slice(0, 4);
   for (const extra of extraSkills) {
+    const extraLabel = expandTermOnce(extra.requirement);
     pushTarget({
       sourceType: extra.type === "preferred" ? "jd_preferred" : "resume_skill",
       topic: `${extra.requirement} Validation`,
@@ -1027,13 +1132,37 @@ export function buildPersonalizedInterviewBlueprint({
       validationGoal: extra.validationGoal,
       difficulty: baseDiff,
       questionType: "conceptual",
-      questionText: `Explain how you evaluate whether ${extra.requirement} is the right tool versus a simpler alternative in a ${targetRole} system, including operational cost and failure trade-offs.`,
+      questionText: `When would you choose ${extraLabel} over a simpler option in a ${targetRole} project, and what extra maintenance cost or risk does it add?`,
       expectedPoints: [
         `Explain core use case and strengths of ${extra.requirement}`,
         "Compare against a simpler or alternative approach",
         "Identify operational, maintenance, or performance trade-offs",
       ],
       keywords: uniqueStrings([extra.requirement.toLowerCase(), "alternative", "trade-off", "cost"], 6),
+    });
+  }
+
+  // 7. Additional resume-skill probes when JD has few rows so Keep Going stays 100% grounded in candidate stack
+  for (const sk of (resume?.skills || []).slice(0, 6)) {
+    const skName = cleanStr(sk?.name || sk, 60);
+    if (!skName || addedKeys.has(`jd_required:${skName.toLowerCase()}`) || addedKeys.has(`resume_skill:${skName.toLowerCase()}`)) continue;
+    const skLabel = expandTermOnce(skName);
+    pushTarget({
+      sourceType: "resume_skill",
+      topic: `${skName} Practical Depth`,
+      targetRequirement: skName,
+      assessment: sk?.usedInExperience || sk?.usedInProjects ? "evidence_found" : "needs_validation",
+      groundingEvidence: sk?.usedInExperience ? "Used in work experience" : sk?.usedInProjects ? "Used in project" : "Listed on resume",
+      validationGoal: `Validate practical debugging and design understanding of ${skName}.`,
+      difficulty: baseDiff,
+      questionType: "debugging",
+      questionText: `Suppose a service using ${skLabel} starts returning slow responses or errors in production. What exact steps would you take to diagnose and fix the issue?`,
+      expectedPoints: [
+        `Check logs, metrics, or traces relevant to ${skName}`,
+        "Narrow down root cause systematically before changing code",
+        "Explain a safe fix and regression prevention step",
+      ],
+      keywords: uniqueStrings([skName.toLowerCase(), "debugging", "latency", "errors", "metrics"], 6),
     });
   }
 
@@ -1053,7 +1182,7 @@ export function buildPersonalizedInterviewBlueprint({
     if (!ordered.includes(t)) ordered.push(t);
   }
 
-  const questions = ordered.slice(0, 8).map((target, idx) =>
+  const questions = ordered.slice(0, 10).map((target, idx) =>
     buildQuestionFromBlueprintTarget({ target, index: idx, difficulty: baseDiff, jd })
   );
 

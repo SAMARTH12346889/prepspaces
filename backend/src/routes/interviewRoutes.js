@@ -954,6 +954,7 @@ interviewRouter.delete("/personalization", async (c) => {
       const sess = await getInterviewSessionRecord(sid, c.env);
       if (sess && sess.personalizationMeta && (sess.ownerAuthUserId === ownerInfo.ownerId || sess.guestSessionId === ownerInfo.ownerId)) {
         sess.personalizationMeta = { deleted: true, deletedAt: Date.now() };
+        sess.personalizedPool = [];
         if (Array.isArray(sess.questions)) {
           sess.questions = sess.questions.map((q) => {
             if (!q?.personalizationContext) return q;
