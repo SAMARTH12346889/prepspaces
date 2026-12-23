@@ -6519,37 +6519,6 @@ function InterviewRoomInner() {
 
             {/* Centered Media Controls Bar */}
             <div className="shrink-0 pt-3 pb-0.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {/* Mic Toggle */}
-              <button
-                onClick={toggleMic}
-                title={micEnabled ? "Mute Microphone" : "Start Microphone (Listen to me)"}
-                className={`flex min-h-[44px] h-11 w-20 flex-col items-center justify-center rounded-xl border shadow-2xs transition active:scale-95 cursor-pointer ${
-                  micEnabled
-                    ? "border-[#e7e3da] bg-white text-stone-700 hover:border-orange-300 hover:text-[#f97316]"
-                    : "border-orange-300 bg-orange-50/90 text-[#ea580c] ring-2 ring-orange-400/20"
-                }`}
-              >
-                {micEnabled ? <Mic className="h-4 w-4 text-[#ea580c]" /> : <MicOff className="h-4 w-4 text-[#ea580c]" />}
-                <span className="mt-0.5 text-[10px] font-bold">{micEnabled ? "Mute" : "Start Mic"}</span>
-              </button>
-
-              {/* Camera Toggle (Optional) */}
-              <button
-                onClick={() => {
-                  setIncludeCameraPreview((prev) => !prev);
-                  toggleCamera();
-                }}
-                title={cameraEnabled ? "Turn Camera Off" : "Turn Camera Preview On"}
-                className={`flex min-h-[44px] h-11 w-20 flex-col items-center justify-center rounded-xl border shadow-2xs transition active:scale-95 cursor-pointer ${
-                  cameraEnabled
-                    ? "border-[#e7e3da] bg-white text-stone-700 hover:border-orange-300 hover:text-[#f97316]"
-                    : "border-stone-200 bg-white text-stone-600 hover:border-orange-300"
-                }`}
-              >
-                {cameraEnabled ? <Video className="h-4 w-4" /> : <VideoOff className="h-4 w-4" />}
-                <span className="mt-0.5 text-[10px] font-bold">{cameraEnabled ? "Camera" : "Cam Off"}</span>
-              </button>
-
               {/* End Interview */}
               <button
                 onClick={() => handleEndInterview("USER_ENDED")}
