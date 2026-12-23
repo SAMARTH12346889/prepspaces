@@ -163,6 +163,11 @@ export default function ResumeJdPanel({
 
   const summary = profile?.comparison?.alignmentSummary || null;
   const rows = (profile?.comparison?.rows || []).slice(0, 6);
+  const hasUploadedResume = Boolean(
+    profile &&
+      profile.sourceMeta?.resumeFormat &&
+      profile.sourceMeta.resumeFormat !== "none"
+  );
 
   return (
     <div className="rounded-xl border border-stone-200 bg-stone-50/70">
@@ -274,12 +279,14 @@ export default function ResumeJdPanel({
                 <span className="font-bold text-stone-800">
                   Target: {profile.blueprint?.targetRole || "Role"}
                 </span>
-                <span className="font-mono text-stone-600">
-                  {summary.evidenceFoundCount} matched · {summary.needsValidationCount} validate · {summary.gapCount} gap(s)
-                </span>
+                {hasUploadedResume && (
+                  <span className="font-mono text-stone-600">
+                    {summary.evidenceFoundCount} matched · {summary.needsValidationCount} validate · {summary.gapCount} gap(s)
+                  </span>
+                )}
               </div>
 
-              {rows.length > 0 ? (
+              {hasUploadedResume && rows.length > 0 ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-[11px] text-left border-collapse">
                     <thead>
