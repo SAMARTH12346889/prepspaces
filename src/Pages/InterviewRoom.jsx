@@ -4085,10 +4085,15 @@ function InterviewRoomInner() {
         });
 
         if (queuePollTimerRef.current) clearInterval(queuePollTimerRef.current);
+        let pollInFlight = false;
+        const queuedSessionId = session.id;
         queuePollTimerRef.current = setInterval(async () => {
+          if (pollInFlight) return;
+          pollInFlight = true;
           try {
-            const pollRes = await fetch(`${API_URL}/api/interviews/${session.id}/queue-status`, {
+            const pollRes = await fetch(`${API_URL}/api/interviews/${queuedSessionId}/queue-status`, {
               credentials: "include",
+              cache: "no-store",
               headers: buildAuthHeaders(),
             });
             if (!pollRes.ok) return;
@@ -4161,9 +4166,29 @@ function InterviewRoomInner() {
                 waitingStatus: pollData.waitingStatus || "WAITING",
                 estimatedWaitSeconds: pollData.estimatedWaitSeconds || pollData.queuePosition * 45,
               }));
+            } else if (pollData.status === "NOT_FOUND") {
+              if (queuePollTimerRef.current) {
+                clearInterval(queuePollTimerRef.current);
+                queuePollTimerRef.current = null;
+              }
+              setQueueState({
+                isQueued: false,
+                position: null,
+                candidatesAhead: null,
+                total: null,
+                waitingStatus: null,
+                admittedConfirmation: false,
+                estimatedWaitSeconds: null,
+                message: null,
+              });
+              setQueueError(
+                "Your queue reservation expired or was cleared. Please click Start again to rejoin."
+              );
             }
           } catch (pollErr) {
             console.warn("Queue polling check notice:", pollErr);
+          } finally {
+            pollInFlight = false;
           }
         }, 2000);
 

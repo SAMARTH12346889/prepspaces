@@ -1374,6 +1374,8 @@ interviewRouter.post("/:id/start", async (c) => {
  */
 interviewRouter.get("/:id/queue-status", async (c) => {
   const sessionId = c.req.param("id");
+  c.header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+  c.header("Pragma", "no-cache");
   try {
     const { session, errorResponse } = await loadOwnedSession(c, sessionId);
     if (errorResponse) return errorResponse;

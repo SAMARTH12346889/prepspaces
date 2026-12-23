@@ -1039,40 +1039,57 @@ export class CentralizedRateLimitAndQueueManager {
     const retryAfter = getH("retry-after");
     const scopeHeader = (getH("x-ratelimit-scope") || "").toLowerCase();
 
-    if (remReq !== null) state.providerLimits.remainingRequests = Number(remReq);
-    if (limReq !== null) state.providerLimits.limitRequests = Number(limReq);
-    if (remTok !== null) state.providerLimits.remainingTokens = Number(remTok);
-    if (limTok !== null) state.providerLimits.limitTokens = Number(limTok);
-    if (resetReq !== null) state.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
-    if (resetTok !== null) state.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
-    if (remReq !== null || remTok !== null) state.providerLimits.updatedAt = now;
+    if (serviceType === "llm") {
+      if (remReq !== null) {
+        state.providerLimits.remainingRequests = Number(remReq);
+        state.providerLimits.requestsUpdatedAt = now;
+      }
+      if (limReq !== null) state.providerLimits.limitRequests = Number(limReq);
+      if (remTok !== null) {
+        state.providerLimits.remainingTokens = Number(remTok);
+        state.providerLimits.tokensUpdatedAt = now;
+      }
+      if (limTok !== null) state.providerLimits.limitTokens = Number(limTok);
+      if (resetReq !== null) state.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
+      if (resetTok !== null) state.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
+      if (remReq !== null || remTok !== null) state.providerLimits.updatedAt = now;
 
-    // Mirror provider-reported org limits to sibling keys sharing a confirmed Groq organization ID
-    if (headerOrg || scopeHeader === "organization") {
-      const targetOrg = state.organizationId || "default_groq_org";
-      for (const [sibIdx, sibState] of this.keyStates.entries()) {
-        if (sibIdx === keyIndex || !sibState) continue;
-        if ((sibState.organizationId || "default_groq_org") === targetOrg) {
-          if (remReq !== null) sibState.providerLimits.remainingRequests = Number(remReq);
-          if (limReq !== null) sibState.providerLimits.limitRequests = Number(limReq);
-          if (remTok !== null) sibState.providerLimits.remainingTokens = Number(remTok);
-          if (limTok !== null) sibState.providerLimits.limitTokens = Number(limTok);
+      // Mirror provider-reported org limits to sibling keys sharing a confirmed Groq organization ID
+      if (headerOrg || scopeHeader === "organization") {
+        const targetOrg = state.organizationId || "default_groq_org";
+        for (const [sibIdx, sibState] of this.keyStates.entries()) {
+          if (sibIdx === keyIndex || !sibState) continue;
+          if ((sibState.organizationId || "default_groq_org") === targetOrg) {
+            if (remReq !== null) {
+              sibState.providerLimits.remainingRequests = Number(remReq);
+              sibState.providerLimits.requestsUpdatedAt = now;
+            }
+            if (limReq !== null) sibState.providerLimits.limitRequests = Number(limReq);
+            if (remTok !== null) {
+              sibState.providerLimits.remainingTokens = Number(remTok);
+              sibState.providerLimits.tokensUpdatedAt = now;
+            }
+            if (limTok !== null) sibState.providerLimits.limitTokens = Number(limTok);
+            if (resetReq !== null) sibState.providerLimits.resetRequestsMs = parseResetDurationMs(resetReq);
+            if (resetTok !== null) sibState.providerLimits.resetTokensMs = parseResetDurationMs(resetTok);
+            if (remReq !== null || remTok !== null) sibState.providerLimits.updatedAt = now;
+          }
         }
       }
-    }
 
-    // Track observed model-specific limits per organization
-    if (limReq !== null || limTok !== null) {
-      const modelKey = `${state.organizationId || "default_groq_org"}:${model || "openai/gpt-oss-20b"}`;
-      const prevModelLim = this.modelLimits.get(modelKey) || {};
-      const parsedReq = limReq !== null ? Number(limReq) : null;
-      const parsedTok = limTok !== null ? Number(limTok) : null;
-      this.modelLimits.set(modelKey, {
-        ...prevModelLim,
-        ...(parsedReq && parsedReq <= 120 ? { rpm: parsedReq } : parsedReq ? { rpd: parsedReq } : {}),
-        ...(parsedTok && parsedTok <= 500000 ? { tpm: parsedTok } : parsedTok ? { tpd: parsedTok } : {}),
-        updatedAt: now,
-      });
+      // Track observed model-specific limits per organization (LLM only so TTS/Whisper never contaminate LLM budgets)
+      if (limReq !== null || limTok !== null) {
+        const modelKey = `${state.organizationId || "default_groq_org"}:${model || "openai/gpt-oss-20b"}`;
+        const prevModelLim = this.modelLimits.get(modelKey) || {};
+        const parsedReq = limReq !== null ? Number(limReq) : null;
+        const parsedTok = limTok !== null ? Number(limTok) : null;
+        this.modelLimits.set(modelKey, {
+          ...prevModelLim,
+          ...(parsedReq && parsedReq <= 120 ? { rpm: parsedReq } : parsedReq ? { rpd: parsedReq } : {}),
+          ...(parsedTok && parsedTok <= 500000 ? { tpm: parsedTok } : parsedTok ? { tpd: parsedTok } : {}),
+          updatedAt: now,
+        });
+      }
     }
 
     const lowerErr = (errorBodyText || "").toLowerCase();
@@ -1304,11 +1321,13 @@ export class CentralizedRateLimitAndQueueManager {
     const autoAdmitted = [];
 
     // 1. Prune disconnected candidates from FIFO waiting queue first so dead tabs aren't promoted
+    let reapedQueueCount = 0;
     const keptQueue = [];
     for (const qEntry of this.waitingQueue) {
       const lastSeen = qEntry.lastActivityAt || qEntry.enqueuedAt || now;
       if (now - lastSeen > queueHeartbeatTimeoutMs) {
         this.metrics.reapedAbandonedQueueEntries++;
+        reapedQueueCount++;
       } else {
         keptQueue.push(qEntry);
       }
@@ -1329,6 +1348,7 @@ export class CentralizedRateLimitAndQueueManager {
       if (isHeartbeatExpired || isHardCapExpired) {
         const freedKeyIndex = sessionData.assignedKeyIndex;
         this.activeSlots.set(slotId, null);
+        this.admittedCandidates.delete(sessionData.sessionId);
         this.metrics.reapedAbandonedSlots++;
         reapedSlots.push({
           slotId,
@@ -1337,9 +1357,13 @@ export class CentralizedRateLimitAndQueueManager {
           reason: isHeartbeatExpired ? "HEARTBEAT_TIMEOUT" : "MAX_LEASE_EXPIRED",
         });
 
-        const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
-        if (nextCandidate) {
-          autoAdmitted.push(this._admitTicketToGroqSlot(slotId, freedKeyIndex, nextCandidate, now));
+        const keyState = this.keyStates.get(freedKeyIndex);
+        const kStatus = keyState ? this.evaluateKeyStatus(freedKeyIndex, "llm") : "AVAILABLE";
+        if (!keyState?.configured || (kStatus !== "DISABLED" && kStatus !== "ERROR")) {
+          const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
+          if (nextCandidate) {
+            autoAdmitted.push(this._admitTicketToGroqSlot(slotId, freedKeyIndex, nextCandidate, now));
+          }
         }
 
         this.evaluateKeyStatus(freedKeyIndex);
@@ -1359,6 +1383,7 @@ export class CentralizedRateLimitAndQueueManager {
 
       if (isHeartbeatExpired || isHardCapExpired) {
         this.multiProviderSlots.set(mpSlotId, null);
+        this.admittedCandidates.delete(sessionData.sessionId);
         this.metrics.reapedAbandonedSlots++;
         reapedSlots.push({
           slotId: mpSlotId,
@@ -1384,7 +1409,7 @@ export class CentralizedRateLimitAndQueueManager {
     const extraPromoted = this._promoteWaitingQueueToFreeSlots(now);
     autoAdmitted.push(...extraPromoted);
 
-    return { reapedSlots, autoAdmitted };
+    return { reapedSlots, autoAdmitted, reapedQueueCount };
   }
 
   /**
@@ -1483,6 +1508,36 @@ export class CentralizedRateLimitAndQueueManager {
   }
 
   /**
+   * Returns fresh provider-reported remaining LLM limits, clearing expired readings once their
+   * reset window elapses so a past burst/TTS dip can never permanently deadlock safeActiveCap at 0.
+   */
+  _getFreshProviderLimits(state, now = this.now()) {
+    const pl = state?.providerLimits;
+    if (!pl) return { remainingRequests: null, remainingTokens: null };
+
+    const reqUpdatedAt = pl.requestsUpdatedAt ?? pl.updatedAt ?? null;
+    const tokUpdatedAt = pl.tokensUpdatedAt ?? pl.updatedAt ?? null;
+    const reqResetMs = Math.min(86400000, Number(pl.resetRequestsMs) > 0 ? Number(pl.resetRequestsMs) : 300000);
+    const tokResetMs = Math.min(3600000, Number(pl.resetTokensMs) > 0 ? Number(pl.resetTokensMs) : 60000);
+
+    let remainingRequests = pl.remainingRequests;
+    if (remainingRequests !== null && reqUpdatedAt && now > reqUpdatedAt + reqResetMs) {
+      pl.remainingRequests = null;
+      pl.requestsUpdatedAt = null;
+      remainingRequests = null;
+    }
+
+    let remainingTokens = pl.remainingTokens;
+    if (remainingTokens !== null && tokUpdatedAt && now > tokUpdatedAt + tokResetMs) {
+      pl.remainingTokens = null;
+      pl.tokensUpdatedAt = null;
+      remainingTokens = null;
+    }
+
+    return { remainingRequests, remainingTokens };
+  }
+
+  /**
    * Computes dynamic concurrency admission cap based on live unique-org RPM/TPM/RPD/TPD headroom.
    * Never multiplies shared organization quota by key count.
    */
@@ -1519,17 +1574,18 @@ export class CentralizedRateLimitAndQueueManager {
       } else if (scopeStatus.blocked) {
         bucket.blocked = true;
       }
-      if (state.providerLimits.remainingTokens !== null) {
+      const fresh = this._getFreshProviderLimits(state, now);
+      if (fresh.remainingTokens !== null) {
         bucket.minRemTokens =
           bucket.minRemTokens === null
-            ? state.providerLimits.remainingTokens
-            : Math.min(bucket.minRemTokens, state.providerLimits.remainingTokens);
+            ? fresh.remainingTokens
+            : Math.min(bucket.minRemTokens, fresh.remainingTokens);
       }
-      if (state.providerLimits.remainingRequests !== null) {
+      if (fresh.remainingRequests !== null) {
         bucket.minRemRequests =
           bucket.minRemRequests === null
-            ? state.providerLimits.remainingRequests
-            : Math.min(bucket.minRemRequests, state.providerLimits.remainingRequests);
+            ? fresh.remainingRequests
+            : Math.min(bucket.minRemRequests, fresh.remainingRequests);
       }
     }
 
@@ -1704,7 +1760,7 @@ export class CentralizedRateLimitAndQueueManager {
         }
       }
 
-      // 2. Recently admitted from queue
+      // 2. Recently admitted from queue (verify slot is actually still held by this session)
       if (this.admittedCandidates.has(sessionId)) {
         const adm = this.admittedCandidates.get(sessionId);
         this.admittedCandidates.delete(sessionId);
@@ -1720,19 +1776,19 @@ export class CentralizedRateLimitAndQueueManager {
               slotData.sessionLease.expiresAt = slotData.startedAt + slotData.maxLeaseMs;
             }
           }
+          return {
+            status: "ADMITTED",
+            engine: admEngine,
+            slotId: adm.slotId,
+            assignedKeyIndex: adm.keyIndex ?? null,
+            ticketId: adm.ticketId || null,
+            sessionLease: slotData.sessionLease || adm.sessionLease || null,
+            role: admEngine === ENGINE_TYPES.MULTI_PROVIDER ? adm.slotId.toUpperCase() : KEY_ROLES[adm.keyIndex - 1].role,
+            isBackup: false,
+            dynamicCapacity: capacityEval,
+            message: "Admitted from waiting queue.",
+          };
         }
-        return {
-          status: "ADMITTED",
-          engine: admEngine,
-          slotId: adm.slotId,
-          assignedKeyIndex: adm.keyIndex ?? null,
-          ticketId: adm.ticketId || null,
-          sessionLease: adm.sessionLease || null,
-          role: admEngine === ENGINE_TYPES.MULTI_PROVIDER ? adm.slotId.toUpperCase() : KEY_ROLES[adm.keyIndex - 1].role,
-          isBackup: false,
-          dynamicCapacity: capacityEval,
-          message: "Admitted from waiting queue.",
-        };
       }
 
       // 3. Pool A (Groq Legacy Slots 1..4) checked FIRST
@@ -1960,6 +2016,8 @@ export class CentralizedRateLimitAndQueueManager {
         }
       }
 
+      this.admittedCandidates.delete(sessionId);
+
       if (!freedSlotId) {
         const qIdx = this.waitingQueue.findIndex((q) => q.sessionId === sessionId);
         if (qIdx !== -1) {
@@ -1971,9 +2029,13 @@ export class CentralizedRateLimitAndQueueManager {
 
       let nextAdmitted = null;
       if (freedEngine === ENGINE_TYPES.GROQ_LEGACY) {
-        const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
-        if (nextCandidate) {
-          nextAdmitted = this._admitTicketToGroqSlot(freedSlotId, freedKeyIndex, nextCandidate, now);
+        const keyState = this.keyStates.get(freedKeyIndex);
+        const kStatus = keyState ? this.evaluateKeyStatus(freedKeyIndex, "llm") : "AVAILABLE";
+        if (!keyState?.configured || (kStatus !== "DISABLED" && kStatus !== "ERROR")) {
+          const nextCandidate = this._popOldestEligibleTicket(ENGINE_TYPES.GROQ_LEGACY);
+          if (nextCandidate) {
+            nextAdmitted = this._admitTicketToGroqSlot(freedSlotId, freedKeyIndex, nextCandidate, now);
+          }
         }
         this.evaluateKeyStatus(freedKeyIndex);
       } else if (freedEngine === ENGINE_TYPES.MULTI_PROVIDER) {
@@ -1989,12 +2051,19 @@ export class CentralizedRateLimitAndQueueManager {
         }
       }
 
+      // Ensure any remaining eligible free slot across EITHER pool drains FIFO waiting queue
+      const extraPromoted = this._promoteWaitingQueueToFreeSlots(now);
+      if (!nextAdmitted && extraPromoted.length > 0) {
+        nextAdmitted = extraPromoted[0];
+      }
+
       return {
         released: true,
         freedSlotId,
         freedEngine,
         freedKeyIndex,
         nextAdmitted,
+        promoted: [nextAdmitted, ...extraPromoted.filter((p) => p !== nextAdmitted)].filter(Boolean),
       };
     } finally {
       this.releaseLock();
@@ -2014,16 +2083,18 @@ export class CentralizedRateLimitAndQueueManager {
         const slotData = slotMap.get(adm.slotId);
         if (slotData && slotData.sessionId === sessionId) {
           slotData.lastActivityAt = now;
+          return {
+            status: "ADMITTED",
+            engine: admEngine,
+            slotId: adm.slotId,
+            assignedKeyIndex: adm.keyIndex ?? null,
+            ticketId: adm.ticketId || null,
+            sessionLease: slotData.sessionLease || adm.sessionLease || null,
+            message: "You have been admitted to an interview slot!",
+          };
         }
-        return {
-          status: "ADMITTED",
-          engine: admEngine,
-          slotId: adm.slotId,
-          assignedKeyIndex: adm.keyIndex ?? null,
-          ticketId: adm.ticketId || null,
-          sessionLease: adm.sessionLease || null,
-          message: "You have been admitted to an interview slot!",
-        };
+        // Stale admission entry whose slot was already reaped/released
+        this.admittedCandidates.delete(sessionId);
       }
 
       for (const [slotId, sessionData] of this.activeSlots.entries()) {
@@ -2445,20 +2516,10 @@ export class CentralizedRateLimitAndQueueManager {
           }
 
           if (serviceType === "llm") {
-            // Respect provider-reported remaining headers (ignoring headers past their reset window)
-            const hdrUpdatedAt = state.providerLimits.updatedAt;
-            const reqResetMs = state.providerLimits.resetRequestsMs || 86400000;
-            const tokResetMs = state.providerLimits.resetTokensMs || 60000;
-            const freshRemReq =
-              state.providerLimits.remainingRequests !== null &&
-              (!hdrUpdatedAt || now <= hdrUpdatedAt + reqResetMs)
-                ? state.providerLimits.remainingRequests
-                : null;
-            const freshRemTok =
-              state.providerLimits.remainingTokens !== null &&
-              (!hdrUpdatedAt || now <= hdrUpdatedAt + tokResetMs)
-                ? state.providerLimits.remainingTokens
-                : null;
+            // Respect provider-reported remaining headers (clearing headers past their reset window)
+            const freshLimits = this._getFreshProviderLimits(state, now);
+            const freshRemReq = freshLimits.remainingRequests;
+            const freshRemTok = freshLimits.remainingTokens;
             const liveReqReserve = isBackgroundPriority ? 2 : 0;
             const liveTokReserve = isBackgroundPriority ? 2000 : 0;
             if (freshRemReq !== null && freshRemReq <= liveReqReserve) {

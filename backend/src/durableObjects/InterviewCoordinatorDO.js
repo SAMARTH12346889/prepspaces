@@ -51,7 +51,11 @@ export class InterviewCoordinatorDO {
    */
   async alarm() {
     const result = this.manager.reapStaleSessions();
-    if (result.reapedSlots.length > 0 || result.autoAdmitted.length > 0) {
+    if (
+      result.reapedSlots.length > 0 ||
+      result.autoAdmitted.length > 0 ||
+      (result.reapedQueueCount || 0) > 0
+    ) {
       await this.ctx.storage.put("coordinator_state", this.manager.exportState());
     }
     if (this._hasAnyActiveOrQueued()) {
