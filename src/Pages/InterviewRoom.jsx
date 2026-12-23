@@ -729,10 +729,10 @@ function InterviewRoomInner() {
     [location.search]
   );
 
-  // Mandatory Media state (Both camera and microphone are strictly required)
+  // Media state: Voice/Video requires BOTH live camera & mic; Text Mode requires neither; Demo Q1 needs neither
   const [cameraEnabled, setCameraEnabled] = useState(false);
   const [includeCameraPreview, setIncludeCameraPreview] = useState(true);
-  const [textOnlyMode, setTextOnlyMode] = useState(false);
+  const [textOnlyMode, setTextOnlyMode] = useState(() => prefill.mode === "text");
   const [micExplainConfirmed, setMicExplainConfirmed] = useState(false);
   const [micEnabled, setMicEnabled] = useState(false);
   const [cameraReady, setCameraReady] = useState(false);
@@ -3670,41 +3670,52 @@ function InterviewRoomInner() {
     }
   }, [session, buildInterviewHeaders]);
 
-  const handleStartInterview = async () => {
+  const handleStartInterview = async ({ mode = "voice" } = {}) => {
     if (!session || sessionLoading || guestQuotaError || startingInterviewRef.current) return;
     startingInterviewRef.current = true;
+    const isTextMode = mode === "text";
     try {
       setResumableSession(null);
       setPermissionError("");
       setQueueError("");
       unlockSpeechAndAudio();
 
-      // Strictly require BOTH live camera video AND live microphone audio immediately before starting
-      setTextOnlyMode(false);
-      setMicExplainConfirmed(true);
-      const liveNow = hasLiveMediaStream(streamRef.current);
-      if (!liveNow.hasLiveVideo || !liveNow.hasLiveAudio) {
-        const granted = await startCamera();
-        if (!granted) {
-          setPermissionError((prev) => prev || buildMicErrorHelpMessage({ name: "NotAllowedError" }));
+      if (isTextMode) {
+        // First-class Text Interview: zero camera/microphone requirement, zero getUserMedia calls
+        setTextOnlyMode(true);
+        textOnlyModeRef.current = true;
+        setCameraError("");
+        setMicError("");
+        trackTextModeSelected("preflight_text_button");
+      } else {
+        // Voice/Video Interview: strictly require BOTH live camera video AND live microphone audio
+        setTextOnlyMode(false);
+        textOnlyModeRef.current = false;
+        setMicExplainConfirmed(true);
+        const liveNow = hasLiveMediaStream(streamRef.current);
+        if (!liveNow.hasLiveVideo || !liveNow.hasLiveAudio) {
+          const granted = await startCamera();
+          if (!granted) {
+            setPermissionError((prev) => prev || buildMicErrorHelpMessage({ name: "NotAllowedError" }));
+            return;
+          }
+        }
+        const postCheck = hasLiveMediaStream(streamRef.current);
+        if (!postCheck.hasLiveVideo || !postCheck.hasLiveAudio) {
+          setPermissionError(
+            buildMicErrorHelpMessage(
+              { name: "NotFoundError" },
+              { missingCam: !postCheck.hasLiveVideo, missingMic: !postCheck.hasLiveAudio }
+            )
+          );
+          setCameraReady(postCheck.hasLiveVideo);
+          setMicReady(postCheck.hasLiveAudio);
           return;
         }
       }
-      const postCheck = hasLiveMediaStream(streamRef.current);
-      if (!postCheck.hasLiveVideo || !postCheck.hasLiveAudio) {
-        setPermissionError(
-          buildMicErrorHelpMessage(
-            { name: "NotFoundError" },
-            { missingCam: !postCheck.hasLiveVideo, missingMic: !postCheck.hasLiveAudio }
-          )
-        );
-        setCameraReady(postCheck.hasLiveVideo);
-        setMicReady(postCheck.hasLiveAudio);
-        return;
-      }
 
       if (String(session.id).startsWith("local_")) {
-        proceedToActiveInterview(session, session?.questions?.[0], "slot_1", 1, { mode: "voice" });
+        proceedToActiveInterview(session, session?.questions?.[0], "slot_1", 1, { mode });
         return;
       }
 
@@ -3758,31 +3769,35 @@ function InterviewRoomInner() {
                 waitingStatus: "ADMITTED",
                 admittedConfirmation: true,
                 candidatesAhead: 0,
-                message: "Slot confirmed! Checking devices and starting your interview...",
+                message: isTextMode
+                  ? "Slot confirmed! Starting your interview now..."
+                  : "Slot confirmed! Checking devices and starting your interview...",
               }));
               const admittedSession = pollData.session
                 ? { ...pollData.session, engine: pollData.engine || pollData.session.engine || "groq_legacy" }
                 : pollData.session;
               setTimeout(() => {
-                const admittedCheck = hasLiveMediaStream(streamRef.current);
-                if (!admittedCheck.hasLiveVideo || !admittedCheck.hasLiveAudio) {
-                  setQueueState({
-                    isQueued: false,
-                    position: null,
-                    candidatesAhead: null,
-                    total: null,
-                    waitingStatus: null,
-                    admittedConfirmation: false,
-                    estimatedWaitSeconds: null,
-                    message: null,
-                  });
-                  setPermissionError(
-                    buildMicErrorHelpMessage(
-                      { name: "NotFoundError" },
-                      { missingCam: !admittedCheck.hasLiveVideo, missingMic: !admittedCheck.hasLiveAudio }
-                    )
-                  );
-                  return;
+                if (!isTextMode) {
+                  const admittedCheck = hasLiveMediaStream(streamRef.current);
+                  if (!admittedCheck.hasLiveVideo || !admittedCheck.hasLiveAudio) {
+                    setQueueState({
+                      isQueued: false,
+                      position: null,
+                      candidatesAhead: null,
+                      total: null,
+                      waitingStatus: null,
+                      admittedConfirmation: false,
+                      estimatedWaitSeconds: null,
+                      message: null,
+                    });
+                    setPermissionError(
+                      buildMicErrorHelpMessage(
+                        { name: "NotFoundError" },
+                        { missingCam: !admittedCheck.hasLiveVideo, missingMic: !admittedCheck.hasLiveAudio }
+                      )
+                    );
+                    return;
+                  }
                 }
                 setQueueState({
                   isQueued: false,
@@ -3799,7 +3814,7 @@ function InterviewRoomInner() {
                   pollData.currentQuestion,
                   pollData.slotId,
                   pollData.assignedKeyIndex,
-                  { mode: "voice" }
+                  { mode }
                 );
               }, 300);
             } else if (pollData.status === "QUEUED") {
@@ -3821,50 +3836,50 @@ function InterviewRoomInner() {
       }
 
       if (res.ok && (data.status === "ADMITTED" || data.session)) {
-        const finalLive = hasLiveMediaStream(streamRef.current);
-        if (!finalLive.hasLiveVideo || !finalLive.hasLiveAudio) {
-          setPermissionError(
-            buildMicErrorHelpMessage(
-              { name: "NotFoundError" },
-              { missingCam: !finalLive.hasLiveVideo, missingMic: !finalLive.hasLiveAudio }
-            )
-          );
-          setCameraReady(finalLive.hasLiveVideo);
-          setMicReady(finalLive.hasLiveAudio);
-          return;
+        if (!isTextMode) {
+          const finalLive = hasLiveMediaStream(streamRef.current);
+          if (!finalLive.hasLiveVideo || !finalLive.hasLiveAudio) {
+            setPermissionError(
+              buildMicErrorHelpMessage(
+                { name: "NotFoundError" },
+                { missingCam: !finalLive.hasLiveVideo, missingMic: !finalLive.hasLiveAudio }
+              )
+            );
+            setCameraReady(finalLive.hasLiveVideo);
+            setMicReady(finalLive.hasLiveAudio);
+            return;
+          }
         }
         const admittedSession = data.session
           ? { ...data.session, engine: data.engine || data.session.engine || "groq_legacy" }
           : data.session;
-        proceedToActiveInterview(admittedSession, data.currentQuestion, data.slotId, data.assignedKeyIndex, { mode: "voice" });
+        proceedToActiveInterview(admittedSession, data.currentQuestion, data.slotId, data.assignedKeyIndex, { mode });
         return;
       }
 
       throw new Error(data.message || "Backend start unavailable");
     } catch (err) {
       console.warn("[InterviewRoom] Starting interview in local mode:", err);
-      const fallbackLive = hasLiveMediaStream(streamRef.current);
-      if (!fallbackLive.hasLiveVideo || !fallbackLive.hasLiveAudio) {
-        setPermissionError(
-          buildMicErrorHelpMessage(
-            { name: "NotFoundError" },
-            { missingCam: !fallbackLive.hasLiveVideo, missingMic: !fallbackLive.hasLiveAudio }
-          )
-        );
-        return;
+      if (!isTextMode) {
+        const fallbackLive = hasLiveMediaStream(streamRef.current);
+        if (!fallbackLive.hasLiveVideo || !fallbackLive.hasLiveAudio) {
+          setPermissionError(
+            buildMicErrorHelpMessage(
+              { name: "NotFoundError" },
+              { missingCam: !fallbackLive.hasLiveVideo, missingMic: !fallbackLive.hasLiveAudio }
+            )
+          );
+          return;
+        }
       }
-      proceedToActiveInterview(session, session?.questions?.[0], "slot_1", 1, { mode: "voice" });
+      proceedToActiveInterview(session, session?.questions?.[0], "slot_1", 1, { mode });
     } finally {
       setSessionLoading(false);
       startingInterviewRef.current = false;
     }
   };
 
-  const handleStartTextOnlyInterview = () => {
-    setPermissionError(
-      buildMicErrorHelpMessage({ name: "NotFoundError" }, { missingCam: !cameraReady, missingMic: !micReady })
-    );
-  };
+  const handleStartTextOnlyInterview = () => handleStartInterview({ mode: "text" });
 
   const handleKeepGoing = async () => {
     if (!session) return;
@@ -3934,14 +3949,18 @@ function InterviewRoomInner() {
       questionExpiresAt: freshDeadline,
       answers: answersRef.current,
     });
-    const keepCheck = hasLiveMediaStream(streamRef.current);
-    if (!keepCheck.hasLiveVideo || !keepCheck.hasLiveAudio) {
-      const ok = await startCamera();
-      if (!ok) return;
+    if (!textOnlyModeRef.current) {
+      const keepCheck = hasLiveMediaStream(streamRef.current);
+      if (!keepCheck.hasLiveVideo || !keepCheck.hasLiveAudio) {
+        const ok = await startCamera();
+        if (!ok) return;
+      }
     }
     setCurrentQuestion(nextQ);
     setActiveTab("interview");
-    enterFullscreen().catch(() => {});
+    if (!textOnlyModeRef.current) {
+      enterFullscreen().catch(() => {});
+    }
     if (!textOnlyModeRef.current && micEnabledRef.current) {
       updateTurnState("USER_LISTENING");
       startListening();
@@ -5267,10 +5286,12 @@ function InterviewRoomInner() {
                   onClick={async () => {
                     const sess = resumableSession;
                     unlockSpeechAndAudio();
-                    const liveCheck = hasLiveMediaStream(streamRef.current);
-                    if (!liveCheck.hasLiveVideo || !liveCheck.hasLiveAudio) {
-                      const ok = await startCamera();
-                      if (!ok) return;
+                    if (!textOnlyModeRef.current) {
+                      const liveCheck = hasLiveMediaStream(streamRef.current);
+                      if (!liveCheck.hasLiveVideo || !liveCheck.hasLiveAudio) {
+                        const ok = await startCamera();
+                        if (!ok) return;
+                      }
                     }
                     const qIdx = sess.currentQuestionIndex || 0;
                     const qList = Array.isArray(sess.questions) && sess.questions.length > 0 ? sess.questions : [FALLBACK_AI_QUESTION];
@@ -5371,10 +5392,10 @@ function InterviewRoomInner() {
                       </div>
                       <div>
                         <p className="text-sm font-extrabold text-[#18181b]">
-                          Camera &amp; Microphone Required
+                          Voice/Video: Camera &amp; Mic Required
                         </p>
                         <p className="text-[11px] text-stone-500 font-medium">
-                          Both devices are validated before your interview begins
+                          Validated only for Voice/Video — Text Mode needs no camera or mic
                         </p>
                       </div>
                     </div>
@@ -5415,7 +5436,7 @@ function InterviewRoomInner() {
                 </div>
               )}
 
-              {(permissionError || micError || cameraError) && (
+              {!textOnlyMode && (permissionError || micError || cameraError) && (
                 <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-3">
                   <div className="flex items-start gap-2.5">
                     <AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-600" />
@@ -5817,7 +5838,7 @@ function InterviewRoomInner() {
                   <>
                     <button
                       type="button"
-                      onClick={() => handleStartInterview()}
+                      onClick={() => handleStartInterview({ mode: textOnlyMode ? "text" : "voice" })}
                       disabled={sessionLoading || Boolean(guestQuotaError)}
                       className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#f97316] hover:bg-[#ea580c] px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-orange-500/20 transition hover:scale-[1.01] active:scale-95 disabled:opacity-50 cursor-pointer"
                     >
@@ -5826,15 +5847,33 @@ function InterviewRoomInner() {
                           <Loader2 size={18} className="animate-spin" />
                           <span>Preparing Session...</span>
                         </>
+                      ) : textOnlyMode ? (
+                        <>
+                          <MessageSquare size={17} />
+                          <span>Start Text-Only Interview</span>
+                          <ChevronRight size={18} />
+                        </>
                       ) : (
                         <>
                           <Video size={17} />
                           <Mic size={17} />
-                          <span>{micReady && cameraReady ? "Start Interview" : "Allow Camera & Mic & Start"}</span>
+                          <span>{micReady && cameraReady ? "Start Voice/Video Interview" : "Allow Camera & Mic & Start"}</span>
                           <ChevronRight size={18} />
                         </>
                       )}
                     </button>
+
+                    {!textOnlyMode && (
+                      <button
+                        type="button"
+                        onClick={handleStartTextOnlyInterview}
+                        disabled={sessionLoading || Boolean(guestQuotaError)}
+                        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-[#e7e3da] bg-[#faf8f4] hover:border-orange-300 px-5 py-2.5 text-xs font-bold text-stone-700 hover:text-[#ea580c] transition disabled:opacity-50 cursor-pointer"
+                      >
+                        <MessageSquare size={15} />
+                        <span>Start Text Interview (no mic, no camera)</span>
+                      </button>
+                    )}
                   </>
                 )}
               </div>
@@ -6363,7 +6402,7 @@ function InterviewRoomInner() {
                     </div>
                   )}
 
-                  {(micError || cameraError) && (
+                  {!textOnlyMode && (micError || cameraError) && (
                     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50/90 px-3 py-2 text-xs text-rose-800">
                       <div className="flex items-center gap-1.5 min-w-0 flex-1">
                         <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
