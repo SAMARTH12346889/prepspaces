@@ -208,9 +208,11 @@ for (const [rawRoute, meta] of Object.entries(routeMeta)) {
     html = html.replace("</head>", `    <link rel="canonical" href="${meta.canonical}" />\n  </head>`);
   }
 
+  const robotsContent =
+    meta.robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   html = html.replace(
     /<meta\s+name="robots"\s+content=".*?"\s*\/>/,
-    () => `<meta name="robots" content="${meta.robots}" />`
+    () => `<meta name="robots" content="${robotsContent}" />`
   );
 
   // Open Graph & Twitter Tags
